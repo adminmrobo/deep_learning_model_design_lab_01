@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "08_gan.html", "en": "08_gan.en.html", "zh": "08_gan.zh.html", "ja": "08_gan.ja.html", "uz": "08_gan.uz.html", "ru": "08_gan.ru.html", "vi": "08_gan.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-08 GAN — Generativ raqobatlashuvchi tarmoq ekspert chizmasi | Chuqur o'qitish ekspert chizmalari laboratoriyasi 01</title>
+<meta name="description" content="Yasovchi (generator) va ajratuvchi (diskriminator) raqobatlashib, ikkalasi ham o'sadi. Haqiqiyga o'xshash ma'lumot yaratadi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-08 GAN — Generativ raqobatlashuvchi tarmoq ekspert chizmasi | Chuqur o'qitish ekspert chizmalari laboratoriyasi 01">
+<meta property="og:description" content="Yasovchi (generator) va ajratuvchi (diskriminator) raqobatlashib, ikkalasi ham o'sadi. Haqiqiyga o'xshash ma'lumot yaratadi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_08.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-08 Generativ raqobatlashuvchi tarmoq ekspert chizmasi">
+<meta name="dc.title" content="DL-08 Generativ raqobatlashuvchi tarmoq ekspert chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="08_gan.html"><link rel="alternate" hreflang="en" href="08_gan.en.html"><link rel="alternate" hreflang="zh-CN" href="08_gan.zh.html"><link rel="alternate" hreflang="ja" href="08_gan.ja.html"><link rel="alternate" hreflang="uz" href="08_gan.uz.html"><link rel="alternate" hreflang="ru" href="08_gan.ru.html"><link rel="alternate" hreflang="vi" href="08_gan.vi.html"><link rel="alternate" hreflang="x-default" href="08_gan.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL ekspert chizmalari laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html" class="here" aria-current="page">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 xulosa</a><a href="practice/index.html">Amaliy mashq xonasi</a></div></nav>
+<header class="cover" id="cover" data-img="cover_08"><picture><img src="assets/img/covers/cover_08.webp" width="1600" height="900" alt="Sia baholovchi stolida lupa bilan rasmni tekshirmoqda, qarshisidagi stolda AbaBot piksel rasmni ko'chirmoqda, Doktor va Meva pashshasi tadqiqotchisi kuzatmoqda — piksel-art" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o'qitish ekspert chizmalari laboratoriyasi 01 · DL-08</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-08_GAN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-08_GAN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Stajyor Sia piksel-art portreti, ko‘rsatkich barmoqni ko‘tarib tushuntirayotgan holat" width="192" height="192"></div>
+        <div>
+          <h1>GAN</h1>
+          <div class="sub">Soxta chizuvchi va baholovchi raqobati chizmasi</div>
+          <p class="by">DL-08 · Generativ raqobatlashuvchi tarmoq (Generative Adversarial Network) · Stajyor Sia tomonidan</p>
+          <span class="motto pix">Aldamoqchi bo'lgan tomon bo'lsa, ko'z o'sadi.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-08</td><th>Oila</th><td>Siqish va yaratish oilasi (Sia mas'ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Stajyor Sia</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>GAN · Generativ raqobatlashuvchi tarmoq</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Sianing uchinchi va oxirgi chizmasi. Oldingilarda bitta neyron tarmoq chizilgan edi, bu chizmada bir-biri bilan raqobatlashadigan ikkita neyron tarmoq bor.</p>
+  <div class="three">
+    <div><b>Nima</b>Yasovchi (soxtachi) tasodifiy sonlardan haqiqiyga o'xshash ma'lumot yasaydi, ajratuvchi (baholovchi) haqiqiyni soxtadan ajratadi. Bir-biridan ustun kelish uchun raqobatlashganda ikkalasi ham o'sadi.</div>
+    <div><b>Nega muhim</b>"Haqiqiy ma'lumotning ehtimollik taqsimoti qanday"ni formulada yozmasdan ham, shu taqsimotga o'xshash ma'lumot yaratish mumkin.</div>
+    <div><b>Ishda</b>Kam uchraydigan yaroqsiz mahsulot suratlarini sun'iy yaratib o'quv ma'lumotini ko'paytirish, rasm aniqligini oshirish, uslubni o'zgartirishda ishlatiladi. Hozir rasm yaratishni asosan diffuziya modellari olib bormoqda, lekin tez yaratish kerak bo'lgan joylarda hanuz ishlatiladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Ikki tog' (haqiqiy va soxta taqsimot) bir-biriga yaqinlashishini ko'rish kifoya.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>GAN</dt><dd>Generative Adversarial Network, Generativ raqobatlashuvchi tarmoq. Bir-biriga qarshi (adversarial) turib yaratadi (generative)</dd>
+      <dt>G · D</dt><dd>Generator (yasovchi) · Discriminator (ajratuvchi)</dd>
+      <dt>z ~ N(0, I)</dt><dd>"Z normal taqsimotga amal qiladi". Yasovchiga beriladigan tasodifiy sonlar to'plami</dd>
+      <dt>Mode collapse</dt><dd>Mode collapse (rejim qulashi). Yasovchi bir necha natijanigina takrorlab, xilma-xillik yo'qolishi</dd>
+      <dt>DCGAN · StyleGAN</dt><dd>Konvolyutsiyali GAN, yuqori aniqlikdagi yuz yaratishi bilan mashhur GAN kabi variant nomlari</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Stajyor Sia" width="84" height="84"><b>Stajyor Sia</b>Bu loyiha muallifi<br><span class="tag">Loyiha · raqamlarni taqdim etish</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b>formulalarni so‘rab turadi<br><span class="tag">savollar mas’uli</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Sia</b>Mening ismim "Siya" — qarab turadigan ko'zdan olingan, shuning uchun bu chizmada ajratuvchi tomoniga ko'nglim ketadi. Soxtachi mahoratli bo'lsa, baholovchi ham diqqatliroq bo'lishi kerak, baholovchi diqqatli bo'lsa soxtachi ham aniqroq bo'ladi. Bu raqobat — shu loyihaning hammasi.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma chizmasi — SHEET 8</h2>
+  <p class="lead">Chap pastdagi tasodifiy sondan boshlangan soxta va yuqoridagi haqiqiy ma'lumot o'ng tomondagi ajratuvchida uchrashadi. Ajratuvchining hukmi ikkala neyron tarmoqni o'zgartirish signaliga aylanadi.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Muallif · Sia</span>
+    <svg viewBox="0 0 900 400" role="img" aria-labelledby="d8t">
+      <title id="d8t">GAN tuzilishi: tasodifiy shovqin z generator G orqali soxta G(z) ga aylanadi va haqiqiy x bilan birga ajratuvchi D ga kiradi, u haqiqiy bo'lish ehtimolini (haqiqiy 1, soxta 0) chiqaradi. Hukm bo'yicha D yaxshiroq ajratishga, G yaxshiroq aldashga o'zgaradi</title>
+      <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 잡음 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="50" y="200" width="44" height="150" rx="10" fill="#fff"/></g>
+      <g fill="#c9bfe6" stroke="#1E2F5C" stroke-width="1.5"><circle cx="72" cy="222" r="9"/><circle cx="72" cy="252" r="9"/><circle cx="72" cy="282" r="9"/><circle cx="72" cy="312" r="9"/></g>
+      <text x="30" y="186" font-size="14" fill="#1E2F5C">① Shovqin z</text>
+      <!-- G -->
+      <path d="M150 210 L290 240 L290 310 L150 340 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2.5"/>
+      <text x="170" y="282" font-size="15" fill="#1E2F5C">② Generator G</text>
+      <!-- 가짜 -->
+      <g stroke="#6E5BA8" stroke-width="2.5" fill="#fff"><rect x="340" y="245" width="110" height="60" rx="6"/></g>
+      <g shape-rendering="crispEdges" fill="#c9bfe6"><rect x="352" y="255" width="14" height="14"/><rect x="370" y="255" width="14" height="14"/><rect x="388" y="273" width="14" height="14"/><rect x="406" y="273" width="14" height="14"/><rect x="424" y="255" width="14" height="14"/><rect x="352" y="282" width="14" height="14"/></g>
+      <text x="346" y="330" font-size="14" fill="#6E5BA8">③ Soxta G(z)</text>
+      <!-- 진짜 -->
+      <g stroke="#2e8b57" stroke-width="2.5" fill="#fff"><rect x="340" y="60" width="110" height="60" rx="6"/></g>
+      <g shape-rendering="crispEdges" fill="#9fd3ae"><rect x="352" y="70" width="14" height="14"/><rect x="370" y="88" width="14" height="14"/><rect x="388" y="70" width="14" height="14"/><rect x="406" y="88" width="14" height="14"/><rect x="424" y="70" width="14" height="14"/><rect x="352" y="97" width="14" height="14"/></g>
+      <text x="340" y="48" font-size="14" fill="#2e8b57">④ Haqiqiy ma'lumot x</text>
+      <!-- D -->
+      <path d="M560 120 L700 150 L700 250 L560 280 Z" fill="#f6c6cf" stroke="#1E2F5C" stroke-width="2.5"/>
+      <text x="580" y="206" font-size="15" fill="#1E2F5C">⑤ Ajratuvchi D</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><rect x="740" y="160" width="120" height="80" rx="8"/></g>
+      <g font-size="14"><text x="754" y="190" fill="#2e8b57">haqiqiy → 1</text><text x="754" y="220" fill="#d9443a">soxta → 0</text></g>
+      <text x="740" y="150" font-size="13" fill="#1E2F5C">haqiqiy bo'lish ehtimoli</text>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M98 275 H146" marker-end="url(#ar8)"/><path d="M290 275 H336" marker-end="url(#ar8)"/><path d="M450 90 C 510 90, 520 150, 556 170" marker-end="url(#ar8)"/><path d="M450 275 C 510 275, 520 240, 556 232" marker-end="url(#ar8)"/><path d="M700 200 H736" marker-end="url(#ar8)"/></g>
+      <!-- 되먹임 -->
+      <g stroke="#d9443a" stroke-width="2" fill="none" stroke-dasharray="6 4"><path d="M800 244 C 800 380, 220 390, 220 344" marker-end="url(#ar8)"/><path d="M800 156 C 800 100, 630 90, 630 116" marker-end="url(#ar8)"/></g>
+      <g font-size="13" fill="#d9443a"><text x="420" y="384">⑥ G haqiqiy (1) hukmini olishi uchun o'zgartiriladi</text><text x="680" y="84">⑥ D yaxshiroq ajratishi uchun o'zgartiriladi</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Qizil nuqtali ikki chiziq o'rganishdir. Bir xil hukmga qarab D va G qarama-qarshi yo'nalishda o'zgaradi. Odatda navbatma-navbat bir martadan o'zgartiriladi.</p>
+  <div class="review30"><b>30 soniyada takrorlash · normal taqsimot</b> Bo'yi yoki imtihon ballari kabi o'rtasi ko'p, chetlari kam bo'lgan qo'ng'iroq shaklidagi taqsimot. Pastdagi tajriba stolidagi yashil tog' (haqiqiy) va binafsha tog' (soxta) aynan shu qo'ng'iroq shakli. GAN maqsadi — binafsha tog'ni yashil tog' ustiga qo'yish.</div>
+  <p><b>Chizmadagi o'rni</b> · <a href="06_autoencoder.html">06 Avtoenkoder</a> (tiklash, yangi yaratish zaif) · <a href="07_dbn.html">07 DBN</a> (ehtimollik qismlarini yig'ish) → bu chizma (raqobatlashib haqiqiyga o'xshash ma'lumot yaratish). Yasovchi va ajratuvchi ichida <a href="01_fnn.html">01 FNN</a> yoki <a href="02_cnn.html">02 CNN</a> qatlamlari turadi.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Qism spetsifikatsiyasi — bitta raqobat raundi</h2>
+  <p class="lead">Chizmadagi ①–⑥ raqamlari tartibi. Kulrang chiziq — Sia yaroqsiz mahsulot suratlarini sun'iy yaratish joyida aytadigan gap.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="5" y="5" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="5" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="7" width="2" height="2" fill="#6E5BA8"/><rect x="5" y="9" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="9" width="2" height="2" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>①</span>Shovqin z — zar tashlash</h3><p>Normal taqsimotdan tasodifiy sonlar to'plamini olinadi. Har olinganda boshqa soxta chiqishi uchun urug'.</p>
+      <p class="say">"100 marta zar tashlab, 100 ta soxta yaroqsiz mahsulot suratining urug'ini yasayman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="5" width="4" height="6" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="6" y="3" width="4" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="10" y="1" width="4" height="14" fill="#dbe7fb" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Generator G — urug'ni ma'lumotga aylantirish</h3><p>Kichik shovqin qatlamlar orqali asta kattalashib, rasm o'lchamidagi ma'lumotga aylanadi. Boshida xunuk chiqadi, lekin ajratuvchi sezgan har safar tuzatiladi.</p>
+      <p class="say">"Birinchi yasagan suratim oddiy kulrang dog' edi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#6E5BA8"/><rect x="4" y="4" width="3" height="3" fill="#c9bfe6"/><rect x="8" y="7" width="3" height="3" fill="#c9bfe6"/><rect x="4" y="10" width="3" height="2" fill="#c9bfe6"/></svg></div>
+      <div><h3><span>③</span>Soxta G(z)</h3><p>Generator yasagan natija. Haqiqiy ma'lumot bilan aralashtirilib ajratuvchiga yuboriladi.</p>
+      <p class="say">"100 ta soxta va 100 ta haqiqiy suratni aralashtirib baholovchiga yuboraman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#2e8b57"/><rect x="4" y="4" width="3" height="3" fill="#9fd3ae"/><rect x="8" y="7" width="3" height="3" fill="#9fd3ae"/><rect x="4" y="10" width="3" height="2" fill="#9fd3ae"/></svg></div>
+      <div><h3><span>④</span>Haqiqiy ma'lumot x</h3><p>Haqiqatda yig'ilgan ma'lumot. Generator bu haqiqiyni to'g'ridan-to'g'ri ko'rmaydi, faqat ajratuvchining hukmi orqali bilvosita o'rganadi.</p>
+      <p class="say">"Haqiqiy yaroqsiz mahsulot suratlari atigi 120 ta, shularni baholovchini o'rgatishga ishlataman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="8" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="11" y="4" width="3" height="3" fill="#2e8b57"/><rect x="11" y="9" width="3" height="3" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑤</span>Ajratuvchi D — haqiqiy bo'lish ehtimolini baholash</h3><p>Bitta kiruvchini ko'rib, "haqiqiy bo'lish ehtimoli"ni 0–1 oralig'ida chiqaradi. 01 chizmadagi sigmoid chiqishli klassifikator.</p>
+      <p class="say">"Bu surat haqiqiy bo'lish ehtimoli 0.93, u birini 0.12 deb ko'rdim."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="4" height="4" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="10" y="7" width="4" height="4" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="4" width="4" height="1" fill="#d9443a"/><rect x="6" y="12" width="4" height="1" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑥</span>Navbatma-navbat tuzatish — bir raund</h3><p>D haqiqiyga 1, soxtaga 0 chiqishi uchun tuzatiladi, G esa o'z soxtasi 1 olishi uchun tuzatiladi. Buni navbatma-navbat minglab marta takrorlanadi. Ikkalasining mahorati teng bo'lganda o'rganish yaxshi ketadi.</p>
+      <p class="say">"Baholovchi juda tez mukammal bo'lib qolsa, soxtachi o'rganadigan narsa qolmaydi. Muvozanatni kuzatib boraman."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Nosozlikni aniqlash modelini tuzmoqchimiz, lekin nosoz rasmlar atigi 120 ta. Agar «nosoz rasmlar bunday ehtimollik taqsimotiga boʻysunadi» deb formula yoza olsak, oʻsha formuladan olardik. Lekin rasmlarning taqsimotini formula bilan yozish mumkinmi?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Haqiqiyga o'xshash yangi ma'lumot kerak, lekin haqiqiy ma'lumotning ehtimollik taqsimoti shu qadar murakkabki, formulada yozib bo'lmaydi.</li>
+        <li><b>Oldingi usullarning cheklovi</b> · <a href="06_autoencoder.html">06 Avtoenkoder</a> tiklashda yaxshi, lekin yangi yaratganda xira chiqardi; <a href="07_dbn.html">07 DBN</a> kabi ehtimollik modellari hisob-kitobi og'ir va aniq suratlarda qiyin edi.</li>
+        <li><b>Yechim</b> · Taqsimotni formulada yozish o'rniga, "haqiqiydan ajrata olishmi"ni o'lchaydigan ajratuvchini birga o'rgatib, uning hukmini yasovchining ustozi qilamiz (Goodfellow va boshq., 2014).</li>
+      </ol>
+      <p class="easy"><b>Oddiy qilib aytganda</b> · Ta'm formulasini bilmasangiz ham, nozik ta'm biluvchi "bu asl ta'm emas" deyishi bilan tuzatib borsangiz, oxir-oqibat asl ta'mga yaqinlashasiz.</p>
+      <p class="calm">Pastdagi formula belgilarga boy bo'lgani uchun avval ko'pchilik uzoq qaraydi. "D to'g'rilashga, G aldashga intiladi" degan bir qator bilan ham tushunish yetarli.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "min ostida G, max ostida D yozilgan! Kim kamaytiradi, kim oshiradi?"</p></div>
+      <p class="school">Maktab matematikasi nuqtai nazaridan · logarifm funksiyasi + o'rtacha qiymat (matematik kutilma) + ehtimollik nisbati</p>
+      <div class="formula">min<sub>G</sub> max<sub>D</sub> E[ log D(x) ] + E[ log(1 − D(G(z))) ]</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>max<sub>D</sub></td><td>"D bu qiymatni oshirishga intiladi" → haqiqiyda D(x) ni 1 ga, soxtada D(G(z)) ni 0 ga yaqinlashtiradi</td></tr>
+        <tr><td>min<sub>G</sub></td><td>"G bu qiymatni kamaytirishga intiladi" → D(G(z)) ni 1 ga yaqinlashtirib, log(1 − D(G(z))) ni kichraytiradi</td></tr>
+        <tr><td>E[ ]</td><td>"O'rtacha qiymat". Bir necha namunani olib o'rtachasi</td></tr>
+        <tr><td>D*(x)</td><td>G belgilangan bo'lganda eng yaxshi ajratuvchi = haqiqiy zichlik ÷ (haqiqiy zichlik + soxta zichlik)</td></tr>
+      </table>
+      <div class="calc"><b class="t">Sonlarda bir marta hisoblash (1o'lchamli ikkita qo'ng'iroq shakli)</b>
+        <ol><li>Haqiqiy ma'lumot o'rtacha 4, soxta o'rtacha 2 (ikkalasining standart og'ishi 1). x = 4 nuqtada qaraymiz</li>
+          <li>Haqiqiy zichlik = 0.399, soxta zichlik = 0.054 (o'rtachadan 2 birlik uzoqlikdagi qo'ng'iroqsimon egri balandligi)</li>
+          <li>Eng yaxshi ajratuvchi D*(4) = 0.399 ÷ (0.399 + 0.054) ≈ <b>0.881</b> → "haqiqiy bo'lish ehtimoli 88%"</li>
+          <li>Soxta o'rtachasi 4 bo'lsa, ikki zichlik teng bo'lib D*(x) = <b>0.5</b> bo'ladi → ajratuvchi faqat tanga tashlay oladi</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "Soxta haqiqiyning ustiga aniq tushsa, baholovchi ham yarim-yarim taxmin qilishdan boshqa ilojsiz qoladi. Bu soxtachining g'alabasi!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b>Soxta pul chiqaruvchi va soxta pulni aniqlovchi o'rtasidagi raqobatga o'xshaydi. Baholovchi siyoh dog'ini topsa, soxtachi siyohni o'zgartiradi, keyin baholovchi qog'oz tolasiga qaraydi. Bu raqobat qancha uzoq davom etsa, soxta pul haqiqiyga shuncha yaqinlashadi.</div>
+    <div><b>Amaliyotda</b>Kam uchraydigan yaroqsiz mahsulot yoki kasallik suratlarini sun'iy yaratib o'quv ma'lumotini ko'paytiradi, past sifatli suratni yuqori sifatga o'tkazadi (super-aniqlik), kunduzgi suratni tungi suratga aylantiradi. Sun'iy ma'lumot haqiqiy ma'lumotdan taqsimoti farq qilishi mumkin, shuning uchun aralash foydalangan model albatta haqiqiy ma'lumot bilan sinaladi.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — ikki tog'ni ustma-ust qo'yish (soxtachi va baholovchi)</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Soxta tog'ni haqiqiy tog' ustiga qo'ysak, ajratuvchining eng yuqori aniqligi qancha bo'ladi? Haqiqiy ma'lumot ikki to'pga bo'lingan bo'lsa-chi?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Ajratuvchi aniqligi qanchalik yuqori bo'lsa, shunchalik yaxshi! 100% bo'lsa, o'rganish muvaffaqiyatli bo'ldi!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b>100% muvaffaqiyat? Shubhali. Soxtachi g'alaba qilsa, aniqlik necha foizga borishini ko'r. Va "ikki to'p"ni yoqib o'rgat. Bir tog' ikkalasini ham qoplaydimi?</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Sia" width="56" height="56"><p><b>Sia</b>Yashil — haqiqiy, binafsha — soxta, qizil chiziq — eng yaxshi ajratuvchi D*. "O'rganish 5 qadam" — oddiy o'rganish ko'rinishi (ajratuvchi har doim eng yaxshi deb faraz qilinadi). Raqamlarni men tushuntiraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">forger_vs_expert.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="mu8">Soxtaning o'rtachasi μ <span class="val" data-for="mu8" data-d="2"></span></label><input type="range" id="mu8" min="-1" max="9" step="0.01" value="2">
+        <label for="sg8">Soxtaning tarqalishi σ <span class="val" data-for="sg8" data-d="2"></span></label><input type="range" id="sg8" min="0.3" max="2.5" step="0.05" value="1">
+        <label><input type="checkbox" id="bi8"> Haqiqiy ma'lumot ikki to'p (o'rtacha 2 va 6)</label>
+        <button class="btn" id="train8" type="button">O'rganish 5 qadam ▶</button>
+        <button class="btn ghost" id="reset8" type="button">Boshlang'ich qiymatga</button>
+      </div>
+      <div>
+        <svg id="plot8" viewBox="0 0 540 280" role="img" aria-label="Haqiqiy va soxta taqsimot hamda eng yaxshi ajratuvchi egri chizig'i"></svg>
+        <div class="readout" id="out8" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Sia hisoboti</b> · Boshlang'ich qiymatda (soxta o'rtacha 2) D*(4) = 0.881, ajratuvchi erishishi mumkin bo'lgan eng yuqori aniqlik 84.1%. "O'rganish 5 qadam"ni bir necha marta bossangiz, soxta o'rtacha 4 ga boradi, aniqlik 50.0%, D* hamma joyda 0.5 bo'ladi. "Ikki to'p"ni yoqib o'rtacha 0 da o'rgatsangiz, soxta tog' faqat o'rtacha 2 to'pga yopishadi, aniqlik 75% da to'xtaydi.</p>
+    <p><b>Doktorning talqini</b> · AbaBot aytganining aksi: GAN muvaffaqiyatli bo'lsa, ajratuvchi aniqligi <b>50% (tanga tashlash)</b> ga boradi. Chunki haqiqiy va soxtani ajratib bo'lmaydigan darajaga yetgan bo'ladi. Ikki to'p tajribasi <b>rejim qulashi</b>ni oddiy ko'rsatadi: yasovchi bir to'pni ishonarli taqlid qiladi, boshqasini tashlab qo'yadi. Haqiqiy GAN da ajratuvchi ham birga o'rganadi, shuning uchun yanada beqaror tebranadi.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. GAN bilan 10 000 ta yaroqsiz mahsulot suratini sun'iy yaratdim. Generator yo'qotishi kamayib bordi va suratlar aniq. Shularni o'quv ma'lumoti sifatida ko'paytirsam bo'ladimi?
+J. Ha. Yo'qotish kamaysa va surat aniq bo'lsa, yaratish yaxshi ketgan. 10 000 tasining hammasini o'quv ma'lumoti sifatida ishlatishingiz mumkin.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="사진 수가 많은 것 자체는 문제가 아니에요.">10 000 ta juda ko'p, shuning uchun albatta bo'lmaydi</button>
+      <button data-k="b">Aniqlik va yo'qotishning o'zi xilma-xillikni bildirmaydi. 10 000 ta bir necha yaroqsiz turni takrorlaydigan rejim qulashi bo'lishi mumkin, shuning uchun turlar bo'yicha taqsimotni haqiqiy bilan solishtirish va faqat haqiqiy ma'lumot bilan sinash kerak</button>
+      <button data-k="c" data-why="GAN 손실은 겨루기라 계속 줄지 않고 흔들리는 게 보통이에요. 줄었다는 것 자체가 품질 보증은 아니에요.">Generator yo'qotishi ortishi kerak, bu normal</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대의 두 무리 실험처럼, 한 무리만 흉내 내도 사진은 선명할 수 있어요. '선명하다 = 다양하다'가 아니에요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Cheklov 1 · O'qitish barqaror emas</b> — ikki neyron tarmoqning mahorat muvozanati buzilsa, o'rganish tebranadi yoki to'xtaydi. Sozlamalarga (giperparametrga) sezgir. WGAN kabi variantlar buni kamaytirishga harakat qilgan.<br>
+    <b>Cheklov 2 · Rejim qulashi</b> — xilma-xillik yo'qolishi mumkin, natijani taqsimot bo'yicha tekshirish kerak.<br>
+    <b>Cheklov 3 · Samaradorlikni o'lchash qiyin</b> — yo'qotish qiymati sifatni to'g'ridan-to'g'ri aytmaydi, shuning uchun alohida ko'rsatkich va inson ko'zi bilan tekshirish kerak. Hozir rasm yaratishning asosiy usuli diffuziya modellariga o'tgan.</div>
+  <div class="recap"><b>Xulosa</b> · GAN generator va ajratuvchi raqobatlashib o'rganadi. Muvaffaqiyatli bo'lsa, soxta taqsimot haqiqiyga ustma-ust tushadi va ajratuvchi 50% deb belgilaydi. Siqish·yaratish guruhi shu yerda tugaydi, Haruning oxirgi chizmasi <a href="09_transformer.html">09 Transformer</a> ga o'tadi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. O'rganish to'liq tugab, soxta haqiqiy bilan bir xil taqsimotga kelsa, eng yaxshi ajratuvchi D*(x) qancha?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Hamma joyda 0.5</button><button data-k="b" data-why="1이면 모든 걸 진짜라고 하는 거예요. 구별할 수 없을 땐 반반이에요.">Hamma joyda 1</button><button data-k="c" data-why="0이면 모든 걸 가짜라고 하는 거예요.">Hamma joyda 0</button></div>
+    <p class="feedback" data-ok="맞아요. 진짜 밀도 ÷ (진짜 + 가짜) = p ÷ 2p = 0.5."></p></div>
+  <div class="quiz"><p class="qq">S2. Generator bir necha natijani takrorlab, xilma-xillik yo'qolishi qanday ataladi?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="과적합은 학습 데이터에만 맞고 새 데이터에 못 맞는 현상이에요.">Haddan tashqari moslashish</button><button data-k="b" data-why="기울기 소실은 03 RNN 도면의 문제예요.">Gradiyent yo'qolishi</button><button data-k="c">Rejim qulashi</button></div>
+    <p class="feedback" data-ok="맞아요. 두 무리 실험에서 산 하나에만 붙은 모습이에요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Ma'lumot infografikasining GAN bobidagi "minimaks o'yini" izohida <span class="redpen">"G ninimizes the chance…"</span> ko'rinishida imlo xatosi bor edi. <b>Asl ma'lumotdagi bu so'zni bu sahifada "minimizes (kamaytiradi)" ga almashtiramiz.</b> Asl ma'lumotda "D to'g'ri topish ehtimolini maksimal, G aniqlanish ehtimolini minimal qiladi" deb yozilgan edi, bu sahifada "eng yaxshi ajratuvchi D* = haqiqiy ÷ (haqiqiy + soxta)" va "muvaffaqiyatli bo'lsa 0.5" qo'shildi. Batafsil ma'lumot <a href="10_review.html#errata">10 ekspert chizmasi xulosasida</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, XS=[];for(var i=0;i<=600;i++)XS.push(-2+i*0.02);
+  function n(x,m,s){return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI))}
+  function pd(x,bi){return bi?0.5*n(x,2,0.6)+0.5*n(x,6,0.6):n(x,4,1)}
+  function jsd(mu,s,bi){var t=0;XS.forEach(function(x){var a=pd(x,bi),b=n(x,mu,s),m=(a+b)/2;if(a>1e-12)t+=0.5*a*Math.log(a/m)*0.02;if(b>1e-12)t+=0.5*b*Math.log(b/m)*0.02});return t}
+  function acc(mu,s,bi){var t=0;XS.forEach(function(x){t+=Math.max(pd(x,bi),n(x,mu,s))});return 0.5*t*0.02}
+  function draw(){
+    var mu=+$('#mu8').value, s=+$('#sg8').value, bi=$('#bi8').checked;
+    var g=$('#plot8');while(g.firstChild)g.removeChild(g.firstChild);
+    var X=function(x){return 30+(x+2)*44}, Y=function(y){return 230-y*260};
+    g.appendChild(BP.svg('line',{x1:30,y1:230,x2:520,y2:230,stroke:'#1E2F5C'}));
+    for(var k=-2;k<=9;k++){g.appendChild(BP.svg('text',{x:X(k)-4,y:248,'font-size':11,fill:'#6b6b7a'},k+''))}
+    function curve(f,col,w,dash){var d='';XS.forEach(function(x,i){d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.min(0.85,f(x))).toFixed(1)});var a={d:d,fill:'none',stroke:col,'stroke-width':w};if(dash)a['stroke-dasharray']=dash;g.appendChild(BP.svg('path',a))}
+    curve(function(x){return pd(x,bi)},'#2e8b57',3);
+    curve(function(x){return n(x,mu,s)},'#6E5BA8',3);
+    curve(function(x){var a=pd(x,bi),b=n(x,mu,s);return (a+b)>1e-9?0.25*a/(a+b):0.125},'#d9443a',2,'5 3');
+    g.appendChild(BP.svg('line',{x1:30,y1:Y(0.125),x2:520,y2:Y(0.125),stroke:'#d9443a','stroke-width':0.8,opacity:.4}));
+    g.appendChild(BP.svg('text',{x:34,y:18,'font-size':12,fill:'#2e8b57'},'━ Haqiqiy'));
+    g.appendChild(BP.svg('text',{x:94,y:18,'font-size':12,fill:'#6E5BA8'},'━ Soxta'));
+    g.appendChild(BP.svg('text',{x:154,y:18,'font-size':12,fill:'#d9443a'},'┅ D*(x) (balandligi ×0.25 qilib chizilgan, och chiziq = 0.5)'));
+    var a4=pd(4,bi), b4=n(4,mu,s), ac=acc(mu,s,bi);
+    $('#out8').innerHTML='<b>D*(4)</b> = '+BP.fmt(a4/(a4+b4),3)+' · <b>Ajratuvchining eng yuqori aniqligi</b> '+BP.fmt(ac*100,1)+'%'+
+      (ac<0.51?'<br>Soxtachi g\'alaba: haqiqiy va soxtani ajratib bo\'lmaydi (tanga tashlash 50%).':'')+
+      (bi&&ac>0.7&&ac<0.8&&Math.min(Math.abs(mu-2),Math.abs(mu-6))<0.15?'<br>⚠ Rejim qulashi: soxta faqat bir to\'pga yopishdi. Boshqa to\'pni taqlid qila olmaydi.':'');
+  }
+  $('#train8').addEventListener('click',function(){var mu=+$('#mu8').value,s=+$('#sg8').value,bi=$('#bi8').checked;
+    for(var k=0;k<5;k++){var gr=(jsd(mu+0.01,s,bi)-jsd(mu-0.01,s,bi))/0.02;mu=Math.max(-1,Math.min(9,mu-3*gr))}
+    $('#mu8').value=mu.toFixed(2);$('#mu8').dispatchEvent(new Event('input'))});
+  ['mu8','sg8','bi8'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#bi8').addEventListener('change',function(){if($('#bi8').checked){$('#mu8').value=0;$('#sg8').value=0.6}else{$('#mu8').value=2;$('#sg8').value=1}BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  $('#reset8').addEventListener('click',function(){$('#mu8').value=2;$('#sg8').value=1;$('#bi8').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="07_dbn.html"><small>← oldingi chizma DL-07</small>DBN · Chuqur ishonch tarmog'i</a><a class="ix" href="index.html">INDEKS</a><a class="nx" href="09_transformer.html"><small>keyingi chizma DL-09 →</small>Transformer · Transformator</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "08_gan", "nodes": [{"id": "lab:method/gan", "type": "Method", "label": {"ko": "적대적 생성 신경망", "en": "Generative adversarial network", "uz": "Generativ raqobatlashuvchi tarmoq"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 생성 모델.", "uz": "Generator va ajratuvchi raqobatlashib o'rganadigan generativ model."}, "page": "08_gan"}, {"id": "lab:concept/generator", "type": "Concept", "label": {"ko": "생성자", "en": "Generator", "uz": "Generator"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "무작위 잡음을 받아 진짜 같은 데이터를 만드는 쪽 G.", "uz": "Tasodifiy shovqinni olib, haqiqiyga o'xshash ma'lumot yaratadigan G qismi."}, "page": "08_gan"}, {"id": "lab:concept/discriminator", "type": "Concept", "label": {"ko": "판별자", "en": "Discriminator", "uz": "Ajratuvchi"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "진짜와 가짜를 받아 진짜일 확률을 내는 쪽 D.", "uz": "Haqiqiy va soxtani olib, haqiqiy bo'lish ehtimolini chiqaradigan D qismi."}, "page": "08_gan"}, {"id": "lab:concept/minimax", "type": "Concept", "label": {"ko": "최소최대 게임", "en": "Minimax game", "uz": "Minimaks o'yini"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "D는 맞히는 확률을 키우고 G는 들키는 확률을 줄이는 겨루기.", "uz": "D to'g'ri topish ehtimolini oshiradi, G aniqlanish ehtimolini kamaytiradi — raqobat."}, "page": "08_gan"}, {"id": "lab:limit/mode-collapse", "type": "Limitation", "label": {"ko": "모드 붕괴", "en": "Mode collapse", "uz": "Rejim qulashi"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "생성자가 몇 가지 결과만 되풀이해 다양성이 사라지는 문제.", "uz": "Generator bir necha natijani takrorlab, xilma-xillik yo'qolishi muammosi."}, "page": "08_gan"}], "edges": [{"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/gan", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/generator", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/discriminator", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/minimax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:hasLimitation", "o": "lab:limit/mode-collapse", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-08 적대적 생성 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/gan"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/goodfellow2014"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 생성 신경망","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/gan"}],"skos:broader":[{"@id":"lab:topic/gan"}],"lab:uses":[{"@id":"lab:concept/generator"},{"@id":"lab:concept/discriminator"},{"@id":"lab:concept/minimax"}],"lab:hasLimitation":[{"@id":"lab:limit/mode-collapse"}]},{"@id":"lab:concept/generator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생성자","@language":"ko"},{"@value":"Generator","@language":"en"}],"skos:definition":[{"@value":"무작위 잡음을 받아 진짜 같은 데이터를 만드는 쪽 G.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#spec"},{"@id":"lab:concept/discriminator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"판별자","@language":"ko"},{"@value":"Discriminator","@language":"en"}],"skos:definition":[{"@value":"진짜와 가짜를 받아 진짜일 확률을 내는 쪽 D.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#spec"},{"@id":"lab:concept/minimax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최소최대 게임","@language":"ko"},{"@value":"Minimax game","@language":"en"}],"skos:definition":[{"@value":"D는 맞히는 확률을 키우고 G는 들키는 확률을 줄이는 겨루기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#math"},{"@id":"lab:limit/mode-collapse","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"모드 붕괴","@language":"ko"},{"@value":"Mode collapse","@language":"en"}],"skos:definition":[{"@value":"생성자가 몇 가지 결과만 되풀이해 다양성이 사라지는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"goodfellow2014","type":"paper-conference","title":"Generative adversarial nets","author":[{"family":"Goodfellow","given":"Ian J."},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 27","issued":{"date-parts":[[2014]]},"URL":"https://arxiv.org/abs/1406.2661","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-08 Generativ raqobatlashuvchi tarmoq ekspert chizmasi", "number": "08", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gan"], "basedOn": ["goodfellow2014", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/08_gan.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-08 Generativ raqobatlashuvchi tarmoq ekspert chizmasi. Chuqur o'qitish ekspert chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-08 적대적 생성 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-08 적대적 생성 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "08_gan.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "08_gan.html", "en": "08_gan.en.html", "zh": "08_gan.zh.html", "ja": "08_gan.ja.html", "uz": "08_gan.uz.html", "ru": "08_gan.ru.html", "vi": "08_gan.vi.html"}, "cur": "vi", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-08 GAN — Bản vẽ thiết kế mạng đối nghịch sinh | Phòng thí nghiệm bản vẽ thiết kế học sâu 01</title>
+<meta name="description" content="Bên tạo (sinh) và bên phân biệt (phán đoán) thi đấu với nhau, cả hai cùng tiến bộ. Tạo ra dữ liệu giống thật.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-08 GAN — Bản vẽ thiết kế mạng đối nghịch sinh | Phòng thí nghiệm bản vẽ thiết kế học sâu 01">
+<meta property="og:description" content="Bên tạo (sinh) và bên phân biệt (phán đoán) thi đấu với nhau, cả hai cùng tiến bộ. Tạo ra dữ liệu giống thật.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_08.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.vi.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bản vẽ thiết kế DL-08 Mạng đối nghịch sinh">
+<meta name="dc.title" content="Bản vẽ thiết kế DL-08 Mạng đối nghịch sinh">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng nghiên cứu bản vẽ học sâu 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="08_gan.html"><link rel="alternate" hreflang="en" href="08_gan.en.html"><link rel="alternate" hreflang="zh-CN" href="08_gan.zh.html"><link rel="alternate" hreflang="ja" href="08_gan.ja.html"><link rel="alternate" hreflang="uz" href="08_gan.uz.html"><link rel="alternate" hreflang="ru" href="08_gan.ru.html"><link rel="alternate" hreflang="vi" href="08_gan.vi.html"><link rel="alternate" hreflang="x-default" href="08_gan.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<nav class="topnav" aria-label="Danh mục bản vẽ"><div class="wrap"><a class="home" href="index.html">Phòng thí nghiệm bản vẽ DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html" class="here" aria-current="page">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Duyệt</a><a href="practice/index.html">Bãi luyện thực hành</a></div></nav>
+<header class="cover" id="cover" data-img="cover_08"><picture><img src="assets/img/covers/cover_08.webp" width="1600" height="900" alt="Pixel art: Sia dùng kính lúp xem bức tranh ở bàn giám định, đối diện AbaBot vẽ lại tranh pixel, còn Tiến sĩ và Nhà nghiên cứu Ruồi giấm đứng xem" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Phòng thí nghiệm bản vẽ thiết kế học sâu 01 · DL-08</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-08_GAN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-08_GAN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Chân dung pixel art của thực tập sinh Sia, giơ ngón trỏ lên giải thích" width="192" height="192"></div>
+        <div>
+          <h1>GAN</h1>
+          <div class="sub">Bản vẽ về cuộc đối đầu giữa kẻ làm giả và chuyên gia giám định</div>
+          <p class="by">DL-08 · Mạng đối nghịch sinh (Generative Adversarial Network) · Thực tập sinh Sia biên soạn</p>
+          <span class="motto pix">Phải có người muốn lừa thì mắt người xem mới tinh hơn.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Khung tên bản vẽ">
+        <tr><th>Số bản vẽ</th><td>DL-08</td><th>Họ</th><td>Họ nén·sinh (phụ trách bởi Sia)</td></tr>
+        <tr><th>Soạn</th><td>Thực tập sinh Sia</td><th>Thẩm định</th><td>Nhà nghiên cứu Ruồi giấm · AbaBot (<a href="10_review.html">10 bản vẽ duyệt</a>)</td></tr>
+        <tr><th>Mô hình</th><td>GAN · Mạng đối nghịch sinh</td><th>Ngày · phiên bản</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Dành cho người mới — bản vẽ trong 3 dòng</h2>
+  <p class="lead">Đây là bản vẽ thứ ba và cũng là bản cuối của Sia. Cho đến nay chúng ta đã vẽ một mạng nơ-ron, còn bản này có hai mạng nơ-ron thi đấu với nhau.</p>
+  <div class="three">
+    <div><b>Làm gì</b>Bên tạo (kẻ làm giả) dùng số ngẫu nhiên để tạo dữ liệu giống thật, còn bên phân biệt (chuyên gia giám định) phân biệt thật và giả. Trong khi cố thắng nhau, cả hai đều tiến bộ.</div>
+    <div><b>Vì sao quan trọng</b>Không cần viết công thức phân phối xác suất của dữ liệu thật, vẫn có thể tạo dữ liệu bám theo phân phối đó.</div>
+    <div><b>Trong công việc</b>Dùng để tổng hợp ảnh lỗi còn thiếu để tăng dữ liệu huấn luyện, nâng độ phân giải ảnh, đổi phong cách. Hiện nay việc sinh ảnh chủ yếu do mô hình khuếch tán đảm nhận, nhưng ở nơi cần sinh nhanh, GAN vẫn được dùng.</div>
+  </div>
+  <p class="nocode">Không cần biết code hay công thức. Chỉ cần nhìn hai ngọn núi (phân phối thật và giả) dần chồng lên nhau.</p>
+  <details><summary>Giải nghĩa các chữ viết tắt tiếng Anh trong bản vẽ này</summary>
+    <dl class="abbr">
+      <dt>GAN</dt><dd>Generative Adversarial Network, mạng đối nghịch sinh. Tạo ra (generative) bằng cách đối đầu (adversarial)</dd>
+      <dt>G · D</dt><dd>Generator (bên tạo) · Discriminator (bên phân biệt)</dd>
+      <dt>z ~ N(0, I)</dt><dd>"Z tuân theo phân phối chuẩn". Bộ số ngẫu nhiên đưa vào bên tạo</dd>
+      <dt>Mode collapse</dt><dd>Sụp đổ mode. Hiện tượng bên tạo chỉ lặp đi lặp lại vài kết quả và mất đa dạng</dd>
+      <dt>DCGAN · StyleGAN</dt><dd>Tên các biến thể GAN như GAN dùng tích chập, GAN nổi tiếng với tạo khuôn mặt độ phân giải cao</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Những người chuyển giao bản vẽ</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Thực tập sinh Sia" width="84" height="84"><b>Thực tập sinh Sia</b>Người vẽ bản thiết kế này<br><span class="tag">Thiết kế · báo cáo số liệu</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Trợ lý Haru" width="84" height="84"><b>Trợ lý Haru</b>Hỏi thay các công thức<br><span class="tag">Phụ trách hỏi đáp</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Tiến sĩ" width="84" height="84"><b>Tiến sĩ</b>Hỏi và giải thích tại hiện trường<br><span class="tag">Giảng dạy · phán quyết</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Nhà nghiên cứu Ruồi giấm" width="84" height="84"><b>Nhà nghiên cứu Ruồi giấm</b>Nghi ngờ mọi thứ to và phức tạp<br><span class="tag">Duyệt</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>Thích những con số lớn<br><span class="tag">Duyệt</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Sia</b>Tên tôi là "Sia", xuất phát từ "tầm nhìn", ánh mắt đang dõi theo. Vì vậy trong bản vẽ này tôi thiên về bên phân biệt. Khi kẻ làm giả giỏi lên, chuyên gia phải xem kỹ hơn, và khi chuyên gia kỹ hơn, kẻ làm giả cũng phải tinh xảo hơn. Cuộc đối đầu ấy chính là toàn bộ thiết kế này.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Sơ đồ tổng thể — SHEET 8</h2>
+  <p class="lead">Giả, xuất phát từ số ngẫu nhiên ở góc dưới bên trái, và dữ liệu thật ở phía trên gặp nhau ở bên phân biệt bên phải. Phán đoán của bên phân biệt là tín hiệu để chỉnh cả hai mạng.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Lập · Sia</span>
+    <svg viewBox="0 0 900 400" role="img" aria-labelledby="d8t">
+      <title id="d8t">Cấu trúc GAN: nhiễu ngẫu nhiên z qua bộ tạo G thành dữ liệu giả G(z), cùng với dữ liệu thật x đưa vào bộ phân biệt D để cho xác suất là thật (thật 1, giả 0). Dựa vào kết quả phán đoán, D được chỉnh để phân biệt tốt hơn, G được chỉnh để đánh lừa tốt hơn</title>
+      <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 잡음 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="50" y="200" width="44" height="150" rx="10" fill="#fff"/></g>
+      <g fill="#c9bfe6" stroke="#1E2F5C" stroke-width="1.5"><circle cx="72" cy="222" r="9"/><circle cx="72" cy="252" r="9"/><circle cx="72" cy="282" r="9"/><circle cx="72" cy="312" r="9"/></g>
+      <text x="30" y="186" font-size="14" fill="#1E2F5C">① Nhiễu z</text>
+      <!-- G -->
+      <path d="M150 210 L290 240 L290 310 L150 340 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2.5"/>
+      <text x="170" y="282" font-size="15" fill="#1E2F5C">② Bộ tạo G</text>
+      <!-- 가짜 -->
+      <g stroke="#6E5BA8" stroke-width="2.5" fill="#fff"><rect x="340" y="245" width="110" height="60" rx="6"/></g>
+      <g shape-rendering="crispEdges" fill="#c9bfe6"><rect x="352" y="255" width="14" height="14"/><rect x="370" y="255" width="14" height="14"/><rect x="388" y="273" width="14" height="14"/><rect x="406" y="273" width="14" height="14"/><rect x="424" y="255" width="14" height="14"/><rect x="352" y="282" width="14" height="14"/></g>
+      <text x="346" y="330" font-size="14" fill="#6E5BA8">③ Giả G(z)</text>
+      <!-- 진짜 -->
+      <g stroke="#2e8b57" stroke-width="2.5" fill="#fff"><rect x="340" y="60" width="110" height="60" rx="6"/></g>
+      <g shape-rendering="crispEdges" fill="#9fd3ae"><rect x="352" y="70" width="14" height="14"/><rect x="370" y="88" width="14" height="14"/><rect x="388" y="70" width="14" height="14"/><rect x="406" y="88" width="14" height="14"/><rect x="424" y="70" width="14" height="14"/><rect x="352" y="97" width="14" height="14"/></g>
+      <text x="340" y="48" font-size="14" fill="#2e8b57">④ Dữ liệu thật x</text>
+      <!-- D -->
+      <path d="M560 120 L700 150 L700 250 L560 280 Z" fill="#f6c6cf" stroke="#1E2F5C" stroke-width="2.5"/>
+      <text x="580" y="206" font-size="15" fill="#1E2F5C">⑤ Bộ phân biệt D</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><rect x="740" y="160" width="120" height="80" rx="8"/></g>
+      <g font-size="14"><text x="754" y="190" fill="#2e8b57">Thật → 1</text><text x="754" y="220" fill="#d9443a">Giả → 0</text></g>
+      <text x="740" y="150" font-size="13" fill="#1E2F5C">Xác suất là thật</text>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M98 275 H146" marker-end="url(#ar8)"/><path d="M290 275 H336" marker-end="url(#ar8)"/><path d="M450 90 C 510 90, 520 150, 556 170" marker-end="url(#ar8)"/><path d="M450 275 C 510 275, 520 240, 556 232" marker-end="url(#ar8)"/><path d="M700 200 H736" marker-end="url(#ar8)"/></g>
+      <!-- 되먹임 -->
+      <g stroke="#d9443a" stroke-width="2" fill="none" stroke-dasharray="6 4"><path d="M800 244 C 800 380, 220 390, 220 344" marker-end="url(#ar8)"/><path d="M800 156 C 800 100, 630 90, 630 116" marker-end="url(#ar8)"/></g>
+      <g font-size="13" fill="#d9443a"><text x="420" y="384">⑥ G được chỉnh để nhận phán đoán "thật (1)"</text><text x="680" y="84">⑥ D được chỉnh để phân biệt tốt hơn</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Hai đường chấm đỏ là học. Dựa trên cùng một phán đoán, D và G được chỉnh theo hai hướng ngược nhau. Cách cơ bản là chỉnh luân phiên từng lần một.</p>
+  <div class="review30"><b>Ôn nhanh 30 giây · Phân phối chuẩn</b> Hình chuông, như chiều cao hay điểm thi, nhiều ở giữa và ít ở hai đầu. Ngọn núi xanh (thật) và núi tím (giả) ở thí nghiệm bên dưới chính là hình chuông ấy. Mục tiêu của GAN là chồng núi tím lên núi xanh.</div>
+  <p><b>Vị trí trong bản vẽ</b> · <a href="06_autoencoder.html">06 Autoencoder</a> (tái tạo tốt, sinh mới yếu) · <a href="07_dbn.html">07 DBN</a> (xếp chồng bộ phận xác suất) → bản vẽ này (đối đầu để tạo dữ liệu giống thật). Bên trong bộ tạo và bộ phân biệt có các tầng của <a href="01_fnn.html">01 FNN</a> hoặc <a href="02_cnn.html">02 CNN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Thông số bộ phận — Một ván đối đầu</h2>
+  <p class="lead">Thứ tự ①~⑥ trong bản vẽ. Đường xám là lời Sia nói tại hiện trường tổng hợp ảnh lỗi.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="5" y="5" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="5" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="7" width="2" height="2" fill="#6E5BA8"/><rect x="5" y="9" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="9" width="2" height="2" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>①</span>Nhiễu z — Tung xúc xắc</h3><p>Lấy một bộ số ngẫu nhiên từ phân phối chuẩn. Đây là hạt giống để mỗi lần cho ra một giả khác nhau.</p>
+      <p class="say">"Tôi tung xúc xắc 100 lần để tạo 100 hạt giống cho ảnh lỗi giả."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="5" width="4" height="6" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="6" y="3" width="4" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="10" y="1" width="4" height="14" fill="#dbe7fb" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Bộ tạo G — Lớn lên từ hạt giống thành dữ liệu</h3><p>Từ nhiễu nhỏ, qua các tầng, được phóng to dần thành dữ liệu có kích thước của ảnh. Ban đầu thì lộn xộn, nhưng mỗi lần bị bên phân biệt phát hiện là lại được chỉnh.</p>
+      <p class="say">"Ảnh đầu tiên chỉ là một vệt xám mờ."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#6E5BA8"/><rect x="4" y="4" width="3" height="3" fill="#c9bfe6"/><rect x="8" y="7" width="3" height="3" fill="#c9bfe6"/><rect x="4" y="10" width="3" height="2" fill="#c9bfe6"/></svg></div>
+      <div><h3><span>③</span>Giả G(z)</h3><p>Kết quả do bộ tạo làm ra. Được trộn với dữ liệu thật và gửi đến bên phân biệt.</p>
+      <p class="say">"Tôi trộn 100 ảnh giả với 100 ảnh thật rồi gửi cho chuyên gia."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#2e8b57"/><rect x="4" y="4" width="3" height="3" fill="#9fd3ae"/><rect x="8" y="7" width="3" height="3" fill="#9fd3ae"/><rect x="4" y="10" width="3" height="2" fill="#9fd3ae"/></svg></div>
+      <div><h3><span>④</span>Dữ liệu thật x</h3><p>Dữ liệu thu thập thực tế. Bộ tạo không trực tiếp nhìn thấy dữ liệu thật này, mà chỉ học gián tiếp qua phán đoán của bên phân biệt.</p>
+      <p class="say">"Ảnh lỗi thật chỉ có 120 tấm, tôi dùng chúng để dạy chuyên gia."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="8" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="11" y="4" width="3" height="3" fill="#2e8b57"/><rect x="11" y="9" width="3" height="3" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑤</span>Bên phân biệt D — Đoán xác suất là thật</h3><p>Nhìn một đầu vào và cho "xác suất là thật" từ 0 đến 1. Là bộ phân loại gắn đầu ra sigmoid như ở bản vẽ 01.</p>
+      <p class="say">"Ảnh này xác suất là thật 0.93, ảnh kia tôi đoán 0.12."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="4" height="4" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="10" y="7" width="4" height="4" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="4" width="4" height="1" fill="#d9443a"/><rect x="6" y="12" width="4" height="1" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑥</span>Chỉnh luân phiên — Một ván đối đầu</h3><p>D được chỉnh để cho 1 với ảnh thật và 0 với ảnh giả, còn G được chỉnh để giả của mình nhận 1. Lặp lại luân phiên hàng nghìn đến hàng chục nghìn lần. Chỉ khi trình độ hai bên tương đương thì học mới tốt.</p>
+      <p class="say">"Nếu chuyên gia hoàn hảo quá nhanh, kẻ làm giả sẽ hết gì để học. Tôi sẽ theo dõi sự cân bằng."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Vì sao chọn thiết kế này · Công thức có đồng nghiệp hỏi thay</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Tiến sĩ</b>Giả sử bạn muốn làm mô hình phán định lỗi nhưng chỉ có 120 ảnh lỗi. Nếu có thể viết "ảnh lỗi tuân theo phân phối xác suất như thế này" thành công thức thì có thể lấy mẫu từ đó, nhưng liệu có viết được phân phối của ảnh thành công thức không?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Vì sao chọn thiết kế này</h3>
+      <ol>
+        <li><b>Tình huống</b> · Cần dữ liệu mới giống thật, nhưng phân phối xác suất của dữ liệu thật quá phức tạp để viết thành công thức.</li>
+        <li><b>Hạn chế của các phương pháp trước</b> · <a href="06_autoencoder.html">06 Autoencoder</a> tái tạo tốt nhưng khi sinh mới thì mờ, còn các mô hình xác suất như <a href="07_dbn.html">07 DBN</a> thì tính toán nặng và khó làm ảnh sắc nét.</li>
+        <li><b>Cách giải</b> · Thay vì viết phân phối thành công thức, huấn luyện một bên phân biệt đo "có phân biệt được với thật không" đồng thời, rồi dùng phán đoán đó làm thầy cho bên tạo (Goodfellow và cộng sự, 2014).</li>
+      </ol>
+      <p class="easy"><b>Nói dễ hiểu</b> · Không cần biết công thức của vị, chỉ cần một người sành ăn khó tính cứ nói "đây không phải vị gốc" và bạn sửa lại mỗi lần, thì cuối cùng sẽ gần với vị gốc.</p>
+      <p class="calm">Công thức dưới đây nhiều ký hiệu nên lúc đầu ai cũng phải nhìn lâu. Đọc một dòng "D cố đoán đúng, G cố đánh lừa" là đủ.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Hạ Ru</b> · "min ở dưới G, max ở dưới D! Ai giảm, ai tăng vậy?"</p></div>
+      <p class="school">Nếu nhìn bằng toán phổ thông · Hàm logarit + kỳ vọng (trung bình) + tỉ lệ xác suất</p>
+      <div class="formula">min<sub>G</sub> max<sub>D</sub> E[ log D(x) ] + E[ log(1 − D(G(z))) ]</div>
+      <table class="pieces"><tr><th>Thành phần</th><th>Cách đọc · ý nghĩa</th></tr>
+        <tr><td>max<sub>D</sub></td><td>"D muốn làm giá trị này tăng" → với thật thì D(x) gần 1, với giả thì D(G(z)) gần 0</td></tr>
+        <tr><td>min<sub>G</sub></td><td>"G muốn làm giá trị này giảm" → làm D(G(z)) thành 1 để log(1 − D(G(z))) nhỏ đi</td></tr>
+        <tr><td>E[ ]</td><td>"Kỳ vọng". Giá trị trung bình khi lấy nhiều mẫu</td></tr>
+        <tr><td>D*(x)</td><td>Khi G cố định, bên phân biệt phân biệt tốt nhất = mật độ thật ÷ (mật độ thật + mật độ giả)</td></tr>
+      </table>
+      <div class="calc"><b class="t">Thử bằng số (hai hình chuông một chiều)</b>
+        <ol><li>Dữ liệu thật có trung bình 4, giả có trung bình 2 (cả hai độ lệch chuẩn 1). Xét điểm x = 4</li>
+          <li>Mật độ thật = 0,399, mật độ giả = 0,054 (chiều cao của đường cong chuông cách trung bình 2 đơn vị)</li>
+          <li>Bên phân biệt tốt nhất D*(4) = 0.399 ÷ (0.399 + 0.054) ≈ <b>0.881</b> → "xác suất là thật 88%"</li>
+          <li>Khi trung bình giả đạt 4, hai mật độ trùng nhau nên D*(x) = <b>0.5</b> → bên phân biệt chỉ còn tung đồng xu</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "Nếu hàng giả chồng khít lên hàng thật, thì chuyên gia thẩm định cũng chỉ có thể chấm năm mươi năm mươi thôi. Đó là chiến thắng hoàn toàn của kẻ làm giả!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Trong đời thường</b>Đó là cuộc đối đầu giữa kẻ làm tiền giả và người giám định tiền giả. Người giám định bắt được mực lem, kẻ làm giả đổi mực, rồi người giám định xem thớ giấy. Cuộc đối đầu kéo càng lâu, tiền giả càng giống thật.</div>
+    <div><b>Tại hiện trường</b>Dùng để tổng hợp ảnh lỗi hay bệnh hiếm để tăng dữ liệu huấn luyện, biến ảnh độ phân giải thấp thành cao (siêu phân giải), đổi ảnh ban ngày thành ban đêm. Dữ liệu tổng hợp có thể khác phân phối với dữ liệu thật, nên mô hình dùng chung với nó luôn phải kiểm tra bằng dữ liệu thật.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Thí nghiệm — Chồng hai ngọn núi (kẻ làm giả vs chuyên gia)</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Tiến sĩ" width="56" height="56"><p><b>Tiến sĩ</b>Nếu chồng núi giả lên núi thật, độ chính xác cao nhất của bên phân biệt là bao nhiêu? Nếu dữ liệu thật chia thành hai cụm thì sao?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Độ chính xác của bên phân biệt càng cao càng tốt! Đạt 100% là học thành công!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Ruồi giấm" width="56" height="56"><p><b>Ruồi giấm</b>100% là thành công? Đáng ngờ đấy. Xem kẻ làm giả thắng thì độ chính xác rơi về bao nhiêu %. Rồi bật 'hai cụm' lên và cho học thử. Một ngọn núi có phủ được cả hai ngọn không?</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Sia" width="56" height="56"><p><b>Sia</b>Xanh là thật, tím là giả, đường đỏ là bên phân biệt tốt nhất D*. 'Học 5 bước' là cách học đơn giản (giả sử bên phân biệt luôn ở mức tốt nhất). Con số để tôi tóm tắt cho.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">forger_vs_expert.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="mu8">Trung bình giả μ <span class="val" data-for="mu8" data-d="2"></span></label><input type="range" id="mu8" min="-1" max="9" step="0.01" value="2">
+        <label for="sg8">Độ lệch giả σ <span class="val" data-for="sg8" data-d="2"></span></label><input type="range" id="sg8" min="0.3" max="2.5" step="0.05" value="1">
+        <label><input type="checkbox" id="bi8"> Dữ liệu thật có hai cụm (trung bình 2 và 6)</label>
+        <button class="btn" id="train8" type="button">Học 5 bước ▶</button>
+        <button class="btn ghost" id="reset8" type="button">Về giá trị ban đầu</button>
+      </div>
+      <div>
+        <svg id="plot8" viewBox="0 0 540 280" role="img" aria-label="Phân phối thật và giả, cùng đường cong bên phân biệt tốt nhất"></svg>
+        <div class="readout" id="out8" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Báo cáo của Sia</b> · Ở giá trị ban đầu (trung bình giả 2), D*(4) = 0.881, và độ chính xác cao nhất bên phân biệt có thể đạt là 84.1%. Nhấn 'Học 5 bước' vài lần thì trung bình giả đi về 4, độ chính xác là 50.0%, và D* thành 0.5 ở mọi nơi. Bật 'hai cụm' rồi học từ trung bình 0 thì ngọn núi giả chỉ bám vào cụm trung bình 2, và độ chính xác dừng ở 75%.</p>
+    <p><b>Nhận định của Tiến sĩ</b> · Trái với AbaBot, khi GAN thành công thì độ chính xác của bên phân biệt đi về <b>50% (tung đồng xu)</b>. Vì khi đó không còn phân biệt được thật và giả. Thí nghiệm hai cụm cho thấy đơn giản <b>sụp đổ mode</b>. Tức là bên tạo chỉ bắt chước một cụm thuyết phục và bỏ cụm kia. GAN thật thì bên phân biệt cũng đang học, nên dao động mạnh hơn nhiều.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Góc phán đoán AI — có nên tin câu trả lời này không?</h2>
+  <div class="judge">
+    <h3>Trợ lý AI đã trả lời như sau</h3>
+    <div class="ai-out">Hỏi. Tôi đã dùng GAN tạo 10.000 ảnh lỗi. Hàm mất mát của bộ sinh giảm đều và ảnh rất rõ nét. Dùng chúng để tăng dữ liệu huấn luyện có ổn không?
+Đáp. Được. Nếu mất mát giảm và ảnh rõ nét thì việc sinh ảnh đã làm tốt. Bạn có thể dùng cả 10.000 ảnh làm dữ liệu huấn luyện.</div>
+    <p>Chỗ nào không đúng?</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="사진 수가 많은 것 자체는 문제가 아니에요.">10.000 ảnh là quá nhiều, nhất định không được dùng</button>
+      <button data-k="b">Chỉ dựa vào độ rõ nét và mất mát thì không thể biết độ đa dạng. 10.000 ảnh có thể chỉ lặp đi lặp lại vài loại lỗi (sụp đổ mode). Cần so sánh phân bố theo từng loại với dữ liệu thật và chỉ kiểm chứng bằng dữ liệu thật.</button>
+      <button data-k="c" data-why="GAN 손실은 겨루기라 계속 줄지 않고 흔들리는 게 보통이에요. 줄었다는 것 자체가 품질 보증은 아니에요.">Mất mát của bên tạo phải tăng mới là bình thường</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대의 두 무리 실험처럼, 한 무리만 흉내 내도 사진은 선명할 수 있어요. '선명하다 = 다양하다'가 아니에요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Hạn chế của thiết kế này → bản vẽ tiếp theo</h2>
+  <div class="limit"><b>Hạn chế 1 · Học không ổn định</b> — Khi cân bằng trình độ của hai mạng bị phá vỡ, việc học dao động hoặc dừng. Nhạy với cài đặt (siêu tham số). Các biến thể như WGAN đã cố giảm điều này.<br>
+    <b>Hạn chế 2 · Sụp đổ mode</b> — Có thể mất đa dạng, nên phải kiểm tra kết quả theo phân phối.<br>
+    <b>Hạn chế 3 · Khó đo hiệu năng</b> — Giá trị mất mát không cho biết ngay chất lượng, nên phải kiểm tra bằng chỉ số riêng và mắt người. Hiện nay trọng tâm sinh ảnh đã chuyển sang mô hình khuếch tán.</div>
+  <div class="recap"><b>Tóm lại</b> · GAN học bằng cách bên tạo và bên phân biệt thi đấu nhau. Khi thành công, phân phối giả chồng lên thật và bên phân biệt chỉ đoán được 50%. Đến đây là nhóm nén·sinh, và bản vẽ cuối của ngày Hạ Ru là <a href="09_transformer.html">09 Transformer</a>.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Câu hỏi kiểm tra</h2>
+  <div class="quiz"><p class="qq">Câu 1. Khi học hoàn tất và giả có cùng phân phối với thật, bên phân biệt tốt nhất D*(x) là bao nhiêu?</p>
+    <div class="choices" data-answer="a"><button data-k="a">0.5 ở mọi nơi</button><button data-k="b" data-why="1이면 모든 걸 진짜라고 하는 거예요. 구별할 수 없을 땐 반반이에요.">1 ở mọi nơi</button><button data-k="c" data-why="0이면 모든 걸 가짜라고 하는 거예요.">0 ở mọi nơi</button></div>
+    <p class="feedback" data-ok="맞아요. 진짜 밀도 ÷ (진짜 + 가짜) = p ÷ 2p = 0.5."></p></div>
+  <div class="quiz"><p class="qq">Câu 2. Hiện tượng bên tạo chỉ lặp đi lặp lại vài kết quả và mất đa dạng là gì?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="과적합은 학습 데이터에만 맞고 새 데이터에 못 맞는 현상이에요.">Quá khớp</button><button data-k="b" data-why="기울기 소실은 03 RNN 도면의 문제예요.">Tiêu biến gradient</button><button data-k="c">Sụp đổ mode</button></div>
+    <p class="feedback" data-ok="맞아요. 두 무리 실험에서 산 하나에만 붙은 모습이에요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ghi chú duyệt — những chỗ khác với tài liệu tham khảo</h2>
+  <div class="memo">Trong infographic tham khảo, phần "trò chơi minimax" của chương GAN có lỗi chính tả <span class="redpen">"G ninimizes the chance…"</span>. <b>Từ gốc này được đổi thành "minimizes (giảm)" trên trang này.</b> Ngoài ra bản gốc chỉ viết "D tối đa hóa xác suất đoán đúng, G tối thiểu hóa xác suất bị phát hiện", còn trang này thêm "bên phân biệt tốt nhất D* = thật ÷ (thật + giả)" và "khi thành công thì 0.5". Chi tiết xem <a href="10_review.html#errata">ý kiến trong bản duyệt 10</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, XS=[];for(var i=0;i<=600;i++)XS.push(-2+i*0.02);
+  function n(x,m,s){return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI))}
+  function pd(x,bi){return bi?0.5*n(x,2,0.6)+0.5*n(x,6,0.6):n(x,4,1)}
+  function jsd(mu,s,bi){var t=0;XS.forEach(function(x){var a=pd(x,bi),b=n(x,mu,s),m=(a+b)/2;if(a>1e-12)t+=0.5*a*Math.log(a/m)*0.02;if(b>1e-12)t+=0.5*b*Math.log(b/m)*0.02});return t}
+  function acc(mu,s,bi){var t=0;XS.forEach(function(x){t+=Math.max(pd(x,bi),n(x,mu,s))});return 0.5*t*0.02}
+  function draw(){
+    var mu=+$('#mu8').value, s=+$('#sg8').value, bi=$('#bi8').checked;
+    var g=$('#plot8');while(g.firstChild)g.removeChild(g.firstChild);
+    var X=function(x){return 30+(x+2)*44}, Y=function(y){return 230-y*260};
+    g.appendChild(BP.svg('line',{x1:30,y1:230,x2:520,y2:230,stroke:'#1E2F5C'}));
+    for(var k=-2;k<=9;k++){g.appendChild(BP.svg('text',{x:X(k)-4,y:248,'font-size':11,fill:'#6b6b7a'},k+''))}
+    function curve(f,col,w,dash){var d='';XS.forEach(function(x,i){d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.min(0.85,f(x))).toFixed(1)});var a={d:d,fill:'none',stroke:col,'stroke-width':w};if(dash)a['stroke-dasharray']=dash;g.appendChild(BP.svg('path',a))}
+    curve(function(x){return pd(x,bi)},'#2e8b57',3);
+    curve(function(x){return n(x,mu,s)},'#6E5BA8',3);
+    curve(function(x){var a=pd(x,bi),b=n(x,mu,s);return (a+b)>1e-9?0.25*a/(a+b):0.125},'#d9443a',2,'5 3');
+    g.appendChild(BP.svg('line',{x1:30,y1:Y(0.125),x2:520,y2:Y(0.125),stroke:'#d9443a','stroke-width':0.8,opacity:.4}));
+    g.appendChild(BP.svg('text',{x:34,y:18,'font-size':12,fill:'#2e8b57'},'━ Thật'));
+    g.appendChild(BP.svg('text',{x:94,y:18,'font-size':12,fill:'#6E5BA8'},'━ Giả'));
+    g.appendChild(BP.svg('text',{x:154,y:18,'font-size':12,fill:'#d9443a'},'┅ D*(x) (vẽ với chiều cao ×0.25, đường mờ = 0.5)'));
+    var a4=pd(4,bi), b4=n(4,mu,s), ac=acc(mu,s,bi);
+    $('#out8').innerHTML='<b>D*(4)</b> = '+BP.fmt(a4/(a4+b4),3)+' · <b>Độ chính xác cao nhất của bên phân biệt</b> '+BP.fmt(ac*100,1)+'%'+
+      (ac<0.51?'<br>Kẻ làm giả thắng: không phân biệt được thật và giả (tung đồng xu 50%).':'')+
+      (bi&&ac>0.7&&ac<0.8&&Math.min(Math.abs(mu-2),Math.abs(mu-6))<0.15?'<br>⚠ Sụp đổ mode: giả chỉ bám vào một cụm. Không bắt chước được cụm kia.':'');
+  }
+  $('#train8').addEventListener('click',function(){var mu=+$('#mu8').value,s=+$('#sg8').value,bi=$('#bi8').checked;
+    for(var k=0;k<5;k++){var gr=(jsd(mu+0.01,s,bi)-jsd(mu-0.01,s,bi))/0.02;mu=Math.max(-1,Math.min(9,mu-3*gr))}
+    $('#mu8').value=mu.toFixed(2);$('#mu8').dispatchEvent(new Event('input'))});
+  ['mu8','sg8','bi8'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#bi8').addEventListener('change',function(){if($('#bi8').checked){$('#mu8').value=0;$('#sg8').value=0.6}else{$('#mu8').value=2;$('#sg8').value=1}BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  $('#reset8').addEventListener('click',function(){$('#mu8').value=2;$('#sg8').value=1;$('#bi8').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Mở các bản vẽ khác</h2>
+  <div class="pnav"><a href="07_dbn.html"><small>← Bản vẽ trước DL-07</small>DBN · Mạng niềm tin sâu</a><a class="ix" href="index.html">MỤC LỤC</a><a class="nx" href="09_transformer.html"><small>Bản vẽ kế DL-09 →</small>Transformer · Biến áp</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối ứng sinh học, nhận định và câu hỏi mở xuất hiện trên trang này. Có thể tìm kiếm, bấm từng mục để xem quan hệ với mục lân cận, và quay lại phần giải thích bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "08_gan", "nodes": [{"id": "lab:method/gan", "type": "Method", "label": {"ko": "적대적 생성 신경망", "en": "Generative adversarial network", "vi": "Mạng đối nghịch sinh"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 생성 모델.", "vi": "Mô hình sinh học bằng cách bên tạo và bên phân biệt thi đấu với nhau."}, "page": "08_gan"}, {"id": "lab:concept/generator", "type": "Concept", "label": {"ko": "생성자", "en": "Generator", "vi": "Bên tạo"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "무작위 잡음을 받아 진짜 같은 데이터를 만드는 쪽 G.", "vi": "Nhận nhiễu ngẫu nhiên và tạo dữ liệu giống thật, là bên G."}, "page": "08_gan"}, {"id": "lab:concept/discriminator", "type": "Concept", "label": {"ko": "판별자", "en": "Discriminator", "vi": "Bên phân biệt"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "진짜와 가짜를 받아 진짜일 확률을 내는 쪽 D.", "vi": "Nhận thật và giả, cho xác suất là thật, là bên D."}, "page": "08_gan"}, {"id": "lab:concept/minimax", "type": "Concept", "label": {"ko": "최소최대 게임", "en": "Minimax game", "vi": "Trò chơi minimax"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "D는 맞히는 확률을 키우고 G는 들키는 확률을 줄이는 겨루기.", "vi": "Cuộc thi đấu trong đó D tăng xác suất đoán đúng còn G giảm xác suất bị phát hiện."}, "page": "08_gan"}, {"id": "lab:limit/mode-collapse", "type": "Limitation", "label": {"ko": "모드 붕괴", "en": "Mode collapse", "vi": "Sụp đổ mode"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "생성자가 몇 가지 결과만 되풀이해 다양성이 사라지는 문제.", "vi": "Vấn đề bên tạo chỉ lặp đi lặp lại vài kết quả và mất đa dạng."}, "page": "08_gan"}], "edges": [{"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/gan", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/generator", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/discriminator", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:uses", "o": "lab:concept/minimax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:hasLimitation", "o": "lab:limit/mode-collapse", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-08 적대적 생성 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/gan"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/goodfellow2014"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 생성 신경망","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/gan"}],"skos:broader":[{"@id":"lab:topic/gan"}],"lab:uses":[{"@id":"lab:concept/generator"},{"@id":"lab:concept/discriminator"},{"@id":"lab:concept/minimax"}],"lab:hasLimitation":[{"@id":"lab:limit/mode-collapse"}]},{"@id":"lab:concept/generator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생성자","@language":"ko"},{"@value":"Generator","@language":"en"}],"skos:definition":[{"@value":"무작위 잡음을 받아 진짜 같은 데이터를 만드는 쪽 G.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#spec"},{"@id":"lab:concept/discriminator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"판별자","@language":"ko"},{"@value":"Discriminator","@language":"en"}],"skos:definition":[{"@value":"진짜와 가짜를 받아 진짜일 확률을 내는 쪽 D.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#spec"},{"@id":"lab:concept/minimax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최소최대 게임","@language":"ko"},{"@value":"Minimax game","@language":"en"}],"skos:definition":[{"@value":"D는 맞히는 확률을 키우고 G는 들키는 확률을 줄이는 겨루기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#math"},{"@id":"lab:limit/mode-collapse","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"모드 붕괴","@language":"ko"},{"@value":"Mode collapse","@language":"en"}],"skos:definition":[{"@value":"생성자가 몇 가지 결과만 되풀이해 다양성이 사라지는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"08_gan","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"goodfellow2014","type":"paper-conference","title":"Generative adversarial nets","author":[{"family":"Goodfellow","given":"Ian J."},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 27","issued":{"date-parts":[[2014]]},"URL":"https://arxiv.org/abs/1406.2661","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Bản vẽ thiết kế DL-08 Mạng đối nghịch sinh", "number": "08", "series": "Phòng nghiên cứu bản vẽ học sâu 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gan"], "basedOn": ["goodfellow2014", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/08_gan.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). Bản vẽ thiết kế DL-08 Mạng đối nghịch sinh. Phòng thí nghiệm bản vẽ thiết kế học sâu 01 v1.0.", "title_ko": "DL-08 적대적 생성 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-08 적대적 생성 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["vi"], "translationOf": "08_gan.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Tác giả · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Nhân vật: Trợ lý Haru · Thực tập sinh Moa · Thực tập sinh Sia · Nhà nghiên cứu Ruồi giấm · AbaBot · Tiến sĩ — bộ nhân vật pixel art <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Hình vẽ bản đồ được vẽ mới trong kho lưu trữ này.</p>
+    <p>Tài liệu tham khảo: infographic "9 Deep Learning Algorithms Every Engineer Should Know" 10 trang (không ghi tác giả). Chỉ tham khảo nội dung; hình và câu văn được làm mới, phần sai đã được sửa (<a href="10_review.html#errata">ý kiến duyệt</a>).</p>
+    <p>Kho lưu trữ: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

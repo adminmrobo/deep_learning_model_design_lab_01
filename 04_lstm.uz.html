@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_lstm.html", "en": "04_lstm.en.html", "zh": "04_lstm.zh.html", "ja": "04_lstm.ja.html", "uz": "04_lstm.uz.html", "ru": "04_lstm.ru.html", "vi": "04_lstm.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-04 LSTM — Uzun-qisqa xotirali neyron tarmoq loyiha chizmasi | Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01</title>
+<meta name="description" content="Nimani unutish, nimani yozish, nimani ko‘rsatishni uchta eshik (gate) hal qiladi; uzun xotira konveyer kabi oqib boradi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-04 LSTM — Uzun-qisqa xotirali neyron tarmoq loyiha chizmasi | Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01">
+<meta property="og:description" content="Nimani unutish, nimani yozish, nimani ko‘rsatishni uchta eshik (gate) hal qiladi; uzun xotira konveyer kabi oqib boradi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_04.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-04 Uzoq-qisqa xotira neyron tarmog‘i chizmasi">
+<meta name="dc.title" content="DL-04 Uzoq-qisqa xotira neyron tarmog‘i chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta name="dc.source" content="doi:10.1162/neco.1997.9.8.1735">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="04_lstm.html"><link rel="alternate" hreflang="en" href="04_lstm.en.html"><link rel="alternate" hreflang="zh-CN" href="04_lstm.zh.html"><link rel="alternate" hreflang="ja" href="04_lstm.ja.html"><link rel="alternate" hreflang="uz" href="04_lstm.uz.html"><link rel="alternate" hreflang="ru" href="04_lstm.ru.html"><link rel="alternate" hreflang="vi" href="04_lstm.vi.html"><link rel="alternate" hreflang="x-default" href="04_lstm.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL loyiha chizmalari laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html" class="here" aria-current="page">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Sharh</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_04"><picture><img src="assets/img/covers/cover_04.webp" width="1600" height="900" alt="Moa kichik xotira qutisini ortgan jigarrang konveyer yonida uchta kichik eshik richagini sozlayapti; Doktor, Meva pashshasi tadqiqotchisi va AbaBot tomosha qiladi — piksel san’at" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01 · DL-04</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-04_LSTM.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-04_LSTM.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="Moa piksel san’at portreti, barmog‘ini ko‘tarib tushuntirayotgan holati" width="192" height="192"></div>
+        <div>
+          <h1>LSTM</h1>
+          <div class="sub">Uchta eshik bilan xotirani saqlaydigan chizma</div>
+          <p class="by">DL-04 · Uzun-qisqa xotirali neyron tarmoq (Long Short-Term Memory) · Stajyor Moa tuzgan</p>
+          <span class="motto pix">Tashlaymi, yozadimi, ko‘rsatadimi — eshik hal qiladi.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-04</td><th>Oila</th><td>Tartib·xotira oilasi (Moa mas’ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Stajyor Moa</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>LSTM · Uzun-qisqa xotirali neyron tarmoq</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Moaning ikkinchi chizmasi. 03 RNN chizmasida xotira har tartibda xiralashayotgan muammoni uchta eshik (gate) va xotira konveyeri bilan hal qilgan loyiha.</p>
+  <div class="three">
+    <div><b>Nima</b> Uzun xotirani (hujayra holati) konveyer kabi oqizadi, uchta eshik "nimani unutish, nimani yozish, nimani ko‘rsatish"ni 0~1 orasidagi qiymat bilan belgilaydi.</div>
+    <div><b>Nega muhim</b> Xotira ko‘paytirishni takrorlamaydi, qo‘shish orqali o‘tadi, shuning uchun uzoq o‘tmish ma’lumoti va gradiyent ancha uzoq saqlanadi.</div>
+    <div><b>Ishda</b> uzun sensor yozuvlaridagi nosozlikni bashorat qilish, talabni bashorat qilish, nutqni tanish, Transformer oldidagi tarjimonlar kabi <b>uzun tartiblar</b> bilan ishlashda keng qo‘llanildi va hozir ham qo‘llaniladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Eshiklar qanchalik ochilib-yopilishini (0~1) kuzatsangiz kifoya.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>LSTM</dt><dd>Long Short-Term Memory, uzun-qisqa xotira. "Qisqa xotirani uzoq saqlash" degan ma’noda</dd>
+      <dt>Cₜ</dt><dd>Cell state, hujayra holati. Uzun xotira oqadigan konveyer</dd>
+      <dt>σ</dt><dd>"Sigma (kichik harf)". Sigmoid funksiya. Qiymatni 0~1 ga bosib, eshik qanchalik ochiqligini bildiradi</dd>
+      <dt>⊙</dt><dd>Bir xil o‘rindagi sonlarni ko‘paytirish (element bo‘yicha ko‘paytma)</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b>bu chizma muallifi<br><span class="tag">loyiha · raqamlar taqdimoti</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b>formulalarni so‘rab turadi<br><span class="tag">savollar mas’uli</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e12.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Moa</b>03 chizmasidagi daftar har kuni bir qatorda tahrirlanib, eski yozuvlar tez oʻchib ketardi. Shu sababli endi daftar yoniga <b>saqlash qutisi</b> ham qoʻydik. Qutida uchta eshik bor: nimani tashlash, nimani saqlash va nimani koʻrsatish uchun chiqarishni alohida belgilaymiz.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma — VARAQ 4</h2>
+  <p class="lead">Tepadan kesib o‘tuvchi qalin chiziq — uzun xotira konveyeri (hujayra holati). Pastdagi to‘rtta qutida uchta eshik va yangi mazmun nomzodi bor.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">Muallif · Moa</span>
+    <svg viewBox="0 0 900 420" role="img" aria-labelledby="d4t">
+      <title id="d4t">LSTM hujayra tuzilmasi: yuqoridagi hujayra holati chizig‘ida unutish eshigi bilan ko‘paytiriladi, kiritish eshigi va nomzod qiymat ko‘paytmasi qo‘shiladi. Pastda oldingi yashirin holat va hozirgi kirish to‘rtta qutiga (unutish·kiritish·nomzod·chiqish) kiradi, chiqish eshigi va tanh orqali yangi yashirin holat chiqadi</title>
+      <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="300" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <!-- 셀 상태 -->
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar4)"/>
+      <text x="30" y="72" font-size="15" fill="#B47B32">Cₜ₋₁</text><text x="835" y="72" font-size="15" fill="#B47B32">Cₜ</text>
+      <text x="360" y="40" font-size="14" fill="#B47B32">Uzun xotira konveyeri (hujayra holati)</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="270" cy="90" r="18"/><circle cx="470" cy="90" r="18"/><circle cx="470" cy="190" r="16"/><circle cx="660" cy="250" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="263" y="96">×</text><text x="463" y="96">+</text><text x="464" y="196">×</text><text x="654" y="256">×</text></g>
+      <!-- 상자 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="230" y="270" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="360" y="270" width="80" height="50" rx="6" fill="#dbe7fb"/><rect x="480" y="270" width="80" height="50" rx="6" fill="#e6dcf5"/><rect x="600" y="300" width="80" height="44" rx="6" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="270" y="292">① Unutish</text><text x="270" y="311">σ → fₜ</text><text x="400" y="292">② Kiritish</text><text x="400" y="311">σ → iₜ</text><text x="520" y="292">③ Nomzod</text><text x="520" y="311">tanh → C̃ₜ</text><text x="640" y="320">④ Chiqish</text><text x="640" y="337">σ → oₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M270 270 V110" marker-end="url(#ar4)"/>
+        <path d="M400 270 V210 H452" marker-end="url(#ar4)"/><path d="M520 270 V210 H488" marker-end="url(#ar4)"/><path d="M470 174 V110" marker-end="url(#ar4)"/>
+        <path d="M640 300 V268" marker-end="url(#ar4)"/>
+        <path d="M600 90 V150" marker-end="url(#ar4)"/>
+        <path d="M676 250 H860" marker-end="url(#ar4)"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="575" y="152" width="50" height="30" rx="14" fill="#f6c6cf"/></g><text x="584" y="172" font-size="13" fill="#1E2F5C">tanh</text>
+      <path d="M600 182 V230 H644" fill="none" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar4)"/>
+      <!-- 입력 -->
+      <path d="M40 380 H700" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M270 380 V324M400 380 V324M520 380 V324M640 380 V348"/></g>
+      <text x="20" y="372" font-size="14" fill="#1E2F5C">hₜ₋₁ , xₜ</text><text x="20" y="402" font-size="12" fill="#6b6b7a">Oldingi xotira va hozirgi kirish to‘rtala qutiga ham kiradi</text>
+      <text x="770" y="240" font-size="15" fill="#1E2F5C">hₜ</text><text x="770" y="275" font-size="12" fill="#6b6b7a">Yangi xotira (chiqish)</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">Konveyerda faqat bitta ko‘paytirish (×) va bitta qo‘shish (+) bor. Bu soddalik uzun xotirani saqlashning siri.</p>
+  <div class="review30"><b>30 soniyali takrorlash · Sigmoid</b> 01 chizmada ko‘rgan sigmoid istalgan sonni 0 bilan 1 orasiga siqib berardi. LSTM bu qiymatni "eshik qanchalik ochiq" deb ishlatadi. 0 bo‘lsa butunlay yopiq, 1 bo‘lsa keng ochiq.</div>
+  <p><b>Chizmadagi o‘rni</b> · <a href="03_rnn.html">03 RNN</a> (xotira xiralashadi) → bu chizma (uchta eshik + konveyer) → eshiklarni ikkitaga kamaytirgan <a href="05_gru.html">05 GRU</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Qism tavsifi — uchta eshik va bitta nomzod</h2>
+  <p class="lead">Chizmadagi ①~④ raqamlar tartibida. To‘rtala quti ham oldingi xotira hₜ₋₁ va joriy kirish xₜ ni oladi. Kulrang chiziq — Moa uskunani texnik xizmat yozuvlari bo‘yicha aytadigan gap.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="2" fill="#d9443a"/></svg></div>
+      <div><h3><span>①</span>Unutish eshigi fₜ — nimani tashlaymiz</h3><p>Eski xotira omboriga 0~1 qiymat ko‘paytiriladi. <b>1 ga yaqin bo‘lsa saqlanadi, 0 ga yaqin bo‘lsa o‘chadi</b>. Nomi "unutish" bo‘lsa-da, aslida "qancha qoldirish"ni belgilaydi.</p>
+      <p class="say">"Qismni almashtirdik, eski qismning yeyilish yozuvlarini endi o‘chiraman (fₜ → 0)."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#2e8b57"/><rect x="5" y="7" width="6" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>②</span>Kiritish eshigi iₜ — qancha yozamiz</h3><p>Yangi mazmun nomzodini omborga qancha qo‘shishni 0~1 bilan belgilaydi. 0 — e‘tiborsiz, 1 — to‘liq yoziladi.</p>
+      <p class="say">"Odatdagi tebranishni yozmayman, faqat birdan sakrab ketgan qiymatni yozaman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="6" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Nomzod C̃ₜ — yoziladigan yangi mazmun</h3><p>Joriy kirish va oldingi xotiradan "yozishga arziydigan yangi mazmun"ni −1~1 oralig‘ida (tanh) yaratadi. Yozish-yozmaslikni ② kiritish eshigi hal qiladi.</p>
+      <p class="say">"'Soat 10:00 da tebranish keskin oshdi' degan nomzod xotirani tayyorlayman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="9" y="3" width="5" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="11" y="7" width="1" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Chiqish eshigi oₜ — nimani ko‘rsatamiz</h3><p>Uzoq xotira omboridan joriy xotira (hₜ) ga kerakli qismnigina 0~1 bilan ochadi. Omborda bo‘lsa ham hozir kerak bo‘lmasa yashirib qo‘yadi.</p>
+      <p class="say">"Nosozlik bashorati vaqti bo‘lmasa, bu yozuvni faqat saqlayman, ko‘rsatmayman."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Uskuna uch oy oldin bir marta qattiq urilgandan keyin asta-sekin yomonlashdi, deylik. Har kuni yozuv to‘planar ekan, o‘sha zarba o‘nlab-yuzlab qadam oldingi voqea bo‘ladi. 03 chizmadagi xotira esa bir necha qadamda deyarli yo‘qolgan edi. Buni qanday saqlash mumkin?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Uzoq o‘tmishdagi voqea hozirgi natijani belgilaydigan ma‘lumot juda ko‘p.</li>
+        <li><b>Oldingi usulning chegarasi</b> · 03 RNN har qadamda xotirani butunlay tanh ichiga solib ko‘paytiradi, shuning uchun uzoq o‘tmish signali va gradiyent tez nolga intiladi.</li>
+        <li><b>Yechim</b> · Uzun xotirani alohida saqlab, unda faqat "qoldirish nisbatiga ko‘paytirish + yangi mazmunni qo‘shish"ni qoldiramiz. Qoldirish nisbati fₜ ni 1 ga yaqin qo‘ysak, xotira deyarli o‘zgarmay oqib boradi.</li>
+      </ol>
+      <p class="easy"><b>Oddiy qilib aytganda</b> · Har kuni ustidan yozilib ketadigan doska o‘rniga, nimani tashlashni tanlab, yangisini qo‘shadigan ombor qo‘ydik.</p>
+      <p class="calm">Eshiklar uchta, chalkashtirish oson. "Tashlaydi · yozadi · ko‘rsatadi" degan uch fe‘lni eslash yetarli.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Hayya</b> · "C ustida nega to‘lqin (~) bor? Va nuqta qo‘yilgan doiradagi ko‘paytirish nima?"</p></div>
+      <p class="school">Maktab matematikasi bilan · nisbat ko‘paytirish + qo‘shish (masalan: qoldiq = qoldirish nisbati × oldingi qoldiq + yangi kirim)</p>
+      <div class="formula">Cₜ = fₜ ⊙ Cₜ₋₁ + iₜ ⊙ C̃ₜ &nbsp;&nbsp;·&nbsp;&nbsp; hₜ = oₜ ⊙ tanh(Cₜ)</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>C̃ₜ</td><td>"s tilde t". To‘lqin — "nomzod" belgisi. Yozilishi mumkin bo‘lgan yangi mazmun</td></tr>
+        <tr><td>⊙</td><td>Bir xil o‘rindagilar ko‘paytiriladi. Bitta son bo‘lsa, oddiy ko‘paytirish bilan bir xil</td></tr>
+        <tr><td>fₜ ⊙ Cₜ₋₁</td><td>eski xotiradan qoldiriladigan qism</td></tr>
+        <tr><td>iₜ ⊙ C̃ₜ</td><td>yangi mazmundan yoziladigan qism</td></tr>
+      </table>
+      <div class="calc"><b class="t">Raqamda bir marta ko'raylik</b>
+        <ol><li>Eski xotira Cₜ₋₁ = 0.8, unutish eshigi fₜ = 0.9, kiritish eshigi iₜ = 0.5, nomzod C̃ₜ = 0.6</li>
+          <li>Cₜ = 0.9×0.8 + 0.5×0.6 = 0.72 + 0.30 = <b>1.02</b></li>
+          <li>Chiqish eshigi oₜ = 0.5 bo‘lsa hₜ = 0.5 × tanh(1.02) ≈ 0.5 × 0.770 = <b>0.385</b></li>
+          <li>Faqat uzun xotira: birinchi qadamda 0.9 yozib fₜ = 0.95 qo‘ysak, o‘ninchi qadamda 0.9 × 0.95⁹ ≈ <b>0.567</b> (03 RNN da shu o‘rinda 0.0014)</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Hayya</b> · "Ko‘paytirib qoldiramiz, ko‘paytirib qo‘shamiz! O‘ninchi qadamda ham 0.567 qolibdi."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b>bank hisobidagi qoldiqqa o‘xshaydi. Har oy qoldiqning bir qismini sarflaysiz (unutish eshigi), oyligingizdan bir qismini qo‘shasiz (kiritish eshigi), boshqalarga kerakli miqdorini ko‘rsatasiz (chiqish eshigi). Qoldiq har oy qayta yozilmaydi, davom etadi.</div>
+    <div><b>Amaliyotda</b>uskuna qolgan xizmat muddatini bashorat qilish, energiya va logistika talabini bashorat qilish, nutqni tanish va moliyaviy vaqt qatorlarini tahlil qilishda ishlatilgan. Ma‘lumot juda ko‘p va ketma-ketlik juda uzun bo‘lsa, 09 Transformer bilan birga solishtirish yaxshi.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — xotira konveyeri taqqoslash stendi</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Birinchi qadamda yozilgan xotira o‘n ikkinchi qadamgacha qancha qolishini 03 RNN bilan yonma-yon solishtiraylik.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Unutish eshigi qiymati qancha katta bo‘lsa, shuncha ko‘p unutiladi! 1 ga ko‘tarsangiz, toza unutiladi!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi tadqiqotchisi</b>Faqat nomiga qarab hukm chiqarayapsizmi? Shubhali. fₜ ni 1 ga qo‘yib, jigarrang ustunning qanday o‘zgarishini ko‘ring.</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>Moa</b>Jigarrang — LSTM ning uzun xotirasi, kulrang — 03 RNN xotirasi (wₕ = 0.5). Sonlarni men o‘qib beraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">memory_conveyor.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="f4">Unutish eshigi fₜ (qoldirish nisbati) <span class="val" data-for="f4" data-d="2"></span></label><input type="range" id="f4" min="0" max="1" step="0.01" value="0.95">
+        <label for="c4">Birinchi qadamda yozilgan mazmun i₁·C̃₁ <span class="val" data-for="c4" data-d="2"></span></label><input type="range" id="c4" min="0" max="1" step="0.05" value="0.9">
+        <label for="o4">Chiqish eshigi oₜ <span class="val" data-for="o4" data-d="2"></span></label><input type="range" id="o4" min="0" max="1" step="0.05" value="1">
+        <label><input type="checkbox" id="kick4"> 7-qadamda "qism almashtirish" — faqat o‘sha qadamda fₜ = 0</label>
+        <button class="btn ghost" id="reset4" type="button">Boshlang'ich qiymatga</button>
+      </div>
+      <div>
+        <svg id="plot4" viewBox="0 0 540 280" role="img" aria-label="LSTM uzun xotirasi va RNN xotirasining qadamma-qadam taqqoslash ustunlari"></svg>
+        <div class="readout" id="out4" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Moaning hisoboti</b> · Boshlang‘ich qiymatlarda (fₜ = 0.95, birinchi mazmun 0.9) uzun xotira 0.900 → 0.855 → 0.812 … o‘ninchisida 0.567, o‘n ikkinchisida 0.512 bo‘lib asta kamayadi. Shu o‘rindagi 03 RNN xotirasi o‘ninchisida 0.0014. fₜ ni 1 ga ko‘tarsangiz, xotira <b>hech qanday kamaymaydi</b>.</p>
+    <p><b>Doktorning izohi</b> · AbaBot aytganidan farqli o‘laroq, unutish eshigi qiymati 1 — "hammasini qoldiraman" degani. Nomiga aldanmay formulani (fₜ × eski xotira) ko‘rsangiz, darrov tushunarli. "Qism almashtirish"ni yoqsangiz, o‘sha qadamda xotira 0 bo‘ladi — bu eshiklar borligi sababli mumkin bo‘lgan afzallik. Kerak bo‘lganda toza o‘chirish ham mumkin. Haqiqiy o‘qitishda bu eshik qiymatlarini odam emas, ma‘lumot o‘zi o‘rganadi.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. O‘qitib bo‘lingan LSTM ning unutish eshigi qiymatlarini tekshirsam, ko‘pchiligi 0.98 atrofida chiqdi. Bu nimani anglatadi?
+J. Unutish eshigi qiymati katta bo‘lishi model eski ma‘lumotni ko‘p unutayotganini bildiradi. Uzun xotira deyarli ishlatilmayapti, shuning uchun oddiy RNN ga o‘tishni tavsiya qilaman.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="0.98은 0~1 범위 안이라 이상한 값이 아니에요.">0.98 bunday qiymat bo‘la olmaydi</button>
+      <button data-k="b" data-why="게이트 값을 직접 볼 수는 있어요. 문제는 해석 방향이에요.">Eshik qiymatini ko‘rib bo‘lmaydi</button>
+      <button data-k="c">Izoh teskari. Unutish eshigi "qoldirish nisbati", shuning uchun 0.98 eski xotiraning 98% ini saqlash degani — aksincha, model uzun xotirani yaxshi ishlatayapti degan belgi</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 이름(망각)과 실제 계산(곱해서 남기기)이 반대로 느껴지는 대표적인 함정이에요. AI의 해석은 식에 숫자를 직접 넣어 확인해 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Chegara 1 · Qismlar ko‘p</b> — Uchta eshik va bitta nomzod, to‘rt qutining har birida og‘irlik bor, shuning uchun 03 RNN dan qismlar taxminan 4 marta ko‘p. O‘qitish sekin va ma‘lumot ko‘p talab qiladi. Eshiklarni ikkitaga kamaytirgan variant — <a href="05_gru.html">05 GRU</a>.<br>
+    <b>Chegara 2 · Hali ham ketma-ket</b> — Har qadamni ketma-ket hisoblash kerak, shuning uchun uzun ma‘lumotda bir vaqtda hisoblash qiyin (<a href="09_transformer.html">09 Transformer</a> hal qilgan muammo).<br>
+    <b>Chegara 3 · Yo‘qolishni 'butunlay yo‘q qilmaydi'</b> — fₜ 1 dan kichik bo‘lsa, juda uzoq o‘tmish baribir kamayadi. Faqat sezilarli yengillatadi.</div>
+  <div class="recap"><b>Xulosa</b> · LSTM uzun xotira konveyerini (hujayra holati) saqlaydi, uchta eshik — unutish, kiritish, chiqish — 0~1 qiymatlar bilan "tashlaydi · yozadi · ko‘rsatadi"ni belgilaydi. Xotira bitta ko‘paytirish va bitta qo‘shish orqali o‘tadi, shuning uchun uzoq saqlanadi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. Unutish eshigi fₜ = 1 bo‘lsa, eski xotira-chi?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0이 되는 건 fₜ = 0일 때예요.">Hammasi o‘chadi</button><button data-k="b">Aynan qoladi</button><button data-k="c" data-why="곱하기 1이니 반이 되지 않아요.">Yarmi qoladi</button></div>
+    <p class="feedback" data-ok="맞아요. 1 × 옛 기억 = 옛 기억 그대로."></p></div>
+  <div class="quiz"><p class="qq">S2. Cₜ₋₁ = 0.8, fₜ = 0.9, iₜ = 0.5, C̃ₜ = 0.6 bo‘lsa, Cₜ nechaga teng?</p>
+    <div class="choices" data-answer="a"><button data-k="a">1.02</button><button data-k="b" data-why="0.72만 계산하고 새 내용(0.5×0.6)을 더하지 않았어요.">0.72</button><button data-k="c" data-why="곱하기 대신 모두 더하면 이 값이 나와요.">2.8</button></div>
+    <p class="feedback" data-ok="맞아요. 0.9×0.8 + 0.5×0.6 = 1.02."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Manba infografikasining LSTM bo‘limi "oddiy RNN ning gradiyent yo‘qolish muammosini <span class="redpen">yengadi (overcomes)</span>" deb yozgan. <b>Asl matndagi bu ibora bu sahifada "sezilarli yengillatadi" deb o‘zgartirilgan.</b> Chunki unutish eshigi 1 dan kichik bo‘lsa, juda uzoq o‘tmish signali baribir kamayadi. Boshqa tuzilma va eshik izohlari asl manba bilan bir xil.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, L=12;
+  function draw(){
+    var f=+$('#f4').value, c0=+$('#c4').value, o=+$('#o4').value, kick=$('#kick4').checked, C=[], H=[], R=[], c=0, h=0;
+    for(var t=0;t<L;t++){var ft=(kick&&t===6)?0:f; c=(t===0)?c0:ft*c; C.push(c); H.push(o*BP.tanh(c)); h=BP.tanh(0.5*h+(t===0?1:0)); R.push(h)}
+    var s=$('#plot4');while(s.firstChild)s.removeChild(s.firstChild);
+    var bw=480/L, base=230;
+    s.appendChild(BP.svg('line',{x1:40,y1:base,x2:530,y2:base,stroke:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:40,y:20,'font-size':13,fill:'#B47B32'},'■ LSTM uzun xotirasi Cₜ'));
+    s.appendChild(BP.svg('text',{x:200,y:20,'font-size':13,fill:'#999'},'■ 03 RNN xotirasi (wₕ=0.5)'));
+    for(t=0;t<L;t++){var x0=44+t*bw;
+      s.appendChild(BP.svg('rect',{x:x0,y:base-190*C[t],width:bw*0.42,height:190*C[t],fill:'#B47B32'}));
+      s.appendChild(BP.svg('rect',{x:x0+bw*0.45,y:base-190*R[t],width:bw*0.42,height:190*R[t],fill:'#bbb'}));
+      s.appendChild(BP.svg('text',{x:x0+bw*0.25,y:base+18,'font-size':12,fill:'#1E2F5C'},(t+1)+''));}
+    if(kick)s.appendChild(BP.svg('text',{x:44+6*bw-6,y:base-8,'font-size':12,fill:'#d9443a'},'almashtirish'));
+    $('#out4').innerHTML='<b>LSTM uzun xotirasi</b> 1-qadam '+BP.fmt(C[0],3)+' → 10-qadam <b>'+BP.fmt(C[9],3)+'</b> → 12번째 '+BP.fmt(C[11],3)+
+      '<br><b>Ko‘rsatilgan xotira hₜ</b> 10-qadam '+BP.fmt(H[9],3)+' (chiqish eshigi '+BP.fmt(o,2)+')'+
+      '<br><b>03 RNN xotirasi</b> 10-qadam '+BP.fmt(R[9],4)+(f>=0.999&&!kick?'<br>fₜ = 1: xotira umuman kamaymaydi. "Unutish eshigi 1 = hammasini qoldiraman"':'');
+  }
+  ['f4','c4','o4','kick4'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset4').addEventListener('click',function(){$('#f4').value=0.95;$('#c4').value=0.9;$('#o4').value=1;$('#kick4').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="03_rnn.html"><small>← Oldingi chizma DL-03</small>RNN · Takroriy neyron tarmoq</a><a class="ix" href="index.html">INDEKS</a><a class="nx" href="05_gru.html"><small>Keyingi chizma DL-05 →</small>GRU · Eshikli takroriy birlik</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "04_lstm", "nodes": [{"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.", "uz": "Hujayra holati va uchta eshik (unutish, kiritish, chiqish) bilan uzun xotirani saqlaydigan RNN o‘zgarishi."}, "page": "04_lstm"}, {"id": "lab:concept/cell-state", "type": "Concept", "label": {"ko": "셀 상태", "en": "Cell state", "uz": "Hujayra holati"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.", "uz": "Vaqt bo‘ylab oqadigan uzun xotira. Faqat ko‘paytirish (unutish) va qo‘shish (yangi mazmun) orqali o‘zgaradi."}, "page": "04_lstm"}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate", "uz": "Eshiklar"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "uz": "0~1 oralig‘idagi qiymat (sigmoid) bilan ma‘lumot qanchasi o‘tishini belgilaydigan eshiklar."}, "page": "04_lstm"}, {"id": "lab:concept/forget-gate", "type": "Concept", "label": {"ko": "망각 게이트", "en": "Forget gate", "uz": "Unutish eshigi"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.", "uz": "Eski xotiradan qancha qoldirilishini belgilaydigan eshik. 1 ga yaqin bo‘lsa saqlanadi."}, "page": "04_lstm"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "uz": "03-chizma."}}, {"id": "lab:limit/vanishing-gradient", "type": "Limitation", "label": {"ko": "기울기 소실", "en": "Vanishing gradient", "uz": "Gradiyent yo'qolishi"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.", "uz": "Uzoq o‘tmish ta’siri ko‘paytirilib nolga yaqinlashib, o‘qitish ishlamay qolishi."}}], "edges": [{"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/cell-state", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/forget-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:limit/vanishing-gradient", "p": "lab:addressedBy", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-04 장단기 기억 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/lstm"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hochreiter1997"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/cell-state"},{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/cell-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀 상태","@language":"ko"},{"@value":"Cell state","@language":"en"}],"skos:definition":[{"@value":"시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#math"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec"},{"@id":"lab:concept/forget-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"망각 게이트","@language":"ko"},{"@value":"Forget gate","@language":"en"}],"skos:definition":[{"@value":"옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit"},{"@id":"lab:limit/vanishing-gradient","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"기울기 소실","@language":"ko"},{"@value":"Vanishing gradient","@language":"en"}],"skos:definition":[{"@value":"먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit","lab:addressedBy":[{"@id":"lab:method/lstm"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hochreiter1997","type":"article-journal","title":"Long short-term memory","author":[{"family":"Hochreiter","given":"Sepp"},{"family":"Schmidhuber","given":"Jürgen"}],"container-title":"Neural Computation","volume":"9","issue":"8","page":"1735-1780","issued":{"date-parts":[[1997]]},"DOI":"10.1162/neco.1997.9.8.1735","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-04 Uzoq-qisqa xotira neyron tarmog‘i chizmasi", "number": "04", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/lstm"], "basedOn": ["hochreiter1997", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/04_lstm.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-04 Uzoq-qisqa xotira neyron tarmog‘i chizmasi. Chuqur o‘qitish chizmalar laboratoriyasi 01 v1.0.", "title_ko": "DL-04 장단기 기억 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-04 장단기 기억 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "04_lstm.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "10_review.html", "en": "10_review.en.html", "zh": "10_review.zh.html", "ja": "10_review.ja.html", "uz": "10_review.uz.html", "ru": "10_review.ru.html", "vi": "10_review.vi.html"}, "cur": "ru", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-10 экспертиза — экспертиза сводного чертежа | Лаборатория чертежей глубокого обучения 01</title>
+<meta name="description" content="Сводный чертёж, собравший девять схем, экспертируют Исследователь-дрозофила и АбаБот. Ошибки, найденные в справочных материалах, и исправления отмечены красным карандашом.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-10 экспертиза — экспертиза сводного чертежа | Лаборатория чертежей глубокого обучения 01">
+<meta property="og:description" content="Сводный чертёж, собравший девять схем, экспертируют Исследователь-дрозофила и АбаБот. Ошибки, найденные в справочных материалах, и исправления отмечены красным карандашом.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_10.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ru.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-10 Сводный чертёж проверки">
+<meta name="dc.title" content="DL-10 Сводный чертёж проверки">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория чертежей глубокого обучения 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="10_review.html"><link rel="alternate" hreflang="en" href="10_review.en.html"><link rel="alternate" hreflang="zh-CN" href="10_review.zh.html"><link rel="alternate" hreflang="ja" href="10_review.ja.html"><link rel="alternate" hreflang="uz" href="10_review.uz.html"><link rel="alternate" hreflang="ru" href="10_review.ru.html"><link rel="alternate" hreflang="vi" href="10_review.vi.html"><link rel="alternate" hreflang="x-default" href="10_review.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<nav class="topnav" aria-label="Список чертежей"><div class="wrap"><a class="home" href="index.html">Лаборатория чертежей DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html" class="here" aria-current="page">10 экспертиза</a><a href="practice/index.html">Практикум</a></div></nav>
+<header class="cover" id="cover" data-img="cover_10"><picture><img src="assets/img/covers/cover_10.webp" width="1600" height="900" alt="Пиксель-арт: Исследователь-дрозофила обводит красным карандашом место на листе с девятью схемами, АбаБот сверяет цифры по счётам и чек-листу, а Доктор, Хару, Моа и Сия наблюдают сзади" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Лаборатория чертежей глубокого обучения 01 · DL-10</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-10_REVIEW.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>fly+robo@lab</b>:~$ open DL-10_REVIEW.blueprint</p>
+      <div class="hero">
+        <div class="who two"><img src="assets/img/chars/fly_e10.webp" alt="Исследователь-дрозофила с буфером обмена" width="192" height="192"><img src="assets/img/chars/robo_e10.webp" alt="АбаБот, ставящий галочки" width="192" height="192"></div>
+        <div>
+          <h1>REVIEW</h1>
+          <div class="sub">Дрозофила и АбаБот экспертируют девять схем на одном листе</div>
+          <p class="by">DL-10 · Рецензия общей схемы (Design review of 9 models) · Рецензия · Автор: Исследователь-дрозофила &amp; АбаБот</p>
+          <span class="motto pix">Большое подозреваем, числа пересчитываем.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Основная надпись чертежа">
+        <tr><th>Номер схемы</th><td>DL-10</td><th>Серия</th><td>Проверка</td></tr>
+        <tr><th>Автор</th><td>Авторы девяти схем: ассистент Хару · стажёр Моа · стажёрка Сия</td><th>Проверка</th><td>Дрозофила · АбаБот</td></tr>
+        <tr><th>Модель</th><td>Общее руководство над девятью · экспертиза сводного чертежа</td><th>Дата · версия</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Для тех, кто впервые — экспертиза в трёх строках</h2>
+  <p class="lead">Девять схем, нарисованных Хару, Моа и Сией, собраны на одном листе (сводном чертеже), и их экспертировали Исследователь-дрозофила и АбаБот. Окончательное утверждение за Доктором.</p>
+  <div class="three">
+    <div><b>Что</b> Девять схем помещены на один лист (сводный чертёж), и цифры, названия и утверждения сверены с исходными материалами по одному.</div>
+    <div><b>Зачем</b> Схемы читаются как документы, на которые полагаются. Если хотя бы один номер неверен, читатель запутается. Нашлось 4 реальных ошибки в справочных материалах и 3 преувеличенные формулировки.</div>
+    <div><b>На работе</b> Привычку проверять, пересчитывая номера и сомневаясь в больших утверждениях, можно применять и к схемам, сделанным ИИ, и к его сводкам.</div>
+  </div>
+  <p class="nocode">Знать код или формулы не нужно. Эту страницу можно читать и обратным порядком: начиная со сводного чертежа, даже не читая все девять.</p>
+  <details><summary>Пояснения к экспертизе</summary>
+    <dl class="abbr">
+      <dt>Исправлено</dt><dd>Места, исправленные на чертеже, потому что в справочных материалах была ошибка</dd>
+      <dt>Дополнено</dt><dd>Места, не ошибочные, но которые могут быть поняты неверно, поэтому добавлено пояснение</dd>
+      <dt>Сводный чертёж</dt><dd>Чертёж, который собирает несколько схем на одном листе и показывает связи между ними</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Участники экспертизы</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/fly_e10.webp" alt="Исследователь-дрозофила" width="84" height="84"><b>Исследователь-дрозофила</b>экспертиза · отвечает за сомнение<br><span class="tag">проверка больших утверждений</span></div>
+    <div class="me"><img src="assets/img/chars/robo_e10.webp" alt="АбаБот" width="84" height="84"><b>АбаБот</b>экспертиза · отвечает за подсчёт<br><span class="tag">проверка номеров и цифр</span></div>
+    <div><img src="assets/img/chars/doc_e10.webp" alt="Доктор" width="84" height="84"><b>Доктор</b>окончательное утверждение<br><span class="tag">вердикт</span></div>
+    <div><img src="assets/img/chars/asst_e13.webp" alt="Ассистент Хару" width="84" height="84"><b>Ассистент Хару</b>авторство 01 · 02 · 09<br><span class="tag">базовая структура</span></div>
+    <div><img src="assets/img/chars/moa_e13.webp" alt="Стажёрка Моа" width="84" height="84"><b>Стажёрка Моа</b>авторство 03 · 04 · 05<br><span class="tag">порядок · память</span></div>
+    <div><img src="assets/img/chars/sia_e13.webp" alt="Стажёрка Сия" width="84" height="84"><b>Стажёрка Сия</b>авторство 06 · 07 · 08<br><span class="tag">сжатие · генерация</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/fly_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Дрозофила</b>Я маленькая, поэтому, услышав большие слова, сначала сомневаюсь. Если встречаются «все», «всегда», «преодолевает», я ищу доказательства, правда ли это.</div></div>
+  <div class="say-row right"><img src="assets/img/chars/robo_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">АбаБот</b>Я люблю считать! Номера идут 1, 2, 3, 4, 5? Столбцы таблицы совпадают? Буквы в словах правильные? Я всё пересчитал! На этот раз я не говорил громко, а считал точно!</div></div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2><span class="no">03</span>Сводный чертёж — ЛИСТ 10 · девять листов на одном</h2>
+  <p class="lead">Три строки — три группы. Нажмите на схему, и внизу появятся пояснение в одну строку и ссылка. Серые стрелки означают «этот узел используется повторно».</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#d9443a;border-color:#d9443a">экспертиза · дрозофила · АбаБот</span>
+    <svg viewBox="0 0 960 640" role="img" aria-labelledby="d10t" id="sheet10">
+      <title id="d10t">Сводный чертёж: первая строка — группа базовой структуры (FNN, CNN, трансформер, Хару), вторая — группа порядка и памяти (RNN, LSTM, GRU, Моа), третья — группа сжатия и генерации (автоэнкодер, DBN, GAN, Сия). Стрелки ведут от FNN к CNN и RNN, от RNN к LSTM, GRU и трансформеру</title>
+      <defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b8"/></marker></defs>
+      <g font-size="13"><text x="10" y="30" fill="#D9707E">базовая структура · Хару</text><text x="10" y="240" fill="#B47B32">порядок · память · Моа</text><text x="10" y="450" fill="#6E5BA8">сжатие · генерация · Сия</text></g>
+      <!-- 카드 틀 -->
+      <g class="mini" data-k="01" tabindex="0" role="button" aria-label="01 FNN"><rect x="20" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="34" y="64" font-size="15" fill="#1E2F5C">01 FNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="60" y="90" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="130" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="170" width="18" height="18" fill="#cfe8c9"/><rect x="140" y="80" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="115" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="150" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="185" width="18" height="18" fill="#f8e3a3"/><rect x="220" y="115" width="18" height="18" fill="#f6c6cf"/><rect x="220" y="155" width="18" height="18" fill="#f6c6cf"/></g>
+        <path d="M78 99L140 89M78 99L140 124M78 139L140 159M78 179L140 194M78 139L140 89M78 179L140 124M158 89L220 124M158 124L220 164M158 159L220 124M158 194L220 164" stroke="#1E2F5C" opacity=".35"/></g>
+      <g class="mini" data-k="02" tabindex="0" role="button" aria-label="02 CNN"><rect x="330" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="344" y="64" font-size="15" fill="#1E2F5C">02 CNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="350" y="90" width="80" height="80" fill="#c9d6ea"/><rect x="350" y="90" width="30" height="30" fill="none" stroke="#D9707E" stroke-width="3"/><rect x="456" y="100" width="50" height="50" fill="#dbe7fb"/><rect x="448" y="108" width="50" height="50" fill="#dbe7fb"/><rect x="526" y="120" width="28" height="28" fill="#d8efd9"/><rect x="572" y="112" width="14" height="14" fill="#f6c6cf"/><rect x="572" y="136" width="14" height="14" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="09" tabindex="0" role="button" aria-label="09 Трансформер"><rect x="640" y="40" width="300" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="654" y="64" font-size="15" fill="#1E2F5C">09 TRANSFORMER</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="680" y="80" width="90" height="110" rx="8" fill="#eef8ef" stroke="#2e8b57"/><rect x="690" y="150" width="70" height="28" fill="#f6c6cf"/><rect x="690" y="100" width="70" height="28" fill="#dbe7fb"/><rect x="810" y="80" width="100" height="110" rx="8" fill="#fff4f5" stroke="#D9707E"/><rect x="820" y="150" width="80" height="26" fill="#f6c6cf"/><rect x="820" y="118" width="80" height="24" fill="#e6dcf5"/><rect x="820" y="88" width="80" height="24" fill="#dbe7fb"/></g><path d="M770 130 H806" stroke="#2e8b57" stroke-width="2"/></g>
+      <g class="mini" data-k="03" tabindex="0" role="button" aria-label="03 RNN"><rect x="20" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="34" y="274" font-size="15" fill="#1E2F5C">03 RNN</text>
+        <g stroke="#1E2F5C" stroke-width="2" fill="#cfe8c9"><rect x="50" y="320" width="44" height="34" rx="5"/><rect x="130" y="320" width="44" height="34" rx="5"/><rect x="210" y="320" width="44" height="34" rx="5"/></g><path d="M94 337H130M174 337H210" stroke="#B47B32" stroke-width="3"/>
+        <g fill="#cfe0f7" stroke="#1E2F5C"><circle cx="72" cy="395" r="10"/><circle cx="152" cy="395" r="10"/><circle cx="232" cy="395" r="10"/></g><g fill="#f6c6cf" stroke="#1E2F5C"><circle cx="72" cy="296" r="10"/><circle cx="152" cy="296" r="10"/><circle cx="232" cy="296" r="10"/></g></g>
+      <g class="mini" data-k="04" tabindex="0" role="button" aria-label="04 LSTM"><rect x="330" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="344" y="274" font-size="15" fill="#1E2F5C">04 LSTM</text>
+        <path d="M345 300H595" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="370" y="350" width="40" height="30" fill="#fbecc0"/><rect x="420" y="350" width="40" height="30" fill="#dbe7fb"/><rect x="470" y="350" width="40" height="30" fill="#e6dcf5"/><rect x="530" y="360" width="40" height="30" fill="#fbecc0"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="390" cy="300" r="9"/><circle cx="465" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="05" tabindex="0" role="button" aria-label="05 GRU"><rect x="640" y="250" width="300" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="654" y="274" font-size="15" fill="#1E2F5C">05 GRU</text>
+        <path d="M655 300H925" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="700" y="350" width="44" height="30" fill="#fbecc0"/><rect x="770" y="350" width="44" height="30" fill="#fbecc0"/><rect x="840" y="350" width="50" height="30" fill="#dbe7fb"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="820" cy="300" r="9"/><circle cx="880" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="06" tabindex="0" role="button" aria-label="06 Автоэнкодер"><rect x="20" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="34" y="484" font-size="15" fill="#1E2F5C">06 AUTOENCODER</text>
+        <path d="M70 500 L140 535 L140 575 L70 610 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><rect x="150" y="540" width="20" height="30" fill="#e6dcf5" stroke="#1E2F5C" stroke-width="2"/><path d="M250 500 L180 535 L180 575 L250 610 Z" fill="#d8efd9" stroke="#1E2F5C" stroke-width="2"/></g>
+      <g class="mini" data-k="07" tabindex="0" role="button" aria-label="07 DBN"><rect x="330" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="344" y="484" font-size="15" fill="#1E2F5C">07 DBN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="380" y="590" width="180" height="22" rx="6" fill="#cfe0f7"/><rect x="395" y="556" width="150" height="22" rx="6" fill="#e6dcf5"/><rect x="410" y="522" width="120" height="22" rx="6" fill="#e6dcf5"/><rect x="440" y="496" width="60" height="18" rx="6" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="08" tabindex="0" role="button" aria-label="08 GAN"><rect x="640" y="460" width="300" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="654" y="484" font-size="15" fill="#1E2F5C">08 GAN</text>
+        <path d="M670 520 L740 535 L740 585 L670 600 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><path d="M820 520 L890 535 L890 585 L820 600 Z" fill="#f6c6cf" stroke="#1E2F5C" stroke-width="2"/><path d="M744 560 H816" stroke="#1E2F5C" stroke-width="2"/><path d="M855 600 C 855 625, 705 625, 705 602" stroke="#d9443a" stroke-dasharray="4 3" fill="none" stroke-width="2"/></g>
+      <!-- 관계 -->
+      <g stroke="#9aa4b8" stroke-width="2.5" fill="none" stroke-dasharray="7 5">
+        <path d="M300 125 H326" marker-end="url(#ar10)"/><path d="M160 210 V246" marker-end="url(#ar10)"/>
+        <path d="M300 335 H326" marker-end="url(#ar10)"/><path d="M610 335 H636" marker-end="url(#ar10)"/>
+        <path d="M610 220 C 625 240, 640 230, 650 214" marker-end="url(#ar10)"/>
+        <path d="M300 545 H326" marker-end="url(#ar10)"/><path d="M610 545 H636" marker-end="url(#ar10)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="readout" id="pick10" aria-live="polite">Нажмите на одну из схем.</div>
+  <p class="dwg-cap">Стрелки показывают только основные связи. Например, внутри CNN, GAN и трансформера уже есть слои 01 FNN как узлы.</p>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2><span class="no">04</span>Методика экспертизы — два чек-листа</h2>
+  <div class="daily">
+    <div><b>Чек-лист дрозофилы · сомневаться</b>① Есть ли большие слова вроде «все», «всегда», «преодолевает», «гарантирует» → ищу доказательства<br>② Используется ли эта модель до сих пор → проверяю дату<br>③ Правильны ли названия типов (генеративные, дискриминативные, с учителем, без учителя) → сверяю с определениями</div>
+    <div><b>Чек-лист АбаБота · считать</b>① Номера идут 1, 2, 3… подряд?<br>② Столбцы и строки таблиц совпадают, содержимое соседних строк не перемешалось?<br>③ Правильны ли буквы в словах и символы?<br>④ Пересчитываю на калькуляторе примеры «расчёта вручную» на чертежах</div>
+  </div>
+  <div class="recap"><b>Проверка расчётов АбаБотом</b> · Пересчитаны все примеры, посчитанные вручную, на девяти схемах (взвешенная сумма 0.5, граница 3, память 0.762→0.0014, запоминание 0.567, смешивание 0.62, узел 75%, ошибка 1.0, вероятность 0.711, D* 0.881, доли 0.401·0.198·0.401), и всё сошлось. Исследовательский стенд даёт те же значения.</div>
+</div></section>
+
+<section id="errata"><div class="wrap">
+  <h2><span class="no">05</span>Заключение экспертизы — пометки красным карандашом</h2>
+  <p class="lead">Справочный материал — инфографика «9 Deep Learning Algorithms Every Engineer Should Know» из 10 слайдов (автор не указан). Все схемы нарисованы заново, и отражены перечисленные пункты.</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:760px">
+    <tr><th>Номер</th><th>Чертёж</th><th>Справочный материал</th><th>В чём проблема</th><th>На чертеже</th><th>Проверка</th></tr>
+    <tr><td>E1</td><td><a href="03_rnn.html#memo">03 RNN</a></td><td class="bad">Скрытые состояния h₁, h₂, h₂, h₃, h₅ из примера анализа тональности · входной x₄ (ₜ)</td><td>Номера повторяются и пропущены. У каждого шага разная память</td><td class="good">h₁~h₅, x₁~x₅ <b>(исправлено)</b></td><td>АбаБот</td></tr>
+    <tr><td>E2</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">Таблица «DBN vs другие модели»: сдвиг столбцов, «Supervised modelen», «pɑd», у CNN «сжатие · реконструкция», у RNN «пространственные данные · изображения»</td><td>Битые символы, содержимое соседних строк смешано</td><td class="good">Таблица переделана <b>(исправлено)</b></td><td>АбаБот</td></tr>
+    <tr><td>E3</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">Тип автоэнкодера = «генеративный (Generative)»</td><td>Базовый автоэнкодер не является устройством для порождения новых данных (генеративная модель — VAE)</td><td class="good">«Обучение представлений» <b>(исправлено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>E4</td><td><a href="08_gan.html#memo">08 GAN</a></td><td class="bad">"G ninimizes the chance…"</td><td>Ошибка в написании</td><td class="good">minimizes (уменьшает) <b>(исправлено)</b></td><td>АбаБот</td></tr>
+    <tr><td>E5</td><td><a href="01_fnn.html#memo">01 FNN</a></td><td class="bad">«базовый блок почти всех моделей глубокого обучения»</td><td>Преувеличение. Есть узлы не такой формы, как RBM</td><td class="good">«узел внутри многих моделей глубокого обучения» <b>(исправлено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>E6</td><td><a href="04_lstm.html#memo">04 LSTM</a></td><td class="bad">«преодолевает (overcomes)» проблему затухающих градиентов</td><td>Если вентиль забывания меньше 1, далёкое прошлое всё равно уменьшается</td><td class="good">«значительно смягчает» <b>(исправлено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>E7</td><td>Итоговая карточка</td><td class="bad">CNN = «лучший выбор для компьютерного зрения (Best choice)»</td><td>Категоричное утверждение. Сейчас визуальные трансформеры тоже широко используются, выбор зависит от данных и ресурсов</td><td class="good">«базовая конструкция работы с фото и видео» <b>(исправлено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>S1</td><td><a href="02_cnn.html#memo">02 CNN</a></td><td>Вычисление свёртки</td><td>Инструмент не переворачивает фильтр (кросс-корреляция)</td><td>Пояснение добавлено <b>(дополнено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>S2</td><td><a href="05_gru.html#memo">05 GRU</a></td><td>hₜ = (1 − zₜ)h̃ₜ + zₜhₜ₋₁</td><td>В некоторых материалах смысл zₜ противоположен</td><td>Унифицировано: «чем больше zₜ, тем больше сохраняется старая память» <b>(дополнено)</b></td><td>АбаБот</td></tr>
+    <tr><td>S3</td><td><a href="06_autoencoder.html#memo">06 AE</a></td><td>Таблица автоэнкодер vs PCA</td><td>Линейный автоэнкодер находит то же пространство, что и PCA</td><td>Пояснение добавлено <b>(дополнено)</b></td><td>Дрозофила</td></tr>
+    <tr><td>S4</td><td><a href="09_transformer.html#memo">09 трансформер</a></td><td>Схема энкодер-декодер</td><td>Современные GPT используют только декодер, без перекрёстного внимания</td><td>Пояснение добавлено <b>(дополнено)</b></td><td>Дрозофила</td></tr>
+  </table>
+  </div>
+  <div class="say-row neutral" style="margin-top:20px"><img src="assets/img/chars/doc_e10.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Доктор · итоговое решение</b>Подтверждаю, что учтены все 7 исправлений и 4 дополнения. <b>Девять схем утверждены.</b> Справочный материал — удобная сводка, но таблицы и схемы могут содержать ошибки, будь то человек или ИИ. Пересчитывайте цифры и сомневайтесь в больших словах — перенесите эту привычку двух экспертов в свою работу.</div></div>
+</div></section>
+
+<section id="spot"><div class="wrap">
+  <h2><span class="no">06</span>Уголок «ИИ-суждения» — найди ошибку сам</h2>
+  <p class="lead">Закройте заключение экспертизы и посмотрите только на фразы из справочного материала, попробуйте найти проблемы. Представьте, что вы получили от ИИ сводную схему.</p>
+  <div class="judge">
+    <h3>① Что странного в этом порядке?</h3>
+    <div class="ai-out">слово:   I    love   deep   learning   !
+вход:    x₁   x₂     x₃     xₜ         x₅
+память:  h₁   h₂     h₂     h₃         h₅</div>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="단어 다섯 개에 입력 다섯 개라 개수는 맞아요. 이름을 하나씩 세어 보세요.">Число слов и число входов не совпадает</button><button data-k="b">Номер памяти h₂ используется дважды, h₄ пропущен, а четвёртый вход записан как xₜ, а не x₄</button><button data-k="c" data-why="RNN은 단어마다 메모를 하나씩 만들어서 이 모양 자체는 맞아요.">RNN не создаёт память для каждого слова</button></div>
+    <p class="feedback" data-ok="맞아요. 주판봇의 방법: 1, 2, 3, 4, 5로 소리 내어 세어 보기."></p>
+  </div>
+  <div class="judge">
+    <h3>② Какое утверждение в этом предложении вызывает сомнение?</h3>
+    <div class="ai-out">«LSTM преодолевает проблему затухающих градиентов обычной RNN.»</div>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="LSTM이 RNN의 한 종류인 건 맞아요.">«LSTM» и «RNN» не связаны</button><button data-k="b" data-why="기울기 소실은 실제로 RNN의 대표적인 문제예요.">«Затухающие градиенты» — проблема, которой в RNN нет</button><button data-k="c">«преодолевает» — сильно уменьшает, но если вентиль забывания меньше 1, далёкое прошлое всё равно уменьшается</button></div>
+    <p class="feedback" data-ok="맞아요. 초파리의 방법: 큰 말(극복·모든·항상)을 만나면 '정말 완전히?'라고 되묻기."></p>
+  </div>
+  <div class="judge">
+    <h3>③ Что странного в этой строке таблицы?</h3>
+    <div class="ai-out">модель: CNN | тип: дискриминативная | обучение: с учителем | хорошо делает: хорошее сжатие и реконструкция, понижение размерности</div>
+    <div class="choices" data-answer="a"><button data-k="a">«Хорошее сжатие и реконструкция, понижение размерности» — это содержание строки автоэнкодера. CNN хорошо работает с пространственными данными, такими как изображения и видео</button><button data-k="b" data-why="CNN은 정답표로 배우는 지도 학습에 주로 써요.">CNN обучается только без учителя</button><button data-k="c" data-why="분류에 쓰는 CNN은 판별 모델이 맞아요.">CNN — генеративная модель</button></div>
+    <p class="feedback" data-ok="맞아요. 표는 줄마다 다른 모델을 보고 '이 설명이 이 줄에 맞나'를 확인해야 해요."></p>
+  </div>
+</div></section>
+
+<section id="choose"><div class="wrap">
+  <h2><span class="no">07</span>Какой чертёж достать — сводка экспертов</h2>
+  <p class="lead">Сначала сужаем по виду данных и цели, затем выбираем по объёму данных и вычислительным ресурсам. «Сейчас используется» — качественная оценка экспертов на 2026 год, а не рейтинг.</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:720px">
+    <tr><th>Данные · цель</th><th>Какой чертёж достать первым</th><th>Какой чертёж сравнить</th><th>Сейчас используется (мнение экспертов)</th></tr>
+    <tr><td>Табличные данные, предсказание и классификация</td><td><a href="01_fnn.html">01 FNN</a></td><td>Машинное обучение на деревьях</td><td>Часто (также как узел других моделей)</td></tr>
+    <tr><td>Классификация фото и видео</td><td><a href="02_cnn.html">02 CNN</a></td><td><a href="09_transformer.html">09 визуальный трансформер</a></td><td>Часто</td></tr>
+    <tr><td>Короткие временные ряды и последовательности</td><td><a href="05_gru.html">05 GRU</a> · <a href="04_lstm.html">04 LSTM</a></td><td><a href="03_rnn.html">03 RNN</a> (базовое сравнение)</td><td>По обстоятельствам (ряды, маломощные устройства)</td></tr>
+    <tr><td>Длинные тексты, документы, диалоги</td><td><a href="09_transformer.html">09 трансформер</a></td><td>Предобученные языковые модели</td><td>Часто</td></tr>
+    <tr><td>Поиск аномалий без меток</td><td><a href="06_autoencoder.html">06 автоэнкодер</a></td><td>Статистическое обнаружение аномалий</td><td>По обстоятельствам</td></tr>
+    <tr><td>Создание реалистичных данных</td><td><a href="08_gan.html">08 GAN</a></td><td>GAN, диффузионные модели, VAE</td><td>По обстоятельствам (для изображений основная роль у диффузионных моделей)</td></tr>
+    <tr><td>Понимание истории глубокого обучения</td><td><a href="07_dbn.html">07 DBN</a></td><td>—</td><td>Почти не используется в новых проектах (историческое значение)</td></tr>
+  </table>
+  </div>
+  <div class="talk" style="margin-top:20px">
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="56" height="56"><p><b>АбаБот</b>Значит, можно использовать самый большой трансформер для всех задач!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Дрозофила" width="56" height="56"><p><b>Дрозофила</b>Для всех? Опять большое слово. Если ставить трансформер на задачу с таблицей в тысячу строк, он будет медленным и может даже хуже справиться. Сначала пробуйте маленькие модели, потом переходите к большим.</p></div>
+    <div class="line"><img src="assets/img/chars/doc_e08.webp" alt="Доктор" width="56" height="56"><p><b>Доктор</b>Вы оба правы. Крупная модель и правда сильнее, но вердикт выносят данные. Сравните маленькую и большую конструкцию на одних данных. Попробовать можно самостоятельно в последнем разделе — Практикуме.</p></div>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Ограничения этой экспертизы → Практикум</h2>
+  <div class="limit"><b>Ограничение 1 · сверено только с одним набором справочных материалов</b> — оригинальная статья (библиография в каждом пакете схем) сверена по ключевым формулам и названиям, но не проверена во всех деталях.<br>
+    <b>Ограничение 2 · «сейчас используется» — качественная оценка</b> — это не измеренная статистика, а суждение экспертов на 2026 год. Может отличаться в зависимости от области и времени.<br>
+    <b>Ограничение 3 · стенды упрощены</b> — для наглядности числа на девяти стендах маленькие, формулы простые. Реальные модели гораздо крупнее, и результаты зависят от данных.</div>
+  <div class="recap"><b>Итог</b> · По итогам экспертизы внесено 7 исправлений и 4 дополнения, девять схем утверждены. Чтобы подобрать изученный чертёж под свою задачу, перейдите в <a href="practice/index.html">Практикум · приёмная запросов на проектирование</a>.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Проверочный тест</h2>
+  <div class="quiz"><p class="qq">Q1. Что ближе всего к методу экспертизы АбаБота?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="큰 말을 의심하는 것은 초파리의 방법이에요.">Сомневаться в словах вроде «всегда», «преодолевает»</button><button data-k="b">Пересчитывать номера, столбцы таблиц, буквы и вычисления один за другим</button><button data-k="c" data-why="감수는 그림의 예쁨보다 정확성을 봐요.">Смотреть, красивы ли цвета на рисунке</button></div>
+    <p class="feedback" data-ok="맞아요. 이번 주판봇은 크게 말하는 대신 정확하게 셌어요."></p></div>
+  <div class="quiz"><p class="qq">Q2. Почему базовый автоэнкодер переделали из «генеративной модели» в «обучение представлений»?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Это устройство, которое сжимает и восстанавливает данные, а не предназначенное для порождения новых (такой переделанный VAE — генеративная модель)</button><button data-k="b" data-why="오토인코더도 정답표 없이 배우는 게 맞아요. 문제는 '생성'이라는 분류예요.">Потому что автоэнкодеру обязательно нужна таблица правильных ответов</button><button data-k="c" data-why="오토인코더는 신경망이 맞아요.">Потому что автоэнкодер не является нейронной сетью</button></div>
+    <p class="feedback" data-ok="맞아요. 종류 이름은 정의와 대조해서 확인해요."></p></div>
+</div></section>
+
+<script>
+(function(){
+  var I={'01':['Хару','Базовые структуры','Вход→выход в одну сторону. Умножить, сложить, изогнуть.','01_fnn.html'],'02':['Хару','Базовые структуры','Один фильтр по всему рисунку. Оценка фото и видео.','02_cnn.html'],'09':['Хару','Базовые структуры','Баллы→доли→перемешивание. Основа современного ИИ.','09_transformer.html'],
+    '03':['Моа','Последовательность и память','Заметку передают по порядку. Длинная — выцветает.','03_rnn.html'],'04':['Моа','Последовательность и память','Три ворот + конвейер памяти.','04_lstm.html'],'05':['Моа','Последовательность и память','Два ворота, 75% деталей.','05_gru.html'],
+    '06':['Сия','Сжатие и генерация','Сжать через узкое горлышко и восстановить. Поиск аномалий.','06_autoencoder.html'],'07':['Сия','Сжатие и генерация','RBM обучают слой за слоем заранее. Историческая конструкция.','07_dbn.html'],'08':['Сия','Сжатие и генерация','Состязание фальсификатора и эксперта-оценщика.','08_gan.html']};
+  function pick(g){var k=g.getAttribute('data-k'),d=I[k];BP.$$('#sheet10 .mini rect:first-child').forEach(function(r){r.setAttribute('stroke-width',3)});g.querySelector('rect').setAttribute('stroke-width',6);
+    BP.$('#pick10').innerHTML='<b>'+k+'</b> · '+d[1]+' серия · '+d[0]+' автор — '+d[2]+' <a href="'+d[3]+'">Развернуть чертёж →</a>';}
+  BP.$$('#sheet10 .mini').forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){pick(g)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Открыть другие схемы</h2>
+  <div class="pnav"><a href="09_transformer.html"><small>← Предыдущий чертёж DL-09</small>Transformer · Трансформер</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="practice/index.html"><small>Последний лист →</small>Практикум · Приёмная заявок на проектирование</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по кнопке «Открыть объяснение».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "10_review", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "ru": "Полносвязная нейронная сеть"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "한 방향으로만 흐르는 기본 신경망.", "ru": "Базовая нейросеть, где сигнал течёт только в одну сторону."}, "page": "10_review"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "ru": "Свёрточная нейронная сеть"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "ru": "Нейронная сеть, которая ищет пространственные узоры с помощью фильтров."}, "page": "10_review"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "은닉 상태로 순서를 기억하는 신경망.", "ru": "Нейросеть, которая помнит порядок через скрытое состояние."}, "page": "10_review"}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "ru": "RNN, которая держит длинную память с помощью трёх дверей."}, "page": "10_review"}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 두 개의 가벼운 RNN.", "ru": "Лёгкая RNN с двумя воротами."}, "page": "10_review"}, {"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "ru": "Автоэнкодер"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "줄였다 되살리며 표현을 배우는 신경망.", "ru": "Учится выражению, сжимая и восстанавливая данные."}, "page": "10_review"}, {"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network", "ru": "Глубокая сеть доверия"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 층별로 쌓는 생성 모델.", "ru": "Генеративная модель из слоёв RBM."}, "page": "10_review"}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "적대적 생성 신경망", "en": "Generative adversarial network", "ru": "Состязательная генеративная сеть"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "생성자와 판별자의 겨루기.", "ru": "Состязание генератора и дискриминатора."}, "page": "10_review"}, {"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "ru": "Трансформер"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "어텐션만으로 만든 구조.", "ru": "Конструкция только из внимания."}, "page": "10_review"}, {"id": "lab:claim/review-errata", "type": "Claim", "label": {"ko": "참고 인포그래픽에 고칠 곳이 있다", "en": "The reference infographics contain errors", "ru": "В справочной инфографике есть что поправить"}, "anchor": "#errata", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.", "ru": "На проверке исправлены номер в примере RNN, сдвинутые столбцы и битые символы в сравнительной таблице DBN, опечатка в описании GAN и преувеличение в сводке FNN."}, "page": "10_review"}, {"id": "lab:question/which-model", "type": "Question", "label": {"ko": "내 데이터에는 어느 설계도가 맞나", "en": "Which blueprint fits my data?", "ru": "Какой чертёж подходит моим данным"}, "anchor": "#choose", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.", "ru": "Сначала сужайте по форме данных (таблица, картинка, последовательность) и цели (оценка, прогноз, генерация), затем выбирайте по объёму данных и вычислительным ресурсам."}, "page": "10_review"}], "edges": [{"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/transformer", "anchor": "#overview", "confidence": "high"}, {"s": "lab:claim/review-errata", "p": "lab:relatedTo", "o": "lab:method/dbn", "anchor": "#errata", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/10","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-10 총괄 도면 감수 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"한 방향으로만 흐르는 기본 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"은닉 상태로 순서를 기억하는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/transformer"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"문 두 개의 가벼운 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"줄였다 되살리며 표현을 배우는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 층별로 쌓는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 생성 신경망","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자의 겨루기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"어텐션만으로 만든 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:claim/review-errata","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"참고 인포그래픽에 고칠 곳이 있다","@language":"ko"},{"@value":"The reference infographics contain errors","@language":"en"}],"skos:definition":[{"@value":"RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#errata","lab:relatedTo":[{"@id":"lab:method/dbn"}],"skos:related":[{"@id":"lab:method/dbn"}]},{"@id":"lab:question/which-model","@type":["lab:Question","schema:Question"],"skos:prefLabel":[{"@value":"내 데이터에는 어느 설계도가 맞나","@language":"ko"},{"@value":"Which blueprint fits my data?","@language":"en"}],"skos:definition":[{"@value":"데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#choose"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-10 Сводный чертёж проверки", "number": "10", "series": "Лаборатория чертежей глубокого обучения 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/10_review.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ан Сансун (2026). DL-10 Сводный чертёж проверки. Лаборатория чертежей глубокого обучения 01 v1.0.", "title_ko": "DL-10 총괄 도면 감수 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-10 총괄 도면 감수 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ru"], "translationOf": "10_review.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Автор · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo</p>
+    <p>Персонажи: ассистент Хару · стажёрка Моа · стажёрка Сия · Исследователь-дрозофила · АбаБот · Доктор — пак пиксель-арт персонажей <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Схемы нарисованы заново в этом репозитории.</p>
+    <p>Источник: инфографика «9 Deep Learning Algorithms Every Engineer Should Know» (10 слайдов, автор не указан). Использовано только содержание; рисунки и тексты созданы заново, ошибки исправлены (<a href="10_review.html#errata">заключение по проверке</a>).</p>
+    <p>Репозиторий: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

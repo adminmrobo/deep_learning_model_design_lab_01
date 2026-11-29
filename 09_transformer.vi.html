@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "09_transformer.html", "en": "09_transformer.en.html", "zh": "09_transformer.zh.html", "ja": "09_transformer.ja.html", "uz": "09_transformer.uz.html", "ru": "09_transformer.ru.html", "vi": "09_transformer.vi.html"}, "cur": "vi", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-09 Transformer — Bản vẽ thiết kế biến áp | Phòng thí nghiệm bản vẽ thiết kế học sâu 01</title>
+<meta name="description" content="Không đọc theo thứ tự, mà tính đồng thời mức độ mỗi từ chú ý đến mọi từ khác (chú ý). Là thiết kế nền tảng của AI ngày nay.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-09 Transformer — Bản vẽ thiết kế biến áp | Phòng thí nghiệm bản vẽ thiết kế học sâu 01">
+<meta property="og:description" content="Không đọc theo thứ tự, mà tính đồng thời mức độ mỗi từ chú ý đến mọi từ khác (chú ý). Là thiết kế nền tảng của AI ngày nay.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_09.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.vi.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bản vẽ thiết kế DL-09 Transformer">
+<meta name="dc.title" content="Bản vẽ thiết kế DL-09 Transformer">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng nghiên cứu bản vẽ học sâu 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="09_transformer.html"><link rel="alternate" hreflang="en" href="09_transformer.en.html"><link rel="alternate" hreflang="zh-CN" href="09_transformer.zh.html"><link rel="alternate" hreflang="ja" href="09_transformer.ja.html"><link rel="alternate" hreflang="uz" href="09_transformer.uz.html"><link rel="alternate" hreflang="ru" href="09_transformer.ru.html"><link rel="alternate" hreflang="vi" href="09_transformer.vi.html"><link rel="alternate" hreflang="x-default" href="09_transformer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<nav class="topnav" aria-label="Danh mục bản vẽ"><div class="wrap"><a class="home" href="index.html">Phòng thí nghiệm bản vẽ DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html" class="here" aria-current="page">09 Transformer</a><a href="10_review.html">10 Duyệt</a><a href="practice/index.html">Bãi luyện thực hành</a></div></nav>
+<header class="cover" id="cover" data-img="cover_09"><picture><img src="assets/img/covers/cover_09.webp" width="1600" height="900" alt="Pixel art: Hạ Ru đứng trước bảng lie có các thẻ trống nối với nhau bằng sợi màu với độ dày khác nhau, chỉ vào một thẻ, cùng Tiến sĩ, Ruồi giấm và AbaBot xem" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Phòng thí nghiệm bản vẽ thiết kế học sâu 01 · DL-09</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-09_Transformer.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-09_Transformer.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Chân dung pixel art trợ lý Haru, giơ ngón trỏ khi giải thích" width="192" height="192"></div>
+        <div>
+          <h1>TRANSFORMER</h1>
+          <div class="sub">Bản vẽ thiết kế trong đó mọi từ đều nhìn thấy nhau cùng lúc</div>
+          <p class="by">DL-09 · Transformer (Biến áp) · Trợ lý Hạ Ru biên soạn</p>
+          <span class="motto pix">Chú ý ai và bao nhiêu, quyết định bằng điểm số.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Khung tên bản vẽ">
+        <tr><th>Số bản vẽ</th><td>DL-09</td><th>Họ</th><td>Dòng cấu trúc cơ bản (Haru phụ trách)</td></tr>
+        <tr><th>Soạn</th><td>Trợ lý Haru</td><th>Thẩm định</th><td>Nhà nghiên cứu Ruồi giấm · AbaBot (<a href="10_review.html">10 bản vẽ duyệt</a>)</td></tr>
+        <tr><th>Mô hình</th><td>Transformer · Biến áp</td><th>Ngày · phiên bản</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Dành cho người mới — bản vẽ trong 3 dòng</h2>
+  <p class="lead">Đây là bản vẽ thứ ba và cũng là bản cuối của Hạ Ru. Các bản vẽ về thứ tự và bộ nhớ của Moa (03~05) đọc từng từ một theo thứ tự, còn bản này trải toàn bộ câu ra và nhìn cùng lúc.</p>
+  <div class="three">
+    <div><b>Làm gì</b>Mỗi từ trong câu tự cho điểm mức độ "nên chú ý đến từ khác bao nhiêu", rồi trộn thông tin theo tỉ lệ đó (tự chú ý).</div>
+    <div><b>Vì sao quan trọng</b>Có thể nhìn cùng lúc quan hệ giữa các từ ở xa nhau, và tính đồng thời mọi từ nên học nhanh. Là thiết kế nền tảng của mô hình ngôn ngữ lớn ngày nay (như GPT).</div>
+    <div><b>Trong công việc</b>Dùng cho gần như mọi việc xử lý văn bản như dịch, tóm tắt, hỏi đáp tài liệu, phân loại yêu cầu khách hàng, hỗ trợ viết code.</div>
+  </div>
+  <p class="nocode">Không cần biết code hay công thức. Chỉ cần theo ba động tác: điểm → tỉ lệ → trộn.</p>
+  <details><summary>Giải nghĩa các chữ viết tắt tiếng Anh trong bản vẽ này</summary>
+    <dl class="abbr">
+      <dt>Q · K · V</dt><dd>Query (câu hỏi) · Key (nhãn) · Value (nội dung). Hình ảnh tìm kiếm nhãn bằng câu hỏi trong thư viện rồi lấy nội dung ra</dd>
+      <dt>Softmax</dt><dd>Softmax. Hàm biến nhiều điểm số thành tỉ lệ có tổng bằng 1</dd>
+      <dt>FFN</dt><dd>Feed-Forward Network. Tầng của bản vẽ 01 FNN, đi qua riêng từng từ một lần</dd>
+      <dt>Add &amp; Norm</dt><dd>Bộ phận cộng thêm giá trị gốc bằng lối tắt (kết nối dư) và căn chỉnh độ lớn cho đều (chuẩn hóa tầng)</dd>
+      <dt>GPT · BERT</dt><dd>Các mô hình ngôn ngữ tiêu biểu làm bằng biến áp. GPT chỉ dùng bộ giải mã, BERT chỉ dùng bộ mã hóa</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Những người chuyển giao bản vẽ</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Trợ lý Haru" width="84" height="84"><b>Trợ lý Haru</b>Người vẽ bản này<br><span class="tag">Thiết kế · báo số</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Thực tập sinh Moa" width="84" height="84"><b>Thực tập sinh Moa</b>Hỏi thay công thức<br><span class="tag">Phụ trách câu hỏi</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Tiến sĩ" width="84" height="84"><b>Tiến sĩ</b>Hỏi và giải thích tại hiện trường<br><span class="tag">Giảng dạy · phán quyết</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Nhà nghiên cứu Ruồi giấm" width="84" height="84"><b>Nhà nghiên cứu Ruồi giấm</b>Nghi ngờ mọi thứ to và phức tạp<br><span class="tag">Duyệt</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>Thích những con số lớn<br><span class="tag">Duyệt</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Hạ Ru</b>Bản vẽ cuối của tôi là thiết kế được dùng nhiều nhất hiện nay. Nhìn thì nhiều hộp nên phức tạp, nhưng bộ phận mới thực ra chỉ có một. <b>"Chú ý ai và bao nhiêu, quyết định bằng điểm số"</b>. Phần còn lại là các bộ phận đã thấy ở bản vẽ 01.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Sơ đồ tổng thể — SHEET 9</h2>
+  <p class="lead">Tháp bên trái (bộ mã hóa) đọc câu đầu vào, tháp bên phải (bộ giải mã) viết câu trả lời từng từ một. Cả hai tháp đều xếp chồng cùng một tầng N lần.</p>
+  <div class="dwg scroll-x"><span class="stamp">Soạn · Haru</span>
+    <svg viewBox="0 0 900 520" role="img" aria-labelledby="d9t">
+      <title id="d9t">Cấu trúc tổng thể biến áp: cộng token đầu vào với thông tin vị trí, qua bộ mã hóa (tự chú ý, FFN) N lần, rồi qua bộ giải mã (tự chú ý che, chú ý chéo, FFN) N lần, cuối cùng softmax cho xác suất từ tiếp theo</title>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#d8efd9"><rect x="80" y="460" width="60" height="30"/><rect x="146" y="460" width="60" height="30"/><rect x="212" y="460" width="60" height="30"/><rect x="278" y="460" width="60" height="30"/></g>
+      <g font-size="14" fill="#1E2F5C"><text x="98" y="481">x₁</text><text x="164" y="481">x₂</text><text x="230" y="481">x₃</text><text x="296" y="481">…</text><text x="12" y="470">① Đầu vào</text><text x="12" y="486">token</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="#fff"><circle cx="210" cy="424" r="16"/></g><text x="203" y="430" font-size="18" fill="#1E2F5C">+</text>
+      <text x="236" y="430" font-size="13" fill="#2f5fa8">② Cộng thông tin vị trí</text>
+      <path d="M210 458 V442" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 인코더 -->
+      <rect x="100" y="150" width="220" height="250" rx="10" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <text x="112" y="140" font-size="15" fill="#2e8b57">Bộ mã hóa × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="120" y="330" width="180" height="50" fill="#f6c6cf"/><rect x="120" y="290" width="180" height="28" fill="#fbecc0"/><rect x="120" y="220" width="180" height="50" fill="#dbe7fb"/><rect x="120" y="180" width="180" height="28" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="210" y="352">③ Tự chú ý</text><text x="210" y="370" font-size="12">(nhiều đầu)</text><text x="210" y="309">Cộng &amp; chuẩn hóa</text><text x="210" y="250">④ FFN</text><text x="210" y="199">Cộng &amp; chuẩn hóa</text></g>
+      <path d="M210 408 V384" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 디코더 -->
+      <rect x="520" y="100" width="240" height="320" rx="10" fill="#fff4f5" stroke="#D9707E" stroke-width="3"/>
+      <text x="532" y="90" font-size="15" fill="#D9707E">Bộ giải mã × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="540" y="350" width="200" height="48" fill="#f6c6cf"/><rect x="540" y="314" width="200" height="26" fill="#fbecc0"/><rect x="540" y="250" width="200" height="48" fill="#e6dcf5"/><rect x="540" y="214" width="200" height="26" fill="#fbecc0"/><rect x="540" y="160" width="200" height="40" fill="#dbe7fb"/><rect x="540" y="124" width="200" height="26" fill="#fbecc0"/></g>
+      <g font-size="13" fill="#1E2F5C" text-anchor="middle"><text x="640" y="371">⑤ Tự chú ý che</text><text x="640" y="388" font-size="11">(không thấy từ phía sau)</text><text x="640" y="332">Cộng &amp; chuẩn hóa</text><text x="640" y="272">⑥ Chú ý chéo</text><text x="640" y="289" font-size="11">(tham khảo kết quả bộ mã hóa)</text><text x="640" y="232">Cộng &amp; chuẩn hóa</text><text x="640" y="185">FFN</text><text x="640" y="142">Cộng &amp; chuẩn hóa</text></g>
+      <path d="M320 260 H500 V274 H536" fill="none" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ar9)"/>
+      <text x="360" y="252" font-size="13" fill="#2e8b57">Chuyển nội dung đã đọc</text>
+      <!-- 디코더 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#f6c6cf"><rect x="540" y="450" width="56" height="30"/><rect x="600" y="450" width="56" height="30"/><rect x="660" y="450" width="56" height="30"/></g>
+      <g font-size="13" fill="#1E2F5C"><text x="552" y="470">&lt;s&gt;</text><text x="616" y="470">y₁</text><text x="676" y="470">y₂</text><text x="726" y="470">…</text><text x="560" y="506">Các từ đã viết</text></g>
+      <path d="M640 448 V402" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 출력 -->
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="580" y="40" width="120" height="30" fill="#fff"/></g>
+      <text x="598" y="60" font-size="14" fill="#1E2F5C">⑦ Softmax</text>
+      <path d="M640 98 V74" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <path d="M700 55 H780" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <text x="788" y="52" font-size="13" fill="#1E2F5C">Từ tiếp theo</text><text x="788" y="68" font-size="13" fill="#1E2F5C">xác suất</text>
+      <!-- 지름길 표시 -->
+      <path d="M110 384 C 96 360, 96 320, 116 304" fill="none" stroke="#2f5fa8" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="22" y="330" font-size="12" fill="#2f5fa8">Lối tắt</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">"Lối tắt" đường chấm là đường cộng thẳng giá trị trước khi qua chú ý (kết nối dư). Nó giúp việc học không sụp đổ dù xếp tầng sâu. Nhóm GPT ngày nay chỉ dùng tháp bên phải (bộ giải mã) và cũng bỏ ⑥ chú ý chéo.</p>
+  <div class="review30"><b>Ôn nhanh 30 giây · Tỉ lệ</b> Khi có điểm 2, 1, 1 và ta "làm cho tổng bằng 1", ta được 0.5, 0.25, 0.25. Softmax làm việc tương tự, nhưng trước tiên lấy lũy thừa e (khoảng 2.718) của các điểm để làm điểm lớn trở nên lớn hơn nhiều, rồi mới tính tỉ lệ.</div>
+  <p><b>Vị trí trong bản vẽ</b> · <a href="03_rnn.html">03 RNN</a> và <a href="04_lstm.html">04 LSTM</a> (đọc tuần tự và ghi nhớ) → bản vẽ này (nhìn tất cả cùng lúc và trộn theo điểm). Linh kiện lấy nguyên các tầng của <a href="01_fnn.html">01 FNN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Bảng linh kiện — hành trình của một câu</h2>
+  <p class="lead">Thứ tự là các số ①~⑦ trên bản vẽ. Dòng màu xám là lời Haru nói khi tóm tắt yêu cầu khách hàng.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Token → nhóm số</h3><p>Cắt câu thành các mảnh từ (token) và đổi mỗi mảnh thành một nhóm số (embedding). Các mảnh có nghĩa gần nhau sẽ thành nhóm số gần nhau.</p>
+      <p class="say">"'Giao hàng' và 'chuyển phát' có nhóm số gần nhau."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#2f5fa8"/><rect x="2" y="7" width="12" height="2" fill="#2f5fa8"/></svg></div>
+      <div><h3><span>②</span>Thêm thông tin vị trí</h3><p>Nếu nhìn tất cả cùng lúc thì không biết "đây là từ thứ mấy". Vì vậy ta cộng thêm một nhóm số khác cho từng vị trí để khắc thứ tự vào.</p>
+      <p class="say">"Bỏ bước này đi thì 'hoàn tiền rồi đặt lại' và 'đặt lại rồi hoàn tiền' trông như nhau."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="4" fill="#6E5BA8"/><rect x="6" y="2" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="2" width="4" height="4" fill="#efeaf8"/><rect x="2" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="6" y="6" width="4" height="4" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="2" y="10" width="4" height="4" fill="#efeaf8"/><rect x="6" y="10" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="10" width="4" height="4" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>③</span>Tự chú ý — điểm → tỉ lệ → trộn</h3><p>Với mỗi từ, tạo ba nhóm: câu hỏi (Q), nhãn (K) và nội dung (V). Nhân câu hỏi của mình với nhãn của các từ khác để có <b>điểm</b>, dùng softmax để có <b>tỉ lệ</b>, rồi <b>trộn</b> nội dung theo tỉ lệ đó để tạo nhóm số mới. Chạy phép tính này nhiều bản song song (nhiều đầu) là chú ý đa đầu.</p>
+      <p class="say">"Trong 'đã sửa nó', 'nó' sẽ cho điểm cao cho 'băng chuyền' phía trước."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="7" width="6" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>FFN — mỗi từ tự suy nghĩ một lần</h3><p>Kết quả đã trộn được cho đi riêng từng từ qua tầng 01 FNN. Nếu chú ý là "nói chuyện với ai", thì FFN là "tự sắp xếp những gì đã nghe".</p>
+      <p class="say">"Cùng một FFN được dùng giống hệt cho mọi vị trí từ."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fff4f5" stroke="#D9707E"/><rect x="9" y="3" width="5" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>Tự chú ý có che — không nhìn phía sau</h3><p>Khi viết đáp án, che các từ phía sau chưa được viết (mặt nạ). Nhờ vậy khi làm bài không xem trước đáp án.</p>
+      <p class="say">"Khi viết từ thứ ba, chỉ được nhìn từ thứ nhất và thứ hai."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="5" height="6" fill="#eef8ef" stroke="#2e8b57"/><rect x="10" y="5" width="5" height="6" fill="#fff4f5" stroke="#D9707E"/><rect x="6" y="7" width="4" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑥</span>Chú ý chéo — viết và tham chiếu nguyên văn</h3><p>Dùng câu hỏi (Q) của bộ giải mã để tìm và trộn nhãn (K) và nội dung (V) của nguyên văn mà bộ mã hóa đã đọc. Đây là linh kiện quyết định khi dịch thì nhìn từ nào của nguyên văn.</p>
+      <p class="say">"Khi viết 'hoàn tiền' trong bản tóm tắt, nó nhìn mạnh vào 'muốn được trả lại tiền' trong nguyên văn."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="2" height="4" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="10" fill="#D9707E"/><rect x="8" y="8" width="2" height="6" fill="#1E2F5C"/><rect x="11" y="11" width="2" height="3" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑦</span>Softmax — xác suất từ tiếp theo</h3><p>Cuối cùng cho điểm cho mọi từ trong từ điển, đổi thành xác suất và chọn từ tiếp theo. Từ đã chọn được gắn lại vào cuối đầu vào rồi lặp lại.</p>
+      <p class="say">"'Hoàn tiền' 0.61, 'đổi hàng' 0.22… chọn cái cao nhất, hoặc trộn một chút rồi chọn."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Vì sao chọn thiết kế này · Công thức có đồng nghiệp hỏi thay</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Tiến sĩ</b>Giả sử yêu cầu của khách có năm đoạn, và "sản phẩm đó" ở đoạn cuối chỉ tên mẫu ở đoạn đầu. Nếu là cơ chế chuyển ghi chú từng từ một, thì khi đi qua nhiều từ, ghi chú còn lại bao nhiêu?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Vì sao chọn thiết kế này</h3>
+      <ol>
+        <li><b>Vấn đề</b> · Trong văn bản dài, quan hệ giữa các từ ở xa nhau quyết định nghĩa.</li>
+        <li><b>Hạn chế của phương pháp trước</b> · <a href="03_rnn.html">RNN</a> và <a href="04_lstm.html">LSTM</a> đọc từng từ theo thứ tự nên ① ảnh hưởng của từ xa bị mờ dần qua nhiều lần truyền ghi chú và ② phải đọc xong các từ trước mới tính được từ sau, khó tính song song.</li>
+        <li><b>Cách giải</b> · Tính điểm cho mọi cặp từ cùng lúc. Từ đầu và từ cuối cũng được nối trực tiếp, và được tính song song chỉ bằng một phép nhân ma trận.</li>
+      </ol>
+      <p class="easy"><b>Nói dễ hiểu</b> · Thay vì trò truyền tai (RNN), mọi người cùng ngồi trong một phòng họp và nhìn thẳng vào người cần nghe.</p>
+      <p class="calm">Q, K, V xuất hiện cùng lúc nên có thể lạ. Lúc đầu chỉ cần nhớ ba từ "điểm → tỉ lệ → trộn" là đủ.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "Q nhân K chuyển vị chia căn d… có năm ký hiệu trên một dòng. Đọc từng cái một nhé!"</p></div>
+      <p class="school">Nhìn theo toán học phổ thông · Tích vô hướng hai vectơ (nhân cùng vị trí rồi cộng) + hàm mũ + tỉ lệ</p>
+      <div class="formula">Chú ý = softmax( Q·Kᵀ ÷ √d<sub>k</sub> ) × V</div>
+      <table class="pieces"><tr><th>Thành phần</th><th>Cách đọc · ý nghĩa</th></tr>
+        <tr><td>Q·Kᵀ</td><td>"Q K chuyển vị". Điểm = tổng tích các thành phần cùng vị trí giữa câu hỏi của mình và nhãn của từng từ. Càng cùng hướng thì càng lớn.</td></tr>
+        <tr><td>√d<sub>k</sub></td><td>"Căn d k". Căn bậc hai của số thành phần nhãn. Chia để điểm khỏi quá lớn và dồn hết vào một từ.</td></tr>
+        <tr><td>softmax</td><td>Đổi điểm thành tỉ lệ có tổng bằng 1</td></tr>
+        <tr><td>× V</td><td>Trộn nội dung từng từ theo tỉ lệ đó</td></tr>
+      </table>
+      <div class="calc"><b class="t">Thử tính bằng số (ba từ, vectơ 2 chiều)</b>
+        <ol><li>Câu hỏi q = (1, 0). Nhãn k₁ = (1, 0), k₂ = (0, 1), k₃ = (1, 1). d<sub>k</sub> = 2</li>
+          <li>Điểm = q·k ÷ √2 → 1÷1.414 = <b>0.707</b>, 0÷1.414 = <b>0</b>, 1÷1.414 = <b>0.707</b></li>
+          <li>e<sup>0.707</sup> ≈ 2.028, e<sup>0</sup> = 1 → tổng 2.028 + 1 + 2.028 = 5.056</li>
+          <li>Tỉ lệ = 2.028÷5.056 ≈ <b>0.401</b>, 1÷5.056 ≈ <b>0.198</b>, <b>0.401</b> (tổng 1.000)</li>
+          <li>Nội dung V = giả sử bằng nhãn, kết quả trộn = 0.401×(1,0) + 0.198×(0,1) + 0.401×(1,1) ≈ <b>(0.802, 0.599)</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Từ 1 và 3 cùng hướng với câu hỏi nên mỗi từ 40%, từ 2 khác hướng nên 20%. Đúng là điểm → tỉ lệ → trộn!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Nói theo đời thường</b>Khi đọc biên bản họp và gặp chữ "cái đó", bạn lướt qua toàn bộ nội dung rồi tô đậm bút dạ quang vào những chỗ mà "cái đó" có thể chỉ tới, còn chỗ không liên quan thì tô nhạt. Độ đậm của bút dạ quang chính là tỉ lệ.</div>
+    <div><b>Ngoài hiện trường</b>Dùng để tóm tắt và phân loại yêu cầu khách hàng, tìm tài liệu nội bộ rồi viết câu trả lời, dịch, tóm tắt biên bản họp, hỗ trợ viết mã. Nếu cắt ảnh thành các mảnh rồi đưa vào (vision transformer) thì dùng được cho phân loại ảnh, và nếu đưa âm thanh vào thì dùng được cho nhận dạng giọng nói.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Thí nghiệm — bảng điểm chú ý</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Tiến sĩ" width="56" height="56"><p><b>Tiến sĩ</b>Nếu không chia điểm cho √d thì tỉ lệ thay đổi thế nào? Hãy kiểm tra xem các con số có hợp lý không.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Chia thì lỗ! Điểm càng lớn càng tốt! Vectơ câu hỏi cứ to nhất có thể!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Ruồi giấm" width="56" height="56"><p><b>Ruồi giấm</b>To nhất? Nghi ngờ đấy. Thử tăng độ lớn câu hỏi xem. Tỉ lệ không dồn hết vào một từ à?</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b>Độ dài thanh là tỉ lệ. Tôi sẽ kiểm tra giúp là ba thanh cộng lại luôn bằng 1 nhé.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">attention_board.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="q1">Số thứ nhất của câu hỏi q <span class="val" data-for="q1" data-d="1"></span></label><input type="range" id="q1" min="-4" max="4" step="0.1" value="1">
+        <label for="q2">Số thứ hai của câu hỏi q <span class="val" data-for="q2" data-d="1"></span></label><input type="range" id="q2" min="-4" max="4" step="0.1" value="0">
+        <label><input type="checkbox" id="sc9" checked> Chia cho √d<sub>k</sub> (=√2)</label>
+        <label><input type="checkbox" id="mk9"> Che (mặt nạ): từ thứ 2 hỏi, từ thứ 3 không được nhìn</label>
+        <button class="btn ghost" id="reset9" type="button">Về giá trị ban đầu</button>
+        <p style="font-size:14px;color:var(--mute);margin-top:10px">Nhãn: ① nhiệt độ (1, 0) · ② dây chuyền (0, 1) · ③ quá nhiệt (1, 1)</p>
+      </div>
+      <div>
+        <svg id="plot9" viewBox="0 0 520 250" role="img" aria-label="Thanh tỉ lệ chú ý cho ba từ"></svg>
+        <div class="readout" id="out9" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Báo cáo của Haru</b> · Với giá trị ban đầu q = (1, 0), tỉ lệ là 0.401 · 0.198 · 0.401, khớp với tính tay. Nếu tăng q lên (4, 0) và tắt phép chia thì điểm là 4, 0, 4 và tỉ lệ đổi thành 0.495 · 0.009 · 0.495. Từ thứ ② gần như bằng 0.</p>
+    <p><b>Tiến sĩ giải thích</b> · Điểm càng lớn thì softmax càng dồn về điểm cao nhất. Khi dồn như vậy, thông tin của các từ khác hầu như không được trộn vào, và tín hiệu (gradient) để sửa khi học cũng nhỏ đi. Vì thế ta chia cho √d để giữ độ lớn điểm ở mức phù hợp. Cũng hãy bật mặt nạ và xem tỉ lệ của từ ③ thành đúng 0: đó là cơ chế ngăn bên viết nhìn trộm phía sau.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Góc phán đoán AI — có nên tin câu trả lời này không?</h2>
+  <div class="judge">
+    <h3>Trợ lý AI đã trả lời như sau</h3>
+    <div class="ai-out">Hỏi. Trong transformer, nếu bỏ thông tin vị trí (mã hóa vị trí) thì điều gì thay đổi?
+Đáp. Hầu như không thay đổi. Tự chú ý nhìn tất cả các từ cùng lúc nên vẫn nhận ra thứ tự một cách tự nhiên. "Chó cắn người" và "Người cắn chó" vẫn được phân biệt.</div>
+    <p>Chỗ nào không đúng?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">Nhìn cùng lúc nghĩa là "không biết thứ tự". Nếu không có thông tin vị trí, đổi chỗ các từ vẫn cho cùng điểm nên khó phân biệt hai câu</button>
+      <button data-k="b" data-why="단어가 많고 적음은 이 문제와 상관이 없어요. 단어 세 개짜리 문장에서도 순서를 잃어요.">Chỉ phân biệt thứ tự khi số từ ít</button>
+      <button data-k="c" data-why="FFN은 단어마다 따로 계산하므로 순서 정보를 만들어 주지 못해요.">FFN sẽ chỉ ra thứ tự nên không cần thông tin vị trí</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 점수는 '어떤 단어끼리'만 보고 '몇 번째인지'는 보지 않아요. 그래서 ② 위치 정보를 더하는 부품이 꼭 필요해요. AI가 '자연스럽게'라고 말할 때는 근거가 무엇인지 되묻는 습관을 들이세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Hạn chế của thiết kế này → sang bản vẽ thẩm định</h2>
+  <div class="limit"><b>Hạn chế 1 · Tính toán theo bình phương độ dài</b> — Với n từ, có n×n điểm. Văn bản dài gấp đôi thì phần tính điểm gấp bốn. Với văn bản rất dài, người ta chia nhỏ hoặc dùng biến thể giảm phép tính.<br>
+    <b>Hạn chế 2 · Cần nhiều dữ liệu và tính toán</b> — Nếu học từ đầu chỉ với ít dữ liệu, có thể còn kém mô hình nhỏ. Thường người ta lấy mô hình lớn đã học sẵn và tinh chỉnh (fine-tune).<br>
+    <b>Hạn chế 3 · Đáp án sai nghe rất hợp lý</b> — Vì đây là cơ chế nối xác suất từ tiếp theo, nó có thể viết những câu không đúng sự thật một cách trôi chảy. Cần đối chiếu kết quả với nguyên văn.</div>
+  <div class="recap"><b>Tóm tắt</b> · Transformer là thiết kế xếp chồng N lần các tầng trong đó các từ đã cộng thông tin vị trí nhìn nhau bằng tự chú ý (điểm → tỉ lệ → trộn), rồi mỗi từ tự sắp xếp bằng FFN. Phần thẩm định tập hợp chín bản vẽ tiếp tục ở <a href="10_review.html">10 Bản vẽ thẩm định</a>.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Câu hỏi kiểm tra</h2>
+  <div class="quiz"><p class="qq">Q1. Ba thao tác của tự chú ý theo đúng thứ tự là gì?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="섞는 것은 비율을 구한 다음이에요.">Trộn → điểm → tỉ lệ</button><button data-k="b">Điểm → tỉ lệ → trộn</button><button data-k="c" data-why="점수가 있어야 비율을 낼 수 있어요.">Tỉ lệ → điểm → trộn</button></div>
+    <p class="feedback" data-ok="맞아요. Q·K로 점수, 소프트맥스로 비율, V를 섞기."></p></div>
+  <div class="quiz"><p class="qq">Q2. Vì sao bộ giải mã viết đáp án che các từ phía sau (mặt nạ)?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="가리면 계산은 거의 줄지 않아요. 목적은 다른 데 있어요.">Để giảm phép tính</button><button data-k="b" data-why="위치 정보는 ② 부품이 맡아요.">Để chỉ ra thứ tự</button><button data-k="c">Để không nhìn trước được đáp án chưa viết</button></div>
+    <p class="feedback" data-ok="맞아요. 학습 때 정답을 훔쳐보면 실제로 쓸 때는 못 쓰는 모델이 돼요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ghi chú duyệt — những chỗ khác với tài liệu tham khảo</h2>
+  <div class="memo">Trong chương transformer của infographic tham khảo không tìm thấy giá trị cần sửa. Có một chỗ được bổ sung: sơ đồ gốc của nguồn là kiểu bộ mã hóa-bộ giải mã của bài báo gốc năm 2017. <b>Trang này bổ sung rằng "các mô hình GPT gần đây chỉ dùng bộ giải mã và bỏ chú ý chéo".</b> Việc này nhằm khớp với danh sách biến thể trong tài liệu gốc (BERT = chỉ bộ mã hóa, GPT = chỉ bộ giải mã).</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, K=[[1,0],[0,1],[1,1]], NM=['① Nhiệt độ','② Dây chuyền','③ Quá nhiệt'];
+  function draw(){
+    var q=[+$('#q1').value,+$('#q2').value], sc=$('#sc9').checked, mk=$('#mk9').checked;
+    var s=K.map(function(k){return (q[0]*k[0]+q[1]*k[1])/(sc?Math.SQRT2:1)});
+    var e=s.map(function(v,i){return (mk&&i===2)?0:Math.exp(v)}), S=e.reduce(function(a,b){return a+b},0), w=e.map(function(v){return v/S});
+    var out=[0,0];w.forEach(function(a,i){out[0]+=a*K[i][0];out[1]+=a*K[i][1]});
+    var g=$('#plot9');while(g.firstChild)g.removeChild(g.firstChild);
+    w.forEach(function(a,i){var y=30+i*70;
+      g.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':15,fill:'#1E2F5C'},NM[i]));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:360,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:Math.max(0,360*a),height:36,fill:(mk&&i===2)?'#ccc':'#D9707E'}));
+      g.appendChild(BP.svg('text',{x:468,y:y+24,'font-size':15,fill:'#1E2F5C'},BP.fmt(a,3)));
+      g.appendChild(BP.svg('text',{x:104,y:y+52,'font-size':12,fill:'#6b6b7a'},'Điểm '+BP.fmt(s[i],3)+((mk&&i===2)?' · Bị che':'')));
+    });
+    var sum=w.reduce(function(a,b){return a+b},0);
+    $('#out9').innerHTML='<b>Tỉ lệ</b> '+w.map(function(a){return BP.fmt(a,3)}).join(' · ')+' (tổng '+BP.fmt(sum,3)+')<br><b>Kết quả trộn</b> ('+BP.fmt(out[0],3)+', '+BP.fmt(out[1],3)+')'+
+      (Math.max.apply(null,w)>0.9?'<br>⚠ Hơn 90% dồn vào một từ. Thông tin từ khác hầu như không được trộn.':'');
+  }
+  ['q1','q2','sc9','mk9'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset9').addEventListener('click',function(){$('#q1').value=1;$('#q2').value=0;$('#sc9').checked=true;$('#mk9').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Mở các bản vẽ khác</h2>
+  <div class="pnav"><a href="08_gan.html"><small>← Bản vẽ trước DL-08</small>GAN · Mạng đối nghịch sinh tạo</a><a class="ix" href="index.html">MỤC LỤC</a><a class="nx" href="10_review.html"><small>Bản vẽ tiếp DL-10 →</small>Thẩm định · Thẩm định bản vẽ tổng</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối ứng sinh học, nhận định và câu hỏi mở xuất hiện trên trang này. Có thể tìm kiếm, bấm từng mục để xem quan hệ với mục lân cận, và quay lại phần giải thích bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "09_transformer", "nodes": [{"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "vi": "Transformer"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.", "vi": "Cấu trúc xử lý dữ liệu theo thứ tự chỉ bằng chú ý, không cần hồi quy hay tích chập."}, "page": "09_transformer"}, {"id": "lab:concept/self-attention", "type": "Concept", "label": {"ko": "셀프 어텐션", "en": "Self-attention", "vi": "tự chú ý"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.", "vi": "Phép tính cho điểm mức độ mỗi token chú ý tới các token khác trong cùng câu rồi trộn theo điểm đó."}, "page": "09_transformer"}, {"id": "lab:concept/qkv", "type": "Concept", "label": {"ko": "쿼리·키·밸류", "en": "Query, key, value", "vi": "Truy vấn, khóa, giá trị"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).", "vi": "Câu hỏi cần tìm (Q), nhãn của từng token (K), nội dung thực tế (V)."}, "page": "09_transformer"}, {"id": "lab:concept/positional-encoding", "type": "Concept", "label": {"ko": "위치 인코딩", "en": "Positional encoding", "vi": "mã hóa vị trí"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.", "vi": "Cơ chế cộng số thông tin thứ tự bị mất do nhìn tất cả cùng lúc."}, "page": "09_transformer"}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "vi": "softmax"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점수들을 합이 1인 비율로 바꾸는 함수.", "vi": "Hàm đổi các điểm thành tỉ lệ có tổng bằng 1."}, "page": "09_transformer"}], "edges": [{"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/qkv", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/softmax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/positional-encoding", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/positional-encoding", "p": "lab:broader", "o": "lab:topic/positional-encoding", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-09 트랜스포머 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/transformer"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/vaswani2017"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}],"lab:uses":[{"@id":"lab:concept/self-attention"},{"@id":"lab:concept/positional-encoding"}]},{"@id":"lab:concept/self-attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"skos:definition":[{"@value":"한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}],"lab:uses":[{"@id":"lab:concept/qkv"},{"@id":"lab:concept/softmax"}]},{"@id":"lab:concept/qkv","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쿼리·키·밸류","@language":"ko"},{"@value":"Query, key, value","@language":"en"}],"skos:definition":[{"@value":"찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"},{"@id":"lab:concept/positional-encoding","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위치 인코딩","@language":"ko"},{"@value":"Positional encoding","@language":"en"}],"skos:definition":[{"@value":"한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/positional-encoding"}],"skos:broader":[{"@id":"lab:topic/positional-encoding"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수들을 합이 1인 비율로 바꾸는 함수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"vaswani2017","type":"paper-conference","title":"Attention is all you need","author":[{"family":"Vaswani","given":"Ashish"},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 30","issued":{"date-parts":[[2017]]},"URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Bản vẽ thiết kế DL-09 Transformer", "number": "09", "series": "Phòng nghiên cứu bản vẽ học sâu 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/transformer"], "basedOn": ["vaswani2017", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/09_transformer.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). Bản vẽ thiết kế DL-09 Transformer. Phòng thí nghiệm bản vẽ thiết kế học sâu 01 v1.0.", "title_ko": "DL-09 트랜스포머 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-09 트랜스포머 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["vi"], "translationOf": "09_transformer.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Tác giả · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Nhân vật: Trợ lý Haru · Thực tập sinh Moa · Thực tập sinh Sia · Nhà nghiên cứu Ruồi giấm · AbaBot · Tiến sĩ — bộ nhân vật pixel art <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Hình vẽ bản đồ được vẽ mới trong kho lưu trữ này.</p>
+    <p>Tài liệu tham khảo: infographic "9 Deep Learning Algorithms Every Engineer Should Know" 10 trang (không ghi tác giả). Chỉ tham khảo nội dung; hình và câu văn được làm mới, phần sai đã được sửa (<a href="10_review.html#errata">ý kiến duyệt</a>).</p>
+    <p>Kho lưu trữ: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

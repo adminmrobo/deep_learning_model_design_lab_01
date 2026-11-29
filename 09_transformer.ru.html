@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "09_transformer.html", "en": "09_transformer.en.html", "zh": "09_transformer.zh.html", "ja": "09_transformer.ja.html", "uz": "09_transformer.uz.html", "ru": "09_transformer.ru.html", "vi": "09_transformer.vi.html"}, "cur": "ru", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-09 Transformer — Чертёж трансформера | Лаборатория чертежей глубокого обучения 01</title>
+<meta name="description" content="Не читая по порядку, одновременно вычисляет, насколько каждое слово должно обращать внимание на остальные (внимание). Базовая архитектура современного ИИ.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-09 Transformer — Чертёж трансформера | Лаборатория чертежей глубокого обучения 01">
+<meta property="og:description" content="Не читая по порядку, одновременно вычисляет, насколько каждое слово должно обращать внимание на остальные (внимание). Базовая архитектура современного ИИ.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_09.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ru.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Чертёж DL-09 трансформер">
+<meta name="dc.title" content="Чертёж DL-09 трансформер">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория чертежей глубокого обучения 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="09_transformer.html"><link rel="alternate" hreflang="en" href="09_transformer.en.html"><link rel="alternate" hreflang="zh-CN" href="09_transformer.zh.html"><link rel="alternate" hreflang="ja" href="09_transformer.ja.html"><link rel="alternate" hreflang="uz" href="09_transformer.uz.html"><link rel="alternate" hreflang="ru" href="09_transformer.ru.html"><link rel="alternate" hreflang="vi" href="09_transformer.vi.html"><link rel="alternate" hreflang="x-default" href="09_transformer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<nav class="topnav" aria-label="Список чертежей"><div class="wrap"><a class="home" href="index.html">Лаборатория чертежей DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html" class="here" aria-current="page">09 Transformer</a><a href="10_review.html">10 рецензия</a><a href="practice/index.html">Тренировочный стенд</a></div></nav>
+<header class="cover" id="cover" data-img="cover_09"><picture><img src="assets/img/covers/cover_09.webp" width="1600" height="900" alt="Пиксель-арт: Хару у пробковой доски, где пустые карточки соединены нитями разной толщины; она указывает на одну карточку, а доктор, исследователь-дрозофила и АбаБот смотрят вместе" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Лаборатория чертежей глубокого обучения 01 · DL-09</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-09_Transformer.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-09_Transformer.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Пиксель-арт портрет ассистента Хару, указывающего пальцем вверх в процессе объяснения" width="192" height="192"></div>
+        <div>
+          <h1>TRANSFORMER</h1>
+          <div class="sub">Чертёж, где каждое слово видит все остальные сразу</div>
+          <p class="by">DL-09 · Трансформер (Transformer) · составила ассистент Хару</p>
+          <span class="motto pix">Кого и насколько слушать, решают баллы.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Основная надпись чертежа">
+        <tr><th>Номер схемы</th><td>DL-09</td><th>Серия</th><td>Серия базовых структур (ведёт Хару)</td></tr>
+        <tr><th>Автор</th><td>Ассистент Хару</td><th>Проверка</th><td>Исследователь-дрозофила · АбаБот (<a href="10_review.html">10 Проверка схем</a>)</td></tr>
+        <tr><th>Модель</th><td>Transformer · трансформер</td><th>Дата · версия</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Для тех, кто здесь впервые — схема в 3 строках</h2>
+  <p class="lead">Это третий и последний чертёж Хару. Если в чертежах 03–05 Моа читала последовательно, по одному слову, то здесь всё предложение раскладывается сразу.</p>
+  <div class="three">
+    <div><b>Что делает</b>Каждое слово в предложении выставляет баллы «насколько внимательно смотреть на другие слова» (самовнимание), а затем смешивает информацию в этой пропорции.</div>
+    <div><b>Почему важно</b>Связи между далёкими словами видны сразу, а все слова считаются одновременно, поэтому обучение быстрое. На этой архитектуре построены современные большие языковые модели (GPT и др.).</div>
+    <div><b>На практике</b>Перевод, резюмирование, вопросы по документам, классификация обращений клиентов, помощь в написании кода — практически всё, что связано с текстом.</div>
+  </div>
+  <p class="nocode">Код и формулы знать не обязательно. Достаточно пройти три шага: баллы → пропорции → смешивание.</p>
+  <details><summary>Расшифровка английских сокращений этой схемы</summary>
+    <dl class="abbr">
+      <dt>Q · K · V</dt><dd>Query (запрос) · Key (ключ) · Value (значение). Как в библиотеке: по запросу ищем ключи и достаём содержимое</dd>
+      <dt>Softmax</dt><dd>Софтмакс. Функция, которая превращает набор баллов в пропорции с суммой 1</dd>
+      <dt>FFN</dt><dd>Feed-Forward Network. Слой из чертежа 01 FNN. Каждое слово проходит через него отдельно</dd>
+      <dt>Add &amp; Norm</dt><dd>Деталь, которая добавляет исходное значение напрямую (остаточная связь) и выравнивает масштаб (нормализация слоя)</dd>
+      <dt>GPT · BERT</dt><dd>Крупные языковые модели на основе трансформеров. GPT использует только декодер, BERT — только энкодер</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Кто передаёт эту схему</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Ассистент Хару" width="84" height="84"><b>Ассистент Хару</b>автор этой схемы<br><span class="tag">Расчёты · озвучивание цифр</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Стажёрка Моа" width="84" height="84"><b>Стажёрка Моа</b>задаёт вопросы за других<br><span class="tag">Вопросы</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Доктор" width="84" height="84"><b>Доктор</b>ответы на вопросы с производства и толкование<br><span class="tag">Обучение · вердикты</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Исследователь-дрозофила" width="84" height="84"><b>Исследователь-дрозофила</b>подозревает всё большое и сложное<br><span class="tag">Проверка</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="84" height="84"><b>АбаБот</b>любит большие числа<br><span class="tag">Проверка</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Хару</b>Мой последний чертёж — самая распространённая сегодня схема. На вид много блоков, но новая деталь всего одна: <b>«кого и насколько слушать решают баллы»</b>. Остальные детали вы уже видели в чертеже 01.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Общая схема — ЛИСТ 9</h2>
+  <p class="lead">Левая башня (энкодер) читает входное предложение, правая (декодер) пишет ответ по одному слову. Обе башни — это один и тот же слой, сложенный N раз.</p>
+  <div class="dwg scroll-x"><span class="stamp">Составила · Хару</span>
+    <svg viewBox="0 0 900 520" role="img" aria-labelledby="d9t">
+      <title id="d9t">Общая схема трансформера: входные токены и позиционная информация суммируются, проходят энкодер (самовнимание, FFN) N раз, затем декодер (замаскированное самовнимание, перекрёстное внимание, FFN) N раз, и софтмакс выдаёт вероятность следующего слова</title>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#d8efd9"><rect x="80" y="460" width="60" height="30"/><rect x="146" y="460" width="60" height="30"/><rect x="212" y="460" width="60" height="30"/><rect x="278" y="460" width="60" height="30"/></g>
+      <g font-size="14" fill="#1E2F5C"><text x="98" y="481">x₁</text><text x="164" y="481">x₂</text><text x="230" y="481">x₃</text><text x="296" y="481">…</text><text x="12" y="470">① вход</text><text x="12" y="486">токены</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="#fff"><circle cx="210" cy="424" r="16"/></g><text x="203" y="430" font-size="18" fill="#1E2F5C">+</text>
+      <text x="236" y="430" font-size="13" fill="#2f5fa8">② добавляем позицию</text>
+      <path d="M210 458 V442" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 인코더 -->
+      <rect x="100" y="150" width="220" height="250" rx="10" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <text x="112" y="140" font-size="15" fill="#2e8b57">энкодер × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="120" y="330" width="180" height="50" fill="#f6c6cf"/><rect x="120" y="290" width="180" height="28" fill="#fbecc0"/><rect x="120" y="220" width="180" height="50" fill="#dbe7fb"/><rect x="120" y="180" width="180" height="28" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="210" y="352">③ самовнимание</text><text x="210" y="370" font-size="12">(несколько голов)</text><text x="210" y="309">Сложение &amp; нормализация</text><text x="210" y="250">④ FFN</text><text x="210" y="199">Сложение &amp; нормализация</text></g>
+      <path d="M210 408 V384" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 디코더 -->
+      <rect x="520" y="100" width="240" height="320" rx="10" fill="#fff4f5" stroke="#D9707E" stroke-width="3"/>
+      <text x="532" y="90" font-size="15" fill="#D9707E">декодер × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="540" y="350" width="200" height="48" fill="#f6c6cf"/><rect x="540" y="314" width="200" height="26" fill="#fbecc0"/><rect x="540" y="250" width="200" height="48" fill="#e6dcf5"/><rect x="540" y="214" width="200" height="26" fill="#fbecc0"/><rect x="540" y="160" width="200" height="40" fill="#dbe7fb"/><rect x="540" y="124" width="200" height="26" fill="#fbecc0"/></g>
+      <g font-size="13" fill="#1E2F5C" text-anchor="middle"><text x="640" y="371">⑤ замаскированное самовнимание</text><text x="640" y="388" font-size="11">(последующие слова не видны)</text><text x="640" y="332">Сложение &amp; нормализация</text><text x="640" y="272">⑥ перекрёстное внимание</text><text x="640" y="289" font-size="11">(смотрит на результат энкодера)</text><text x="640" y="232">Сложение &amp; нормализация</text><text x="640" y="185">FFN</text><text x="640" y="142">Сложение &amp; нормализация</text></g>
+      <path d="M320 260 H500 V274 H536" fill="none" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ar9)"/>
+      <text x="360" y="252" font-size="13" fill="#2e8b57">передача прочитанного</text>
+      <!-- 디코더 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#f6c6cf"><rect x="540" y="450" width="56" height="30"/><rect x="600" y="450" width="56" height="30"/><rect x="660" y="450" width="56" height="30"/></g>
+      <g font-size="13" fill="#1E2F5C"><text x="552" y="470">&lt;s&gt;</text><text x="616" y="470">y₁</text><text x="676" y="470">y₂</text><text x="726" y="470">…</text><text x="560" y="506">уже написанные слова</text></g>
+      <path d="M640 448 V402" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 출력 -->
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="580" y="40" width="120" height="30" fill="#fff"/></g>
+      <text x="598" y="60" font-size="14" fill="#1E2F5C">⑦ софтмакс</text>
+      <path d="M640 98 V74" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <path d="M700 55 H780" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <text x="788" y="52" font-size="13" fill="#1E2F5C">следующее слово</text><text x="788" y="68" font-size="13" fill="#1E2F5C">вероятность</text>
+      <!-- 지름길 표시 -->
+      <path d="M110 384 C 96 360, 96 320, 116 304" fill="none" stroke="#2f5fa8" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="22" y="330" font-size="12" fill="#2f5fa8">обходной путь</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">Пунктирный «обходной путь» — это путь, который добавляет исходное значение без обработки вниманием (остаточная связь). Благодаря ему глубокая сеть не разваливается при обучении. Модели в стиле GPT используют только правую башню (декодер) и убирают ⑥ перекрёстное внимание.</p>
+  <div class="review30"><b>Повторение за 30 секунд · доли</b> Если есть оценки 2, 1, 1 и их нужно «привести к сумме 1», получатся 0.5, 0.25, 0.25. Софтмакс делает то же самое, но сначала возводит оценки в степень e (около 2.718), чтобы большие оценки усиливались, и только потом вычисляет доли.</div>
+  <p><b>Место на чертеже</b> · <a href="03_rnn.html">03 RNN</a> и <a href="04_lstm.html">04 LSTM</a> (читались по порядку и запоминались) → этот чертёж (всё видно сразу, смешивание по оценкам). Узел берётся из слоя <a href="01_fnn.html">01 FNN</a> без изменений.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Спецификация узлов — путь одного предложения</h2>
+  <p class="lead">Порядок номеров ①–⑦ на чертеже. Серая линия — слова, которые Хару говорит на месте при сводке обращений клиентов.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Токены → наборы чисел</h3><p>Предложение режется на кусочки-токены, и каждый превращается в набор чисел (эмбеддинг). Похожие по смыслу кусочки получают похожие наборы.</p>
+      <p class="say">«“Доставка” и “курьерская доставка” дают наборы чисел, которые лежат близко друг к другу.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#2f5fa8"/><rect x="2" y="7" width="12" height="2" fill="#2f5fa8"/></svg></div>
+      <div><h3><span>②</span>Добавляем позицию</h3><p>Если смотреть всё сразу, теряется “какое это по счёту слово”. Поэтому к каждому месту добавляется свой набор чисел, который записывает порядок.</p>
+      <p class="say">«Без этого “возврат после повторного заказа” и “повторный заказ после возврата” выглядели бы одинаково.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="4" fill="#6E5BA8"/><rect x="6" y="2" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="2" width="4" height="4" fill="#efeaf8"/><rect x="2" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="6" y="6" width="4" height="4" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="2" y="10" width="4" height="4" fill="#efeaf8"/><rect x="6" y="10" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="10" width="4" height="4" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>③</span>Самовнимание — оценки → доли → смешивание</h3><p>Для каждого слова создаются три набора: вопрос (Q), ярлык (K) и содержание (V). Перемножая свой вопрос с ярлыками других слов, получаем <b>оценки</b>; софтмаксом превращаем их в <b>доли</b>; и затем <b>смешиваем</b> содержание по этим долям, получая новый набор чисел. Если запустить этот расчёт несколько раз параллельно (несколько «голов»), получится многоголовое внимание.</p>
+      <p class="say">«“Его исправили” — слово “его” даёт высокую оценку предыдущему “конвейеру”.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="7" width="6" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>FFN — каждое слово обдумывается отдельно</h3><p>Смешанный результат отдельно для каждого слова пропускается через слой 01 FNN. Если внимание — это «с кем говорить», то FFN — это «самому разобрать то, что услышал».</p>
+      <p class="say">«Один и тот же FFN применяется ко всем позициям слов одинаково.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fff4f5" stroke="#D9707E"/><rect x="9" y="3" width="5" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>Маскированное самовнимание — назад не смотрим</h3><p>При написании ответа следующие ещё не написанные слова скрываются (маска). Так при экзамене не подсматривают правильный ответ.</p>
+      <p class="say">«Когда пишем третье слово, можно видеть только первое и второе.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="5" height="6" fill="#eef8ef" stroke="#2e8b57"/><rect x="10" y="5" width="5" height="6" fill="#fff4f5" stroke="#D9707E"/><rect x="6" y="7" width="4" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑥</span>Перекрёстное внимание — подглядываем в оригинал</h3><p>Вопрос (Q) декодера ищет в оригинале, прочитанном энкодером, ярлыки (K) и содержание (V) и смешивает их. Этот узел определяет, на какие слова оригинала опираться при переводе.</p>
+      <p class="say">«Когда пишем “возврат” в сводке, смотрим на “хочу вернуть деньги” из оригинала.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="2" height="4" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="10" fill="#D9707E"/><rect x="8" y="8" width="2" height="6" fill="#1E2F5C"/><rect x="11" y="11" width="2" height="3" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑦</span>Софтмакс — вероятности следующего слова</h3><p>В конце каждому слову словаря ставится оценка, и она превращается в вероятность; выбирается следующее слово. Выбранное слово снова добавляется в конец входа, и процесс повторяется.</p>
+      <p class="say">«“возврат” 0.61, “обмен” 0.22… берём самое вероятное или выбираем с небольшой случайностью.»</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Зачем нужна эта схема · формулы поясняет коллега</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Доктор</b>Допустим, обращение клиента состоит из пяти абзацев, и “этот товар” в последнем абзаце указывает на название модели из первого. Если память передаётся от слова к слову по одному, сколько памяти остаётся к этому моменту?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Зачем нужна эта схема</h3>
+      <ol>
+        <li><b>Проблема</b> · Смысл определяется связями между далеко расположенными словами в длинном тексте.</li>
+        <li><b>Ограничения прежнего метода</b> · <a href="03_rnn.html">RNN</a> и <a href="04_lstm.html">LSTM</a> читают слова по одному: ① влияние далёких слов тускнеет при многократной передаче памяти; ② чтобы посчитать следующее, нужно сначала прочитать все предыдущие, поэтому трудно считать параллельно.</li>
+        <li><b>Решение</b> · Оценки для всех пар слов считаются сразу. Первое и последнее слово тоже связаны напрямую, а умножение матриц даёт параллельный расчёт.</li>
+      </ol>
+      <p class="easy"><b>Проще говоря</b> · Вместо игры в испорченный телефон (RNN) все собираются в одной комнате и сразу смотрят на нужного собеседника, когда слушают.</p>
+      <p class="calm">Сразу появляются Q, K и V, и может быть непривычно. Для начала достаточно запомнить три слова: «оценки → доли → смешивание».</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Мoa</b> · «Q умножить на K транспонированное, делить на корень из d… в одной строке пять символов. Давайте читать по одному!»</p></div>
+      <p class="school">Если смотреть школьной математикой · скалярное произведение двух векторов (перемножить одинаковые позиции и сложить) + экспонента + доли</p>
+      <div class="formula">внимание = softmax( Q·Kᵀ ÷ √d<sub>k</sub> ) × V</div>
+      <table class="pieces"><tr><th>Часть</th><th>Как читать · смысл</th></tr>
+        <tr><td>Q·Kᵀ</td><td>«Ку на ка транспонированное». Оценка — сумма поэлементных произведений моего вопроса и ярлыка каждого слова. Чем ближе направления, тем больше</td></tr>
+        <tr><td>√d<sub>k</sub></td><td>«Корень из дэ ка». Квадратный корень из числа чисел в ярлыке. Делим, чтобы оценки не стали слишком большими и внимание не сосредоточилось на одном слове</td></tr>
+        <tr><td>softmax</td><td>Оценки переводятся в доли, сумма которых равна 1</td></tr>
+        <tr><td>× V</td><td>Содержание каждого слова смешивается по этим долям</td></tr>
+      </table>
+      <div class="calc"><b class="t">Пробуем по числам (три слова, наборы из двух чисел)</b>
+        <ol><li>Вопрос q = (1, 0). Ярлыки k₁ = (1, 0), k₂ = (0, 1), k₃ = (1, 1). d<sub>k</sub> = 2</li>
+          <li>Оценка = q·k ÷ √2 → 1÷1.414 = <b>0.707</b>, 0÷1.414 = <b>0</b>, 1÷1.414 = <b>0.707</b></li>
+          <li>e<sup>0.707</sup> ≈ 2.028, e<sup>0</sup> = 1 → сумма 2.028 + 1 + 2.028 = 5.056</li>
+          <li>Доли = 2.028÷5.056 ≈ <b>0.401</b>, 1÷5.056 ≈ <b>0.198</b>, <b>0.401</b> (сумма 1.000)</li>
+          <li>Содержание V считаем равным ярлыку: смешанный результат = 0.401×(1,0) + 0.198×(0,1) + 0.401×(1,1) ≈ <b>(0.802, 0.599)</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Мoa</b> · «Слова 1 и 3, направление которых совпадает с вопросом, получают по 40%, а слово 2 — 20%. Оценки → доли → смешивание, всё сходится!»</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>В быту</b>Когда при подведении итогов встречи появляется «это», можно всё обвести маркером: что-то выделить ярко, что-то оставить бледным. Насколько ярко — это и есть доля.</div>
+    <div><b>На производстве</b>Сводка и классификация обращений клиентов, поиск по внутренним документам с последующим ответом, перевод, протоколы встреч, помощь с кодом. Если разрезать картинку на кусочки и подать на вход (визуальный трансформер), им можно определять фото; если добавить звук, его используют и для распознавания речи.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Опыт — табло оценок внимания</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Доктор" width="56" height="56"><p><b>Доктор</b>Что будет с долями, если не делить оценки на √d? Проверим, правдоподобны ли числа.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="56" height="56"><p><b>АбаБот</b>Делить — это потеря! Оценки чем больше, тем лучше! Вектор вопроса — на максимум, на максимум!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Дрозофила" width="56" height="56"><p><b>Исследователь-дрозофила</b>На максимум? Подозрительно. Увеличь вопрос и посмотри. Не сползёт ли всё в одно слово.</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Хару" width="56" height="56"><p><b>Хару</b>Длина полосок — это доли. Я помогу проверить, что три полоски всегда в сумме дают 1.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">attention_board.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="q1">Первое число вопроса q <span class="val" data-for="q1" data-d="1"></span></label><input type="range" id="q1" min="-4" max="4" step="0.1" value="1">
+        <label for="q2">Второе число вопроса q <span class="val" data-for="q2" data-d="1"></span></label><input type="range" id="q2" min="-4" max="4" step="0.1" value="0">
+        <label><input type="checkbox" id="sc9" checked> Деление на √d<sub>k</sub> (=√2)</label>
+        <label><input type="checkbox" id="mk9"> Маскирование: с позиции 2-го слова вопрос, 3-е не видно</label>
+        <button class="btn ghost" id="reset9" type="button">К исходным значениям</button>
+        <p style="font-size:14px;color:var(--mute);margin-top:10px">Ярлыки: ① температура (1, 0) · ② линия (0, 1) · ③ перегрев (1, 1)</p>
+      </div>
+      <div>
+        <svg id="plot9" viewBox="0 0 520 250" role="img" aria-label="Полоски долей внимания для трёх слов"></svg>
+        <div class="readout" id="out9" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Отчёт Хару</b> · При исходном q = (1, 0) доли 0.401 · 0.198 · 0.401 совпадают с расчётом вручную. Если взять q = (4, 0) и отключить деление, оценки станут 4, 0, 4, и доли изменятся на 0.495 · 0.009 · 0.495. Слово ② почти обнуляется.</p>
+    <p><b>Вывод Доктора</b> · Чем больше оценки, тем сильнее софтмакс смещается к максимальной. Когда он смещён, информация других слов почти не смешивается, а сигнал для обучения (градиент) становится мал. Поэтому делим на √d, чтобы выровнять размер оценок. Включите маску и посмотрите: доля ③ становится ровно 0. Это механизм, не дающий пишущей стороне подглядеть вперёд.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Раздел суждений ИИ — можно ли доверять ответу?</h2>
+  <div class="judge">
+    <h3>Так ответил ИИ-помощник</h3>
+    <div class="ai-out">Вопрос. Что изменится в трансформере, если убрать информацию о позиции (позиционное кодирование)?
+Ответ. Почти ничего. Самовнимание смотрит на все слова сразу, поэтому порядок тоже понимается естественно. «Собака укусила человека» и «человек укусил собаку» различаются.</div>
+    <p>Что здесь не так?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">Смотреть сразу на всё значит «не знать» порядка. Без информации о позиции при перестановке слов оценки получатся такими же, и различить два предложения будет трудно.</button>
+      <button data-k="b" data-why="단어가 많고 적음은 이 문제와 상관이 없어요. 단어 세 개짜리 문장에서도 순서를 잃어요.">Порядок различается только при малом числе слов</button>
+      <button data-k="c" data-why="FFN은 단어마다 따로 계산하므로 순서 정보를 만들어 주지 못해요.">FFN сообщает порядок, поэтому позиция не нужна</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 점수는 '어떤 단어끼리'만 보고 '몇 번째인지'는 보지 않아요. 그래서 ② 위치 정보를 더하는 부품이 꼭 필요해요. AI가 '자연스럽게'라고 말할 때는 근거가 무엇인지 되묻는 습관을 들이세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Ограничения этой конструкции → к чертежу экспертизы</h2>
+  <div class="limit"><b>Ограничение 1 · вычисления растут как квадрат длины</b> — если слов n, оценок n×n. Если текст вдвое длиннее, расчёт оценок вырастает вчетверо. Очень длинные документы делят на части или используют варианты, экономящие вычисления.<br>
+    <b>Ограничение 2 · много данных и вычислений</b> — если обучать с нуля на малом наборе данных, результат может оказаться хуже, чем у маленькой модели. Обычно берут заранее обученную крупную модель и дообучают её (дообучение).<br>
+    <b>Ограничение 3 · правдоподобные, но неверные ответы</b> — поскольку это цепочка предсказания следующих вероятных слов, можно гладко написать неверное утверждение. Ответ нужно сверять с оригиналом.</div>
+  <div class="recap"><b>Итог</b> · Трансформер — это конструкция, в которой слова с добавленной позицией смотрят друг на друга в самовнимании (оценки → доли → смешивание), каждое слово обрабатывается FFN, и такой слой повторяется N раз. Продолжение экспертизы сводного чертежа девяти схем — в <a href="10_review.html">10 чертёж экспертизы</a>.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Проверочный тест</h2>
+  <div class="quiz"><p class="qq">Q1. В каком порядке идут три действия самовнимания?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="섞는 것은 비율을 구한 다음이에요.">Смешивание → оценки → доли</button><button data-k="b">Оценки → доли → смешивание</button><button data-k="c" data-why="점수가 있어야 비율을 낼 수 있어요.">Доли → оценки → смешивание</button></div>
+    <p class="feedback" data-ok="맞아요. Q·K로 점수, 소프트맥스로 비율, V를 섞기."></p></div>
+  <div class="quiz"><p class="qq">Q2. Зачем декодер, который пишет ответ, маскирует следующие слова?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="가리면 계산은 거의 줄지 않아요. 목적은 다른 데 있어요.">Чтобы уменьшить вычисления</button><button data-k="b" data-why="위치 정보는 ② 부품이 맡아요.">Чтобы сообщить порядок</button><button data-k="c">Чтобы не видеть заранее ещё не написанные правильные слова</button></div>
+    <p class="feedback" data-ok="맞아요. 학습 때 정답을 훔쳐보면 실제로 쓸 때는 못 쓰는 모델이 돼요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Заметки рецензента — где расходимся с источником</h2>
+  <div class="memo">В разделе трансформера справочной инфографики значений для исправления не нашлось. Одно место дополнено. Структурная схема исходного материала — энкодер-декодер из оригинальной статьи 2017 года. <b>На этой странице добавлено: «современные семейства GPT используют только декодер и убирают перекрёстное внимание»</b>, чтобы соответствовать списку вариантов исходного материала (BERT = только энкодер, GPT = только декодер).</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, K=[[1,0],[0,1],[1,1]], NM=['① температура','② линия','③ перегрев'];
+  function draw(){
+    var q=[+$('#q1').value,+$('#q2').value], sc=$('#sc9').checked, mk=$('#mk9').checked;
+    var s=K.map(function(k){return (q[0]*k[0]+q[1]*k[1])/(sc?Math.SQRT2:1)});
+    var e=s.map(function(v,i){return (mk&&i===2)?0:Math.exp(v)}), S=e.reduce(function(a,b){return a+b},0), w=e.map(function(v){return v/S});
+    var out=[0,0];w.forEach(function(a,i){out[0]+=a*K[i][0];out[1]+=a*K[i][1]});
+    var g=$('#plot9');while(g.firstChild)g.removeChild(g.firstChild);
+    w.forEach(function(a,i){var y=30+i*70;
+      g.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':15,fill:'#1E2F5C'},NM[i]));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:360,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:Math.max(0,360*a),height:36,fill:(mk&&i===2)?'#ccc':'#D9707E'}));
+      g.appendChild(BP.svg('text',{x:468,y:y+24,'font-size':15,fill:'#1E2F5C'},BP.fmt(a,3)));
+      g.appendChild(BP.svg('text',{x:104,y:y+52,'font-size':12,fill:'#6b6b7a'},'оценка '+BP.fmt(s[i],3)+((mk&&i===2)?' · скрыто':'')));
+    });
+    var sum=w.reduce(function(a,b){return a+b},0);
+    $('#out9').innerHTML='<b>доли</b> '+w.map(function(a){return BP.fmt(a,3)}).join(' · ')+' (сумма '+BP.fmt(sum,3)+')<br><b>смешанный результат</b> ('+BP.fmt(out[0],3)+', '+BP.fmt(out[1],3)+')'+
+      (Math.max.apply(null,w)>0.9?'<br>⚠ Более 90% пришлось на одно слово. Информация других слов почти не смешивается.':'');
+  }
+  ['q1','q2','sc9','mk9'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset9').addEventListener('click',function(){$('#q1').value=1;$('#q2').value=0;$('#sc9').checked=true;$('#mk9').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Открыть другие схемы</h2>
+  <div class="pnav"><a href="08_gan.html"><small>← предыдущий чертёж DL-08</small>GAN · генеративно-состязательная сеть</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="10_review.html"><small>следующий чертёж DL-10 →</small>Экспертиза · экспертиза сводного чертежа</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по кнопке «Открыть объяснение».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "09_transformer", "nodes": [{"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "ru": "Трансформер"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.", "ru": "Структура, которая обрабатывает последовательные данные только вниманием, без рекуррентности и свёрток."}, "page": "09_transformer"}, {"id": "lab:concept/self-attention", "type": "Concept", "label": {"ko": "셀프 어텐션", "en": "Self-attention", "ru": "самовнимание"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.", "ru": "Вычисление, при котором каждый токен в предложении оценивает, насколько внимательно смотреть на другие токены, и смешивает их."}, "page": "09_transformer"}, {"id": "lab:concept/qkv", "type": "Concept", "label": {"ko": "쿼리·키·밸류", "en": "Query, key, value", "ru": "Запрос · ключ · значение"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).", "ru": "Вопрос, который ищется (Q), ярлык каждого токена (K) и его реальное содержание (V)."}, "page": "09_transformer"}, {"id": "lab:concept/positional-encoding", "type": "Concept", "label": {"ko": "위치 인코딩", "en": "Positional encoding", "ru": "позиционное кодирование"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.", "ru": "Числовой механизм, который возвращает информацию о порядке, теряющуюся при обработке всего сразу."}, "page": "09_transformer"}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "ru": "софтмакс"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점수들을 합이 1인 비율로 바꾸는 함수.", "ru": "Функция, переводящая набор оценок в доли, сумма которых равна 1."}, "page": "09_transformer"}], "edges": [{"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/qkv", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/softmax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/positional-encoding", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/positional-encoding", "p": "lab:broader", "o": "lab:topic/positional-encoding", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-09 트랜스포머 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/transformer"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/vaswani2017"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}],"lab:uses":[{"@id":"lab:concept/self-attention"},{"@id":"lab:concept/positional-encoding"}]},{"@id":"lab:concept/self-attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"skos:definition":[{"@value":"한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}],"lab:uses":[{"@id":"lab:concept/qkv"},{"@id":"lab:concept/softmax"}]},{"@id":"lab:concept/qkv","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쿼리·키·밸류","@language":"ko"},{"@value":"Query, key, value","@language":"en"}],"skos:definition":[{"@value":"찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"},{"@id":"lab:concept/positional-encoding","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위치 인코딩","@language":"ko"},{"@value":"Positional encoding","@language":"en"}],"skos:definition":[{"@value":"한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/positional-encoding"}],"skos:broader":[{"@id":"lab:topic/positional-encoding"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수들을 합이 1인 비율로 바꾸는 함수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"vaswani2017","type":"paper-conference","title":"Attention is all you need","author":[{"family":"Vaswani","given":"Ashish"},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 30","issued":{"date-parts":[[2017]]},"URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Чертёж DL-09 трансформер", "number": "09", "series": "Лаборатория чертежей глубокого обучения 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/transformer"], "basedOn": ["vaswani2017", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/09_transformer.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ан Сансун (2026). Чертёж DL-09 трансформер. Лаборатория чертежей глубокого обучения 01 v1.0.", "title_ko": "DL-09 트랜스포머 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-09 트랜스포머 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ru"], "translationOf": "09_transformer.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Автор · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo</p>
+    <p>Персонажи: ассистент Хару · стажёрка Моа · стажёрка Сия · Исследователь-дрозофила · АбаБот · Доктор — пак пиксель-арт персонажей <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Схемы нарисованы заново в этом репозитории.</p>
+    <p>Источник: инфографика «9 Deep Learning Algorithms Every Engineer Should Know» (10 слайдов, автор не указан). Использовано только содержание; рисунки и тексты созданы заново, ошибки исправлены (<a href="10_review.html#errata">заключение по проверке</a>).</p>
+    <p>Репозиторий: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

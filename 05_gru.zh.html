@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "05_gru.html", "en": "05_gru.en.html", "zh": "05_gru.zh.html", "ja": "05_gru.ja.html", "uz": "05_gru.uz.html", "ru": "05_gru.ru.html", "vi": "05_gru.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-05 GRU — 门控循环单元设计图纸 | 深度学习设计图纸研究室 01</title>
+<meta name="description" content="把LSTM的三扇门减到两扇，减少了部件数。在很多任务中表现相近。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-05 GRU — 门控循环单元设计图纸 | 深度学习设计图纸研究室 01">
+<meta property="og:description" content="把LSTM的三扇门减到两扇，减少了部件数。在很多任务中表现相近。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_05.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-05 门控循环单元设计图纸">
+<meta name="dc.title" content="DL-05 门控循环单元设计图纸">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图纸实验室 01">
+<meta name="dc.source" content="doi:10.3115/v1/D14-1179">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="05_gru.html"><link rel="alternate" hreflang="en" href="05_gru.en.html"><link rel="alternate" hreflang="zh-CN" href="05_gru.zh.html"><link rel="alternate" hreflang="ja" href="05_gru.ja.html"><link rel="alternate" hreflang="uz" href="05_gru.uz.html"><link rel="alternate" hreflang="ru" href="05_gru.ru.html"><link rel="alternate" hreflang="vi" href="05_gru.vi.html"><link rel="alternate" hreflang="x-default" href="05_gru.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="index.html">DL设计图纸研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html" class="here" aria-current="page">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 审阅</a><a href="practice/index.html">实战练习场</a></div></nav>
+<header class="cover" id="cover" data-img="cover_05"><picture><img src="assets/img/covers/cover_05.webp" width="1600" height="900" alt="茉雅用带两个彩色旋钮的茶壶混合倒茶，博士、果蝇研究员和算盘宝在旁边观看的像素风插画" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深度学习设计图纸研究室01 · DL-05</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-05_GRU.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-05_GRU.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="实习生茉雅的像素艺术肖像，竖起食指讲解的样子" width="192" height="192"></div>
+        <div>
+          <h1>GRU</h1>
+          <div class="sub">两扇门的轻量设计图</div>
+          <p class="by">DL-05 · 门控循环单元（Gated Recurrent Unit） · 实习生茉雅 绘制</p>
+          <span class="motto pix">用一个混合比例，搭配旧记忆与新记忆。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="图纸标题栏">
+        <tr><th>图纸编号</th><td>DL-05</td><th>系列</th><td>顺序·记忆系列（茉雅负责）</td></tr>
+        <tr><th>绘制</th><td>实习生 Moa</td><th>审校</th><td>果蝇研究员 · 算盘宝（<a href="10_review.html">10 审核图纸</a>）</td></tr>
+        <tr><th>模型</th><td>GRU · 门控循环单元</td><th>日期 · 版本</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初次来访的你——三句话看懂这张图</h2>
+  <p class="lead">茉雅的第三张也是最后一张图纸。把04 LSTM的保管箱和三扇门减少，用一条记忆和两扇门重新画了。</p>
+  <div class="three">
+    <div><b>做什么</b>只用两扇门决定：旧记忆与新候选“混合多少”（更新门），以及生成新候选时“参考多少旧记忆”（重置门）。</div>
+    <div><b>为什么重要</b>部件数约为LSTM的75%，所以学习快、占用内存少，而且在很多任务上性能相近。</div>
+    <div><b>在工作中</b>用于与LSTM相同的任务（传感器预测、需求预测、语音和文本）。尤其在设备较小或数据不多时，优先尝试。</div>
+  </div>
+  <p class="nocode">不需要懂代码或公式。只要读懂“旧记忆占百分之几，新记忆占百分之几”就行。</p>
+  <details><summary>本图出现的英文缩写注解</summary>
+    <dl class="abbr">
+      <dt>GRU</dt><dd>Gated Recurrent Unit，门控循环单元。带门（门控）的RNN装置</dd>
+      <dt>zₜ</dt><dd>更新门。旧记忆要保留的比例</dd>
+      <dt>rₜ</dt><dd>重置门。生成新候选时参考旧记忆的比例</dd>
+      <dt>h̃ₜ</dt><dd>“h 帽子”。新记忆候选</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>传递图纸的人们</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="实习生 Moa" width="84" height="84"><b>实习生茉雅</b>本图纸作者<br><span class="tag">设计 · 数字发表</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="助手 Haru" width="84" height="84"><b>助手 Haru</b>代为询问公式<br><span class="tag">提问负责</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>现场提问与解读<br><span class="tag">教学 · 判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="果蝇研究员" width="84" height="84"><b>果蝇研究员</b>怀疑庞大复杂的东西<br><span class="tag">审核</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="84" height="84"><b>算盘宝</b>喜欢大数字<br><span class="tag">审核</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">茉雅</b>泡茶时，只要决定新旧茶叶混合的比例就行了吧。不用单独准备保管箱，一把茶壶就能搞定，这就是这张图纸的思路。只有两扇门，画起来也轻松多了。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>整体结构图 — SHEET 5</h2>
+  <p class="lead">与LSTM不同，沿上方走的线只有记忆 hₜ 一条。右上角的加号（+）处，旧记忆和新候选按比例混合。</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">制作 · 茉雅</span>
+    <svg viewBox="0 0 900 400" role="img" aria-labelledby="d5t">
+      <title id="d5t">GRU单元结构：上方记忆线上，旧记忆乘以更新门 z，经重置门 r 过滤后形成候选 h̃，再乘以 1−z 相加</title>
+      <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="280" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar5)"/>
+      <text x="26" y="72" font-size="15" fill="#B47B32">hₜ₋₁</text><text x="836" y="72" font-size="15" fill="#B47B32">hₜ</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="560" cy="90" r="18"/><circle cx="680" cy="90" r="18"/><circle cx="680" cy="200" r="16"/><circle cx="330" cy="200" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="553" y="96">×</text><text x="673" y="96">+</text><text x="674" y="206">×</text><text x="324" y="206">×</text></g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="210" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="390" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="500" y="250" width="100" height="50" rx="6" fill="#dbe7fb"/><rect x="532" y="150" width="56" height="34" rx="16" fill="#f6c6cf"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="250" y="272">① 重置</text><text x="250" y="291">σ → rₜ</text><text x="430" y="272">② 更新</text><text x="430" y="291">σ → zₜ</text><text x="550" y="272">③ 候选</text><text x="550" y="291">tanh → h̃ₜ</text><text x="560" y="172">1−zₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M250 250 V216 H314" marker-end="url(#ar5)"/>
+        <path d="M190 90 V200 H314" marker-end="url(#ar5)"/>
+        <path d="M346 200 H520 V246" marker-end="url(#ar5)"/>
+        <path d="M430 250 V120 H542 V108" marker-end="url(#ar5)"/>
+        <path d="M430 167 H528" marker-end="url(#ar5)"/>
+        <path d="M588 167 H640 V200 H664" marker-end="url(#ar5)"/>
+        <path d="M600 275 H700 V216" marker-end="url(#ar5)"/>
+        <path d="M680 184 V108" marker-end="url(#ar5)"/>
+      </g>
+      <path d="M40 360 H620" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M250 360 V304M430 360 V304M560 360 V304"/></g>
+      <text x="26" y="352" font-size="14" fill="#1E2F5C">xₜ</text><text x="60" y="388" font-size="12" fill="#6b6b7a">本次输入进入三个方框（同时接收上一记忆）</text>
+      <g fill="#fff" font-size="13"><circle cx="560" cy="56" r="12" fill="#B47B32"/><text x="556" y="61">④</text></g>
+      <text x="586" y="60" font-size="13" fill="#B47B32">zₜ × 旧记忆</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">④是下方部件清单的最后一步（混合）。旧记忆按 zₜ 参与，新候选按 1−zₜ 参与，两者比例之和始终为1。</p>
+  <div class="review30"><b>30秒复习 · 加权平均</b> 把80分和60分按7:3混合，就是 0.7×80 + 0.3×60 = 74分。GRU的混合正是这种加权平均。</div>
+  <p><b>图纸位置</b> · <a href="03_rnn.html">03 RNN</a> → <a href="04_lstm.html">04 LSTM</a>（三扇门 + 保管箱）→ 本图（两扇门 + 一条记忆）。顺序和记忆这一系列到此为止，接下来是西娅的压缩与生成系列 <a href="06_autoencoder.html">06 自编码器</a>。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部件清单 — 两扇门进行混合</h2>
+  <p class="lead">图中①~④为顺序。灰线是茉雅在店铺销量预测现场会说的话。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="6" width="3" height="4" fill="#1E2F5C"/><rect x="9" y="6" width="3" height="4" fill="#ddd"/></svg></div>
+      <div><h3><span>①</span>重置门 rₜ — 参考多少旧记忆</h3><p>在生成新候选之前，把旧记忆乘以0~1的数。接近0时，“忘掉旧记忆，只看本次输入”来生成候选。</p>
+      <p class="say">“春节假期结束了，所以不参考假期的销售模式，重新看。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="2" y="3" width="8" height="10" fill="#B47B32"/></svg></div>
+      <div><h3><span>②</span>更新门 zₜ — 保留多少旧记忆</h3><p>决定保留多少旧记忆、混入多少新候选。本页约定<b>zₜ越大，保留的旧记忆越多</b>。相当于把LSTM的遗忘门和输入门合并为一个。</p>
+      <p class="say">“平常的星期二，就保留70%的上周记忆，混入30%的今天的。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="5" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>候选 h̃ₜ — 要写的新记忆</h3><p>用本次输入和（经重置门过滤的）旧记忆，生成−1~1之间的新记忆候选。</p>
+      <p class="say">“做一条今天下雨、雨伞卖得很好的候选记忆吧。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="4" fill="#B47B32"/><rect x="10" y="6" width="5" height="4" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>混合 — 用加权平均得到新记忆</h3><p>新记忆 hₜ = (1−zₜ) × 新候选 + zₜ × 旧记忆。没有单独的保管箱，这一条记忆同时负责短期和长期记忆。</p>
+      <p class="say">“用混合后的记忆来预测明天的销量。”</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>为什么采用这种设计 · 公式由同事代为提问</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>假设要每晚重新训练300家店铺的销量，服务器很小，只有两小时。就算04 LSTM很准确，如果部件太重，该怎么办？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>为什么采用这种设计</h3>
+      <ol>
+        <li><b>问题情境</b> · 需要长期记忆，但计算资源和训练时间都不充裕。</li>
+        <li><b>前一种方法的局限</b> · 04 LSTM有四个方框（三扇门 + 候选），还要分别携带保管箱和记忆两条线，部件很多。</li>
+        <li><b>解决思路</b> · 把“丢弃”和“写入”合并为同一个比例（zₜ），并把保管箱和记忆合二为一。方框减为三个，部件约减少25%。</li>
+      </ol>
+      <p class="easy"><b>简单说</b> · 原来家里分开放冷藏室和泡菜冰箱，现在换成一台用温度旋钮同时完成两种功能的冰箱。</p>
+      <p class="calm">如果对“和LSTM有什么区别”感到混乱也没关系。看下面表格中的两行部件数，差别就一目了然。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>小一</b> · “1减z是怎么来的？直接用z乘以候选不行吗？”</p></div>
+      <p class="school">用学校数学来看 · 加权平均（用比例 p 和 1−p 混合两个值）</p>
+      <div class="formula">hₜ = (1 − zₜ) ⊙ h̃ₜ + zₜ ⊙ hₜ₋₁</div>
+      <table class="pieces"><tr><th>部分</th><th>读法 · 含义</th></tr>
+        <tr><td>zₜ</td><td>“zeta”。旧记忆保留的比例（0~1）</td></tr>
+        <tr><td>1 − zₜ</td><td>剩下的比例放入新候选。两者相加始终为1，所以记忆的大小不会忽大忽小</td></tr>
+        <tr><td>h̃ₜ</td><td>新记忆候选</td></tr>
+        <tr><td>hₜ₋₁</td><td>旧记忆</td></tr>
+      </table>
+      <div class="calc"><b class="t">用数字算一遍</b>
+        <ol><li>旧记忆 hₜ₋₁ = 0.8，新候选 h̃ₜ = 0.2，更新门 zₜ = 0.7</li>
+          <li>hₜ = (1 − 0.7)×0.2 + 0.7×0.8 = 0.06 + 0.56 = <b>0.62</b></li>
+          <li>部件数（输入128个、记忆128个时）：LSTM 4×(128×256 + 128) = <b>131,584</b>个</li>
+          <li>GRU 3×(128×256 + 128) = <b>98,688</b>个 → 是LSTM的 <b>75%</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>小一</b> · “这是7:3的加权平均！部件从四个方框减到三个，正好是3/4。”</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>用日常来比喻</b>就像泡茶时，把壶里剩下的茶（旧记忆）留70%，再倒入30%新泡的茶（候选）调味。重置门就是“泡新茶时，要不要再用剩下的茶叶”。</div>
+    <div><b>在现场</b>多用于门店、地区销量预测，以及设备内运行的语音和传感器模型等小型设备场景。LSTM和GRU哪个更好因数据而异，通常两者都尝试后比较。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>实验 — 混合比例旋钮与部件秤</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>把zₜ调到0和1两端，各自像什么装置？部件数真的是75%吗？</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="56" height="56"><p><b>算盘宝</b>部件少，性能也少！把记忆调到512个、1024个！大的就赢！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="果蝇" width="56" height="56"><p><b>果蝇</b>大的就赢？可疑。先看看把记忆大小翻倍时，部件会增加几倍。</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>茉雅</b>上面的图是混合，下面的柱状图是部件数。数字我来念给你听。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">mix_dial.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="z5">更新门 zₜ <span class="val" data-for="z5" data-d="2"></span></label><input type="range" id="z5" min="0" max="1" step="0.05" value="0.7">
+        <label for="hp5">旧记忆 hₜ₋₁ <span class="val" data-for="hp5" data-d="2"></span></label><input type="range" id="hp5" min="-1" max="1" step="0.05" value="0.8">
+        <label for="hc5">新候选 h̃ₜ <span class="val" data-for="hc5" data-d="2"></span></label><input type="range" id="hc5" min="-1" max="1" step="0.05" value="0.2">
+        <label for="n5">记忆大小 n（输入大小 m = 128） <span class="val" data-for="n5" data-d="0"></span></label><input type="range" id="n5" min="32" max="1024" step="32" value="128">
+        <button class="btn ghost" id="reset5" type="button">恢复初始值</button>
+      </div>
+      <div>
+        <svg id="plot5" viewBox="0 0 540 290" role="img" aria-label="旧记忆与新候选的混合位置，以及LSTM与GRU的部件数柱状图"></svg>
+        <div class="readout" id="out5" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>茉雅的报告</b> · 初始值（zₜ = 0.7，旧0.8，候选0.2）下，新记忆为0.62。记忆大小128时，部件数为LSTM 131,584个、GRU 98,688个（75%）。把记忆翻倍到256，GRU部件数变为295,680个，约为3倍。</p>
+    <p><b>博士的解读</b> · zₜ = 1时，旧记忆原样保留（忽略输入）；zₜ = 0时，丢掉旧记忆换成新候选。GRU是通过学习决定这两端之间的位置。记忆大小增大时，部件数大致按大小的平方增长，正如算盘宝所说，单纯增大会使训练时间和过拟合风险一起增加。大小应该用验证数据看性能来决定。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI 判断角 — 这个答案可以相信吗？</h2>
+  <div class="judge">
+    <h3>AI 助手是这样回答的</h3>
+    <div class="ai-out">问：销量预测应该用LSTM还是GRU？
+答：用GRU。GRU是比LSTM后出现的改进版，部件也更少，所以在任何情况下都比LSTM更准确。</div>
+    <p>哪里有问题？</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">“后出现”和“部件少”并不是“一定更准确”的依据。取决于数据，有时LSTM更好，所以两者都应该用验证数据比较。</button>
+      <button data-k="b" data-why="GRU가 LSTM보다 부품이 적은 건 맞아요(같은 크기에서 75%).">GRU的部件比LSTM多</button>
+      <button data-k="c" data-why="GRU도 순서 데이터를 위한 장치라 판매량 예측에 쓸 수 있어요.">GRU无法用于销量预测</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '항상', '모든 경우'라는 말이 나오면 근거 데이터가 있는지 되물어 보세요. 실무에서는 같은 데이터로 둘을 돌려 오차를 비교합니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>本设计的局限 → 下一张图纸</h2>
+  <div class="limit"><b>局限 1 · 非常长的序列</b> — 没有单独的保管箱，有报告称在一些极长序列上可能不如LSTM。需要用数据确认。<br>
+    <b>局限 2 · 仍然是逐个计算</b> — 属于RNN系列，难以同时计算（见 <a href="09_transformer.html">09 Transformer</a>）。<br>
+    <b>局限 3 · 需要标准答案</b> — 顺序和记忆这三张图纸都需要标准答案（下一个值、情感标签）才能学习。不需要答案、学习数据本身结构的设计，从西娅的 <a href="06_autoencoder.html">06 自编码器</a> 开始。</div>
+  <div class="recap"><b>总结</b> · GRU用重置和更新两扇门加一条记忆，减轻了LSTM的工作量。新记忆是旧记忆与新候选的加权平均（zₜ : 1−zₜ）。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>随堂小测</h2>
+  <div class="quiz"><p class="qq">Q1. 旧记忆0.8，新候选0.2，zₜ = 0.7时，新记忆是多少？（按本页公式）</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="z와 1−z를 바꿔 넣으면 0.3×0.8 + 0.7×0.2 = 0.38이 나와요.">0.38</button><button data-k="b">0.62</button><button data-k="c" data-why="두 값을 그냥 더하면 1.0이에요. 비율을 곱해야 해요.">1.0</button></div>
+    <p class="feedback" data-ok="맞아요. 0.3×0.2 + 0.7×0.8 = 0.62."></p></div>
+  <div class="quiz"><p class="qq">Q2. GRU的部件数约为同尺寸LSTM的75%，原因是？</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="활성화 함수는 부품 수(가중치)에 거의 영향을 주지 않아요.">用ReLU代替tanh</button><button data-k="b" data-why="메모 크기는 같게 놓고 비교했어요.">因为记忆大小较小</button><button data-k="c">因为带权重的方框从四个（三扇门 + 候选）减为三个（两扇门 + 候选）</button></div>
+    <p class="feedback" data-ok="맞아요. 상자 하나의 부품 수가 같으니 3/4 = 75%예요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>审核备忘 — 与参考资料不一致之处</h2>
+  <div class="memo">在参考信息图的GRU一节中未发现需要修改的数值。<b>阅读时请注意一点</b>：部分资料中更新门的含义相反，写成 hₜ = zₜ ⊙ h̃ₜ + (1 − zₜ) ⊙ hₜ₋₁ 的形式。本页与原资料和原论文（Cho等，2014）一样，统一为<b>zₜ越大，保留的旧记忆越多</b>。部件数比例（75%）是本页直接计算后补充的数值。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$;
+  function P(k,n,m){return k*(n*(n+m)+n)}
+  function draw(){
+    var z=+$('#z5').value, hp=+$('#hp5').value, hc=+$('#hc5').value, n=+$('#n5').value, m=128, h=(1-z)*hc+z*hp;
+    var s=$('#plot5');while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(v){return 70+(v+1)*200};
+    s.appendChild(BP.svg('line',{x1:70,y1:60,x2:470,y2:60,stroke:'#1E2F5C','stroke-width':2}));
+    [-1,0,1].forEach(function(v){s.appendChild(BP.svg('line',{x1:X(v),y1:54,x2:X(v),y2:66,stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(v)-6,y:84,'font-size':12,fill:'#6b6b7a'},v+''))});
+    s.appendChild(BP.svg('circle',{cx:X(hp),cy:60,r:9,fill:'#B47B32'}));s.appendChild(BP.svg('text',{x:X(hp)-14,y:40,'font-size':12,fill:'#B47B32'},'旧记忆'));
+    s.appendChild(BP.svg('circle',{cx:X(hc),cy:60,r:9,fill:'#2f5fa8'}));s.appendChild(BP.svg('text',{x:X(hc)-14,y:40,'font-size':12,fill:'#2f5fa8'},'新候选'));
+    s.appendChild(BP.svg('rect',{x:X(h)-7,y:53,width:14,height:14,fill:'#D9707E',stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(h)-14,y:104,'font-size':13,fill:'#D9707E'},'新记忆 '+BP.fmt(h,2)));
+    var pl=P(4,n,m), pg=P(3,n,m), mx=P(4,1024,m);
+    s.appendChild(BP.svg('text',{x:20,y:150,'font-size':13,fill:'#1E2F5C'},'部件数（记忆 '+n+'，输入128）'));
+    [['LSTM',pl,'#bbb'],['GRU',pg,'#B47B32']].forEach(function(r,i){var y=170+i*50;
+      s.appendChild(BP.svg('text',{x:20,y:y+22,'font-size':14,fill:'#1E2F5C'},r[0]));
+      s.appendChild(BP.svg('rect',{x:80,y:y,width:Math.max(2,380*r[1]/mx),height:32,fill:r[2]}));
+      s.appendChild(BP.svg('text',{x:Math.min(84+380*r[1]/mx,400),y:y+22,'font-size':13,fill:'#1E2F5C'},r[1].toLocaleString('ko-KR')));});
+    $('#out5').innerHTML='<b>混合</b>（1−'+BP.fmt(z,2)+')×'+BP.fmt(hc,2)+' + '+BP.fmt(z,2)+'×'+BP.fmt(hp,2)+' = <b>'+BP.fmt(h,3)+'</b>'+
+      (z>=0.999?' · zₜ = 1：原样保留旧记忆':'')+(z<=0.001?' · zₜ = 0：完全替换为新候选':'')+
+      '<br><b>部件</b> LSTM '+pl.toLocaleString('ko-KR')+'个 · GRU '+pg.toLocaleString('ko-KR')+'个（GRU/LSTM = '+Math.round(pg/pl*100)+'%) · 记忆128时GRU是 '+BP.fmt(pg/P(3,128,128),2)+'倍';
+  }
+  ['z5','hp5','hc5','n5'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+  $('#reset5').addEventListener('click',function(){$('#z5').value=0.7;$('#hp5').value=0.8;$('#hc5').value=0.2;$('#n5').value=128;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>展开其他图纸</h2>
+  <div class="pnav"><a href="04_lstm.html"><small>← 上一张图 DL-04</small>LSTM · 长短期记忆网络</a><a class="ix" href="index.html">目录</a><a class="nx" href="06_autoencoder.html"><small>下一张图 DL-06 →</small>AE · 自编码器</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "05_gru", "nodes": [{"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.", "zh": "只用重置门和更新门两扇门的轻量RNN变体。没有细胞状态，只用一个隐藏状态记忆。"}, "page": "05_gru"}, {"id": "lab:concept/update-gate", "type": "Concept", "label": {"ko": "업데이트 게이트", "en": "Update gate", "zh": "更新门"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 메모와 새 후보를 섞는 비율 z_t.", "zh": "混合旧记忆与新候选的比例 z_t。"}, "page": "05_gru"}, {"id": "lab:concept/reset-gate", "type": "Concept", "label": {"ko": "리셋 게이트", "en": "Reset gate", "zh": "重置门"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.", "zh": "生成新候选时，决定参考多少旧记忆的 r_t。"}, "page": "05_gru"}, {"id": "lab:concept/param-count", "type": "Metric", "label": {"ko": "부품 수(파라미터 수)", "en": "Parameter count", "zh": "部件数（参数数）"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "학습으로 정하는 숫자의 개수. 많을수록 무겁다.", "zh": "通过学习确定的数字个数。越多越重。"}, "page": "05_gru"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "zh": "03 图纸。"}}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "zh": "用三扇门守住长记忆的 RNN。"}}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate", "zh": "门"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "zh": "用0~1之间的值（Sigmoid）决定信息通过多少的门。"}}], "edges": [{"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/update-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/reset-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/update-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-05 게이트 순환 유닛 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/cho2014"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/update-gate"},{"@id":"lab:concept/reset-gate"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/update-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"업데이트 게이트","@language":"ko"},{"@value":"Update gate","@language":"en"}],"skos:definition":[{"@value":"옛 메모와 새 후보를 섞는 비율 z_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#math","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/reset-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"리셋 게이트","@language":"ko"},{"@value":"Reset gate","@language":"en"}],"skos:definition":[{"@value":"새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#spec"},{"@id":"lab:concept/param-count","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"부품 수(파라미터 수)","@language":"ko"},{"@value":"Parameter count","@language":"en"}],"skos:definition":[{"@value":"학습으로 정하는 숫자의 개수. 많을수록 무겁다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#lab"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"cho2014","type":"paper-conference","title":"Learning phrase representations using RNN encoder–decoder for statistical machine translation","author":[{"family":"Cho","given":"Kyunghyun"},{"literal":"외"}],"container-title":"Proceedings of EMNLP 2014","page":"1724-1734","issued":{"date-parts":[[2014]]},"DOI":"10.3115/v1/D14-1179","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-05 门控循环单元设计图纸", "number": "05", "series": "深度学习设计图纸实验室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gru"], "basedOn": ["cho2014", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/05_gru.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "安上善 (2026). DL-05 门控循环单元设计图纸. 深度学习设计图纸研究室 01 v1.0.", "title_ko": "DL-05 게이트 순환 유닛 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-05 게이트 순환 유닛 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["zh"], "translationOf": "05_gru.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新创作，并修正了错误之处（<a href="10_review.html#errata">审核意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实战练习室 — 设计委托受理处 | 深度学习设计图纸实验室 01</title>
+<meta name="description" content="接收现场委托书，从九种设计图纸中选择并调整条件的练习室。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="实战练习室 — 设计委托受理处 | 深度学习设计图纸实验室 01">
+<meta property="og:description" content="接收现场委托书，从九种设计图纸中选择并调整条件的练习室。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_00.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="实战练习室 — 设计委托受理处 | 深度学习设计图纸实验室 01">
+<meta name="dc.title" content="实战练习室 — 设计委托受理处 | 深度学习设计图纸实验室 01">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图研究室01 — 哈鲁、茉雅、西娅绘制的深度学习设计图9张 + 校对">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="../index.html">DL 设计图纸实验室</a><a href="../01_fnn.html">01 FNN</a><a href="../02_cnn.html">02 CNN</a><a href="../03_rnn.html">03 RNN</a><a href="../04_lstm.html">04 LSTM</a><a href="../05_gru.html">05 GRU</a><a href="../06_autoencoder.html">06 AE</a><a href="../07_dbn.html">07 DBN</a><a href="../08_gan.html">08 GAN</a><a href="../09_transformer.html">09 Transformer</a><a href="../10_review.html">10 审校</a><a href="../practice/index.html" class="here" aria-current="page">实战练习室</a></div></nav>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · PRACTICE</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>doc@lab</b>:~$ open request_desk.sim</p>
+      <div class="hero">
+        <div class="who"><img src="../assets/img/chars/doc_e08.webp" alt="引导的博士" width="192" height="192"></div>
+        <div>
+          <h1>REQUEST<br>DESK</h1>
+          <div class="sub">最后一张 · 实战练习室 — 设计委托受理处</div>
+          <p class="by">来自现场的四份委托书。从九种设计图纸中选择一种提交，审校者四人会立即判定。</p>
+          <span class="motto pix">判定以数据为准。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="how"><div class="wrap">
+  <h2><span class="no">01</span>练习室使用方法</h2>
+  <div class="three">
+    <div><b>① 选择委托书</b>在上方标签中选择一个现场。在网址末尾加上 #photo、#call、#vibe 或 #rare，即可直接打开对应委托书。</div>
+    <div><b>② 调整条件并选择图纸</b>绿色操作盘是现场条件，蓝色按钮是你的决定。柱状图显示每张图纸的适合度。</div>
+    <div><b>③ 三项任务</b>找出最合适的图纸 · 检查陷阱 · 改变条件后确认结论是否保持。只有完成操作才会点亮通过标记。</div>
+  </div>
+  <p class="calm">适合度分数是依据九张图纸内容制作的<b>教学用示例数值</b>，并非实际测得的模型性能。实际项目中应使用相同数据亲自测试比较。</p>
+</div></section>
+
+<section id="desk"><div class="wrap">
+  <h2><span class="no">02</span>委托受理</h2>
+  <div id="tabs" role="tablist" aria-label="委托书" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+  <div class="say-row neutral"><img src="../assets/img/chars/doc_e07.webp" alt="" width="64" height="64"><div class="bubble"><b class="nm">委托书</b><span id="brief"></span></div></div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t" id="labname">request.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <div style="background:#f2fbf5;border:2px solid #cfe9d8;border-radius:8px;padding:10px 12px">
+          <label for="cond" id="condlab" style="margin-top:0">条件</label><input type="range" id="cond" min="0" max="1" step="0.01" value="0.5">
+          <div id="condval" class="pix" style="color:#2e8b57;font-size:14px"></div>
+        </div>
+        <label style="margin-top:14px">我的决定 · 选择设计图纸</label>
+        <div id="picks" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"></div>
+      </div>
+      <div>
+        <div id="card" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px"></div>
+        <svg id="bars" viewBox="0 0 560 230" role="img" aria-label="各设计图纸适合度柱状图"></svg>
+        <svg id="lines" viewBox="0 0 560 200" role="img" aria-label="随条件变化的前列图纸适合度曲线" style="margin-top:8px"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="talk" id="voices" style="margin-top:18px"></div>
+  <h3>任务</h3>
+  <div id="missions" class="steps"></div>
+  <p id="back" style="font-size:15px;margin-top:14px"></p>
+</div></section>
+
+<section id="wrapup"><div class="wrap">
+  <h2><span class="no">03</span>四份委托书共同提出的问题</h2>
+  <div class="recap">在四个现场中，"最大且最新的图纸"并不总是获胜。照片少时 CNN 占优，文字短时 GRU 占优，没有标准答案时自编码器占优。而且条件改变（照片变得非常多、标准答案积累、类别增多）时，第一名也会改变。选择图纸的工作，是按<b>数据形态 → 目的 → 数据量·有无标准答案·资源</b>的顺序缩小范围，然后用相同数据测试两三个候选。</div>
+  <div class="limit"><b>本练习室的局限</b> — 适合度是把九张图纸的说明转化为规则所得的教学用示例数值，条件也只做了简化，每次只改变一项。实际性能会因数据质量、模型大小、训练设置而大幅不同。请勿作为经营或投资判断的依据。</div>
+</div></section>
+</main>
+
+<script>
+(function(){
+  var $=BP.$, M=['FNN','CNN','RNN','LSTM','GRU','AE','DBN','GAN','Transformer'];
+  var FILE={FNN:'01_fnn',CNN:'02_cnn',RNN:'03_rnn',LSTM:'04_lstm',GRU:'05_gru',AE:'06_autoencoder',DBN:'07_dbn',GAN:'08_gan',Transformer:'09_transformer'};
+  var KO={FNN:'01 FNN',CNN:'02 CNN',RNN:'03 RNN',LSTM:'04 LSTM',GRU:'05 GRU',AE:'06 自编码器',DBN:'07 DBN',GAN:'08 GAN',Transformer:'09 Transformer'};
+  /* 적합도 = base + slope × 조건(0~1) · 교육용 예시 값 */
+  var T={
+    photo:{tab:'电池外观照片判定',brief:'"请看电池单元外表照片，找出刮伤·碰伤等不良。照片中有标注正常·不良的图片。" — 电池工厂质量组',
+      cond:'带标准答案的照片数',fmt:function(s){return Math.round(500*Math.pow(1000,s)).toLocaleString('ko-KR')+'张'},s0:0.53,
+      base:{FNN:38,CNN:84,RNN:15,LSTM:15,GRU:15,AE:30,DBN:28,GAN:10,Transformer:52},slope:{FNN:6,CNN:6,RNN:0,LSTM:0,GRU:0,AE:4,DBN:0,GAN:0,Transformer:41},
+      need:'需要标准答案标注',m2:{t:'陷阱检查 — 照片非常少时',d:'将照片数调到最少（左端），确认 09 Transformer 的适合度降到 60 分以下。',ok:function(s,sc){return s<=0.03&&sc.Transformer<60}},
+      m3:{t:'结论是否保持 — 照片非常多时',d:'将照片数调到最多（右端），选择此时的第一名图纸并提交。第一名会改变吗？',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'如果有几十万张照片还可以理解，但仅凭现有张数就从头训练大型 Transformer？我看有点可疑。'},
+    call:{tab:'呼叫中心咨询语句分类',brief:'"请阅读客户咨询记录，自动将咨询类型（退款·换货·配送·投诉）分类。已有分类标注的记录数量充足。" — 购物商城客服中心',
+      cond:'咨询记录平均长度',fmt:function(s){return Math.round(10*Math.pow(200,s)).toLocaleString('ko-KR')+'词'},s0:0.6,
+      base:{FNN:40,CNN:48,RNN:72,LSTM:78,GRU:80,AE:20,DBN:18,GAN:5,Transformer:70},slope:{FNN:-15,CNN:-12,RNN:-55,LSTM:-35,GRU:-36,AE:0,DBN:0,GAN:0,Transformer:25},
+      need:'需要标准答案标注',m2:{t:'陷阱检查 — 句子非常短时',d:'将平均长度调到最短（左端），确认 05 GRU 在 09 Transformer 之前。',ok:function(s,sc){return s<=0.03&&sc.GRU>sc.Transformer}},
+      m3:{t:'结论是否保持 — 咨询非常长时',d:'将平均长度调到最长（右端），选择此时的第一名图纸并提交。',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'只有一两句的咨询也一定要用大模型吗？句子短时，不妨与轻量的序列模型比较一下。'},
+    vibe:{tab:'设备振动异常检测',brief:'"想用轧机振动传感器提前掌握故障迹象。正常运行记录有一年的数据，但故障记录几乎没有。" — 钢铁厂设备组',
+      cond:'带故障标准答案的记录数',fmt:function(s){return Math.round(2000*s*s).toLocaleString('ko-KR')+'条'},s0:0.07,
+      base:{FNN:30,CNN:30,RNN:35,LSTM:40,GRU:40,AE:85,DBN:45,GAN:35,Transformer:35},slope:{FNN:30,CNN:30,RNN:35,LSTM:50,GRU:49,AE:-15,DBN:0,GAN:0,Transformer:45},
+      need:'几乎没有标准答案',m2:{t:'陷阱检查 — 标准答案为 0 条时',d:'将故障记录数调到 0 条（左端），确认 04 LSTM 的适合度甚至不到自编码器的一半。',ok:function(s,sc){return s<=0.03&&sc.LSTM<sc.AE/2}},
+      m3:{t:'结论是否保持 — 故障记录积累之后',d:'将故障记录数调到最大（右端），选择此时的第一名图纸并提交。',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'只有十条故障标准答案，却要用标准答案训练的模型？它大概只会把那十条背下来。'},
+    rare:{tab:'增加稀有缺陷照片',brief:'"罕见的缺陷照片只有 120 张。为了训练判定模型，想生成更多逼真的缺陷照片。" — 显示屏工厂检验组',
+      cond:'缺陷种类数',fmt:function(s){return Math.round(1+9*s)+'种'},s0:0.1,
+      base:{FNN:10,CNN:25,RNN:5,LSTM:5,GRU:5,AE:58,DBN:40,GAN:85,Transformer:35},slope:{FNN:0,CNN:0,RNN:0,LSTM:0,GRU:0,AE:8,DBN:0,GAN:-27,Transformer:5},
+      need:'无需标准答案标注',m2:{t:'陷阱检查 — 用来做判定模型？',d:'请提交 02 CNN 试试。它判定得很好，但并非生成新照片的设计，所以适合度较低。',ok:function(s,sc,pick){return pick==='CNN'}},
+      m3:{t:'结论是否保持 — 缺陷种类增多时',d:'将缺陷种类数调到最大（右端），选择此时的第一名图纸并提交。想想模式崩溃的风险。',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'忘了吗，只会模仿一种样子的模式崩溃？种类多时，请按种类分别统计结果。'}
+  };
+  var KEYS=['photo','call','vibe','rare'], cur='photo', st={};
+  KEYS.forEach(function(k){st[k]={s:T[k].s0,pick:null,touched:false,done:[false,false,false]}});
+  function scores(k,s){var t=T[k],o={};M.forEach(function(m){o[m]=Math.max(0,Math.min(100,t.base[m]+t.slope[m]*s))});return o}
+  function bestOf(sc){return M.reduce(function(a,b){return sc[b]>sc[a]?b:a},M[0])}
+  var tabs=$('#tabs');
+  KEYS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.setAttribute('role','tab');b.textContent=T[k].tab;b.dataset.k=k;b.addEventListener('click',function(){go(k)});tabs.appendChild(b)});
+  var picks=$('#picks');
+  M.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='margin:0;padding:6px 4px;font-size:13px';b.textContent=KO[m];b.dataset.m=m;b.addEventListener('click',function(){st[cur].pick=m;st[cur].touched=true;render()});picks.appendChild(b)});
+  $('#cond').addEventListener('input',function(){st[cur].s=+this.value;st[cur].touched=true;render()});
+  function go(k){cur=k;$('#cond').value=st[k].s;try{history.replaceState(null,'','#'+k)}catch(e){}render()}
+  function line(who,img,txt,me){return '<div class="line'+(me?' me':'')+'"><img src="../assets/img/chars/'+img+'.webp" alt="'+who+'" width="56" height="56"><p><b>'+who+'</b>'+txt+'</p></div>'}
+  function render(){
+    var t=T[cur],S=st[cur],s=S.s,sc=scores(cur,s),best=bestOf(sc),pick=S.pick;
+    BP.$$('button',tabs).forEach(function(b){var on=b.dataset.k===cur;b.classList.toggle('ghost',!on);b.setAttribute('aria-selected',on)});
+    BP.$$('button',picks).forEach(function(b){b.classList.toggle('ghost',b.dataset.m!==pick)});
+    $('#brief').textContent=t.brief;$('#labname').textContent=cur+'_request.sim';
+    $('#condlab').textContent='现场条件 · '+t.cond;$('#condval').textContent=t.fmt(s);
+    var ps=pick?sc[pick]:null, rank=pick?M.slice().sort(function(a,b){return sc[b]-sc[a]}).indexOf(pick)+1:null;
+    function tile(l,v,good){return '<div style="border:2px solid '+(good==null?'#ecebf2':good?'#2e8b57':'#d9443a')+';border-radius:8px;padding:8px;text-align:center;background:'+(good==null?'#faf9fc':good?'#f2fbf5':'#fff5f4')+'"><div style="font-size:12px;color:#6b6b7a">'+l+'</div><div class="pix" style="font-size:18px;color:#1E2F5C">'+v+'</div></div>'}
+    $('#card').innerHTML=tile('我的设计图纸',pick?KO[pick].split(' ')[1]:'—',null)+tile('适合度',pick?Math.round(ps)+'分':'—',pick?ps>=75:null)+tile('排名',pick?rank+' / 9':'—',pick?rank===1:null)+tile('标准答案表',t.need,null);
+    var g=$('#bars');while(g.firstChild)g.removeChild(g.firstChild);
+    M.forEach(function(m,i){var x=12+i*61,h=170*sc[m]/100;
+      g.appendChild(BP.svg('rect',{x:x,y:190-h,width:44,height:h,fill:m===pick?'#d9443a':(m===best?'#2e8b57':'#c3cfe2'),stroke:m===best?'#1E2F5C':'none','stroke-width':2}));
+      g.appendChild(BP.svg('text',{x:x+22,y:186-h,'font-size':12,'text-anchor':'middle',fill:'#1E2F5C'},Math.round(sc[m])+''));
+      g.appendChild(BP.svg('text',{x:x+22,y:208,'font-size':11,'text-anchor':'middle',fill:'#1E2F5C'},m==='Transformer'?'Trans.':m));});
+    g.appendChild(BP.svg('text',{x:12,y:226,'font-size':11,fill:'#6b6b7a'},'绿色 = 当前条件下的第一名 · 红色 = 我的选择 · 分数为教学用示例'));
+    var L=$('#lines');while(L.firstChild)L.removeChild(L.firstChild);
+    var top=M.slice().sort(function(a,b){return Math.max(t.base[b],t.base[b]+t.slope[b])-Math.max(t.base[a],t.base[a]+t.slope[a])}).slice(0,3);
+    var X=function(v){return 40+v*500},Y=function(v){return 170-v*1.5};
+    L.appendChild(BP.svg('line',{x1:40,y1:170,x2:540,y2:170,stroke:'#1E2F5C'}));
+    var cols=['#2e8b57','#D9707E','#6E5BA8'];
+    top.forEach(function(m,i){var d='';for(var k=0;k<=20;k++){var v=k/20;d+=(k?'L':'M')+X(v)+' '+Y(scores(cur,v)[m])}L.appendChild(BP.svg('path',{d:d,fill:'none',stroke:cols[i],'stroke-width':3}));L.appendChild(BP.svg('text',{x:44+i*150,y:16,'font-size':12,fill:cols[i]},'━ '+KO[m]))});
+    L.appendChild(BP.svg('line',{x1:X(s),y1:24,x2:X(s),y2:170,stroke:'#1E2F5C','stroke-dasharray':'4 3'}));
+    L.appendChild(BP.svg('text',{x:40,y:190,'font-size':11,fill:'#6b6b7a'},t.cond+' 少'));L.appendChild(BP.svg('text',{x:470,y:190,'font-size':11,fill:'#6b6b7a'},'多'));
+    var v='';
+    v+=line('博士','doc_e'+(pick?(pick===best?'10':'09'):'07'),pick?(pick===best?'批准。在当前条件下，'+KO[pick]+'最为合适。不过请务必与第二名候选用相同数据进行比较。':'驳回。'+KO[pick]+'在当前条件下排名'+rank+'位。让我们从数据形态和标准答案有无重新看一遍。'):'请阅读委托书，选择一张图纸提交，并尝试改变条件。');
+    v+=line('Haru','asst_e07','当前条件（'+t.fmt(s)+'）的第一名是 '+KO[best]+' '+Math.round(sc[best])+'分'+(pick?'，你选择的图纸是 '+Math.round(ps)+'分。':'。'),true);
+    v+=line('果蝇','fly_e09',t.fly);
+    v+=line('算盘宝','robo_e16',pick==='Transformer'?'果然还是最大的 Transformer！'+(pick===best?'这次答对了！':'……咦，不是第一名？条件很重要呢！'):'Transformer 最大！快换成大的吧！（当前 '+Math.round(sc.Transformer)+'分）');
+    $('#voices').innerHTML=v;
+    var ms=[{t:'选择最合适的图纸',d:'保持条件或改变条件，选择当前条件下的第一名图纸并提交。',ok:function(){return pick===best}},t.m2,t.m3];
+    var html='';ms.forEach(function(m,i){if(S.touched&&!S.done[i]&&m.ok(s,sc,pick,best))S.done[i]=true;var d=S.done[i];
+      html+='<div class="step" style="grid-template-columns:56px 1fr;border-color:'+(d?'#2e8b57':'#ecebf2')+';background:'+(d?'#f2fbf5':'#fff')+'"><div class="pix" style="font-size:26px;color:'+(d?'#2e8b57':'#c3cfe2')+'">'+(d?'✔':(i+1))+'</div><div><h3 style="font-size:16px">'+m.t+(d?' · 通过':'')+'</h3><p style="font-size:15px;margin:0">'+m.d+'</p></div></div>'});
+    $('#missions').innerHTML=html;
+    $('#back').innerHTML='复习学过的内容：'+top.map(function(m){return '<a href="../'+FILE[m]+'.html">'+KO[m]+'</a>'}).join(' · ')+' · <a href="../10_review.html#choose">审校者的选择方法</a>';
+  }
+  var h=(location.hash||'').slice(1);go(T[h]?h:'photo');
+})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice__index", "nodes": [{"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "practice__index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/cnn-junior", "type": "Method", "label": {"ko": "CNN (후배, 6-4)", "en": "CNN (junior, 6-4)", "zh": "CNN（后辈，6-4）"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.", "zh": "小滤波器会同时查看相邻格子的卷积神经网络。是在同一套试卷上取得97.6%封印率的6-4的后辈。"}}, {"id": "lab:concept/deep-learning", "type": "Concept", "label": {"ko": "딥러닝", "en": "Deep learning", "zh": "深度学习"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.", "zh": "将多层神经网络叠起来，自行从数据中找出线索进行学习的方法。是机器学习的一个分支。"}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.", "zh": "与LSTM目的相同、更简单的后辈。本篇中只提到了名字。"}}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "zh": "卷积·权重共享"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "zh": "多层感知机"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#how", "confidence": "medium"}, {"s": "lab:method/cnn-junior", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:concept/deep-learning", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#wrapup", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수","schema:about":[{"@id":"lab:concept/training-development"},{"@id":"lab:method/cnn-junior"},{"@id":"lab:concept/deep-learning"},{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/cnn-junior","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"CNN (후배, 6-4)","@language":"ko"},{"@value":"CNN (junior, 6-4)","@language":"en"}],"skos:definition":[{"@value":"작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/deep-learning","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"딥러닝","@language":"ko"},{"@value":"Deep learning","@language":"en"}],"skos:definition":[{"@value":"층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "实战练习室 — 设计委托受理处 | 深度学习设计图纸实验室 01", "number": "01", "series": "深度学习设计图研究室01 — 哈鲁、茉雅、西娅绘制的深度学习设计图9张 + 校对", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/training-development", "lab:method/cnn-junior", "lab:concept/deep-learning", "lab:method/gru"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 实战练习簿 — 设计委托受理处 | 深度学习设计图研究室01. 深度学习设计图研究室01 — 哈鲁、茉雅、西娅绘制的深度学习设计图9张 + 校对, v1.1.", "title_ko": "실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01", "series_ko": "딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수", "suggestedCitation_ko": "안상선 (2026). 실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01. 딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：「9 Deep Learning Algorithms Every Engineer Should Know」信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新制作，并修正了错误之处（<a href="../10_review.html#errata">审校意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

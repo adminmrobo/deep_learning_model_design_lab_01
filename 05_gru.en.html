@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "05_gru.html", "en": "05_gru.en.html", "zh": "05_gru.zh.html", "ja": "05_gru.ja.html", "uz": "05_gru.uz.html", "ru": "05_gru.ru.html", "vi": "05_gru.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-05 GRU · Gated Recurrent Unit blueprint | Deep Learning Blueprint Lab 01</title>
+<meta name="description" content="Trims LSTM's three gates to two to reduce parts. Performs about the same on many tasks.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-05 GRU · Gated Recurrent Unit blueprint | Deep Learning Blueprint Lab 01">
+<meta property="og:description" content="Trims LSTM's three gates to two to reduce parts. Performs about the same on many tasks.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_05.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-05 Gated Recurrent Unit blueprint">
+<meta name="dc.title" content="DL-05 Gated Recurrent Unit blueprint">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<meta name="dc.source" content="doi:10.3115/v1/D14-1179">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="05_gru.html"><link rel="alternate" hreflang="en" href="05_gru.en.html"><link rel="alternate" hreflang="zh-CN" href="05_gru.zh.html"><link rel="alternate" hreflang="ja" href="05_gru.ja.html"><link rel="alternate" hreflang="uz" href="05_gru.uz.html"><link rel="alternate" hreflang="ru" href="05_gru.ru.html"><link rel="alternate" hreflang="vi" href="05_gru.vi.html"><link rel="alternate" hreflang="x-default" href="05_gru.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Blueprint Lab</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html" class="here" aria-current="page">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice room</a></div></nav>
+<header class="cover" id="cover" data-img="cover_05"><picture><img src="assets/img/covers/cover_05.webp" width="1600" height="900" alt="Pixel art of Moa mixing tea in a teapot with two color dials, with the Doctor, the Fruit Fly Researcher, and AbaBot watching" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Blueprint Lab 01 · DL-05</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-05_GRU.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-05_GRU.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="Pixel-art portrait of Intern Moa, index finger raised as she explains" width="192" height="192"></div>
+        <div>
+          <h1>GRU</h1>
+          <div class="sub">A light blueprint with two gates</div>
+          <p class="by">DL-05 · Gated Recurrent Unit · drawn by Intern Moa</p>
+          <span class="motto pix">One mixing ratio for old and new memory.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Title block">
+        <tr><th>Drawing number</th><td>DL-05</td><th>Series</th><td>Sequence and memory family (Moa in charge)</td></tr>
+        <tr><th>Drawn by</th><td>Intern Moa</td><th>Reviewed by</th><td>Fruit Fly Researcher · AbaBot (<a href="10_review.html">10 review drawing</a>)</td></tr>
+        <tr><th>Model</th><td>GRU · Gated Recurrent Unit</td><th>Date · edition</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this drawing in three lines</h2>
+  <p class="lead">Moa's third and last blueprint. Trimming 04 LSTM's storage box and three gates, I redrew it with one memory and two gates.</p>
+  <div class="three">
+    <div><b>What</b> Two gates alone decide how much of the old memory and the new candidate to mix (the update gate), and how much of the old memory to consult when building the new candidate (the reset gate).</div>
+    <div><b>Why it matters</b> It has about 75% of LSTM's parts, so training is faster and uses less memory, and performance is often similar.</div>
+    <div><b>On the job</b> It's used for the same kinds of tasks as LSTM (sensor forecasting, demand forecasting, speech and text), and it's worth trying first when the hardware is small or data is limited.</div>
+  </div>
+  <p class="nocode">You don't need to know code or formulas. Just read "X% old memory, Y% new memory."</p>
+  <details><summary>Glossary of English abbreviations in this drawing</summary>
+    <dl class="abbr">
+      <dt>GRU</dt><dd>Gated Recurrent Unit. An RNN unit with gates.</dd>
+      <dt>zₜ</dt><dd>Update gate. The ratio of old memory to keep.</dd>
+      <dt>rₜ</dt><dd>Reset gate. How much old memory to consult when building a new candidate.</dd>
+      <dt>h̃ₜ</dt><dd>"H tilde t." The candidate for the new memory.</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>The people who pass this drawing along</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="Intern Moa" width="84" height="84"><b>Intern Moa</b>Author of this drawing<br><span class="tag">Design · presents numbers</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Assistant Haru" width="84" height="84"><b>Assistant Haru</b>Asks about the formulas for you<br><span class="tag">Question duty</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doctor" width="84" height="84"><b>Doctor</b> field questions and interpretation<br><span class="tag">Teaching · verdicts</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly Researcher" width="84" height="84"><b>Fruit Fly Researcher</b> suspicious of anything big and complicated<br><span class="tag">Review</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> loves big numbers<br><span class="tag">Review</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Moa</b>When brewing tea, you just need to decide how to mix the old leaves with the new. This blueprint solves it with one teapot, not a separate storage box. Two gates made it much lighter to draw.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Overall structure diagram: SHEET 5</h2>
+  <p class="lead">Unlike LSTM, only one memory h_t runs along the top line. At the plus sign on the upper right, the old memory and the new candidate are mixed in proportion.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">Drawn · Moa</span>
+    <svg viewBox="0 0 900 400" role="img" aria-labelledby="d5t">
+      <title id="d5t">GRU cell structure: on the upper memory line, the old memory is multiplied by the update gate z, and the candidate h̃, filtered by the reset gate r, is multiplied by 1−z and added.</title>
+      <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="280" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar5)"/>
+      <text x="26" y="72" font-size="15" fill="#B47B32">hₜ₋₁</text><text x="836" y="72" font-size="15" fill="#B47B32">hₜ</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="560" cy="90" r="18"/><circle cx="680" cy="90" r="18"/><circle cx="680" cy="200" r="16"/><circle cx="330" cy="200" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="553" y="96">×</text><text x="673" y="96">+</text><text x="674" y="206">×</text><text x="324" y="206">×</text></g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="210" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="390" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="500" y="250" width="100" height="50" rx="6" fill="#dbe7fb"/><rect x="532" y="150" width="56" height="34" rx="16" fill="#f6c6cf"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="250" y="272">① reset</text><text x="250" y="291">σ → rₜ</text><text x="430" y="272">② update</text><text x="430" y="291">σ → zₜ</text><text x="550" y="272">③ Candidate</text><text x="550" y="291">tanh → h̃ₜ</text><text x="560" y="172">1−zₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M250 250 V216 H314" marker-end="url(#ar5)"/>
+        <path d="M190 90 V200 H314" marker-end="url(#ar5)"/>
+        <path d="M346 200 H520 V246" marker-end="url(#ar5)"/>
+        <path d="M430 250 V120 H542 V108" marker-end="url(#ar5)"/>
+        <path d="M430 167 H528" marker-end="url(#ar5)"/>
+        <path d="M588 167 H640 V200 H664" marker-end="url(#ar5)"/>
+        <path d="M600 275 H700 V216" marker-end="url(#ar5)"/>
+        <path d="M680 184 V108" marker-end="url(#ar5)"/>
+      </g>
+      <path d="M40 360 H620" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M250 360 V304M430 360 V304M560 360 V304"/></g>
+      <text x="26" y="352" font-size="14" fill="#1E2F5C">xₜ</text><text x="60" y="388" font-size="12" fill="#6b6b7a">The current input goes into three boxes (the previous memory goes in too)</text>
+      <g fill="#fff" font-size="13"><circle cx="560" cy="56" r="12" fill="#B47B32"/><text x="556" y="61">④</text></g>
+      <text x="586" y="60" font-size="13" fill="#B47B32">z_t × old memory</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">Step ④ is the last step in the parts spec below (mixing). The old memory enters at z_t, the new candidate at 1−z_t, so the ratio always sums to 1.</p>
+  <div class="review30"><b>30-second review · weighted average</b> Mixing test scores of 80 and 60 at 7:3 gives 0.7×80 + 0.3×60 = 74. GRU's mixing is exactly this weighted average.</div>
+  <p><b>Where this fits</b> · <a href="03_rnn.html">03 RNN</a> → <a href="04_lstm.html">04 LSTM</a> (three gates + storage box) → this blueprint (two gates + one memory). The sequence and memory line ends here; next is Sia's compression and generation line, <a href="06_autoencoder.html">06 Autoencoder</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Parts spec: mixing with two gates</h2>
+  <p class="lead">The numbered steps ①–④ follow the blueprint. The grey line is what Moa says on the store sales forecasting floor.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="6" width="3" height="4" fill="#1E2F5C"/><rect x="9" y="6" width="3" height="4" fill="#ddd"/></svg></div>
+      <div><h3><span>①</span>Reset gate r_t: how much of the old memory to consult</h3><p>Before building the new candidate, multiply the old memory by a value between 0 and 1. Close to 0 means "ignore the old memory and build the candidate from this input alone."</p>
+      <p class="say">"The holiday weekend is over, so I'll look at it fresh without the holiday sales pattern."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="2" y="3" width="8" height="10" fill="#B47B32"/></svg></div>
+      <div><h3><span>②</span>Update gate z_t: how much of the old memory to keep</h3><p>Decides what percentage of the old memory to keep and what percentage of the new candidate to add. On this page, <b>the larger z_t, the more old memory is kept</b>. It combines LSTM's forget and input gates into one.</p>
+      <p class="say">"On an ordinary Tuesday I keep 70% of last week's memory and mix in 30% of today's."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="5" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Candidate h̃_t: the new memory to write</h3><p>From the current input and the old memory (filtered by the reset gate), builds a candidate memory value between −1 and 1.</p>
+      <p class="say">"I'll draft a candidate note: umbrella sales rose because it rained today."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="4" fill="#B47B32"/><rect x="10" y="6" width="5" height="4" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Mixing: the new memory as a weighted average</h3><p>New memory h_t = (1−z_t) × new candidate + z_t × old memory. There's no separate storage box; this one memory carries both short-term and long-term information.</p>
+      <p class="say">"I'll use the mixed memory to forecast tomorrow's sales."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Why this design — a colleague explains the formulas</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doctor</b>Suppose you must retrain on daily sales for 300 stores every night, the server is small, and you have only two hours. Even if 04 LSTM fits well, what if it's too heavy?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Why this design</h3>
+      <ol>
+        <li><b>Problem</b> · Long-term memory is needed, but compute and training time are limited.</li>
+        <li><b>Limit of the previous method</b> · 04 LSTM carries four boxes (three gates + candidate) and separate storage and memory lines, so it has many parts.</li>
+        <li><b>Fix</b> · Tie the discard and write decisions to one ratio (z_t), and merge the storage box and memory into one. With three boxes instead of four, the parts drop by about 25%.</li>
+      </ol>
+      <p class="easy"><b>Simply put</b> · In a home that had a fridge and a kimchi fridge, you now have one fridge that does both jobs with one temperature dial.</p>
+      <p class="calm">If "how is this different from LSTM?" is confusing, just compare the two parts-count rows in the table below.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "Why do we get 1 minus z? Can't we just do z times the candidate?"</p></div>
+      <p class="school">In school math terms · a weighted average (mixing two values with ratios p and 1−p)</p>
+      <div class="formula">hₜ = (1 − zₜ) ⊙ h̃ₜ + zₜ ⊙ hₜ₋₁</div>
+      <table class="pieces"><tr><th>Piece</th><th>How to read it</th></tr>
+        <tr><td>zₜ</td><td>"Z tee." The ratio of old memory to keep (0 to 1).</td></tr>
+        <tr><td>1 − zₜ</td><td>The remaining ratio goes to the new candidate. Since the two sum to 1 at all times, the memory size does not jump around.</td></tr>
+        <tr><td>h̃ₜ</td><td>New memory candidate</td></tr>
+        <tr><td>hₜ₋₁</td><td>Old memory</td></tr>
+      </table>
+      <div class="calc"><b class="t">Try it once with numbers</b>
+        <ol><li>Old memory h_{t-1} = 0.8, new candidate h̃_t = 0.2, update gate z_t = 0.7</li>
+          <li>hₜ = (1 − 0.7)×0.2 + 0.7×0.8 = 0.06 + 0.56 = <b>0.62</b></li>
+          <li>Parts count (input 128, memory 128): LSTM 4×(128×256 + 128) = <b>131,584</b></li>
+          <li>GRU 3×(128×256 + 128) = <b>98,688</b> → <b>75%</b> of LSTM</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "That's a 7:3 weighted average! The parts go from four boxes to three, exactly 3/4."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>In everyday terms</b> it's like brewing tea: keep 70% of the tea already in the pot (old memory) and pour in 30% of freshly brewed tea (candidate) to adjust the flavor. The reset gate means "how much of the old leaves to reuse when brewing the new tea."</div>
+    <div><b>On the shop floor</b> it's used a lot where the hardware is small: store- and region-level demand forecasting, and speech and sensor models that run on devices. Which is better, LSTM or GRU, depends on the data, so it's common to try both and compare.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Experiment: mixing dial and parts scale</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doctor" width="56" height="56"><p><b>Doctor</b>If we turn z_t to its two ends, 0 and 1, what does each one act like? And are the parts really 75%?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Fewer parts means less performance! 512 memory units, then 1024! Bigger wins!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly" width="56" height="56"><p><b>Fruit Fly</b>Bigger wins? Suspicious. First, check how many times more parts you get when you double the memory size.</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>Moa</b>The graph on top is the mixing, the bars below are the parts count. I'll read the numbers for you.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">mix_dial.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="z5">Update gate z_t <span class="val" data-for="z5" data-d="2"></span></label><input type="range" id="z5" min="0" max="1" step="0.05" value="0.7">
+        <label for="hp5">Old memory h_{t-1} <span class="val" data-for="hp5" data-d="2"></span></label><input type="range" id="hp5" min="-1" max="1" step="0.05" value="0.8">
+        <label for="hc5">New candidate h̃_t <span class="val" data-for="hc5" data-d="2"></span></label><input type="range" id="hc5" min="-1" max="1" step="0.05" value="0.2">
+        <label for="n5">Memory size n (input size m = 128) <span class="val" data-for="n5" data-d="0"></span></label><input type="range" id="n5" min="32" max="1024" step="32" value="128">
+        <button class="btn ghost" id="reset5" type="button">Reset to initial values</button>
+      </div>
+      <div>
+        <svg id="plot5" viewBox="0 0 540 290" role="img" aria-label="Where old memory and the new candidate are mixed, and the bars for LSTM vs GRU parts counts"></svg>
+        <div class="readout" id="out5" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Moa's report</b> · From the starting values (zₜ = 0.7, old 0.8, candidate 0.2), the new memory is 0.62. With memory size 128, the parts are 131,584 for LSTM and 98,688 for GRU (75%). Doubling memory to 256 makes the GRU parts 295,680, about 3 times as many.</p>
+    <p><b>Doctor's reading</b> · When z_t = 1, the old memory is carried over unchanged (the input is ignored); when z_t = 0, the old memory is discarded and replaced by the new candidate. GRU is what learns where between these two ends to land. Increasing memory size makes parts grow close to the square of the size, so as AbaBot says, if you only increase it, training time and overfitting risk rise together. Choose the size by checking performance on validation data.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI judgment corner — can we trust this answer?</h2>
+  <div class="judge">
+    <h3>The AI assistant answered like this</h3>
+    <div class="ai-out">Q. For sales forecasting, should I use LSTM or GRU?
+A. Use GRU. It's a newer, improved version of LSTM and has fewer parts, so it is more accurate than LSTM in every case.</div>
+    <p>What's wrong here?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">"It came out later" and "it has fewer parts" are not evidence that it is "always more accurate." LSTM can win depending on the data, so compare both on validation data.</button>
+      <button data-k="b" data-why="GRU가 LSTM보다 부품이 적은 건 맞아요(같은 크기에서 75%).">GRU has more parts than LSTM.</button>
+      <button data-k="c" data-why="GRU도 순서 데이터를 위한 장치라 판매량 예측에 쓸 수 있어요.">GRU cannot be used for sales forecasting.</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '항상', '모든 경우'라는 말이 나오면 근거 데이터가 있는지 되물어 보세요. 실무에서는 같은 데이터로 둘을 돌려 오차를 비교합니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Limits of this design → the next drawing</h2>
+  <div class="limit"><b>Limit 1 · Very long sequences</b> — with no separate storage box, some reports say it can underperform LSTM on very long sequences. Check on your own data.<br>
+    <b>Limit 2 · Still step by step</b> — it's an RNN family, so parallel computation is hard (<a href="09_transformer.html">09 Transformer</a>).<br>
+    <b>Limit 3 · Needs answer labels</b> — the three sequence and memory blueprints all learn from labeled answers (next value, sentiment labels). Designs that learn the structure of data without labels continue from Sia's <a href="06_autoencoder.html">06 Autoencoder</a>.</div>
+  <div class="recap"><b>Summary</b> · GRU makes LSTM's work lighter with two gates (reset and update) and one memory. The new memory is a weighted average of the old memory and the new candidate (z_t : 1−z_t).</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Check quiz</h2>
+  <div class="quiz"><p class="qq">Q1. Old memory 0.8, new candidate 0.2, z_t = 0.7: what is the new memory? (Using this page's formula)</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="z와 1−z를 바꿔 넣으면 0.3×0.8 + 0.7×0.2 = 0.38이 나와요.">0.38</button><button data-k="b">0.62</button><button data-k="c" data-why="두 값을 그냥 더하면 1.0이에요. 비율을 곱해야 해요.">1.0</button></div>
+    <p class="feedback" data-ok="맞아요. 0.3×0.2 + 0.7×0.8 = 0.62."></p></div>
+  <div class="quiz"><p class="qq">Q2. Why is GRU's parts count about 75% of an LSTM of the same size?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="활성화 함수는 부품 수(가중치)에 거의 영향을 주지 않아요.">Because it uses ReLU instead of tanh</button><button data-k="b" data-why="메모 크기는 같게 놓고 비교했어요.">Because the memory size is small</button><button data-k="c">Because the boxes with weights drop from four (three gates + candidate) to three (two gates + candidate)</button></div>
+    <p class="feedback" data-ok="맞아요. 상자 하나의 부품 수가 같으니 3/4 = 75%예요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Editor's note — where this differs from the reference material</h2>
+  <div class="memo">I could not find a value in the reference infographic's GRU section that needs correcting. <b>One note for reading:</b> some sources write the update gate with the opposite meaning, as h_t = z_t ⊙ h̃_t + (1 − z_t) ⊙ h_{t-1}. This page follows the source and the original paper (Cho et al., 2014) and uses <b>"the larger z_t, the more old memory is kept"</b>. The parts ratio (75%) is a value I calculated directly for this page.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$;
+  function P(k,n,m){return k*(n*(n+m)+n)}
+  function draw(){
+    var z=+$('#z5').value, hp=+$('#hp5').value, hc=+$('#hc5').value, n=+$('#n5').value, m=128, h=(1-z)*hc+z*hp;
+    var s=$('#plot5');while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(v){return 70+(v+1)*200};
+    s.appendChild(BP.svg('line',{x1:70,y1:60,x2:470,y2:60,stroke:'#1E2F5C','stroke-width':2}));
+    [-1,0,1].forEach(function(v){s.appendChild(BP.svg('line',{x1:X(v),y1:54,x2:X(v),y2:66,stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(v)-6,y:84,'font-size':12,fill:'#6b6b7a'},v+''))});
+    s.appendChild(BP.svg('circle',{cx:X(hp),cy:60,r:9,fill:'#B47B32'}));s.appendChild(BP.svg('text',{x:X(hp)-14,y:40,'font-size':12,fill:'#B47B32'},'Old memory'));
+    s.appendChild(BP.svg('circle',{cx:X(hc),cy:60,r:9,fill:'#2f5fa8'}));s.appendChild(BP.svg('text',{x:X(hc)-14,y:40,'font-size':12,fill:'#2f5fa8'},'New candidate'));
+    s.appendChild(BP.svg('rect',{x:X(h)-7,y:53,width:14,height:14,fill:'#D9707E',stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(h)-14,y:104,'font-size':13,fill:'#D9707E'},'New memory '+BP.fmt(h,2)));
+    var pl=P(4,n,m), pg=P(3,n,m), mx=P(4,1024,m);
+    s.appendChild(BP.svg('text',{x:20,y:150,'font-size':13,fill:'#1E2F5C'},'Parts count (memory '+n+', input 128)'));
+    [['LSTM',pl,'#bbb'],['GRU',pg,'#B47B32']].forEach(function(r,i){var y=170+i*50;
+      s.appendChild(BP.svg('text',{x:20,y:y+22,'font-size':14,fill:'#1E2F5C'},r[0]));
+      s.appendChild(BP.svg('rect',{x:80,y:y,width:Math.max(2,380*r[1]/mx),height:32,fill:r[2]}));
+      s.appendChild(BP.svg('text',{x:Math.min(84+380*r[1]/mx,400),y:y+22,'font-size':13,fill:'#1E2F5C'},r[1].toLocaleString('ko-KR')));});
+    $('#out5').innerHTML='<b>Mixing</b> (1−'+BP.fmt(z,2)+')×'+BP.fmt(hc,2)+' + '+BP.fmt(z,2)+'×'+BP.fmt(hp,2)+' = <b>'+BP.fmt(h,3)+'</b>'+
+      (z>=0.999?' · z_t = 1: the old memory is carried over unchanged':'')+(z<=0.001?' · z_t = 0: fully replaced by the new candidate':'')+
+      '<br><b>Parts</b> LSTM '+pl.toLocaleString('ko-KR')+'parts · GRU '+pg.toLocaleString('ko-KR')+'parts (GRU/LSTM = '+Math.round(pg/pl*100)+'%) · GRU vs. memory 128 '+BP.fmt(pg/P(3,128,128),2)+'×';
+  }
+  ['z5','hp5','hc5','n5'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+  $('#reset5').addEventListener('click',function(){$('#z5').value=0.7;$('#hp5').value=0.8;$('#hc5').value=0.2;$('#n5').value=128;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Open other drawings</h2>
+  <div class="pnav"><a href="04_lstm.html"><small>← Previous blueprint DL-04</small>LSTM · Long Short-Term Memory Network</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="06_autoencoder.html"><small>Next blueprint DL-06 →</small>AE · Autoencoder</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "05_gru", "nodes": [{"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.", "en": "A light RNN variant that uses only two gates for reset and update. It has no cell state and remembers with one hidden state."}, "page": "05_gru"}, {"id": "lab:concept/update-gate", "type": "Concept", "label": {"ko": "업데이트 게이트", "en": "Update gate"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 메모와 새 후보를 섞는 비율 z_t.", "en": "The ratio z_t that mixes the old memory with the new candidate."}, "page": "05_gru"}, {"id": "lab:concept/reset-gate", "type": "Concept", "label": {"ko": "리셋 게이트", "en": "Reset gate"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.", "en": "The r_t that decides how much of the old memory to consult when building the new candidate."}, "page": "05_gru"}, {"id": "lab:concept/param-count", "type": "Metric", "label": {"ko": "부품 수(파라미터 수)", "en": "Parameter count"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "학습으로 정하는 숫자의 개수. 많을수록 무겁다.", "en": "The number of values learned in training. More means heavier."}, "page": "05_gru"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "en": "See drawing 03."}}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "en": "An RNN that keeps long memory with three doors."}}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "en": "A valve that uses values between 0 and 1 (sigmoid) to decide how much information passes through."}}], "edges": [{"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/update-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/reset-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/update-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-05 게이트 순환 유닛 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/cho2014"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/update-gate"},{"@id":"lab:concept/reset-gate"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/update-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"업데이트 게이트","@language":"ko"},{"@value":"Update gate","@language":"en"}],"skos:definition":[{"@value":"옛 메모와 새 후보를 섞는 비율 z_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#math","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/reset-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"리셋 게이트","@language":"ko"},{"@value":"Reset gate","@language":"en"}],"skos:definition":[{"@value":"새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#spec"},{"@id":"lab:concept/param-count","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"부품 수(파라미터 수)","@language":"ko"},{"@value":"Parameter count","@language":"en"}],"skos:definition":[{"@value":"학습으로 정하는 숫자의 개수. 많을수록 무겁다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#lab"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"cho2014","type":"paper-conference","title":"Learning phrase representations using RNN encoder–decoder for statistical machine translation","author":[{"family":"Cho","given":"Kyunghyun"},{"literal":"외"}],"container-title":"Proceedings of EMNLP 2014","page":"1724-1734","issued":{"date-parts":[[2014]]},"DOI":"10.3115/v1/D14-1179","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-05 Gated Recurrent Unit blueprint", "number": "05", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gru"], "basedOn": ["cho2014", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/05_gru.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-05 Gated Recurrent Unit blueprint. Deep Learning Blueprint Lab 01 v1.0.", "title_ko": "DL-05 게이트 순환 유닛 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-05 게이트 순환 유닛 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "05_gru.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

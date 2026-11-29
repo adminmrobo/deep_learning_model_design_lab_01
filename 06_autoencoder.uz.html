@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "06_autoencoder.html", "en": "06_autoencoder.en.html", "zh": "06_autoencoder.zh.html", "ja": "06_autoencoder.ja.html", "uz": "06_autoencoder.uz.html", "ru": "06_autoencoder.ru.html", "vi": "06_autoencoder.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-06 AE — Avtoenkoder chizmasi | Chuqur o‘qitish chizmalar laboratoriyasi 01</title>
+<meta name="description" content="Kirishni kichik xulosaga siqib, keyin yana yoyib asl holiga qaytaradi. Javobsiz ma‘lumotdan o‘rganadi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-06 AE — Avtoenkoder chizmasi | Chuqur o‘qitish chizmalar laboratoriyasi 01">
+<meta property="og:description" content="Kirishni kichik xulosaga siqib, keyin yana yoyib asl holiga qaytaradi. Javobsiz ma‘lumotdan o‘rganadi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_06.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-06 Avtoenkoder chizmasi">
+<meta name="dc.title" content="DL-06 Avtoenkoder chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta name="dc.source" content="doi:10.1126/science.1127647">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="06_autoencoder.html"><link rel="alternate" hreflang="en" href="06_autoencoder.en.html"><link rel="alternate" hreflang="zh-CN" href="06_autoencoder.zh.html"><link rel="alternate" hreflang="ja" href="06_autoencoder.ja.html"><link rel="alternate" hreflang="uz" href="06_autoencoder.uz.html"><link rel="alternate" hreflang="ru" href="06_autoencoder.ru.html"><link rel="alternate" hreflang="vi" href="06_autoencoder.vi.html"><link rel="alternate" hreflang="x-default" href="06_autoencoder.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL chizmalar laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html" class="here" aria-current="page">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Ko‘rib chiqish</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_06"><picture><img src="assets/img/covers/cover_06.webp" width="1600" height="900" alt="Sia o‘rtasi juda tor qum soat shaklidagi shisha qurilmaning bo‘yni tomon ishora qilyapti. Doktor, Meva pashshasi tadqiqotchisi va AbaBot kuzatayapti. Piksel-art" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o‘qitish chizmalar laboratoriyasi 01 · DL-06</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-06_AE.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-06_AE.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Stajyor Sia piksel-art portreti, ko‘rsatkich barmoqni ko‘tarib tushuntirayotgan holat" width="192" height="192"></div>
+        <div>
+          <h1>AUTOENCODER</h1>
+          <div class="sub">Tor bo‘yindan o‘tib qayta tiklaydigan chizma</div>
+          <p class="by">DL-06 · Avtoenkoder (Autoencoder) · Stajyor Sia tomonidan tayyorlangan</p>
+          <span class="motto pix">Kamaytirib koʻrsak, faqat muhimi qoladi.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-06</td><th>Oila</th><td>Siqish va yaratish oilasi (Sia mas'ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Stajyor Sia</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>AE · Avtoenkoder</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Bu stajyor Sia chizgan birinchi loyiha. Tartibli Sia uchta siqish va yaratish varaqini oldi (06 avtoenkoder · 07 DBN · 08 GAN). Oldingi loyihalardan farqli o'laroq, bu oila javob jadvalisiz ham o'rganadi.</p>
+  <div class="three">
+    <div><b>Nima qiladi</b> Kirishni kichik xulosaga (yashirin tasvir) siqadi (kodlovchi), so'ng faqat shu xulosaga qarab asl holiga qayta chizadi (dekoder). Qayta chizilgani kirishga qanchalik o'xshasa, shuncha yaxshi o'rgangan.</div>
+    <div><b>Nega muhim</b> Bo'yin (bo'g'in) tor bo'lgani uchun faqat ma'lumotning asosiy qismi qoladi. Javob jadvali kerak emas — faqat ma'lumot yetarli.</div>
+    <div><b>Amaliyotda</b> Qurilma va savdolardagi <b>anomaliyani aniqlash</b> (yomon qayta chizilgan = odatdagidan farqli), rasmdagi shovqinni olib tashlash, ma'lumotni siqish, boshqa modelga xususiyat yaratish uchun ishlatiladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. "Kichraytirdik → qayta tikladik → qancha xato qildik" degan uchta narsani ko'rsangiz kifoya.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>AE</dt><dd>Autoencoder, avtoenkoder. O'zi (auto) kodlaydi (encode) degani</dd>
+      <dt>Latent z</dt><dd>Yashirin tasvir. Kirishni siqib hosil qilingan kichik sonlar to'plami</dd>
+      <dt>MSE</dt><dd>Mean Squared Error, o'rtacha kvadrat xato. Farqlarni kvadratga oshirib o'rtachasi</dd>
+      <dt>PCA</dt><dd>Principal Component Analysis, asosiy komponentlar tahlili. Ma'lumot eng ko'p tarqalgan yo'nalishga qarab siqadigan klassik usul</dd>
+      <dt>VAE</dt><dd>Variational Autoencoder, variatsion avtoenkoder. Xulosani ehtimollik taqsimotiga aylantirib, yangi ma'lumot ham chizish mumkin bo'lgan variant</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Stajyor Sia" width="84" height="84"><b>Stajyor Sia</b>Bu loyiha muallifi<br><span class="tag">Loyiha · raqamlarni taqdim etish</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b>formulalarni so‘rab turadi<br><span class="tag">savollar mas’uli</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Sia</b>Men Siaman. Yig'ilish tugagach, uch qator xulosa yozib qo'yaman. Keyinroq faqat shu uch qatorga qarab yig'ilish mazmunini qayta aytib bera olsam, xulosa yaxshi chiqqan bo'ladi. Bu loyiha aynan shunday ishlaydi. Uch qatorga sig'maydigan g'alati yig'ilish bo'lsa, o'sha darhol sezilib turadi.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma chizmasi — SHEET 6</h2>
+  <p class="lead">O'rtaga qarab torayib, yana kengayadigan soat shaklidagi tuzilma. Eng tor bo'yin — yashirin tasvir z.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Muallif · Sia</span>
+    <svg viewBox="0 0 900 360" role="img" aria-labelledby="d6t">
+      <title id="d6t">Avtoenkoder tuzilishi: kirish x (6 neyron) kodlovchi tomonidan yashirin tasvir z (2 neyron)ga siqiladi, dekoder esa uni yana x̂ (6 neyron)ga tiklaydi. Maqsad — x̂ x ga teng bo'lishi</title>
+      <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <path d="M200 60 L380 140 L380 220 L200 300 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2.5"/>
+      <path d="M700 60 L520 140 L520 220 L700 300 Z" fill="#d8efd9" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2.5"><g fill="#cfe0f7"><rect x="110" y="62" width="30" height="30" rx="4"/><rect x="110" y="102" width="30" height="30" rx="4"/><rect x="110" y="142" width="30" height="30" rx="4"/><rect x="110" y="182" width="30" height="30" rx="4"/><rect x="110" y="222" width="30" height="30" rx="4"/><rect x="110" y="262" width="30" height="30" rx="4"/></g>
+        <g fill="#e6dcf5"><rect x="435" y="142" width="30" height="30" rx="4"/><rect x="435" y="188" width="30" height="30" rx="4"/></g>
+        <g fill="#cfe0f7"><rect x="760" y="62" width="30" height="30" rx="4"/><rect x="760" y="102" width="30" height="30" rx="4"/><rect x="760" y="142" width="30" height="30" rx="4"/><rect x="760" y="182" width="30" height="30" rx="4"/><rect x="760" y="222" width="30" height="30" rx="4"/><rect x="760" y="262" width="30" height="30" rx="4"/></g></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M144 177 H196" marker-end="url(#ar6)"/><path d="M384 180 H430" marker-end="url(#ar6)"/><path d="M470 180 H516" marker-end="url(#ar6)"/><path d="M704 177 H754" marker-end="url(#ar6)"/></g>
+      <g font-size="15" fill="#1E2F5C"><text x="104" y="40">① Kirish x</text><text x="230" y="40">② Kodlovchi f</text><text x="408" y="120">③ Bo'yin z</text><text x="580" y="40">④ Dekoder g</text><text x="738" y="40">⑤ Tiklangan x̂</text></g>
+      <g font-size="13" fill="#6E5BA8"><text x="250" y="186">Siqish</text><text x="580" y="186">Kengaytirish</text></g>
+      <g stroke="#d9443a" stroke-width="2" fill="none" stroke-dasharray="6 4"><path d="M125 300 C 125 345, 775 345, 775 300"/></g>
+      <text x="300" y="352" font-size="14" fill="#d9443a">⑥ Qayta qurish xatosi = x va x̂ farqi (kichik bo'lsa, yaxshi o'rgangan)</text>
+      <g fill="#2f5fa8" font-size="13"><text x="96" y="318">6 ta</text><text x="440" y="244">2 ta</text><text x="748" y="318">6 ta</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Kirish va chiqish o'lchami bir xil, maqsadli chiqish esa kirishning o'zi. Shuning uchun alohida javob jadvali kerak emas.</p>
+  <div class="review30"><b>30 soniyalik takror · ortogonal proyeksiya (soya)</b> Qiya tayoqchaga tepadan yorug'lik tushirilsa, pol ustida soya paydo bo'ladi. 2 o'lchamli nuqtani bitta yo'nalishdagi to'g'ri chiziqqa tushirish eng oddiy "siqish"dir. Pastdagi tajriba aynan shu soya tajribasi.</div>
+  <p><b>Loyihadagi o'rni</b> · <a href="01_fnn.html">01 FNN</a>dagi ikki qatlamni soat qumi kabi ulash → bu loyiha (siqib qayta tiklash) → har qatlamni alohida oldindan o'rgatadigan <a href="07_dbn.html">07 DBN</a>, haqiqiyga o'xshash yangi ma'lumot yaratadigan <a href="08_gan.html">08 GAN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Qism spetsifikatsiyasi — siqib qayta tiklash yo'li</h2>
+  <p class="lead">Chizmadagi ①–⑥ raqamlar tartibi. Kulrang chiziqlar — Sia qurilma anomaliyasini aniqlash joyida aytadigan gaplar.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="14" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="7" y="3" width="2" height="2" fill="#1E2F5C"/><rect x="7" y="7" width="2" height="2" fill="#1E2F5C"/><rect x="7" y="11" width="2" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Kirish x — faqat odatdagi ma'lumot yig'iladi</h3><p>Sensor qiymatlari, rasmlar, savdo yozuvlari kiritiladi. Anomaliyani aniqlashda <b>faqat normal holatdagi ma'lumot</b> yig'ilib o'rgatiladi.</p>
+      <p class="say">"Uch oy nosozliksiz ishlagan sensor yozuvlarini kiritaman. Nosozlik yozuvlari sinovda ishlatiladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="4" height="12" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="4" width="4" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="9" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Kodlovchi — har qatlamda bir oz siqiladi</h3><p>01 chizmasidagi qatlamlar qo'yiladi, lekin har qatlamda neyronlar soni kamaytiriladi. Rasm bo'lsa 02 CNN qatlamlarini ham ishlatsa bo'ladi (konvolyutsion avtoenkoder).</p>
+      <p class="say">"6 ta sensorni 4 ta, keyin 2 taga siqib ko'raman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="4" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="9" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Bo'yin (bottleneck) z — faqat asosiy qism qoladi</h3><p>Eng tor qatlam. Bu yerga kam son sig'adi, shuning uchun ma'lumotni tiklash uchun zarur ma'lumot qoladi. Bo'yin juda keng bo'lsa, model kirishni shunchaki ko'chirib qo'yadi va hech narsa o'rganmaydi.</p>
+      <p class="say">"6 ta sensor aslida 'yuklama' va 'harorat' ikki narsaga deyarli bog'liq ekanini topdim."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="7" y="4" width="4" height="8" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="2" width="4" height="12" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Dekoder — qayta kengaytiradi</h3><p>Kodlovchining teskarisi sifatida z ni yana asl o'lchamiga yoyadi.</p>
+      <p class="say">"Ikki sonning o'zidan 6 ta sensor qiymatini qayta chizib ko'raman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="14" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="7" y="3" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="7" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="11" width="2" height="2" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>⑤</span>Tiklangan x̂ — qayta chizilgan natija</h3><p>Ustida (^) belgi bo'lgan x̂ — "qayta chizilgan x". O'rgatish yaxshi bo'lsa, odatdagi ma'lumot deyarli o'xshash tiklanadi.</p>
+      <p class="say">"Normal yozuvlar 0.01 atrofida tiklanadi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="3" y="9" width="2" height="3" fill="#6E5BA8"/><rect x="6" y="10" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="9" width="2" height="3" fill="#6E5BA8"/><rect x="12" y="2" width="2" height="10" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑥</span>Qayta qurish xatosi — o'rgatish maqsadi va alarm ballari</h3><p>x va x̂ farqini kamaytirish uchun o'rgatiladi. O'rgatish tugagach, bu farq <b>anomaliya balli</b>ga aylanadi. Odatdagidan farqli ma'lumotni model yaxshi tiklay olmaydi, shuning uchun xato keskin oshadi.</p>
+      <p class="say">"오늘 오후 3시 기록만 오차가 1.0이에요. 평소의 100배가 넘으니 점검 요청을 보낼게요."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Zavodda nosozlik yilda bir necha marta bo'ladi. "Nosozlik" javobi yozilgan ma'lumot atigi o'nta bo'lsa, 01–05 chizmalardagi kabi javob jadvali bilan o'rgatish mumkinmi?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Ma'lumot ko'p, lekin javob (nosozlik, firibgarlik belgisi) juda kam.</li>
+        <li><b>Oldingi usulning cheklovi</b> · 01–05 chizmalar javob jadvali bilan xatoni tuzatadi. O'nta javob bo'lsa, o'rganadigan narsa kam. Klassik PCA esa faqat to'g'ri chiziq bo'ylab siqadi va egri tuzilmani ilg'amaydi.</li>
+        <li><b>Yechim</b> · Kirishning o'zini javob qilib, "siqib qayta tiklash"ni o'rganadi. Faollashtirish funksiyasi tufayli egri tuzilmani ham siqish mumkin.</li>
+      </ol>
+      <p class="easy"><b>Oddiy tilda</b> · Odatdagi holatni uch qatorda yod olsangiz, uch qatorga sig'maydigan kun — shu g'alati kun.</p>
+      <p class="calm">"Javobsiz qanday o'rganadi?" degan joyda ko'p odam to'xtaydi. Javob oddiy: javob — kirishning o'zi.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Hayrat</b> · "f va g birga chiqyapti, x ustida yana belgi bor. Qaysi tartibda o'qiymiz?"</p></div>
+      <p class="school">Maktab matematikasi bo'yicha · murakkab funksiya g(f(x)) + proyeksiya (soya) + ikki nuqta orasidagi masofaning kvadrati</p>
+      <div class="formula">z = f(x) &nbsp;→&nbsp; x̂ = g(z) &nbsp;→&nbsp; xato = o'rtacha( (x − x̂)² )</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>f(x)</td><td>"Ef o'qi x". Kodlovchi. x ni siqib z hosil qiladi</td></tr>
+        <tr><td>g(z)</td><td>"Ji o'qi z". Dekoder. z ni yoyib x̂ hosil qiladi</td></tr>
+        <tr><td>x̂</td><td>"Iks shapka". Qayta chizilgan x</td></tr>
+        <tr><td>(x − x̂)²</td><td>Farqni kvadratga oshirib manfiyligini yo'qotadi va katta farqni yanada kattaroq hisoblaydi</td></tr>
+      </table>
+      <div class="calc"><b class="t">Raqamlarda bir marta hisoblab ko'ring (2 → 1 → 2, to'g'ri chiziqli sodda holat)</b>
+        <ol><li>Kirish x = (3, 1). Siqish yo'nalishi u = (1, 1)÷√2 (45 gradusli diagonal)</li>
+          <li>Kodlovchi: z = (3×1 + 1×1)÷√2 = 4÷1.414 ≈ <b>2.83</b> (2 ta son 1 taga aylanadi)</li>
+          <li>Dekoder: x̂ = z × u = 2.83 × (0.707, 0.707) ≈ <b>(2, 2)</b></li>
+          <li>Xato = ((3−2)² + (1−2)²) ÷ 2 = (1 + 1) ÷ 2 = <b>1.0</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Hayrat</b> · "Diagonal bo'ylab soya tushirib, keyin qayta qurdingiz. (3, 1) diagonaldan uzoq bo'lgani uchun xato 1 chiqdi!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b>Har kuni bir yo'ldan ishga boradigan odam yo'lini "uy → bekat → ish" uch nuqta bilan yod olsa, bir kuni yo'l shu uch nuqtaga sig'masa, "bugun nimadir boshqacha" ekanini darhol biladi.</div>
+    <div><b>Amaliyotda</b>Qurilma tebranishi va tokining anomaliyasini aniqlash, kartadagi g'ayrioddiy savdo balli, tarmoq hujumini aniqlash, rasmdagi shovqinni olib tashlash, qidiruv uchun xususiyat yaratish. Xulosani ehtimollik taqsimotiga aylantirgan VAE yangi ma'lumot chizadigan generativ model sifatida ham ishlatiladi.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — soya siquvchi</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Yo'nalish (bo'yin)ni burasak, normal nuqtalar xatosi va g'ayrioddiy nuqtaning xatosi qanday o'zgaradi? Signal qaysi yo'nalishda to'g'ri ishlaydi?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Yo'nalish muhim emas! G'ayrioddiy nuqta baribir chetda turadi, qaysi yo'nalishda bo'lmasin signal chaladi!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b>Qaysi yo'nalishda bo'lmasin? Shubhali. Yo'nalishni 0 gradusga burib ko'r. Normal nuqta xatosi va g'ayrioddiy nuqta xatosi qaysi biri kattaroq ekanini.</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Sia" width="56" height="56"><p><b>Sia</b>Ko'k nuqtalar — normal yozuvlarning o'ntasi, qizil nuqta — (3, 1) g'ayrioddiy yozuv. Nuqtalar chizig'i soya tushadigan yo'l. Raqamlarni men tartibga keltiraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">shadow_compressor.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="th6">Siqish yo'nalishi (bo'yin burchagi) <span class="val" data-for="th6" data-d="0"></span> gradus</label><input type="range" id="th6" min="0" max="179" step="1" value="45">
+        <label for="thr6">Alarm chegarasi (xato shundan oshsa alarm) <span class="val" data-for="thr6" data-d="2"></span></label><input type="range" id="thr6" min="0.05" max="1.5" step="0.05" value="0.2">
+        <label><input type="checkbox" id="an6" checked> G'ayrioddiy (3, 1) yozuvini kiritish</label>
+        <button class="btn ghost" id="best6" type="button">Eng kichik xatoli yo'nalishni topish</button>
+        <button class="btn ghost" id="reset6" type="button">Boshlang'ich qiymatga</button>
+      </div>
+      <div>
+        <svg id="plot6" viewBox="0 0 420 340" role="img" aria-label="Normal nuqtalar va g'ayrioddiy nuqta, siqish yo'nalishi va soya"></svg>
+        <div class="readout" id="out6" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Sia hisoboti</b> · Boshlang'ich qiymatda (45 gradus) normal o'nta yozuvning o'rtacha xatosi 0.008, g'ayrioddiy (3, 1) xatosi 1.000. Taxminan 120 marta, shuning uchun 0.2 chegarasida faqat g'ayrioddiy yozuv alarm beradi. "Eng kichik yo'nalish" tugmasi 44 gradus (o'rtacha xato 0.007) ni beradi.</p>
+    <p><b>Doktor tahlili</b> · Yo'nalishni 0 gradusga burganda normal yozuvlarning o'rtacha xatosi 0.974 ga oshadi, g'ayrioddiy yozuv xatosi esa 0.500 ga kamayadi. Ya'ni normalni yaxshi xulosalay olmagan avtoenkoder g'ayrioddiyni ajrata olmaydi. Shuning uchun o'rgatish maqsadi "normal ma'lumotni yaxshi tiklash", alarm chegarasi esa normal ma'lumot xatolari taqsimotiga qarab belgilanadi. Bu yerda bitta to'g'ri chiziq bilan soddalashtirdik. Haqiqiy avtoenkoder faollashtirish funksiyasi tufayli egri yo'l bilan ham siqa oladi.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. Avtoenkoder bilan anomaliyani aniqlamoqchiman. Bo'yin (yashirin tasvir) o'lchamini belgilash kerak deyishyapti?
+J. Kirish 6 ta sensor bo'lsa, bo'yinni ham 6 ta qilish eng yaxshi. Ma'lumot yo'qolmaydi, qayta qurish xatosi deyarli 0 bo'ladi va model eng aniq bo'ladi.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="목 크기는 사람이 정할 수 있어요. 문제는 6개를 고른 이유예요.">Bo'yin o'lchami avtomatik belgilanadi</button>
+      <button data-k="b">Bo'yin kirish kabi keng bo'lsa, model shunchaki ko'chiradi va g'ayrioddiy ma'lumotni ham yaxshi tiklaydi. Xato hammasi 0 ga yaqin bo'lsa, anomaliyani ajrata olmaysiz</button>
+      <button data-k="c" data-why="센서 수와 관계없이 목이 너무 넓으면 생기는 문제예요.">Sensor 6 ta emas, 7 ta bo'lishi kerak</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '오차가 작다 = 좋은 모델'이 이상 탐지에서는 성립하지 않아요. 정상은 잘, 이상은 못 되살려야 쓸모가 있어요. AI가 고른 지표가 목적에 맞는지 늘 되물어 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Cheklov 1 · yangi ma'lumot yaratish qiyin</b> — Oddiy avtoenkoderning bo'yini (z) bo'shliqli joylashgan, shuning uchun unga tasodifiy z berilsa, g'alati rasm chiqadi. Bu muammoni VAE hal qiladi, boshqa usul bilan generatsiyaga <a href="08_gan.html">08 GAN</a> yondashadi.<br>
+    <b>Cheklov 2 · alarm chegarasi inson qarori</b> — Xato qanchada alarm berishni normal ma'lumot xatolari taqsimoti va joydagi xarajat (o'tkazib yuborish va yolg'on alarm) asosida belgilash kerak.<br>
+    <b>Cheklov 3 · chuqur qatlamlarni o'rgatish qiyin edi</b> — 2000-yillarda chuqur avtoenkoderni to'g'ridan-to'g'ri o'rgatish qiyin edi. Har qatlamni oldindan o'rgatadigan <a href="07_dbn.html">07 DBN</a> yo'li yutuq bo'ldi.</div>
+  <div class="recap"><b>Xulosa</b> · Avtoenkoder kirishni tor bo'yin orqali siqib, qayta tiklab, asosiy tuzilmani o'rganadi. Javob jadvali kerak emas, o'rgatilgandan keyingi qayta qurish xatosi anomaliya balli sifatida ishlatiladi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. Avtoenkoderning o'rgatish maqsadi (javobi) nima?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Kirishning o'zi — qayta chizilgan x̂ x ga teng bo'lishi</button><button data-k="b" data-why="정답표가 따로 필요 없는 것이 이 도면의 장점이에요.">Inson qo'ygan normal·nosoz belgisi</button><button data-k="c" data-why="z는 중간 결과일 뿐, 정답으로 주지 않아요.">Inson belgilagan z qiymati</button></div>
+    <p class="feedback" data-ok="맞아요. 그래서 정답표 없이 배울 수 있어요."></p></div>
+  <div class="quiz"><p class="qq">S2. (3, 1) kirishni 45 gradusli diagonal bo'ylab siqib qayta tiklasak x̂ = (2, 2) bo'ladi. O'rtacha kvadrat xato nechaga teng?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="차이 1과 −1을 그냥 더하면 0이에요. 제곱한 뒤 더해야 해요.">0</button><button data-k="b" data-why="제곱해서 더한 합(2)이에요. 평균을 내려면 2로 나눠요.">2</button><button data-k="c">1</button></div>
+    <p class="feedback" data-ok="맞아요. (1² + 1²) ÷ 2 = 1."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Ma'lumot sahifasidagi avtoenkoder bo'limida tuzatish talab qilinadigan qiymat topilmadi. Ammo <b>"avtoenkoder va PCA" jadvalini o'qishda</b> qo'shimcha izoh kerak. Faollashtirish funksiyasiz to'g'ri chiziq bo'yicha qurilgan avtoenkoder PCA bilan bir xil yo'nalishni (fazoni) topadi. Farq "chiziqli emasligida" yotadi. Bu sahifadagi tajriba stendi chiziqli holatni oddiy misol sifatida ishlatganini aytib o'tamiz.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, P=[[-2,-1.8],[-1.5,-1.2],[-1,-1.1],[-0.5,-0.3],[0,0.2],[0.5,0.4],[1,1.2],[1.5,1.3],[2,2.1],[2.5,2.4]], A=[3,1];
+  function rec(p,th){var u=[Math.cos(th),Math.sin(th)],z=p[0]*u[0]+p[1]*u[1],r=[z*u[0],z*u[1]];return {z:z,r:r,e:((p[0]-r[0])*(p[0]-r[0])+(p[1]-r[1])*(p[1]-r[1]))/2}}
+  function mean(th){var s=0;P.forEach(function(p){s+=rec(p,th).e});return s/P.length}
+  function draw(){
+    var d=+$('#th6').value, th=d*Math.PI/180, thr=+$('#thr6').value, an=$('#an6').checked;
+    var s=$('#plot6');while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(v){return 200+v*45},Y=function(v){return 170-v*45};
+    for(var g=-4;g<=4;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:330,stroke:'#e6eef9'}));s.appendChild(BP.svg('line',{x1:10,y1:Y(g),x2:410,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:10,y1:170,x2:410,y2:170,stroke:'#c3cfe2'}));s.appendChild(BP.svg('line',{x1:200,y1:10,x2:200,y2:330,stroke:'#c3cfe2'}));
+    var u=[Math.cos(th),Math.sin(th)];
+    s.appendChild(BP.svg('line',{x1:X(-4.5*u[0]),y1:Y(-4.5*u[1]),x2:X(4.5*u[0]),y2:Y(4.5*u[1]),stroke:'#6E5BA8','stroke-width':3}));
+    var pts=P.map(function(p){return [p,false]});if(an)pts.push([A,true]);
+    var nal=0;
+    pts.forEach(function(q){var p=q[0],R=rec(p,th),bad=R.e>thr;if(bad&&!q[1])nal++;
+      s.appendChild(BP.svg('line',{x1:X(p[0]),y1:Y(p[1]),x2:X(R.r[0]),y2:Y(R.r[1]),stroke:q[1]?'#d9443a':'#2f5fa8','stroke-dasharray':'3 3'}));
+      s.appendChild(BP.svg('circle',{cx:X(p[0]),cy:Y(p[1]),r:q[1]?7:5,fill:q[1]?'#d9443a':'#2f5fa8',stroke:bad?'#1E2F5C':'none','stroke-width':bad?3:0}));
+      s.appendChild(BP.svg('circle',{cx:X(R.r[0]),cy:Y(R.r[1]),r:3,fill:'#6E5BA8'}));});
+    var m=mean(th), ea=rec(A,th).e;
+    $('#out6').innerHTML='<b>Normal yozuvlar 10 ta o\'rtacha xatosi</b> '+BP.fmt(m,3)+(an?'<br><b>G\'ayrioddiy (3, 1) yozuvi xatosi</b> '+BP.fmt(ea,3)+' → '+(ea>thr?'<span style="color:#d9443a">Alarm!</span>':'Alarm yo\'q (o\'tkazib yuborildi)'):'')+
+      '<br>Normal bo\'lsa ham alarm bergan yozuvlar (yolg\'on alarm) <b>'+nal+'</b> ta'+(an&&ea<m?'<br>⚠ G\'ayrioddiy yozuv xatosi normal o\'rtachadan kichik. Bu yo\'nalishda anomaliyani ajratib bo\'lmaydi.':'');
+  }
+  ['th6','thr6','an6'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#best6').addEventListener('click',function(){var b=0,bv=1e9;for(var d=0;d<180;d++){var v=mean(d*Math.PI/180);if(v<bv){bv=v;b=d}}$('#th6').value=b;$('#th6').dispatchEvent(new Event('input'))});
+  $('#reset6').addEventListener('click',function(){$('#th6').value=45;$('#thr6').value=0.2;$('#an6').checked=true;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="05_gru.html"><small>← Oldingi chizma DL-05</small>GRU · darvozali takroriy birlik</a><a class="ix" href="index.html">INDEKS</a><a class="nx" href="07_dbn.html"><small>Keyingi chizma DL-07 →</small>DBN · chuqur ishonch tarmog'i</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "06_autoencoder", "nodes": [{"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "uz": "Avtoenkoder"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력을 작은 잠재 표현으로 줄였다가(인코더) 다시 되살리는(디코더) 신경망.", "uz": "Kirishni kichik yashirin tasvirga siqib (kodlovchi), keyin qayta tiklaydigan (dekoder) neyron tarmoq."}, "page": "06_autoencoder"}, {"id": "lab:concept/latent", "type": "Concept", "label": {"ko": "잠재 표현(병목)", "en": "Latent representation (bottleneck)", "uz": "Yashirin tasvir (bo'yin)"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력을 줄여 만든 작은 숫자 묶음 z. 중요한 것만 남게 한다.", "uz": "Kirishni siqib hosil qilingan kichik sonlar to'plami z. Faqat muhim narsa qolishini ta'minlaydi."}, "page": "06_autoencoder"}, {"id": "lab:concept/recon-error", "type": "Metric", "label": {"ko": "재구성 오차", "en": "Reconstruction error", "uz": "Qayta qurish xatosi"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 x와 되살린 x̂의 차이. 이상 탐지의 점수로도 쓴다.", "uz": "Kirish x va tiklangan x̂ orasidagi farq. Anomaliya balli sifatida ham ishlatiladi."}, "page": "06_autoencoder"}, {"id": "lab:method/pca", "type": "Method", "label": {"ko": "주성분 분석(PCA)", "en": "Principal component analysis", "uz": "Asosiy komponentlar tahlili (PCA)"}, "anchor": "#why", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "데이터를 가장 많이 퍼진 방향으로 줄이는 선형 방법. 선형 오토인코더와 같은 공간을 찾는다.", "uz": "Ma'lumotni eng ko'p tarqalgan yo'nalishga qarab siqadigan chiziqli usul. Chiziqli avtoenkoder bilan bir xil fazoni topadi."}, "page": "06_autoencoder"}], "edges": [{"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:uses", "o": "lab:concept/latent", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:uses", "o": "lab:concept/recon-error", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/pca", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:topic/unsupervised-learning", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-06 오토인코더 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/autoencoder"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hinton2006science"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"입력을 작은 잠재 표현으로 줄였다가(인코더) 다시 되살리는(디코더) 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/autoencoder"},{"@id":"lab:topic/unsupervised-learning"}],"skos:broader":[{"@id":"lab:topic/autoencoder"},{"@id":"lab:topic/unsupervised-learning"}],"lab:uses":[{"@id":"lab:concept/latent"},{"@id":"lab:concept/recon-error"}]},{"@id":"lab:concept/latent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 표현(병목)","@language":"ko"},{"@value":"Latent representation (bottleneck)","@language":"en"}],"skos:definition":[{"@value":"입력을 줄여 만든 작은 숫자 묶음 z. 중요한 것만 남게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#math"},{"@id":"lab:concept/recon-error","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재구성 오차","@language":"ko"},{"@value":"Reconstruction error","@language":"en"}],"skos:definition":[{"@value":"입력 x와 되살린 x̂의 차이. 이상 탐지의 점수로도 쓴다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#lab"},{"@id":"lab:method/pca","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"주성분 분석(PCA)","@language":"ko"},{"@value":"Principal component analysis","@language":"en"}],"skos:definition":[{"@value":"데이터를 가장 많이 퍼진 방향으로 줄이는 선형 방법. 선형 오토인코더와 같은 공간을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"06_autoencoder","lab:anchor":"#why","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hinton2006science","type":"article-journal","title":"Reducing the dimensionality of data with neural networks","author":[{"family":"Hinton","given":"Geoffrey E."},{"family":"Salakhutdinov","given":"Ruslan R."}],"container-title":"Science","volume":"313","issue":"5786","page":"504-507","issued":{"date-parts":[[2006]]},"DOI":"10.1126/science.1127647","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-06 Avtoenkoder chizmasi", "number": "06", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/autoencoder"], "basedOn": ["hinton2006science", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/06_autoencoder.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-06 Avtoenkoder loyiha chizmasi. Chuqur o'rganish loyiha chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-06 오토인코더 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-06 오토인코더 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "06_autoencoder.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

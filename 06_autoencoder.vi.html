@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "06_autoencoder.html", "en": "06_autoencoder.en.html", "zh": "06_autoencoder.zh.html", "ja": "06_autoencoder.ja.html", "uz": "06_autoencoder.uz.html", "ru": "06_autoencoder.ru.html", "vi": "06_autoencoder.vi.html"}, "cur": "vi", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-06 AE — Bản vẽ thiết kế autoencoder | Phòng thí nghiệm bản vẽ thiết kế học sâu 01</title>
+<meta name="description" content="Thu đầu vào thành một tóm tắt nhỏ rồi trải ra và khôi phục lại như cũ. Học mà không cần bảng đáp án.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-06 AE — Bản vẽ thiết kế autoencoder | Phòng thí nghiệm bản vẽ thiết kế học sâu 01">
+<meta property="og:description" content="Thu đầu vào thành một tóm tắt nhỏ rồi trải ra và khôi phục lại như cũ. Học mà không cần bảng đáp án.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_06.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.vi.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-06 Bản vẽ thiết kế autoencoder">
+<meta name="dc.title" content="DL-06 Bản vẽ thiết kế autoencoder">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng nghiên cứu bản vẽ học sâu 01">
+<meta name="dc.source" content="doi:10.1126/science.1127647">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="06_autoencoder.html"><link rel="alternate" hreflang="en" href="06_autoencoder.en.html"><link rel="alternate" hreflang="zh-CN" href="06_autoencoder.zh.html"><link rel="alternate" hreflang="ja" href="06_autoencoder.ja.html"><link rel="alternate" hreflang="uz" href="06_autoencoder.uz.html"><link rel="alternate" hreflang="ru" href="06_autoencoder.ru.html"><link rel="alternate" hreflang="vi" href="06_autoencoder.vi.html"><link rel="alternate" hreflang="x-default" href="06_autoencoder.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<nav class="topnav" aria-label="Danh mục bản vẽ"><div class="wrap"><a class="home" href="index.html">Phòng thí nghiệm bản vẽ DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html" class="here" aria-current="page">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Thẩm định</a><a href="practice/index.html">Sân tập thực hành</a></div></nav>
+<header class="cover" id="cover" data-img="cover_06"><picture><img src="assets/img/covers/cover_06.webp" width="1600" height="900" alt="Pixel art: Sia chỉ vào cổ rất hẹp của một thiết bị kính hình đồng hồ cát, còn Tiến sĩ, Nhà nghiên cứu Ruồi giấm và AbaBot đang nhìn" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Phòng thí nghiệm bản vẽ thiết kế học sâu 01 · DL-06</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-06_AE.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-06_AE.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Chân dung pixel art của thực tập sinh Sia, giơ ngón trỏ lên giải thích" width="192" height="192"></div>
+        <div>
+          <h1>AUTOENCODER</h1>
+          <div class="sub">Bản vẽ qua cổ hẹp rồi tái dựng lại</div>
+          <p class="by">DL-06 · Autoencoder · Bản vẽ của thực tập sinh Sia</p>
+          <span class="motto pix">Thu nhỏ lại, giữ được điều quan trọng.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Khung tên bản vẽ">
+        <tr><th>Số bản vẽ</th><td>DL-06</td><th>Họ</th><td>Họ nén·sinh (phụ trách bởi Sia)</td></tr>
+        <tr><th>Soạn</th><td>Thực tập sinh Sia</td><th>Thẩm định</th><td>Nhà nghiên cứu Ruồi giấm · AbaBot (<a href="10_review.html">10 bản vẽ duyệt</a>)</td></tr>
+        <tr><th>Mô hình</th><td>AE · Autoencoder</td><th>Ngày · phiên bản</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Dành cho người mới — bản vẽ trong 3 dòng</h2>
+  <p class="lead">Đây là bản thiết kế đầu tiên do thực tập sinh Sia vẽ. Sia rất giỏi tổng hợp, nên đảm nhận ba bản vẽ thuộc họ nén·sinh (06 Autoencoder · 07 DBN · 08 GAN). Khác với các bản trước, họ này học được mà không cần bảng đáp án.</p>
+  <div class="three">
+    <div><b>Làm gì</b>Thu gọn đầu vào thành một bản tóm tắt nhỏ (biểu diễn tiềm ẩn) rồi (bộ mã hóa), sau đó chỉ dựa vào bản tóm tắt ấy để vẽ lại như cũ (bộ giải mã). Vẽ lại càng giống đầu vào thì học càng tốt.</div>
+    <div><b>Vì sao quan trọng</b>Nút thắt hẹp nên chỉ giữ lại phần cốt lõi của dữ liệu. Không cần bảng đáp án, chỉ cần có dữ liệu là học được.</div>
+    <div><b>Trong công việc</b>Dùng để <b>phát hiện bất thường</b> trong thiết bị·giao dịch (cái nào khó vẽ lại = khác với bình thường), khử nhiễu ảnh, nén dữ liệu, tạo đặc trưng đưa vào mô hình khác.</div>
+  </div>
+  <p class="nocode">Không cần biết code hay công thức. Chỉ cần nắm ba điều: "thu nhỏ → khôi phục → sai bao nhiêu".</p>
+  <details><summary>Giải nghĩa các chữ viết tắt tiếng Anh trong bản vẽ này</summary>
+    <dl class="abbr">
+      <dt>AE</dt><dd>Autoencoder, bộ tự mã hóa. Từ "auto" nghĩa là tự mình, "encode" là mã hóa</dd>
+      <dt>Latent z</dt><dd>Biểu diễn tiềm ẩn. Dãy số nhỏ tạo ra khi thu gọn đầu vào</dd>
+      <dt>MSE</dt><dd>Mean Squared Error, sai số bình phương trung bình. Bình phương các chênh lệch rồi lấy trung bình</dd>
+      <dt>PCA</dt><dd>Principal Component Analysis, phân tích thành phần chính. Phương pháp cổ điển thu gọn theo hướng dữ liệu trải rộng nhất</dd>
+      <dt>VAE</dt><dd>Variational Autoencoder, autoencoder biến phân. Biến thể biểu diễn bản tóm tắt bằng phân phối xác suất để có thể sinh dữ liệu mới</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Những người chuyển giao bản vẽ</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Thực tập sinh Sia" width="84" height="84"><b>Thực tập sinh Sia</b>Người vẽ bản thiết kế này<br><span class="tag">Thiết kế · báo cáo số liệu</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Trợ lý Haru" width="84" height="84"><b>Trợ lý Haru</b>Hỏi thay các công thức<br><span class="tag">Phụ trách hỏi đáp</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Tiến sĩ" width="84" height="84"><b>Tiến sĩ</b>Hỏi và giải thích tại hiện trường<br><span class="tag">Giảng dạy · phán quyết</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Nhà nghiên cứu Ruồi giấm" width="84" height="84"><b>Nhà nghiên cứu Ruồi giấm</b>Nghi ngờ mọi thứ to và phức tạp<br><span class="tag">Duyệt</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>Thích những con số lớn<br><span class="tag">Duyệt</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Sia</b>Tôi là Sia. Sau mỗi cuộc họp, tôi luôn ghi lại ba dòng tóm tắt. Đến lúc sau, nếu chỉ nhìn ba dòng đó mà vẫn giải thích được nội dung cuộc họp thì tóm tắt đã làm tốt. Bản vẽ này làm đúng việc đó. Và cuộc họp nào không thể gói trong ba dòng thì sẽ nổi bật lên.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Sơ đồ tổng thể — TỜ 6</h2>
+  <p class="lead">Hình dáng đồng hồ cát: càng vào giữa càng thắt lại rồi lại nở ra. Điểm thắt nhất là biểu diễn tiềm ẩn z.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Lập · Sia</span>
+    <svg viewBox="0 0 900 360" role="img" aria-labelledby="d6t">
+      <title id="d6t">Cấu trúc autoencoder: đầu vào x (6 nơ-ron) được bộ mã hóa thu thành biểu diễn tiềm ẩn z (2 nơ-ron), rồi bộ giải mã khôi phục thành x̂ (6 nơ-ron). Mục tiêu là làm cho x̂ giống x.</title>
+      <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <path d="M200 60 L380 140 L380 220 L200 300 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2.5"/>
+      <path d="M700 60 L520 140 L520 220 L700 300 Z" fill="#d8efd9" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2.5"><g fill="#cfe0f7"><rect x="110" y="62" width="30" height="30" rx="4"/><rect x="110" y="102" width="30" height="30" rx="4"/><rect x="110" y="142" width="30" height="30" rx="4"/><rect x="110" y="182" width="30" height="30" rx="4"/><rect x="110" y="222" width="30" height="30" rx="4"/><rect x="110" y="262" width="30" height="30" rx="4"/></g>
+        <g fill="#e6dcf5"><rect x="435" y="142" width="30" height="30" rx="4"/><rect x="435" y="188" width="30" height="30" rx="4"/></g>
+        <g fill="#cfe0f7"><rect x="760" y="62" width="30" height="30" rx="4"/><rect x="760" y="102" width="30" height="30" rx="4"/><rect x="760" y="142" width="30" height="30" rx="4"/><rect x="760" y="182" width="30" height="30" rx="4"/><rect x="760" y="222" width="30" height="30" rx="4"/><rect x="760" y="262" width="30" height="30" rx="4"/></g></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M144 177 H196" marker-end="url(#ar6)"/><path d="M384 180 H430" marker-end="url(#ar6)"/><path d="M470 180 H516" marker-end="url(#ar6)"/><path d="M704 177 H754" marker-end="url(#ar6)"/></g>
+      <g font-size="15" fill="#1E2F5C"><text x="104" y="40">① Đầu vào x</text><text x="230" y="40">② Bộ mã hóa f</text><text x="408" y="120">③ Nút z</text><text x="580" y="40">④ Bộ giải mã g</text><text x="738" y="40">⑤ Khôi phục x̂</text></g>
+      <g font-size="13" fill="#6E5BA8"><text x="250" y="186">Thu nhỏ</text><text x="580" y="186">Mở rộng</text></g>
+      <g stroke="#d9443a" stroke-width="2" fill="none" stroke-dasharray="6 4"><path d="M125 300 C 125 345, 775 345, 775 300"/></g>
+      <text x="300" y="352" font-size="14" fill="#d9443a">⑥ Sai số tái tạo = chênh lệch giữa x và x̂ (càng nhỏ càng học tốt)</text>
+      <g fill="#2f5fa8" font-size="13"><text x="96" y="318">6</text><text x="440" y="244">2</text><text x="748" y="318">6</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Kích thước đầu vào và đầu ra bằng nhau, và đích cần đạt chính là bản thân đầu vào. Vì vậy không cần tạo bảng đáp án riêng.</p>
+  <div class="review30"><b>Ôn nhanh 30 giây · Chiếu bóng</b> Chiếu đèn từ trên xuống một thanh xiên, bóng sẽ hiện trên sàn. Đưa điểm hai chiều xuống một đường thẳng theo một hướng là cách "thu nhỏ" đơn giản nhất. Thí nghiệm bàn bên dưới chính là thí nghiệm bóng này.</div>
+  <p><b>Vị trí bản vẽ</b> · Nối hai tầng của <a href="01_fnn.html">01 FNN</a> như đồng hồ cát → bản này (thu nhỏ rồi khôi phục) → <a href="07_dbn.html">07 DBN</a>, học trước từng tầng, và <a href="08_gan.html">08 GAN</a>, sinh dữ liệu giống thật.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Thông số linh kiện — con đường thu nhỏ rồi khôi phục</h2>
+  <p class="lead">Thứ tự ①~⑥ trên bản vẽ. Dòng màu xám là lời Sia sẽ nói khi làm việc phát hiện bất thường thiết bị.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="14" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="7" y="3" width="2" height="2" fill="#1E2F5C"/><rect x="7" y="7" width="2" height="2" fill="#1E2F5C"/><rect x="7" y="11" width="2" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Đầu vào x — gom dữ liệu bình thường</h3><p>Đưa vào các dãy giá trị cảm biến, ảnh, lịch sử giao dịch. Khi dùng để phát hiện bất thường, hãy học <b>chỉ dữ liệu bình thường</b>.</p>
+      <p class="say">"Em chỉ đưa vào nhật ký cảm biến ba tháng khi máy chạy không có sự cố. Nhật ký sự cố sẽ dùng khi kiểm tra."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="4" height="12" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="4" width="4" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="9" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Bộ mã hóa — mỗi tầng thu nhỏ dần</h3><p>Xếp các tầng như bản 01, nhưng mỗi tầng giảm số nơ-ron. Nếu là ảnh có thể dùng tầng tích chập của 02 CNN (autoencoder tích chập).</p>
+      <p class="say">"Em sẽ thu 6 cảm biến xuống 4 rồi 2 nhé."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="4" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="9" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Nút (nút thắt) z — chỗ chỉ giữ lại phần cốt lõi</h3><p>Đây là tầng hẹp nhất. Vì số lượng giá trị được phép đi qua rất ít, chỉ những thông tin thật sự cần để khôi phục dữ liệu mới được giữ lại. Nếu nút quá rộng, mô hình chỉ chép lại đầu vào và không học được gì.</p>
+      <p class="say">"Em phát hiện ra 6 cảm biến thực ra gần như chỉ phụ thuộc vào hai yếu tố: 'tải' và 'nhiệt độ'."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="7" y="4" width="4" height="8" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="2" width="4" height="12" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Bộ giải mã — mở rộng lại</h3><p>Đảo ngược bộ mã hóa, mở rộng z về kích thước ban đầu.</p>
+      <p class="say">"Từ hai con số này, em sẽ vẽ lại giá trị của 6 cảm biến."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="14" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="7" y="3" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="7" width="2" height="2" fill="#6E5BA8"/><rect x="7" y="11" width="2" height="2" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>⑤</span>Khôi phục x̂ — kết quả vẽ lại</h3><p>x̂ có dấu mũ là "x được vẽ lại". Khi học tốt, dữ liệu bình thường được khôi phục gần như giống hệt.</p>
+      <p class="say">"Dữ liệu bình thường được khôi phục với sai số trong khoảng 0,01."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="3" y="9" width="2" height="3" fill="#6E5BA8"/><rect x="6" y="10" width="2" height="2" fill="#6E5BA8"/><rect x="9" y="9" width="2" height="3" fill="#6E5BA8"/><rect x="12" y="2" width="2" height="10" fill="#d9443a"/></svg></div>
+      <div><h3><span>⑥</span>Sai số tái tạo — mục tiêu học và điểm cảnh báo</h3><p>Học để giảm chênh lệch giữa x và x̂. Sau khi học xong, chênh lệch này trở thành <b>điểm bất thường</b>. Dữ liệu khác với bình thường sẽ khó khôi phục, nên sai số tăng vọt.</p>
+      <p class="say">"Riêng bản ghi lúc 3 giờ chiều nay có sai số 1,0. Gấp hơn 100 lần bình thường nên em sẽ gửi yêu cầu kiểm tra."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Vì sao chọn thiết kế này · Công thức có đồng nghiệp hỏi thay</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Tiến sĩ</b>Ở nhà máy, sự cố xảy ra vài lần một năm. Nếu chỉ có mười dữ liệu được gắn nhãn "sự cố", liệu có dùng được cơ chế học bằng bảng đáp án như ở 01~05 không?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Vì sao chọn thiết kế này</h3>
+      <ol>
+        <li><b>Tình huống</b> · Dữ liệu thì nhiều nhưng nhãn (sự cố·gian lận) hầu như không có.</li>
+        <li><b>Hạn chế của cách trước</b> · Với 01~05, cần có bảng đáp án để sửa theo mức sai. Chỉ có mười nhãn thì không đủ để học. PCA, phương pháp cổ điển, chỉ thu gọn theo đường thẳng nên không nắm được cấu trúc cong.</li>
+        <li><b>Cách giải</b> · Lấy chính đầu vào làm đáp án và học "thu nhỏ rồi khôi phục". Nhờ hàm kích hoạt, cấu trúc cong cũng có thể thu gọn.</li>
+      </ol>
+      <p class="easy"><b>Nói đơn giản</b> · Nếu ghi nhớ hình dáng bình thường trong ba dòng, thì ngày nào không thể tóm trong ba dòng đó chính là ngày bất thường.</p>
+      <p class="calm">Nhiều người dừng lại ở câu "không có đáp án thì học kiểu gì?". Đáp án đơn giản là chính đầu vào.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "f và g đi chung, và trên x còn có dấu mũ nữa. Đọc theo thứ tự nào ạ?"</p></div>
+      <p class="school">Nhìn từ toán học phổ thông · Hàm hợp g(f(x)) + chiếu bóng (chiếu) + bình phương khoảng cách giữa hai điểm</p>
+      <div class="formula">z = f(x) &nbsp;→&nbsp; x̂ = g(z) &nbsp;→&nbsp; sai số = trung bình của (x − x̂)²</div>
+      <table class="pieces"><tr><th>Thành phần</th><th>Cách đọc · ý nghĩa</th></tr>
+        <tr><td>f(x)</td><td>"Ép of x". Bộ mã hóa. Thu nhỏ x để tạo z</td></tr>
+        <tr><td>g(z)</td><td>"Gi of z". Bộ giải mã. Mở rộng z để tạo x̂</td></tr>
+        <tr><td>x̂</td><td>"Ex hat". x được vẽ lại</td></tr>
+        <tr><td>(x − x̂)²</td><td>Bình phương chênh lệch để bỏ dấu âm và coi chênh lệch lớn là rất lớn</td></tr>
+      </table>
+      <div class="calc"><b class="t">Thử tính bằng số (2 chiều → 1 chiều → 2 chiều, đơn giản theo đường thẳng)</b>
+        <ol><li>Đầu vào x = (3, 1). Hướng thu nhỏ u = (1, 1)÷√2 (đường chéo 45 độ)</li>
+          <li>Bộ mã hóa: z = (3×1 + 1×1)÷√2 = 4÷1.414 ≈ <b>2.83</b> (2 số thành 1 số)</li>
+          <li>Bộ giải mã: x̂ = z × u = 2.83 × (0.707, 0.707) ≈ <b>(2, 2)</b></li>
+          <li>Sai số = ((3−2)² + (1−2)²) ÷ 2 = (1 + 1) ÷ 2 = <b>1,0</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "Vậy là chiếu bóng xuống đường chéo rồi dựng lại. (3, 1) cách xa đường chéo nên sai số ra tới 1!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Nói theo đời thường</b>Nếu ghi nhớ lộ trình đi làm mỗi ngày của ai đó bằng ba điểm "nhà → ga → công ty", thì khi một hôm lộ trình không thể giải thích bằng ba điểm đó, bạn sẽ nhận ra ngay "hôm nay có gì đó khác".</div>
+    <div><b>Ngoài hiện trường</b>Dùng để phát hiện bất thường rung động·dòng điện của thiết bị, điểm số giao dịch thẻ bất thường, phát hiện xâm nhập mạng, khử nhiễu ảnh, tạo đặc trưng cho tìm kiếm. VAE, biến thể biểu diễn tóm tắt dưới dạng phân phối xác suất, cũng được dùng làm mô hình sinh để vẽ dữ liệu mới.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Thí nghiệm — máy nén bóng</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Tiến sĩ" width="56" height="56"><p><b>Tiến sĩ</b>Khi đổi hướng thu nhỏ (nút), sai số của điểm bình thường và điểm bất thường thay đổi thế nào? Hướng nào thì cảnh báo hoạt động đúng?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Hướng nào cũng được! Điểm bất thường vốn dĩ đã lệch, nên hướng nào cũng sẽ kêu cảnh báo!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Ruồi giấm" width="56" height="56"><p><b>Ruồi giấm</b>Hướng nào cũng được? Nghi quá. Thử đổi hướng về 0 độ xem. Xem điểm bình thường và điểm bất thường, cái nào sai số lớn hơn.</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Sia" width="56" height="56"><p><b>Sia</b>Chấm xanh là mười bản ghi bình thường, chấm đỏ là bản ghi bất thường (3, 1). Đường chấm là đường chiếu bóng xuống. Phần số để em tổng hợp cho anh.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">shadow_compressor.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="th6">Hướng thu nhỏ (góc của nút) <span class="val" data-for="th6" data-d="0"></span> độ</label><input type="range" id="th6" min="0" max="179" step="1" value="45">
+        <label for="thr6">Ngưỡng cảnh báo (sai số vượt mức thì cảnh báo) <span class="val" data-for="thr6" data-d="2"></span></label><input type="range" id="thr6" min="0.05" max="1.5" step="0.05" value="0.2">
+        <label><input type="checkbox" id="an6" checked> Đưa bản ghi bất thường (3, 1) vào</label>
+        <button class="btn ghost" id="best6" type="button">Tìm hướng có sai số nhỏ nhất</button>
+        <button class="btn ghost" id="reset6" type="button">Về giá trị ban đầu</button>
+      </div>
+      <div>
+        <svg id="plot6" viewBox="0 0 420 340" role="img" aria-label="Điểm bình thường và điểm bất thường, hướng thu nhỏ và bóng"></svg>
+        <div class="readout" id="out6" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Báo cáo của Sia</b> · Với góc ban đầu (45 độ), sai số trung bình trên mười bản ghi bình thường là 0.008, còn bản ghi lạ (3, 1) có sai số 1.000. Chênh khoảng 120 lần nên với ngưỡng cảnh báo 0.2 chỉ bản ghi lạ kích hoạt cảnh báo. Khi bấm 'tìm hướng nhỏ nhất' sẽ ra 44 độ (sai số trung bình 0.007).</p>
+    <p><b>Giải thích của Tiến sĩ</b> · Khi xoay hướng về 0 độ, sai số trung bình của bản ghi bình thường tăng lên 0.974, còn sai số của bản ghi lạ lại giảm xuống 0.500. Điều này cho thấy autoencoder không tóm tắt tốt dữ liệu bình thường thì cũng không phân biệt được bất thường. Vì vậy mục tiêu học là "tái tạo tốt dữ liệu bình thường", và ngưỡng cảnh báo được đặt dựa trên phân bố sai số của dữ liệu bình thường. Ở đây mình xét đơn giản bằng một đường thẳng. Trên thực tế, nhờ hàm kích hoạt, autoencoder có thể giảm sai số theo đường cong.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Góc phán đoán AI — có nên tin câu trả lời này không?</h2>
+  <div class="judge">
+    <h3>Trợ lý AI đã trả lời như sau</h3>
+    <div class="ai-out">Hỏi. Tôi định phát hiện bất thường bằng autoencoder, nhưng đề bài yêu cầu chọn kích thước nút (biểu diễn tiềm ẩn). Nên chọn thế nào?
+Đáp. Nếu đầu vào có 6 cảm biến, nên để nút cũng có 6. Khi đó mất mát thông tin bằng 0 và sai số tái tạo gần như bằng 0, nên là mô hình chính xác nhất.</div>
+    <p>Chỗ nào không đúng?</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="목 크기는 사람이 정할 수 있어요. 문제는 6개를 고른 이유예요.">Kích thước nút được tự động quyết định</button>
+      <button data-k="b">Nếu nút rộng bằng đầu vào thì mô hình chỉ chép lại, nên cả dữ liệu bất thường cũng được khôi phục tốt. Nếu sai số đều gần 0 thì không thể phát hiện bất thường</button>
+      <button data-k="c" data-why="센서 수와 관계없이 목이 너무 넓으면 생기는 문제예요.">Phải có 7 cảm biến chứ không phải 6</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '오차가 작다 = 좋은 모델'이 이상 탐지에서는 성립하지 않아요. 정상은 잘, 이상은 못 되살려야 쓸모가 있어요. AI가 고른 지표가 목적에 맞는지 늘 되물어 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Hạn chế của thiết kế này → bản vẽ tiếp theo</h2>
+  <div class="limit"><b>Hạn chế 1 · Khó sinh dữ liệu mới</b> — Nút z của autoencoder cơ bản bị rải rác, nên nếu chọn z tùy ý đưa vào bộ giải mã thì sẽ ra hình kỳ lạ. VAE là phiên bản đã khắc phục điều này, còn <a href="08_gan.html">08 GAN</a> là cách tiếp cận khác để sinh dữ liệu.<br>
+    <b>Hạn chế 2 · Ngưỡng cảnh báo do con người quyết định</b> — Mức sai số bao nhiêu thì cảnh báo cần dựa vào phân phối sai số của dữ liệu bình thường và chi phí thực tế (bỏ sót hay báo nhầm).<br>
+    <b>Hạn chế 3 · Xếp sâu thì khó học</b> — Những năm 2000, khó học trực tiếp autoencoder sâu. <a href="07_dbn.html">07 DBN</a>, học trước từng tầng, là bước đột phá.</div>
+  <div class="recap"><b>Tóm tắt</b> · Autoencoder thu đầu vào qua nút hẹp rồi khôi phục, từ đó học cấu trúc cốt lõi. Không cần bảng đáp án, và sai số tái tạo sau khi học có thể dùng làm điểm bất thường.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Câu hỏi kiểm tra</h2>
+  <div class="quiz"><p class="qq">Q1. Mục tiêu học (đáp án) của autoencoder là gì?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Chính đầu vào — để x̂ vẽ lại giống x</button><button data-k="b" data-why="정답표가 따로 필요 없는 것이 이 도면의 장점이에요.">Nhãn bình thường·sự cố do con người gắn</button><button data-k="c" data-why="z는 중간 결과일 뿐, 정답으로 주지 않아요.">Giá trị z do con người chỉ định</button></div>
+    <p class="feedback" data-ok="맞아요. 그래서 정답표 없이 배울 수 있어요."></p></div>
+  <div class="quiz"><p class="qq">Q2. Thu đầu vào (3, 1) theo hướng đường chéo 45 độ rồi khôi phục được x̂ = (2, 2). Sai số bình phương trung bình là bao nhiêu?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="차이 1과 −1을 그냥 더하면 0이에요. 제곱한 뒤 더해야 해요.">0</button><button data-k="b" data-why="제곱해서 더한 합(2)이에요. 평균을 내려면 2로 나눠요.">2</button><button data-k="c">1</button></div>
+    <p class="feedback" data-ok="맞아요. (1² + 1²) ÷ 2 = 1."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ghi chú duyệt — những chỗ khác với tài liệu tham khảo</h2>
+  <div class="memo">Trong phần autoencoder của infographic tham khảo, tôi không tìm thấy giá trị cần sửa. Tuy nhiên, khi đọc <b>bảng "Autoencoder vs PCA"</b> cần bổ sung một điểm. Autoencoder tuyến tính, không có hàm kích hoạt, sẽ tìm ra cùng hướng (không gian) với PCA. Sự khác biệt nằm ở "có phi tuyến hay không". Thí nghiệm trên trang này dùng dạng tuyến tính như một ví dụ đơn giản.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, P=[[-2,-1.8],[-1.5,-1.2],[-1,-1.1],[-0.5,-0.3],[0,0.2],[0.5,0.4],[1,1.2],[1.5,1.3],[2,2.1],[2.5,2.4]], A=[3,1];
+  function rec(p,th){var u=[Math.cos(th),Math.sin(th)],z=p[0]*u[0]+p[1]*u[1],r=[z*u[0],z*u[1]];return {z:z,r:r,e:((p[0]-r[0])*(p[0]-r[0])+(p[1]-r[1])*(p[1]-r[1]))/2}}
+  function mean(th){var s=0;P.forEach(function(p){s+=rec(p,th).e});return s/P.length}
+  function draw(){
+    var d=+$('#th6').value, th=d*Math.PI/180, thr=+$('#thr6').value, an=$('#an6').checked;
+    var s=$('#plot6');while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(v){return 200+v*45},Y=function(v){return 170-v*45};
+    for(var g=-4;g<=4;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:330,stroke:'#e6eef9'}));s.appendChild(BP.svg('line',{x1:10,y1:Y(g),x2:410,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:10,y1:170,x2:410,y2:170,stroke:'#c3cfe2'}));s.appendChild(BP.svg('line',{x1:200,y1:10,x2:200,y2:330,stroke:'#c3cfe2'}));
+    var u=[Math.cos(th),Math.sin(th)];
+    s.appendChild(BP.svg('line',{x1:X(-4.5*u[0]),y1:Y(-4.5*u[1]),x2:X(4.5*u[0]),y2:Y(4.5*u[1]),stroke:'#6E5BA8','stroke-width':3}));
+    var pts=P.map(function(p){return [p,false]});if(an)pts.push([A,true]);
+    var nal=0;
+    pts.forEach(function(q){var p=q[0],R=rec(p,th),bad=R.e>thr;if(bad&&!q[1])nal++;
+      s.appendChild(BP.svg('line',{x1:X(p[0]),y1:Y(p[1]),x2:X(R.r[0]),y2:Y(R.r[1]),stroke:q[1]?'#d9443a':'#2f5fa8','stroke-dasharray':'3 3'}));
+      s.appendChild(BP.svg('circle',{cx:X(p[0]),cy:Y(p[1]),r:q[1]?7:5,fill:q[1]?'#d9443a':'#2f5fa8',stroke:bad?'#1E2F5C':'none','stroke-width':bad?3:0}));
+      s.appendChild(BP.svg('circle',{cx:X(R.r[0]),cy:Y(R.r[1]),r:3,fill:'#6E5BA8'}));});
+    var m=mean(th), ea=rec(A,th).e;
+    $('#out6').innerHTML='<b>Sai số trung bình của 10 bản ghi bình thường</b> '+BP.fmt(m,3)+(an?'<br><b>Sai số của bản ghi bất thường (3, 1)</b> '+BP.fmt(ea,3)+' → '+(ea>thr?'<span style="color:#d9443a">Cảnh báo!</span>':'Không cảnh báo (bỏ sót)'):'')+
+      '<br>Số bản ghi bình thường nhưng bị cảnh báo (báo nhầm) <b>'+nal+'</b> bản'+(an&&ea<m?'<br>⚠ Sai số của bản ghi bất thường nhỏ hơn trung bình bình thường. Với hướng này không thể phát hiện bất thường.':'');
+  }
+  ['th6','thr6','an6'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#best6').addEventListener('click',function(){var b=0,bv=1e9;for(var d=0;d<180;d++){var v=mean(d*Math.PI/180);if(v<bv){bv=v;b=d}}$('#th6').value=b;$('#th6').dispatchEvent(new Event('input'))});
+  $('#reset6').addEventListener('click',function(){$('#th6').value=45;$('#thr6').value=0.2;$('#an6').checked=true;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Mở các bản vẽ khác</h2>
+  <div class="pnav"><a href="05_gru.html"><small>← Bản trước DL-05</small>GRU · Đơn vị hồi tiếp có cổng</a><a class="ix" href="index.html">MỤC LỤC</a><a class="nx" href="07_dbn.html"><small>Bản tiếp theo DL-07 →</small>DBN · Mạng niềm tin sâu</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối ứng sinh học, nhận định và câu hỏi mở xuất hiện trên trang này. Có thể tìm kiếm, bấm từng mục để xem quan hệ với mục lân cận, và quay lại phần giải thích bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "06_autoencoder", "nodes": [{"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "vi": "Autoencoder"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력을 작은 잠재 표현으로 줄였다가(인코더) 다시 되살리는(디코더) 신경망.", "vi": "Mạng nơ-ron thu đầu vào thành biểu diễn tiềm ẩn nhỏ (bộ mã hóa) rồi khôi phục lại (bộ giải mã)."}, "page": "06_autoencoder"}, {"id": "lab:concept/latent", "type": "Concept", "label": {"ko": "잠재 표현(병목)", "en": "Latent representation (bottleneck)", "vi": "Biểu diễn tiềm ẩn (nút thắt)"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력을 줄여 만든 작은 숫자 묶음 z. 중요한 것만 남게 한다.", "vi": "Dãy số nhỏ z tạo ra khi thu gọn đầu vào. Chỉ giữ lại phần quan trọng."}, "page": "06_autoencoder"}, {"id": "lab:concept/recon-error", "type": "Metric", "label": {"ko": "재구성 오차", "en": "Reconstruction error", "vi": "Sai số tái tạo"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 x와 되살린 x̂의 차이. 이상 탐지의 점수로도 쓴다.", "vi": "Chênh lệch giữa đầu vào x và giá trị khôi phục x̂. Cũng dùng làm điểm phát hiện bất thường."}, "page": "06_autoencoder"}, {"id": "lab:method/pca", "type": "Method", "label": {"ko": "주성분 분석(PCA)", "en": "Principal component analysis", "vi": "Phân tích thành phần chính (PCA)"}, "anchor": "#why", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "데이터를 가장 많이 퍼진 방향으로 줄이는 선형 방법. 선형 오토인코더와 같은 공간을 찾는다.", "vi": "Phương pháp tuyến tính thu gọn theo hướng dữ liệu trải rộng nhất. Tìm ra cùng không gian với autoencoder tuyến tính."}, "page": "06_autoencoder"}], "edges": [{"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:topic/autoencoder", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:uses", "o": "lab:concept/latent", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:uses", "o": "lab:concept/recon-error", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/pca", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:topic/unsupervised-learning", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-06 오토인코더 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/autoencoder"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hinton2006science"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"입력을 작은 잠재 표현으로 줄였다가(인코더) 다시 되살리는(디코더) 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/autoencoder"},{"@id":"lab:topic/unsupervised-learning"}],"skos:broader":[{"@id":"lab:topic/autoencoder"},{"@id":"lab:topic/unsupervised-learning"}],"lab:uses":[{"@id":"lab:concept/latent"},{"@id":"lab:concept/recon-error"}]},{"@id":"lab:concept/latent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 표현(병목)","@language":"ko"},{"@value":"Latent representation (bottleneck)","@language":"en"}],"skos:definition":[{"@value":"입력을 줄여 만든 작은 숫자 묶음 z. 중요한 것만 남게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#math"},{"@id":"lab:concept/recon-error","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재구성 오차","@language":"ko"},{"@value":"Reconstruction error","@language":"en"}],"skos:definition":[{"@value":"입력 x와 되살린 x̂의 차이. 이상 탐지의 점수로도 쓴다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"06_autoencoder","lab:anchor":"#lab"},{"@id":"lab:method/pca","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"주성분 분석(PCA)","@language":"ko"},{"@value":"Principal component analysis","@language":"en"}],"skos:definition":[{"@value":"데이터를 가장 많이 퍼진 방향으로 줄이는 선형 방법. 선형 오토인코더와 같은 공간을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"06_autoencoder","lab:anchor":"#why","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hinton2006science","type":"article-journal","title":"Reducing the dimensionality of data with neural networks","author":[{"family":"Hinton","given":"Geoffrey E."},{"family":"Salakhutdinov","given":"Ruslan R."}],"container-title":"Science","volume":"313","issue":"5786","page":"504-507","issued":{"date-parts":[[2006]]},"DOI":"10.1126/science.1127647","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-06 Bản vẽ thiết kế autoencoder", "number": "06", "series": "Phòng nghiên cứu bản vẽ học sâu 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/autoencoder"], "basedOn": ["hinton2006science", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/06_autoencoder.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). Bản thiết kế DL-06 Autoencoder. Phòng nghiên cứu bản thiết kế deep learning 01 v1.0.", "title_ko": "DL-06 오토인코더 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-06 오토인코더 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["vi"], "translationOf": "06_autoencoder.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Tác giả · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Nhân vật: Trợ lý Haru · Thực tập sinh Moa · Thực tập sinh Sia · Nhà nghiên cứu Ruồi giấm · AbaBot · Tiến sĩ — bộ nhân vật pixel art <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Hình vẽ bản đồ được vẽ mới trong kho lưu trữ này.</p>
+    <p>Tài liệu tham khảo: infographic "9 Deep Learning Algorithms Every Engineer Should Know" 10 trang (không ghi tác giả). Chỉ tham khảo nội dung; hình và câu văn được làm mới, phần sai đã được sửa (<a href="10_review.html#errata">ý kiến duyệt</a>).</p>
+    <p>Kho lưu trữ: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

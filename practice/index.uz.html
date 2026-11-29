@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaliyot xonasi — Loyiha buyurtma qabulxonasi | Chuqur o‘rganish chizmalari laboratoriyasi 01</title>
+<meta name="description" content="Dalaga oid buyurtma varaqlarini olib, to‘qqiz chizmadan birini tanlab shartlarga moslashtirish xonasi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amaliyot xonasi — Loyiha buyurtma qabulxonasi | Chuqur o‘rganish chizmalari laboratoriyasi 01">
+<meta property="og:description" content="Dalaga oid buyurtma varaqlarini olib, to‘qqiz chizmadan birini tanlab shartlarga moslashtirish xonasi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_00.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Amaliyot xonasi — Loyiha buyurtma qabulxonasi | Chuqur o‘rganish chizmalari laboratoriyasi 01">
+<meta name="dc.title" content="Amaliyot xonasi — Loyiha buyurtma qabulxonasi | Chuqur o‘rganish chizmalari laboratoriyasi 01">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur oʻrganish loyihalash laboratoriyasi 01 — Haru, Moa va Sia chizgan 9 varaq chuqur oʻrganish chizmasi + tahrir">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="../index.html">DL chizmalar laboratoriyasi</a><a href="../01_fnn.html">01 FNN</a><a href="../02_cnn.html">02 CNN</a><a href="../03_rnn.html">03 RNN</a><a href="../04_lstm.html">04 LSTM</a><a href="../05_gru.html">05 GRU</a><a href="../06_autoencoder.html">06 AE</a><a href="../07_dbn.html">07 DBN</a><a href="../08_gan.html">08 GAN</a><a href="../09_transformer.html">09 Transformer</a><a href="../10_review.html">10 Nazorat</a><a href="../practice/index.html" class="here" aria-current="page">Amaliyot xonasi</a></div></nav>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · PRACTICE</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>doc@lab</b>:~$ open request_desk.sim</p>
+      <div class="hero">
+        <div class="who"><img src="../assets/img/chars/doc_e08.webp" alt="Yo‘l ko‘rsatuvchi Doktor" width="192" height="192"></div>
+        <div>
+          <h1>REQUEST<br>DESK</h1>
+          <div class="sub">Oxirgi varaq · Amaliyot xonasi — Loyiha buyurtma qabulxonasi</div>
+          <p class="by">Dalaga oid to‘rt buyurtma varag‘i. To‘qqiz chizmadan birini tanlab topshirsangiz, nazoratchilar darhol hukm chiqaradi.</p>
+          <span class="motto pix">Hukm ma’lumot bilan chiqadi.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="how"><div class="wrap">
+  <h2><span class="no">01</span>Amaliyot xonasidan qanday foydalanish</h2>
+  <div class="three">
+    <div><b>① Buyurtma tanlash</b>Yuqoridagi tabdan bitta dala tanlang. Manzil oxiriga #photo, #call, #vibe, #rare qo‘shsangiz, o‘sha buyurtma darhol ochiladi.</div>
+    <div><b>② Shartni o‘zgartirib chizma tanlash</b>Yashil boshqaruv paneli — dala shartlari, ko‘k tugmalar — sizning qarorlaringiz. Ustunlar har bir chizmaning moslik balini ko‘rsatadi.</div>
+    <div><b>③ Uch topshiriq</b>Eng mos chizmani topish · Tuzoqni tekshirish · Shartni o‘zgartirganda xulosa saqlanadimi-yo‘qmi tekshirish. Topshiriqlar amalga oshirilgach, belgi yonadi.</div>
+  </div>
+  <p class="calm">Moslik balllari to‘qqiz chizma mazmuniga asoslangan <b>o‘quv uchun misol qiymatlar</b>. Ular haqiqiy model samaradorligini o‘lchash natijasi emas; haqiqiy loyihada bir xil ma’lumotda sinab solishtirish kerak.</p>
+</div></section>
+
+<section id="desk"><div class="wrap">
+  <h2><span class="no">02</span>Buyurtma qabul qilish</h2>
+  <div id="tabs" role="tablist" aria-label="Buyurtma varag‘i" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+  <div class="say-row neutral"><img src="../assets/img/chars/doc_e07.webp" alt="" width="64" height="64"><div class="bubble"><b class="nm">Buyurtma varag‘i</b><span id="brief"></span></div></div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t" id="labname">request.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <div style="background:#f2fbf5;border:2px solid #cfe9d8;border-radius:8px;padding:10px 12px">
+          <label for="cond" id="condlab" style="margin-top:0">Shartlar</label><input type="range" id="cond" min="0" max="1" step="0.01" value="0.5">
+          <div id="condval" class="pix" style="color:#2e8b57;font-size:14px"></div>
+        </div>
+        <label style="margin-top:14px">Sizning qaroringiz · chizma tanlash</label>
+        <div id="picks" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"></div>
+      </div>
+      <div>
+        <div id="card" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px"></div>
+        <svg id="bars" viewBox="0 0 560 230" role="img" aria-label="Chizmalar bo‘yicha moslik ustunlari"></svg>
+        <svg id="lines" viewBox="0 0 560 200" role="img" aria-label="Shartga qarab yuqori chizmalar moslik egri chizig‘i" style="margin-top:8px"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="talk" id="voices" style="margin-top:18px"></div>
+  <h3>Topshiriqlar</h3>
+  <div id="missions" class="steps"></div>
+  <p id="back" style="font-size:15px;margin-top:14px"></p>
+</div></section>
+
+<section id="wrapup"><div class="wrap">
+  <h2><span class="no">03</span>To‘rt buyurtmaning birgalikdagi savoli</h2>
+  <div class="recap">To‘rt dalaning hammasida «eng katta va eng yangi chizma» har doim yutmadi. Rasm kam bo‘lganda CNN, matn qisqa bo‘lganda GRU, javoblar kaliti yo‘q bo‘lganda avtoenkoder oldinda bo‘ldi. Shartlar o‘zgargach (rasm juda ko‘p bo‘lsa, javob to‘plansa, tur ko‘paysa) birinchi o‘rin ham almashdi. Chizma tanlash — <b>ma’lumot shakli → maqsad → ma’lumot hajmi·javob bor-yo‘qligi·resurs</b> tartibida torайтириб, so‘ng ikki-uchta nomzodni bir xil ma’lumotda sinashdir.</div>
+  <div class="limit"><b>Bu amaliyot xonasining cheklovi</b> — moslik balli to‘qqiz chizma tavsifini qoidaga aylantirilgan o‘quv uchun misol qiymat; shartlar ham bir-bir o‘zgartirilishi uchun soddalashtirilgan. Haqiqiy samaradorlik ma’lumot sifati, model hajmi va o‘qitish sozlamalariga qarab keskin farq qiladi. Biznes yoki investitsiya qarori uchun asos qilib olmang.</div>
+</div></section>
+</main>
+
+<script>
+(function(){
+  var $=BP.$, M=['FNN','CNN','RNN','LSTM','GRU','AE','DBN','GAN','Transformer'];
+  var FILE={FNN:'01_fnn',CNN:'02_cnn',RNN:'03_rnn',LSTM:'04_lstm',GRU:'05_gru',AE:'06_autoencoder',DBN:'07_dbn',GAN:'08_gan',Transformer:'09_transformer'};
+  var KO={FNN:'01 FNN',CNN:'02 CNN',RNN:'03 RNN',LSTM:'04 LSTM',GRU:'05 GRU',AE:'06 Autoencoder',DBN:'07 DBN',GAN:'08 GAN',Transformer:'09 Transformer'};
+  /* 적합도 = base + slope × 조건(0~1) · 교육용 예시 값 */
+  var T={
+    photo:{tab:'Batareya tashqi ko‘rinish fotosuratini tasniflash',brief:'«Batareya elementining tashqi ko‘rinish fotosuratiga qarab tirnalgan va urilgan nuqsonlarni ajrating. Normal va nuqsonli belgilar qo‘yilgan fotosuratlar bor.» — batareya zavodi sifat bo‘limi',
+      cond:'Javob yozilgan fotosuratlar soni',fmt:function(s){return Math.round(500*Math.pow(1000,s)).toLocaleString('ko-KR')+'ta'},s0:0.53,
+      base:{FNN:38,CNN:84,RNN:15,LSTM:15,GRU:15,AE:30,DBN:28,GAN:10,Transformer:52},slope:{FNN:6,CNN:6,RNN:0,LSTM:0,GRU:0,AE:4,DBN:0,GAN:0,Transformer:41},
+      need:'Javob belgisi kerak',m2:{t:'Tuzoqni tekshirish — fotosurat juda kam bo‘lganda',d:'Fotosurat sonini eng kamga (chap chekka) tushiring va 09 Transformer ning mosligi 60 balldan pastga tushishini tekshiring.',ok:function(s,sc){return s<=0.03&&sc.Transformer<60}},
+      m3:{t:'Xulosa saqlanadimi — fotosurat juda ko‘p bo‘lganda',d:'Fotosurat sonini eng ko‘pga (o‘ng chekka) ko‘taring va o‘sha paytdagi birinchi chizmani tanlab topshiring. Birinchi o‘rin almashdimi?',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Fotosurat yuz ming bo‘lsa boshqacha, lekin hozirgi soni bilan katta Transformer ni noldan? Shubhali.'},
+    call:{tab:'Call-markaz mijoz xabarlarini tasniflash',brief:'«Mijoz murojaat yozuvlarini o‘qib, murojaat turini (qaytarish·almashtirish·yetkazib berish·shikoyat) avtomatik ajratib bering. Tasniflangan yozuvlar yetarli.» — onlayn do‘kon mijozlar xizmati',
+      cond:'Murojaat yozuvlarining o‘rtacha uzunligi',fmt:function(s){return Math.round(10*Math.pow(200,s)).toLocaleString('ko-KR')+'so‘z'},s0:0.6,
+      base:{FNN:40,CNN:48,RNN:72,LSTM:78,GRU:80,AE:20,DBN:18,GAN:5,Transformer:70},slope:{FNN:-15,CNN:-12,RNN:-55,LSTM:-35,GRU:-36,AE:0,DBN:0,GAN:0,Transformer:25},
+      need:'Javob belgisi kerak',m2:{t:'Tuzoqni tekshirish — juda qisqa xabar',d:'O‘rtacha uzunlikni eng kamga (chap chekka) tushiring va 05 GRU ning 09 Transformer dan oldinda ekanini tekshiring.',ok:function(s,sc){return s<=0.03&&sc.GRU>sc.Transformer}},
+      m3:{t:'Xulosa saqlanadimi — juda uzun murojaat',d:'O‘rtacha uzunlikni eng ko‘pga (o‘ng chekka) ko‘taring va o‘sha paytdagi birinchi chizmani tanlab topshiring.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Bir-ikki jumlali savolga ham katta model kerakmi? Qisqa bo‘lsa, yengil ketma-ketlik modelini solishtirib ko‘r.'},
+    vibe:{tab:'Uskunalar tebranishi bo‘yicha nosozlikni aniqlash',brief:'«Prokat stanining tebranish datchigi bilan nosozlik belgilarini oldindan bilmoqchimiz. Normal ish yozuvlari bir yillik bor, lekin nosozlik yozuvlari deyarli yo‘q.» — po‘lat zavodi uskunalar bo‘limi',
+      cond:'Nosozlik javobi yozilgan yozuvlar soni',fmt:function(s){return Math.round(2000*s*s).toLocaleString('ko-KR')+'ta'},s0:0.07,
+      base:{FNN:30,CNN:30,RNN:35,LSTM:40,GRU:40,AE:85,DBN:45,GAN:35,Transformer:35},slope:{FNN:30,CNN:30,RNN:35,LSTM:50,GRU:49,AE:-15,DBN:0,GAN:0,Transformer:45},
+      need:'Javob deyarli yo‘q',m2:{t:'Tuzoqni tekshirish — javob 0 bo‘lganda',d:'Nosozlik yozuvlari sonini 0 ga (chap chekka) tushiring va 04 LSTM ning moslik bali avtoenkoderning yarmiga ham yetmasligini tekshiring.',ok:function(s,sc){return s<=0.03&&sc.LSTM<sc.AE/2}},
+      m3:{t:'Xulosa saqlanadimi — nosozlik yozuvlari to‘planganda',d:'Nosozlik yozuvlari sonini maksimalga (o‘ng chekka) ko‘taring va o‘sha paytdagi birinchi chizmani tanlab topshiring.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Javob o‘nta bo‘lsa-yu, javob kalitidan o‘rganadigan model? Faqat o‘sha o‘nta yozuvni yod olib qo‘yadi.'},
+    rare:{tab:'Kam uchraydigan nuqson fotosuratlarini ko‘paytirish',brief:'«Kam uchraydigan nuqson fotosuratlari atigi 120 ta. Hukm modelini o‘rgatish uchun haqiqiyga o‘xshash nuqson fotosuratlarini ko‘paytirmoqchimiz.» — displey zavodi tekshiruv bo‘limi',
+      cond:'Nuqson turlari soni',fmt:function(s){return Math.round(1+9*s)+'tur'},s0:0.1,
+      base:{FNN:10,CNN:25,RNN:5,LSTM:5,GRU:5,AE:58,DBN:40,GAN:85,Transformer:35},slope:{FNN:0,CNN:0,RNN:0,LSTM:0,GRU:0,AE:8,DBN:0,GAN:-27,Transformer:5},
+      need:'Javob belgisi kerak emas',m2:{t:'Tuzoqni tekshirish — hukm modeli yaratish?',d:'02 CNN ni tanlab topshirib ko‘ring. Hukmni yaxshi qiladi, lekin yangi fotosurat yaratadigan loyiha emas — mosligi past.',ok:function(s,sc,pick){return pick==='CNN'}},
+      m3:{t:'Xulosa saqlanadimi — nuqson turlari ko‘paysa',d:'Nuqson turlari sonini maksimalga (o‘ng chekka) ko‘taring va o‘sha paytdagi birinchi chizmani tanlab topshiring. Rejim qulashi xavfini eslang.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Bir turni juda ishonarli takrorlab, qolganlarini tashlab ketish — rejim qulashi esingdan chiqdimi? Tur ko‘p bo‘lsa, natijani turlar bo‘yicha sanab ko‘r.'}
+  };
+  var KEYS=['photo','call','vibe','rare'], cur='photo', st={};
+  KEYS.forEach(function(k){st[k]={s:T[k].s0,pick:null,touched:false,done:[false,false,false]}});
+  function scores(k,s){var t=T[k],o={};M.forEach(function(m){o[m]=Math.max(0,Math.min(100,t.base[m]+t.slope[m]*s))});return o}
+  function bestOf(sc){return M.reduce(function(a,b){return sc[b]>sc[a]?b:a},M[0])}
+  var tabs=$('#tabs');
+  KEYS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.setAttribute('role','tab');b.textContent=T[k].tab;b.dataset.k=k;b.addEventListener('click',function(){go(k)});tabs.appendChild(b)});
+  var picks=$('#picks');
+  M.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='margin:0;padding:6px 4px;font-size:13px';b.textContent=KO[m];b.dataset.m=m;b.addEventListener('click',function(){st[cur].pick=m;st[cur].touched=true;render()});picks.appendChild(b)});
+  $('#cond').addEventListener('input',function(){st[cur].s=+this.value;st[cur].touched=true;render()});
+  function go(k){cur=k;$('#cond').value=st[k].s;try{history.replaceState(null,'','#'+k)}catch(e){}render()}
+  function line(who,img,txt,me){return '<div class="line'+(me?' me':'')+'"><img src="../assets/img/chars/'+img+'.webp" alt="'+who+'" width="56" height="56"><p><b>'+who+'</b>'+txt+'</p></div>'}
+  function render(){
+    var t=T[cur],S=st[cur],s=S.s,sc=scores(cur,s),best=bestOf(sc),pick=S.pick;
+    BP.$$('button',tabs).forEach(function(b){var on=b.dataset.k===cur;b.classList.toggle('ghost',!on);b.setAttribute('aria-selected',on)});
+    BP.$$('button',picks).forEach(function(b){b.classList.toggle('ghost',b.dataset.m!==pick)});
+    $('#brief').textContent=t.brief;$('#labname').textContent=cur+'_request.sim';
+    $('#condlab').textContent='Dala shartlari · '+t.cond;$('#condval').textContent=t.fmt(s);
+    var ps=pick?sc[pick]:null, rank=pick?M.slice().sort(function(a,b){return sc[b]-sc[a]}).indexOf(pick)+1:null;
+    function tile(l,v,good){return '<div style="border:2px solid '+(good==null?'#ecebf2':good?'#2e8b57':'#d9443a')+';border-radius:8px;padding:8px;text-align:center;background:'+(good==null?'#faf9fc':good?'#f2fbf5':'#fff5f4')+'"><div style="font-size:12px;color:#6b6b7a">'+l+'</div><div class="pix" style="font-size:18px;color:#1E2F5C">'+v+'</div></div>'}
+    $('#card').innerHTML=tile('Sizning chizmangiz',pick?KO[pick].split(' ')[1]:'—',null)+tile('Moslik',pick?Math.round(ps)+'ball':'—',pick?ps>=75:null)+tile('O‘rin',pick?rank+' / 9':'—',pick?rank===1:null)+tile('Javob kaliti',t.need,null);
+    var g=$('#bars');while(g.firstChild)g.removeChild(g.firstChild);
+    M.forEach(function(m,i){var x=12+i*61,h=170*sc[m]/100;
+      g.appendChild(BP.svg('rect',{x:x,y:190-h,width:44,height:h,fill:m===pick?'#d9443a':(m===best?'#2e8b57':'#c3cfe2'),stroke:m===best?'#1E2F5C':'none','stroke-width':2}));
+      g.appendChild(BP.svg('text',{x:x+22,y:186-h,'font-size':12,'text-anchor':'middle',fill:'#1E2F5C'},Math.round(sc[m])+''));
+      g.appendChild(BP.svg('text',{x:x+22,y:208,'font-size':11,'text-anchor':'middle',fill:'#1E2F5C'},m==='Transformer'?'Trans.':m));});
+    g.appendChild(BP.svg('text',{x:12,y:226,'font-size':11,fill:'#6b6b7a'},'Yashil = joriy shartdagi birinchi o‘rin · Qizil = sizning tanlovingiz · ballar o‘quv uchun misol'));
+    var L=$('#lines');while(L.firstChild)L.removeChild(L.firstChild);
+    var top=M.slice().sort(function(a,b){return Math.max(t.base[b],t.base[b]+t.slope[b])-Math.max(t.base[a],t.base[a]+t.slope[a])}).slice(0,3);
+    var X=function(v){return 40+v*500},Y=function(v){return 170-v*1.5};
+    L.appendChild(BP.svg('line',{x1:40,y1:170,x2:540,y2:170,stroke:'#1E2F5C'}));
+    var cols=['#2e8b57','#D9707E','#6E5BA8'];
+    top.forEach(function(m,i){var d='';for(var k=0;k<=20;k++){var v=k/20;d+=(k?'L':'M')+X(v)+' '+Y(scores(cur,v)[m])}L.appendChild(BP.svg('path',{d:d,fill:'none',stroke:cols[i],'stroke-width':3}));L.appendChild(BP.svg('text',{x:44+i*150,y:16,'font-size':12,fill:cols[i]},'━ '+KO[m]))});
+    L.appendChild(BP.svg('line',{x1:X(s),y1:24,x2:X(s),y2:170,stroke:'#1E2F5C','stroke-dasharray':'4 3'}));
+    L.appendChild(BP.svg('text',{x:40,y:190,'font-size':11,fill:'#6b6b7a'},t.cond+' kam'));L.appendChild(BP.svg('text',{x:470,y:190,'font-size':11,fill:'#6b6b7a'},'ko‘p'));
+    var v='';
+    v+=line('Doktor','doc_e'+(pick?(pick===best?'10':'09'):'07'),pick?(pick===best?'Ma’qullayman. Hozirgi shartlarda '+KO[pick]+'eng mos. Shunday bo‘lsa ham, 2-o‘rindagi nomzod bilan bir xil ma’lumotda albatta solishtiring.':'Rad etaman. '+KO[pick]+'hozirgi shartda '+rank+'o‘rinda. Avval ma’lumot shakli va javob bor-yo‘qligini qayta ko‘rib chiqaylik.'):'Buyurtmani o‘qib, bitta chizma tanlab topshiring. Shartlarni ham o‘zgartirib ko‘ring.');
+    v+=line('Haru','asst_e07','Joriy shart ('+t.fmt(s)+')da birinchi o‘rin '+KO[best]+' '+Math.round(sc[best])+'ball'+(pick?', siz tanlagan chizma '+Math.round(ps)+'ball.':'bo‘ldi.'),true);
+    v+=line('Pashsha','fly_e09',t.fly);
+    v+=line('AbaBot','robo_e16',pick==='Transformer'?'Yana eng katta Transformer! '+(pick===best?'Bu safar to‘g‘ri topdingiz!':'…Hm, birinchi o‘rin emas ekan. Shart muhim ekan!'):'Transformer eng katta! Shuni tanlang! (joriy '+Math.round(sc.Transformer)+'nuqta)');
+    $('#voices').innerHTML=v;
+    var ms=[{t:'Eng mos chizmani toping',d:'Shartni o‘zgartirib yoki o‘sha holicha qoldirib, joriy shartdagi birinchi o‘rin chizmani tanlab topshiring.',ok:function(){return pick===best}},t.m2,t.m3];
+    var html='';ms.forEach(function(m,i){if(S.touched&&!S.done[i]&&m.ok(s,sc,pick,best))S.done[i]=true;var d=S.done[i];
+      html+='<div class="step" style="grid-template-columns:56px 1fr;border-color:'+(d?'#2e8b57':'#ecebf2')+';background:'+(d?'#f2fbf5':'#fff')+'"><div class="pix" style="font-size:26px;color:'+(d?'#2e8b57':'#c3cfe2')+'">'+(d?'✔':(i+1))+'</div><div><h3 style="font-size:16px">'+m.t+(d?' · O‘tdi':'')+'</h3><p style="font-size:15px;margin:0">'+m.d+'</p></div></div>'});
+    $('#missions').innerHTML=html;
+    $('#back').innerHTML='Qayta ko‘rib chiqish: '+top.map(function(m){return '<a href="../'+FILE[m]+'.html">'+KO[m]+'</a>'}).join(' · ')+' · <a href="../10_review.html#choose">Nazoratchining tanlash usuli</a>';
+  }
+  var h=(location.hash||'').slice(1);go(T[h]?h:'photo');
+})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice__index", "nodes": [{"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "uz": "Taʼlim"}, "page": "practice__index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/cnn-junior", "type": "Method", "label": {"ko": "CNN (후배, 6-4)", "en": "CNN (junior, 6-4)", "uz": "CNN (kichik shogird, 6-4)"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.", "uz": "Kichik filtr qoʻshni katakchalarni birga koʻradigan konvolyutsion neyron tarmoq. Bir xil test varaqida 97,6% muhr koʻrsatgan 6-4 ning shogirdi."}}, {"id": "lab:concept/deep-learning", "type": "Concept", "label": {"ko": "딥러닝", "en": "Deep learning", "uz": "Chuqur oʻrganish"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.", "uz": "Koʻp qatlamli neyron tarmoq boʻlib, maʼlumotdan belgilarni oʻzi topib oʻrganadi. Mashinaviy oʻrganishning bir turi."}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.", "uz": "LSTM bilan bir maqsadga xizmat qiladigan soddaroq shogird. Bu qismda faqat nomi tilga olinadi."}}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "uz": "Taʼlim"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "uz": "konvolyutsiya va vazn ulashish"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "uz": "koʻp qatlamli perseptron"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#how", "confidence": "medium"}, {"s": "lab:method/cnn-junior", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:concept/deep-learning", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#wrapup", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수","schema:about":[{"@id":"lab:concept/training-development"},{"@id":"lab:method/cnn-junior"},{"@id":"lab:concept/deep-learning"},{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/cnn-junior","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"CNN (후배, 6-4)","@language":"ko"},{"@value":"CNN (junior, 6-4)","@language":"en"}],"skos:definition":[{"@value":"작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/deep-learning","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"딥러닝","@language":"ko"},{"@value":"Deep learning","@language":"en"}],"skos:definition":[{"@value":"층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Amaliyot xonasi — Loyiha buyurtma qabulxonasi | Chuqur o‘rganish chizmalari laboratoriyasi 01", "number": "01", "series": "Chuqur oʻrganish loyihalash laboratoriyasi 01 — Haru, Moa va Sia chizgan 9 varaq chuqur oʻrganish chizmasi + tahrir", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/training-development", "lab:method/cnn-junior", "lab:concept/deep-learning", "lab:method/gru"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Amaliy mashq daftari — loyiha buyurtmalari qabulxonasi | Chuqur oʻrganish loyihalash laboratoriyasi 01. Chuqur oʻrganish loyihalash laboratoriyasi 01 — Haru, Moa va Sia chizgan 9 varaq chuqur oʻrganish chizmasi + tahrir, v1.1.", "title_ko": "실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01", "series_ko": "딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수", "suggestedCitation_ko": "안상선 (2026). 실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01. 딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수, v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko‘rsatilmagan). Faqat mazmuni manba sifatida olindi; rasm va matn qayta yaratildi, xatolar tuzatildi (<a href="../10_review.html#errata">nazorat xulosasi</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

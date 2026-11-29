@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review</title>
+<meta name="description" content="Assistant Haru and interns Moa and Sia each drew nine deep learning models as one blueprint sheet, and the Fruit Fly Researcher and AbaBot reviewed the overall sheet.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review">
+<meta property="og:description" content="Assistant Haru and interns Moa and Sia each drew nine deep learning models as one blueprint sheet, and the Fruit Fly Researcher and AbaBot reviewed the overall sheet.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_00.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review">
+<meta name="dc.title" content="Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Blueprint Lab</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice bench</a></div></nav>
+<header class="cover" id="cover" data-img="cover_00"><picture><img src="assets/img/covers/cover_00.webp" width="1600" height="900" alt="Pixel art of Haru, Moa and Sia in a white drafting room holding pink, camel and purple blueprint tubes, with the Doctor pointing at a nine-sheet board while the Fruit Fly Researcher and AbaBot watch from both sides" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Blueprint Lab 01 · INDEX</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · INDEX</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>lab</b>:~$ ls blueprints/ &nbsp;<span style="color:var(--mute)"># 10 sheets + practice bench</span></p>
+      <div class="hero">
+        <div class="who" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+          <img src="assets/img/chars/asst_e07.webp" alt="Assistant Haru" width="192" height="192"><img src="assets/img/chars/moa_e07.webp" alt="Intern Moa" width="192" height="192"><img src="assets/img/chars/sia_e07.webp" alt="Intern Sia" width="192" height="192">
+          <img src="assets/img/chars/fly_e10.webp" alt="Fruit Fly Researcher" width="192" height="192"><img src="assets/img/chars/robo_e10.webp" alt="AbaBot" width="192" height="192"><img src="assets/img/chars/doc_e10.webp" alt="Doctor" width="192" height="192">
+        </div>
+        <div>
+          <h1>DL<br>BLUEPRINT</h1>
+          <div class="sub">Deep Learning Design Drawing Lab 01</div>
+          <p class="by">Haru, Moa and Sia each drew nine deep learning models as blueprints, one sheet at a time, and the Fruit Fly Researcher and AbaBot review them.</p>
+          <span class="motto pix">Know the parts and the blueprint reads itself.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this lab in three lines</h2>
+  <div class="three">
+    <div><b>What</b>Nine representative deep learning models, from FNN to Transformer, drawn by the three lab members as one "blueprint" sheet each. The last sheet is the review.</div>
+    <div><b>Why it matters</b>The nine models borrow parts from one another. Knowing a few ideas — "multiply, add, bend", "pass notes along", "squeeze and rebuild", "mix by scores" — lets you read the rest.</div>
+    <div><b>At work</b>Choose which blueprint fits your task (tables, photos, sequences, text, anomaly detection, generation), and build the eye to check what AI tells you.</div>
+  </div>
+  <p class="nocode">You don't need code or math. Each sheet has a colleague explain one formula piece, and numbers are worked by hand on a small example.</p>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <h2><span class="no">02</span>How to read one sheet</h2>
+  <p class="lead">All ten sheets follow the same order. Learn the first one and you can flip through the rest quickly.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="8" fill="#f1f5fb" stroke="#1E2F5C"/><rect x="1" y="8" width="14" height="1" fill="#1E2F5C"/><rect x="6" y="4" width="1" height="8" fill="#1E2F5C"/></svg></div><div><h3><span>①</span>Title block</h3><p>The header table with sheet number, family, author, reviewer and date. Check here who drew which family.</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#fff" stroke="#1E2F5C"/><rect x="3" y="5" width="3" height="3" fill="#cfe8c9"/><rect x="8" y="3" width="3" height="3" fill="#f8e3a3"/><rect x="8" y="9" width="3" height="3" fill="#f8e3a3"/><rect x="12" y="6" width="2" height="3" fill="#f6c6cf"/></svg></div><div><h3><span>②</span>Three-line summary → overall structure → parts list</h3><p>First the what, why and at-work in three lines, then follow the numbers on the grid diagram and explain each part.</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="12" fill="#fff" stroke="#1E2F5C"/><rect x="9" y="2" width="6" height="12" fill="#fbfdff" stroke="#1E2F5C"/><rect x="10" y="5" width="4" height="1" fill="#1E2F5C"/><rect x="10" y="8" width="3" height="1" fill="#1E2F5C"/></svg></div><div><h3><span>③</span>Why this design | a colleague asks the formulas</h3><p>Why this design arose from the previous sheet's limits, plus reading formula symbols one by one and a hand-worked small number.</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="1" y="3" width="14" height="2" fill="#1E2F5C"/><rect x="3" y="8" width="5" height="1" fill="#D9707E"/><rect x="9" y="7" width="4" height="4" fill="#cfe0f7"/></svg></div><div><h3><span>④</span>Test bench</h3><p>Move the sliders and buttons yourself. Check whether AbaBot's hasty confidence holds, and tap where the Fruit Fly Researcher pointed.</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#fffafa" stroke="#d9443a"/><rect x="7" y="3" width="2" height="6" fill="#d9443a"/><rect x="7" y="11" width="2" height="2" fill="#d9443a"/></svg></div><div><h3><span>⑤</span>AI judgment corner · limits · quiz · review notes</h3><p>Spot the wrong parts in a plausible AI answer, then check the design's limits, the next sheet, and what changed from the reference materials.</p></div></div>
+  </div>
+</div></section>
+
+<section id="list"><div class="wrap">
+  <h2><span class="no">03</span>Sheet list — ten sheets and the practice bench</h2>
+  <p class="lead">Grouped by family. If you are new, read <b>01 FNN → 03 RNN → 09 Transformer</b> first, then fill in the rest.</p>
+<h3>Basic structure family · Haru</h3>
+<div class="cards">
+  <a class="card fam-haru" href="01_fnn.html"><img class="th" src="assets/img/covers/thumb_01.webp" alt="DL-01 cover" width="420" height="280" loading="lazy"><span class="no">DL-01</span><b>FNN · Feedforward neural network</b><span class="d">The basic part of every neural network, flowing in one direction from input to output. Two ideas — weighted sum and activation function — are enough to read it.</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">Author · assistant Haru</span></a>
+  <a class="card fam-haru" href="02_cnn.html"><img class="th" src="assets/img/covers/thumb_02.webp" alt="DL-02 cover" width="420" height="280" loading="lazy"><span class="no">DL-02</span><b>CNN · Convolutional neural network</b><span class="d">A small filter slides over the picture and finds the same pattern anywhere. The basic design for judging photos.</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">Author · assistant Haru</span></a>
+  <a class="card fam-haru" href="09_transformer.html"><img class="th" src="assets/img/covers/thumb_09.webp" alt="DL-09 cover" width="420" height="280" loading="lazy"><span class="no">DL-09</span><b>Transformer</b><span class="d">Does not read in order. Every word computes how much attention it pays to every other word, all at once. The basic design of modern AI.</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">Author · assistant Haru</span></a>
+</div>
+<h3>Sequence & memory family · Moa</h3>
+<div class="cards">
+  <a class="card fam-moa" href="03_rnn.html"><img class="th" src="assets/img/covers/thumb_03.webp" alt="DL-03 cover" width="420" height="280" loading="lazy"><span class="no">DL-03</span><b>RNN · Recurrent neural network</b><span class="d">Reads one item at a time and passes what it has read forward as a note (hidden state). The basic design for ordered data.</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">Author · intern Moa</span></a>
+  <a class="card fam-moa" href="04_lstm.html"><img class="th" src="assets/img/covers/thumb_04.webp" alt="DL-04 cover" width="420" height="280" loading="lazy"><span class="no">DL-04</span><b>LSTM · Long short-term memory</b><span class="d">Three gates decide what to forget, what to write and what to read out, and long memory flows along like a conveyor.</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">Author · intern Moa</span></a>
+  <a class="card fam-moa" href="05_gru.html"><img class="th" src="assets/img/covers/thumb_05.webp" alt="DL-05 cover" width="420" height="280" loading="lazy"><span class="no">DL-05</span><b>GRU · Gated recurrent unit</b><span class="d">Cuts LSTM's three gates down to two to save parts. It performs about as well on many tasks.</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">Author · intern Moa</span></a>
+</div>
+<h3>Compression & generation family · Sia</h3>
+<div class="cards">
+  <a class="card fam-sia" href="06_autoencoder.html"><img class="th" src="assets/img/covers/thumb_06.webp" alt="DL-06 cover" width="420" height="280" loading="lazy"><span class="no">DL-06</span><b>AE · Autoencoder</b><span class="d">Squeezes the input into a small summary, then expands it back to the original. Learns without an answer key.</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">Author · intern Sia</span></a>
+  <a class="card fam-sia" href="07_dbn.html"><img class="th" src="assets/img/covers/thumb_07.webp" alt="DL-07 cover" width="420" height="280" loading="lazy"><span class="no">DL-07</span><b>DBN · Deep belief network</b><span class="d">Pretrains small probabilistic parts (RBMs) one layer at a time, stacks them, then refines with an answer key. A historic design that made deep learning workable again.</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">Author · intern Sia</span></a>
+  <a class="card fam-sia" href="08_gan.html"><img class="th" src="assets/img/covers/thumb_08.webp" alt="DL-08 cover" width="420" height="280" loading="lazy"><span class="no">DL-08</span><b>GAN · Generative adversarial network</b><span class="d">A maker (generator) and a judge (discriminator) compete, and both get better. It creates data that looks real.</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">Author · intern Sia</span></a>
+</div>
+<h3>Review · Fruit Fly Researcher & AbaBot</h3>
+<div class="cards">
+  <a class="card fam-review" href="10_review.html"><img class="th" src="assets/img/covers/thumb_10.webp" alt="DL-10 cover" width="420" height="280" loading="lazy"><span class="no">DL-10</span><b>Review sheet · overall blueprint review</b><span class="d">The Fruit Fly Researcher and AbaBot review the overall sheet that gathers all nine. Errors found in the reference materials and fixes are marked in red pen.</span><span class="au"><img src="assets/img/chars/fly_e10.webp" alt="" width="28" height="28"><img src="assets/img/chars/robo_e10.webp" alt="" width="28" height="28">Review · Fruit Fly Researcher &amp; AbaBot</span></a>
+  <a class="card fam-review" href="practice/index.html"><img class="th" src="assets/img/covers/thumb_00.webp" alt="Practice bench cover" width="420" height="280" loading="lazy"><span class="no">Last sheet</span><b>Practice bench · Design request desk</b><span class="d">Take four field requests, choose one of the nine blueprints, change the conditions, and get a verdict from the reviewers.</span><span class="au"><img src="assets/img/chars/doc_e08.webp" alt="" width="28" height="28">Verdict · Doctor</span></a>
+</div>
+</div></section>
+
+<section id="authors"><div class="wrap">
+  <h2><span class="no">04</span>Why it is split this way</h2>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64"><div class="bubble"><b class="nm">Haru · Basic structure</b>I handle the basic part that every other sheet borrows (FNN), the part that looks at pictures (CNN), and the modern design that holds both (Transformer).</div></div>
+  <div class="say-row"><img src="assets/img/chars/moa_e16.webp" alt="" width="64" height="64"><div class="bubble" style="background:#fdf6ec;border-color:#B47B32"><b class="nm" style="color:#B47B32">Moa · Sequence & memory</b>I like keeping records, so I took the three sheets about passing notes along and keeping them (RNN, LSTM, GRU).</div></div>
+  <div class="say-row"><img src="assets/img/chars/sia_e07.webp" alt="" width="64" height="64"><div class="bubble" style="background:#f5f2fb;border-color:#6E5BA8"><b class="nm" style="color:#6E5BA8">Sia · Compression & generation</b>Organizing and watching is my job, so I took the three sheets that squeeze (autoencoder), stack (DBN) and tell apart (GAN).</div></div>
+  <div class="say-row right"><img src="assets/img/chars/fly_e10.webp" alt="" width="64" height="64"><div class="bubble" style="background:#fff5f4;border-color:#d9443a"><b class="nm" style="color:#d9443a">Fruit Fly & AbaBot · Review</b>We gathered all nine sheets onto one and reviewed them. We found 7 errors to fix and 4 things to add in the reference materials. Details are in the <a href="10_review.html#errata">review notes</a>.</div></div>
+</div></section>
+</main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:area/dl-blueprints", "type": "Topic", "label": {"ko": "딥러닝 설계도면 9종", "en": "Nine deep learning blueprints"}, "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "기본 구조 · 순서·기억 · 압축·생성 세 계열로 묶은 9개 모델.", "en": "Nine models grouped into three families: basic structure, sequence & memory, compression & generation."}, "page": "index"}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "en": "Drawing 01."}, "page": "index"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "en": "See drawing 03."}, "page": "index"}, {"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "06 도면.", "en": "Sheet 06."}, "page": "index"}, {"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "09 도면.", "en": "Sheet 09."}, "page": "index"}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:area/dl-blueprints", "p": "lab:broader", "o": "lab:area/nn-basics", "anchor": "#map", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/00","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:area/dl-blueprints"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:area/dl-blueprints","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥러닝 설계도면 9종","@language":"ko"},{"@value":"Nine deep learning blueprints","@language":"en"}],"skos:definition":[{"@value":"기본 구조 · 순서·기억 · 압축·생성 세 계열로 묶은 9개 모델.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:area/nn-basics"}],"skos:broader":[{"@id":"lab:area/nn-basics"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"06 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"09 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review", "number": "00", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:area/dl-blueprints"], "basedOn": ["ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). Deep Learning Blueprint Lab 01 — nine deep learning blueprints drawn by Haru, Moa and Sia, plus review. Deep Learning Blueprint Lab 01 v1.0.", "title_ko": "딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). 딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

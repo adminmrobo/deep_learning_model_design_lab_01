@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "09_transformer.html", "en": "09_transformer.en.html", "zh": "09_transformer.zh.html", "ja": "09_transformer.ja.html", "uz": "09_transformer.uz.html", "ru": "09_transformer.ru.html", "vi": "09_transformer.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-09 Transformer — Transformator ekspert chizmasi | Chuqur o'qitish ekspert chizmalari laboratoriyasi 01</title>
+<meta name="description" content="Ketma-ket o'qimasdan, har bir so'z boshqalarga qanchalik e'tibor berishini (attention) bir vaqtda hisoblaydi. Bugungi AI ning asosiy loyihasi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-09 Transformer — Transformator ekspert chizmasi | Chuqur o'qitish ekspert chizmalari laboratoriyasi 01">
+<meta property="og:description" content="Ketma-ket o'qimasdan, har bir so'z boshqalarga qanchalik e'tibor berishini (attention) bir vaqtda hisoblaydi. Bugungi AI ning asosiy loyihasi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_09.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-09 Transformer loyiha chizmasi">
+<meta name="dc.title" content="DL-09 Transformer loyiha chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="09_transformer.html"><link rel="alternate" hreflang="en" href="09_transformer.en.html"><link rel="alternate" hreflang="zh-CN" href="09_transformer.zh.html"><link rel="alternate" hreflang="ja" href="09_transformer.ja.html"><link rel="alternate" hreflang="uz" href="09_transformer.uz.html"><link rel="alternate" hreflang="ru" href="09_transformer.ru.html"><link rel="alternate" hreflang="vi" href="09_transformer.vi.html"><link rel="alternate" hreflang="x-default" href="09_transformer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL ekspert chizmalari laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html" class="here" aria-current="page">09 Transformer</a><a href="10_review.html">10 xulosa</a><a href="practice/index.html">Amaliy mashq xonasi</a></div></nav>
+<header class="cover" id="cover" data-img="cover_09"><picture><img src="assets/img/covers/cover_09.webp" width="1600" height="900" alt="Haru bo'sh kartochkalar turli qalinlikdagi rangli ip bilan bog'langan korkfonda bir kartochkaga ishora qilmoqda, Doktor, Meva pashshasi tadqiqotchisi va AbaBot birga kuzatmoqda — piksel-art" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o'qitish ekspert chizmalari laboratoriyasi 01 · DL-09</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-09_Transformer.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-09_Transformer.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Yordamchi Haru piksel-art portreti, ko'rsatkich barmoq bilan tushuntiryapti" width="192" height="192"></div>
+        <div>
+          <h1>TRANSFORMER</h1>
+          <div class="sub">Hamma so'z bir-birini bir vaqtda ko'radigan chizma</div>
+          <p class="by">DL-09 · Transformator (Transformer) · Yordamchi Haru tomonidan</p>
+          <span class="motto pix">Kimga qancha e'tibor berishni ball bilan hal qilamiz.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-09</td><th>Oila</th><td>Asosiy tuzilma oilasi (Haru mas'ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Yordamchi Haru</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>Transformer · Transformator</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Harning uchinchi va oxirgi chizmasi. Moaning tartib-xotira chizmalari (03~05) so'zlarni birma-bir o'qigan bo'lsa, bu chizma butun gapni birdaniga yoyib ko'radi.</p>
+  <div class="three">
+    <div><b>Nima</b>Gapdagi har bir so'z boshqa so'zlarga "qanchalik e'tibor berishini" ball bilan belgilaydi va o'sha nisbatda ma'lumotni aralashtiradi (self-attention).</div>
+    <div><b>Nega muhim</b>Uzoq turgan so'zlar orasidagi bog'liqlikni bir vaqtda ko'radi, barcha so'zlarni bir vaqtda hisoblaydi, shuning uchun o'rganish tez. Bugungi katta til modellari (GPT va boshqalar) ning asosiy loyihasi.</div>
+    <div><b>Ishda</b>Tarjima, qisqartirish, hujjatga savol-javob, mijoz murojaatini tasniflash, kod yozishda yordam kabi matn bilan ishlaydigan deyarli barcha ishlarda ishlatiladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Ball → nisbat → aralashtirish, uchta harakatni kuzatish kifoya.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>Q · K · V</dt><dd>Query (savol) · Key (belgi) · Value (mazmun). Kutubxonada savol bilan belgini topib, mazmunni olish tasviri</dd>
+      <dt>Softmax</dt><dd>Softmax. Bir necha ballni yig'indisi 1 bo'ladigan nisbatlarga aylantiruvchi funksiya</dd>
+      <dt>FFN</dt><dd>Feed-Forward Network. 01 FNN chizmasidagi qatlam. Har bir so'z uchun alohida bir marta o'tadi</dd>
+      <dt>Add &amp; Norm</dt><dd>Yorliq bo'yicha asl qiymatni qo'shadigan (qoldiq ulanish) va kattaligini tekis qiladigan (qatlam normallashtirish) qism</dd>
+      <dt>GPT · BERT</dt><dd>Transformator asosidagi vakillik til modellari. GPT faqat dekoderdan, BERT faqat enkoderdan foydalanadi</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b> bu chizma muallifi<br><span class="tag">Loyiha · raqamlarni e'lon qiladi</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b> formulani o'rniga so'raydi<br><span class="tag">Savollar uchun mas'ul</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>Mening oxirgi chizmam hozir eng ko'p ishlatiladigan loyiha. Ko'rinishida qutilar ko'p, lekin yangi qism aslida bitta: <b>"kimga qancha e'tibor berishni ball bilan belgilash"</b>. Qolganlari 01 chizmadagi qismlar.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma chizmasi — SHEET 9</h2>
+  <p class="lead">Chap ustun (enkoder) kiruvchi gapni o'qiydi, o'ng ustun (dekoder) javobni so'zma-so'z yozadi. Ikkala ustun ham bir xil qatlamni N marta qatlab yig'ilgan.</p>
+  <div class="dwg scroll-x"><span class="stamp">Muallif · Haru</span>
+    <svg viewBox="0 0 900 520" role="img" aria-labelledby="d9t">
+      <title id="d9t">Transformator umumiy tuzilishi: kiruvchi tokenlar va o'rin ma'lumoti qo'shilib, enkoder (self-attention, FFN) N marta o'tadi, dekoder (yashirilgan self-attention, cross-attention, FFN) N marta o'tadi, so'ng softmax keyingi so'z ehtimolini chiqaradi</title>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#d8efd9"><rect x="80" y="460" width="60" height="30"/><rect x="146" y="460" width="60" height="30"/><rect x="212" y="460" width="60" height="30"/><rect x="278" y="460" width="60" height="30"/></g>
+      <g font-size="14" fill="#1E2F5C"><text x="98" y="481">x₁</text><text x="164" y="481">x₂</text><text x="230" y="481">x₃</text><text x="296" y="481">…</text><text x="12" y="470">① Kirish</text><text x="12" y="486">tokenlar</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="#fff"><circle cx="210" cy="424" r="16"/></g><text x="203" y="430" font-size="18" fill="#1E2F5C">+</text>
+      <text x="236" y="430" font-size="13" fill="#2f5fa8">② O'rin ma'lumotini qo'shish</text>
+      <path d="M210 458 V442" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 인코더 -->
+      <rect x="100" y="150" width="220" height="250" rx="10" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <text x="112" y="140" font-size="15" fill="#2e8b57">Enkoder × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="120" y="330" width="180" height="50" fill="#f6c6cf"/><rect x="120" y="290" width="180" height="28" fill="#fbecc0"/><rect x="120" y="220" width="180" height="50" fill="#dbe7fb"/><rect x="120" y="180" width="180" height="28" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="210" y="352">③ Self-attention</text><text x="210" y="370" font-size="12">(bir nechta bosh)</text><text x="210" y="309">qoʻshish &amp; normallashtirish</text><text x="210" y="250">④ FFN</text><text x="210" y="199">qoʻshish &amp; normallashtirish</text></g>
+      <path d="M210 408 V384" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 디코더 -->
+      <rect x="520" y="100" width="240" height="320" rx="10" fill="#fff4f5" stroke="#D9707E" stroke-width="3"/>
+      <text x="532" y="90" font-size="15" fill="#D9707E">Dekoder × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="540" y="350" width="200" height="48" fill="#f6c6cf"/><rect x="540" y="314" width="200" height="26" fill="#fbecc0"/><rect x="540" y="250" width="200" height="48" fill="#e6dcf5"/><rect x="540" y="214" width="200" height="26" fill="#fbecc0"/><rect x="540" y="160" width="200" height="40" fill="#dbe7fb"/><rect x="540" y="124" width="200" height="26" fill="#fbecc0"/></g>
+      <g font-size="13" fill="#1E2F5C" text-anchor="middle"><text x="640" y="371">⑤ Yashirilgan self-attention</text><text x="640" y="388" font-size="11">(keyingi so'zni ko'rmaydi)</text><text x="640" y="332">qoʻshish &amp; normallashtirish</text><text x="640" y="272">⑥ Cross-attention</text><text x="640" y="289" font-size="11">(enkoder natijasiga qaraydi)</text><text x="640" y="232">qoʻshish &amp; normallashtirish</text><text x="640" y="185">FFN</text><text x="640" y="142">qoʻshish &amp; normallashtirish</text></g>
+      <path d="M320 260 H500 V274 H536" fill="none" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ar9)"/>
+      <text x="360" y="252" font-size="13" fill="#2e8b57">O'qilgan mazmun uzatiladi</text>
+      <!-- 디코더 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#f6c6cf"><rect x="540" y="450" width="56" height="30"/><rect x="600" y="450" width="56" height="30"/><rect x="660" y="450" width="56" height="30"/></g>
+      <g font-size="13" fill="#1E2F5C"><text x="552" y="470">&lt;s&gt;</text><text x="616" y="470">y₁</text><text x="676" y="470">y₂</text><text x="726" y="470">…</text><text x="560" y="506">Allaqachon yozilgan so'zlar</text></g>
+      <path d="M640 448 V402" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 출력 -->
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="580" y="40" width="120" height="30" fill="#fff"/></g>
+      <text x="598" y="60" font-size="14" fill="#1E2F5C">⑦ Softmax</text>
+      <path d="M640 98 V74" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <path d="M700 55 H780" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <text x="788" y="52" font-size="13" fill="#1E2F5C">Keyingi so'z</text><text x="788" y="68" font-size="13" fill="#1E2F5C">ehtimoli</text>
+      <!-- 지름길 표시 -->
+      <path d="M110 384 C 96 360, 96 320, 116 304" fill="none" stroke="#2f5fa8" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="22" y="330" font-size="12" fill="#2f5fa8">Yorliq</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">Nuqtali "yorliq" — attention'dan oldingi qiymatni to'g'ridan-to'g'ri qo'shib beruvchi yo'l (qoldiq ulanish). Qatlamlarni chuqur yig'ilganda ham o'rganish buzilmasligini ta'minlaydi. Hozirgi GPT turidagi modellar faqat o'ng ustun (dekoder)dan foydalanadi va ⑥ cross-attention ni olib tashlaydi.</p>
+  <div class="review30"><b>30 soniyali takrorlash · nisbat</b> Ballar 2, 1, 1 bo'lsa va "yig'indi 1 bo'lsin" deb o'zgartirsak 0.5, 0.25, 0.25 chiqadi. Softmax xuddi shu ishni qiladi, lekin avval ballarga e (taxminan 2.718) darajasini qo'yadi, shunda katta ball yanada kattalashadi va keyin nisbat olinadi.</div>
+  <p><b>Chizmadagi o'rni</b> · <a href="03_rnn.html">03 RNN</a> va <a href="04_lstm.html">04 LSTM</a> (ketma-ket o'qib eslab qolish) → bu chizma (hammasini birdan ko'rib, ball bilan aralashtirish). Qismlar <a href="01_fnn.html">01 FNN</a> qatlamidan o'zgarishsiz olinadi.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Qism spetsifikatsiyasi — bitta gap yo'li</h2>
+  <p class="lead">Chizmadagi ①–⑦ raqamlar tartibi. Kulrang chiziq Haru mijoz murojaatini qisqartirish amaliyotida aytadigan gap.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Token → raqamlar to'plami</h3><p>Gap so'z bo'laklariga (token) bo'linadi va har bir bo'lak raqamlar to'plamiga (embedding) aylantiriladi. Ma'nosi yaqin bo'laklar yaqin raqamlar to'plamiga ega bo'ladi.</p>
+      <p class="say">"'Yetkazib berish' va 'kuryer' raqamlar to'plami bir-biriga yaqin bo'ladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#2f5fa8"/><rect x="2" y="7" width="12" height="2" fill="#2f5fa8"/></svg></div>
+      <div><h3><span>②</span>Joylashuv ma'lumotini qo'shish</h3><p>Hammasini birdan ko'rsak, "nechanchi so'z" ekanini bilmay qolamiz. Shuning uchun har bir o'ringa boshqa raqamlar to'plami qo'shilib, tartib yozib qo'yiladi.</p>
+      <p class="say">"Buni olib tashlasak, 'qaytarishdan keyin qayta buyurtma' va 'qayta buyurtmadan keyin qaytarish' bir xil ko'rinib qoladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="4" fill="#6E5BA8"/><rect x="6" y="2" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="2" width="4" height="4" fill="#efeaf8"/><rect x="2" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="6" y="6" width="4" height="4" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="2" y="10" width="4" height="4" fill="#efeaf8"/><rect x="6" y="10" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="10" width="4" height="4" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>③</span>Self-attention — ball → nisbat → aralashtirish</h3><p>Har bir so'z uchun uchta to'plam yaratiladi: so'rov (Q), belgi (K) va mazmun (V). Savolimni boshqa so'zlarning belgisiga ko'paytirib <b>ball</b> olinadi, softmax bilan <b>nisbat</b> hisoblanadi va shu nisbatda mazmunlar <b>aralashtiriladi</b>. Bu hisobni bir necha to'plamda (bosh) parallel bajarsak, multi-head attention bo'ladi.</p>
+      <p class="say">"'Uni tuzatdi' dagi 'uni' oldingi 'konveyer'ga yuqori ball beradi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="7" width="6" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>FFN — har bir so'z uchun alohida o'ylash</h3><p>Aralashgan natija har bir so'z uchun alohida 01 FNN qatlamidan o'tkaziladi. Attention "kim bilan gaplashish" bo'lsa, FFN "eshitganini o'zi tartibga solish".</p>
+      <p class="say">"Bir xil FFN barcha so'z o'rinlarida bir xil ishlatiladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fff4f5" stroke="#D9707E"/><rect x="9" y="3" width="5" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>Niqoblangan self-attention — orqadagini ko'rib bo'lmaydi</h3><p>Javob yozishda hali yozilmagan orqadagi so'zlar ko'rinmasligi uchun yashiriladi (mask). Shunda imtihonda javobni oldindan ko'rib qo'yish mumkin bo'lmaydi.</p>
+      <p class="say">"Uchinchi so'zni yozayotganda faqat birinchi va ikkinchi so'z ko'rinadi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="5" height="6" fill="#eef8ef" stroke="#2e8b57"/><rect x="10" y="5" width="5" height="6" fill="#fff4f5" stroke="#D9707E"/><rect x="6" y="7" width="4" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑥</span>Cross-attention — asl matnga qarab yozish</h3><p>Dekoderning so'rovi (Q) bilan enkoder o'qigan asl matnning belgi (K) va mazmuni (V) topiladi va aralashtiriladi. Tarjimada asl matnning qaysi so'ziga qarab yozishni belgilaydigan qism.</p>
+      <p class="say">"Xulosadagi 'qaytarish'ni yozayotganda asl matndagi 'pulimni qaytarib olmoqchiman' qismiga katta e'tibor beriladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="2" height="4" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="10" fill="#D9707E"/><rect x="8" y="8" width="2" height="6" fill="#1E2F5C"/><rect x="11" y="11" width="2" height="3" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑦</span>Softmax — keyingi so'z ehtimoli</h3><p>Oxirida lug'atdagi barcha so'zlarga ball beriladi va ehtimolga aylantirilib keyingi so'z tanlanadi. Tanlangan so'z yana kirish oxiriga qo'shilib takrorlanadi.</p>
+      <p class="say">"'Qaytarish' 0.61, 'almashtirish' 0.22… eng yuqorisini olamiz yoki biroz aralashtirib tanlaymiz."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Mijoz murojaati besh xatboshi, oxirgi xatboshidagi "o'sha mahsulot" birinchi xatboshidagi model nomini anglatadi, deylik. So'zlarni birma-bir navbat bilan eslab qoladigan qurilmada, orada eslab qolish qobiliyati qancha qoladi?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Uzun matnda bir-biridan uzoqdagi so'zlar bog'liqligi ma'noni belgilaydi.</li>
+        <li><b>Oldingi usulning cheklovi</b> · <a href="03_rnn.html">RNN</a> va <a href="04_lstm.html">LSTM</a> so'zlarni birma-bir o'qiydi: ① uzoqdagi so'zning ta'siri eslab qolish qismida ko'p marta o'tib xiralashadi ② oldingi so'zlarni tugatmaguncha keyingisini hisoblab bo'lmaydi, shuning uchun bir vaqtda hisoblash qiyin.</li>
+        <li><b>Yechim</b> · Barcha so'z juftliklari balli bir vaqtda hisoblanadi. Birinchi va oxirgi so'z ham bevosita bog'lanadi va matritsa ko'paytirishi bilan bir vaqtda hisoblanadi.</li>
+      </ol>
+      <p class="easy"><b>Oddiy tilda</b> · "Quloqdan-quloqqa" o'yini (RNN) o'rniga, hamma bir xonaga yig'ilib, kerakli odamga to'g'ridan-to'g'ri qarab eshitadi.</p>
+      <p class="calm">Q, K, V birdan chiqqani notanish tuyulishi mumkin. Dastlab "ball → nisbat → aralashtirish" degan uch so'zni eslab qolish yetarli.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Mo'ano</b> · "Q ko'paytirilgan K transpozitsiyasi bo'lingan ildiz d… bir qatorda beshta belgi bor. Bir-bir o'qib bering!"</p></div>
+      <p class="school">Maktab matematikasi bilan · ikki vektorning skalyar ko'paytmasi (bir xil o'rindagilarni ko'paytirib qo'shish) + eksponenta + nisbat</p>
+      <div class="formula">attention = softmax( Q·Kᵀ ÷ √d<sub>k</sub> ) × V</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>Q·Kᵀ</td><td>"Q K T". Savolimni har bir so'z belgisi bilan bir xil o'rindagilarni ko'paytirib qo'shish. Yo'nalishi qanchalik o'xshash bo'lsa, shuncha katta</td></tr>
+        <tr><td>√d<sub>k</sub></td><td>"Ildiz d k". Belgi o'lchami kvadrat ildizi. Ball juda katta bo'lib, bitta so'zga yopishib qolmasligi uchun bo'linadi</td></tr>
+        <tr><td>softmax</td><td>Ballarni yig'indisi 1 bo'lgan nisbatga aylantiramiz</td></tr>
+        <tr><td>× V</td><td>Shu nisbatda har bir so'zning mazmunini aralashtiramiz</td></tr>
+      </table>
+      <div class="calc"><b class="t">Sonlar bilan bir marta hisoblab ko'ring (uchta so'z, ikki sonli to'plam)</b>
+        <ol><li>Savol q = (1, 0). Belgilar k₁ = (1, 0), k₂ = (0, 1), k₃ = (1, 1). d<sub>k</sub> = 2</li>
+          <li>Ball = q·k ÷ √2 → 1÷1.414 = <b>0.707</b>, 0÷1.414 = <b>0</b>, 1÷1.414 = <b>0.707</b></li>
+          <li>e<sup>0.707</sup> ≈ 2.028, e<sup>0</sup> = 1 → yig'indi 2.028 + 1 + 2.028 = 5.056</li>
+          <li>Nisbat = 2.028÷5.056 ≈ <b>0.401</b>, 1÷5.056 ≈ <b>0.198</b>, <b>0.401</b> (yig'indi 1.000)</li>
+          <li>Mazmun V = belgi bilan teng deb olsak, aralashgan natija = 0.401×(1,0) + 0.198×(0,1) + 0.401×(1,1) ≈ <b>(0.802, 0.599)</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Mo'ano</b> · "Savol bilan yo'nalishi bir xil 1- va 3-so'z 40% dan, boshqa 2-so'z 20%. Ball → nisbat → aralashtirish to'g'ri ekan!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b>Yig'ilish yozuvini tayyorlayotganda "o'sha" degan so'z chiqsa, butun suhbatni ko'zdan kechirib, "o'sha" nimani nazarda tutayotganini ko'rsatadigan so'zlarni qattiq, boshqalarni och rangda belgilaysiz. Belgining qalinligi nisbatga o'xshaydi.</div>
+    <div><b>Amaliyotda</b>Mijoz murojaatini xulosa va tasniflash, ichki hujjatlarni qidirgandan keyin javob yozish, tarjima, yig'ilish yozuvi va kod yordamiga ishlatiladi. Rasmni bo'laklarga bo'lib kiritsak (vision transformer) rasm tasnifida, ovoz kiritsak nutqni aniqlashda ham ishlatiladi.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — attention ball taxtasi</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Ballarni √d ga bo'lmasak nisbat qanday o'zgaradi? Sonlar ishonchli ekanini tekshirib ko'raylik.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Bo'lish zarar! Ball qancha katta bo'lsa shuncha yaxshi! So'rov vektorini maksimal, maksimal qiling!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b>Maksimalmi? Shubhali. Savol kattaligini oshirib ko'r. Nisbat bitta so'zga yopishib qolmaydimi?</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b>Ustun uzunligi nisbatning o'zi. Uchta ustunni qo'shsak har doim 1 chiqishini ham men tekshirib beraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">attention_board.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="q1">Savol q ning birinchi soni <span class="val" data-for="q1" data-d="1"></span></label><input type="range" id="q1" min="-4" max="4" step="0.1" value="1">
+        <label for="q2">Savol q ning ikkinchi soni <span class="val" data-for="q2" data-d="1"></span></label><input type="range" id="q2" min="-4" max="4" step="0.1" value="0">
+        <label><input type="checkbox" id="sc9" checked> √d<sub>k</sub> (=√2) ga bo'lish</label>
+        <label><input type="checkbox" id="mk9"> Niqob (mask): 2-so'z o'rnidan savol, 3-so'zni ko'rib bo'lmaydi</label>
+        <button class="btn ghost" id="reset9" type="button">Boshlang'ich qiymatga</button>
+        <p style="font-size:14px;color:var(--mute);margin-top:10px">Belgilar: ① harorat (1, 0) · ② liniya (0, 1) · ③ qizish (1, 1)</p>
+      </div>
+      <div>
+        <svg id="plot9" viewBox="0 0 520 250" role="img" aria-label="Uch so'z uchun attention nisbat ustunlari"></svg>
+        <div class="readout" id="out9" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Haruning hisoboti</b> · Boshlang'ich q = (1, 0) da nisbat 0.401 · 0.198 · 0.401 bo'lib, qo'lda hisoblaganimizga teng. q ni (4, 0) ga oshirib bo'lishni o'chirsak, ballar 4, 0, 4 bo'lib, nisbat 0.495 · 0.009 · 0.495 ga o'zgaradi. ②-so'z deyarli 0 bo'ladi.</p>
+    <p><b>Doktorning izohi</b> · Ball qanchalik katta bo'lsa, softmax shuncha eng katta ball tomon og'adi. Og'ganda boshqa so'zlarning ma'lumoti deyarli aralashmaydi va o'rganish paytida tuzatish signali (gradient) ham kichrayadi. Shuning uchun √d ga bo'lib ballar o'lchamini moslaymiz. Niqobni yoqsangiz ③-so'zning nisbati aniq 0 bo'lishini ham tekshiring. Bu javob yozayotgan qism orqadagini ko'rib qolmasligi uchun qo'yilgan qurilma.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">Q. Transformerda joylashuv ma'lumotini (positional encoding) olib tashlasak nima o'zgaradi?
+A. Deyarli hech narsa o'zgarmaydi. Self-attention barcha so'zlarni birdan ko'rganligi uchun tartibni tabiiy ravishda biladi. "It kishini tishladi" va "Kishi itni tishladi"ni ham farqlaydi.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">Birdan ko'rish — tartibni "bilmaslik" degani. Joylashuv ma'lumoti bo'lmasa, so'z o'rinlarini almashtirganda ball bir xil chiqadi va ikki gapni farqlash qiyinlashadi</button>
+      <button data-k="b" data-why="단어가 많고 적음은 이 문제와 상관이 없어요. 단어 세 개짜리 문장에서도 순서를 잃어요.">Faqat so'z soni kam bo'lganda tartibni farqlaydi</button>
+      <button data-k="c" data-why="FFN은 단어마다 따로 계산하므로 순서 정보를 만들어 주지 못해요.">FFN tartibni o'zi aytib beradi, shuning uchun joylashuv kerak emas</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 점수는 '어떤 단어끼리'만 보고 '몇 번째인지'는 보지 않아요. 그래서 ② 위치 정보를 더하는 부품이 꼭 필요해요. AI가 '자연스럽게'라고 말할 때는 근거가 무엇인지 되묻는 습관을 들이세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning cheklovlari → ekspertiza chizmasi</h2>
+  <div class="limit"><b>Cheklov 1 · uzunlikning kvadratigacha hisoblash</b> — so'z soni n bo'lsa ball soni n×n bo'ladi. Matn 2 baravar uzun bo'lsa ball hisobi 4 baravar oshadi. Juda uzun hujjatlar bo'laklarga bo'linadi yoki hisobni kamaytiradigan variantlar ishlatiladi.<br>
+    <b>Cheklov 2 · ma'lumot va hisob ko'p talab qiladi</b> — kichik ma'lumotda noldan o'rgatilsa kichik modeldan ham yomonroq bo'lishi mumkin. Odatda katta, oldindan o'qitilgan model olinib, moslab (fine-tuning) ishlatiladi.<br>
+    <b>Cheklov 3 · ishonchli ko'rinadigan noto'g'ri javob</b> — keyingi so'z ehtimolini ulab yozadigan qurilma bo'lgani uchun haqiqatga to'g'ri kelmaydigan gap ham silliq chiqadi. Natijani asl matn bilan solishtirib tekshirish kerak.</div>
+  <div class="recap"><b>Xulosa</b> · Transformer joylashuv ma'lumoti qo'shilgan so'zlar self-attention (ball → nisbat → aralashtirish) orqali bir-birini ko'rishi va FFN bilan har biri o'z ma'lumotini tartibga solishi uchun N marta qatlam qo'yilgan loyihadir. To'qqiz chizmani bitta varaqqa jamlagan ekspertiza <a href="10_review.html">10 ekspertiza chizmasi</a>da davom etadi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">Q1. Self-attention ning uch amalini ketma-ketlikda tanlang.</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="섞는 것은 비율을 구한 다음이에요.">Aralashtirish → ball → nisbat</button><button data-k="b">Ball → nisbat → aralashtirish</button><button data-k="c" data-why="점수가 있어야 비율을 낼 수 있어요.">Nisbat → ball → aralashtirish</button></div>
+    <p class="feedback" data-ok="맞아요. Q·K로 점수, 소프트맥스로 비율, V를 섞기."></p></div>
+  <div class="quiz"><p class="qq">Q2. Javob yozadigan dekoderda orqadagi so'zlar nima uchun niqoblanadi?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="가리면 계산은 거의 줄지 않아요. 목적은 다른 데 있어요.">Hisobni kamaytirish uchun</button><button data-k="b" data-why="위치 정보는 ② 부품이 맡아요.">Tartibni aytib berish uchun</button><button data-k="c">Hali yozilmagan to'g'ri javob so'zini oldindan ko'rmasligi uchun</button></div>
+    <p class="feedback" data-ok="맞아요. 학습 때 정답을 훔쳐보면 실제로 쓸 때는 못 쓰는 모델이 돼요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Manba infografikasining Transformer bobida to'g'rilanadigan qiymat topilmadi. Bitta joy to'ldirildi. Manba chizmasi 2017 yilgi asl maqoladagi enkoder-dekoder shaklida. <b>Bu sahifada "hozirgi GPT turkumi faqat dekoderni ishlatadi va cross-attention ni olib tashlaydi" degan izoh qo'shildi.</b> Manbadagi variantlar ro'yxati (BERT = faqat enkoder, GPT = faqat dekoder) bilan mos bo'lishi uchun.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, K=[[1,0],[0,1],[1,1]], NM=['① harorat','② liniya','③ qizish'];
+  function draw(){
+    var q=[+$('#q1').value,+$('#q2').value], sc=$('#sc9').checked, mk=$('#mk9').checked;
+    var s=K.map(function(k){return (q[0]*k[0]+q[1]*k[1])/(sc?Math.SQRT2:1)});
+    var e=s.map(function(v,i){return (mk&&i===2)?0:Math.exp(v)}), S=e.reduce(function(a,b){return a+b},0), w=e.map(function(v){return v/S});
+    var out=[0,0];w.forEach(function(a,i){out[0]+=a*K[i][0];out[1]+=a*K[i][1]});
+    var g=$('#plot9');while(g.firstChild)g.removeChild(g.firstChild);
+    w.forEach(function(a,i){var y=30+i*70;
+      g.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':15,fill:'#1E2F5C'},NM[i]));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:360,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:Math.max(0,360*a),height:36,fill:(mk&&i===2)?'#ccc':'#D9707E'}));
+      g.appendChild(BP.svg('text',{x:468,y:y+24,'font-size':15,fill:'#1E2F5C'},BP.fmt(a,3)));
+      g.appendChild(BP.svg('text',{x:104,y:y+52,'font-size':12,fill:'#6b6b7a'},'ball '+BP.fmt(s[i],3)+((mk&&i===2)?' · yashirilgan':'')));
+    });
+    var sum=w.reduce(function(a,b){return a+b},0);
+    $('#out9').innerHTML='<b>Nisbat</b> '+w.map(function(a){return BP.fmt(a,3)}).join(' · ')+' (yig\'indi '+BP.fmt(sum,3)+')<br><b>Aralashgan natija</b> ('+BP.fmt(out[0],3)+', '+BP.fmt(out[1],3)+')'+
+      (Math.max.apply(null,w)>0.9?'<br>⚠ Bitta so\'zga 90% dan ortiq og\'di. Boshqa so\'zlarning ma\'lumoti deyarli aralashmaydi.':'');
+  }
+  ['q1','q2','sc9','mk9'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset9').addEventListener('click',function(){$('#q1').value=1;$('#q2').value=0;$('#sc9').checked=true;$('#mk9').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="08_gan.html"><small>← oldingi chizma DL-08</small>GAN · generativ raqobatlashuvchi tarmoq</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="10_review.html"><small>keyingi chizma DL-10 →</small>Ekspertiza · umumiy chizma ekspertizasi</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "09_transformer", "nodes": [{"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "uz": "Transformer"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.", "uz": "Takrorlanish va konvolyutsiyasiz, faqat attention bilan ketma-ketlik ma'lumotini qayta ishlaydigan tuzilma."}, "page": "09_transformer"}, {"id": "lab:concept/self-attention", "type": "Concept", "label": {"ko": "셀프 어텐션", "en": "Self-attention", "uz": "self-attention"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.", "uz": "Gapdagi har bir token boshqa tokenlarga qanchalik e'tibor berishini ball bilan belgilab aralashtiradigan hisob."}, "page": "09_transformer"}, {"id": "lab:concept/qkv", "type": "Concept", "label": {"ko": "쿼리·키·밸류", "en": "Query, key, value", "uz": "So'rov · kalit · qiymat"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).", "uz": "Qidirilayotgan savol (Q), har bir tokenning belgisi (K) va haqiqiy mazmuni (V)."}, "page": "09_transformer"}, {"id": "lab:concept/positional-encoding", "type": "Concept", "label": {"ko": "위치 인코딩", "en": "Positional encoding", "uz": "pozitsion kodlash"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.", "uz": "Hammasini birdan ko'rishda yo'qoladigan tartib ma'lumotini sonlar bilan qo'shib beradigan qurilma."}, "page": "09_transformer"}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "uz": "softmax"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점수들을 합이 1인 비율로 바꾸는 함수.", "uz": "Ballarni yig'indisi 1 bo'lgan nisbatga aylantiradigan funksiya."}, "page": "09_transformer"}], "edges": [{"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/qkv", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/softmax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/positional-encoding", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/positional-encoding", "p": "lab:broader", "o": "lab:topic/positional-encoding", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-09 트랜스포머 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/transformer"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/vaswani2017"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}],"lab:uses":[{"@id":"lab:concept/self-attention"},{"@id":"lab:concept/positional-encoding"}]},{"@id":"lab:concept/self-attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"skos:definition":[{"@value":"한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}],"lab:uses":[{"@id":"lab:concept/qkv"},{"@id":"lab:concept/softmax"}]},{"@id":"lab:concept/qkv","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쿼리·키·밸류","@language":"ko"},{"@value":"Query, key, value","@language":"en"}],"skos:definition":[{"@value":"찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"},{"@id":"lab:concept/positional-encoding","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위치 인코딩","@language":"ko"},{"@value":"Positional encoding","@language":"en"}],"skos:definition":[{"@value":"한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/positional-encoding"}],"skos:broader":[{"@id":"lab:topic/positional-encoding"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수들을 합이 1인 비율로 바꾸는 함수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"vaswani2017","type":"paper-conference","title":"Attention is all you need","author":[{"family":"Vaswani","given":"Ashish"},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 30","issued":{"date-parts":[[2017]]},"URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-09 Transformer loyiha chizmasi", "number": "09", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/transformer"], "basedOn": ["vaswani2017", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/09_transformer.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-09 Transformer loyiha chizmasi. Chuqur o'rganish loyiha chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-09 트랜스포머 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-09 트랜스포머 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "09_transformer.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

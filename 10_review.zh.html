@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "10_review.html", "en": "10_review.en.html", "zh": "10_review.zh.html", "ja": "10_review.ja.html", "uz": "10_review.uz.html", "ru": "10_review.ru.html", "vi": "10_review.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-10 审阅 — 总览图审阅 设计图纸 | 深度学习设计图纸研究室 01</title>
+<meta name="description" content="把九张图汇总到一张上的总览图由果蝇研究员与算盘宝进行审阅。对参考资料中找到的错误与修改之处，用红笔做了记录。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-10 审阅 — 总览图审阅 设计图纸 | 深度学习设计图纸研究室 01">
+<meta property="og:description" content="把九张图汇总到一张上的总览图由果蝇研究员与算盘宝进行审阅。对参考资料中找到的错误与修改之处，用红笔做了记录。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_10.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-10 总览图纸审校设计图">
+<meta name="dc.title" content="DL-10 总览图纸审校设计图">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图纸实验室 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="10_review.html"><link rel="alternate" hreflang="en" href="10_review.en.html"><link rel="alternate" hreflang="zh-CN" href="10_review.zh.html"><link rel="alternate" hreflang="ja" href="10_review.ja.html"><link rel="alternate" hreflang="uz" href="10_review.uz.html"><link rel="alternate" hreflang="ru" href="10_review.ru.html"><link rel="alternate" hreflang="vi" href="10_review.vi.html"><link rel="alternate" hreflang="x-default" href="10_review.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="index.html">DL 设计图纸研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html" class="here" aria-current="page">10 审阅</a><a href="practice/index.html">实战练习场</a></div></nav>
+<header class="cover" id="cover" data-img="cover_10"><picture><img src="assets/img/covers/cover_10.webp" width="1600" height="900" alt="果蝇研究员用红笔在九张图纸板的某处画圈，算盘宝拿着算盘和检查表逐项核对，博士与荷鲁、茉雅、西娅在旁边观看的像素画" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深度学习设计图纸研究室 01 · DL-10</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-10_REVIEW.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>fly+robo@lab</b>:~$ open DL-10_REVIEW.blueprint</p>
+      <div class="hero">
+        <div class="who two"><img src="assets/img/chars/fly_e10.webp" alt="拿着剪贴板的果蝇研究员" width="192" height="192"><img src="assets/img/chars/robo_e10.webp" alt="做勾选标记的算盘宝" width="192" height="192"></div>
+        <div>
+          <h1>REVIEW</h1>
+          <div class="sub">果蝇与算盘宝把九张图放在一起审阅</div>
+          <p class="by">DL-10 · 总览图审阅（Design review of 9 models）· 审阅 · 果蝇研究员 &amp; 算盘宝 编写</p>
+          <span class="motto pix">大的说法要怀疑，数字要数一数。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="图纸标题栏">
+        <tr><th>图纸编号</th><td>DL-10</td><th>系列</th><td>审校</td></tr>
+        <tr><th>绘制</th><td>九张图纸编写：助手荷鲁 · 实习生茉雅 · 实习生西娅</td><th>审校</th><td>果蝇研究员 · 算盘宝</td></tr>
+        <tr><th>模型</th><td>九种总览 · 总览图审阅</td><th>日期 · 版本</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初次来访的您 — 用三句话说明审阅图纸</h2>
+  <p class="lead">荷鲁、茉雅、西娅画的九张图被汇总到一张上，由果蝇研究员和算盘宝进行审阅。最终批准由博士完成。</p>
+  <div class="three">
+    <div><b>内容</b>把九张图放在一张（总览图）上，将参考资料与图纸中的数字、名称、论点逐一对照。</div>
+    <div><b>为什么重要</b>图纸是直接照用的文件，哪怕一个编号错了，读的人也会迷惑。我们找出了参考资料中真正错误的 4 处，以及夸张的表达 3 处。</div>
+    <div><b>在工作中</b>收到 AI 生成的图或摘要时，同样可以用“数一数编号、怀疑大的论点”这种审阅习惯。</div>
+  </div>
+  <p class="nocode">不需要懂代码或公式。即使没有读完九张图，也可以从总览图开始倒着读。</p>
+  <details><summary>审阅时使用的说明</summary>
+    <dl class="abbr">
+      <dt>修正</dt><dd>因参考资料有误而在图纸中修改之处</dd>
+      <dt>补充</dt><dd>虽然没有错，但可能引起误解而补充说明之处</dd>
+      <dt>总览图</dt><dd>把多张图汇总到一张上，展示相互关系的图</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>参与审阅的人</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/fly_e10.webp" alt="果蝇研究员" width="84" height="84"><b>果蝇研究员</b>审阅 · 怀疑担当<br><span class="tag">检查大的论点</span></div>
+    <div class="me"><img src="assets/img/chars/robo_e10.webp" alt="算盘宝" width="84" height="84"><b>算盘宝</b>审阅 · 计数担当<br><span class="tag">检查编号与数字</span></div>
+    <div><img src="assets/img/chars/doc_e10.webp" alt="博士" width="84" height="84"><b>博士</b>最终批准<br><span class="tag">判定</span></div>
+    <div><img src="assets/img/chars/asst_e13.webp" alt="助手 Haru" width="84" height="84"><b>助手荷鲁</b>编写 01 · 02 · 09<br><span class="tag">基本结构</span></div>
+    <div><img src="assets/img/chars/moa_e13.webp" alt="实习生 Moa" width="84" height="84"><b>实习生茉雅</b>编写 03 · 04 · 05<br><span class="tag">顺序·记忆</span></div>
+    <div><img src="assets/img/chars/sia_e13.webp" alt="实习生西娅" width="84" height="84"><b>实习生西娅</b>编写 06 · 07 · 08<br><span class="tag">压缩·生成</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/fly_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">果蝇研究员</b>我个子小，所以听到大的说法会先起疑心。听到“全部”“总是”“克服”这类词时，我会找证据看看它们是不是真的。</div></div>
+  <div class="say-row right"><img src="assets/img/chars/robo_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">算盘宝</b>我最喜欢数数！编号是不是 1、2、3、4、5 连着的，表格的列对不对，词的拼写对不对，我全都数过了！这次我没有大声说，而是认真地数清楚了！</div></div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2><span class="no">03</span>总览图 — SHEET 10 · 九张图汇总到一张上</h2>
+  <p class="lead">三行分别是三条系列。点击图纸后，下方会出现一句说明和快捷链接。灰色箭头表示“借用这个部件”的关系。</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#d9443a;border-color:#d9443a">审阅 · 果蝇 · 算盘宝</span>
+    <svg viewBox="0 0 960 640" role="img" aria-labelledby="d10t" id="sheet10">
+      <title id="d10t">总览图：第一行为基本结构系列（FNN、CNN、Transformer、荷鲁），第二行为顺序·记忆系列（RNN、LSTM、GRU、茉雅），第三行为压缩·生成系列（自编码器、DBN、GAN、西娅）。箭头从 FNN 连到 CNN·RNN，从 RNN 连到 LSTM·GRU·Transformer</title>
+      <defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b8"/></marker></defs>
+      <g font-size="13"><text x="10" y="30" fill="#D9707E">基本结构 · 荷鲁</text><text x="10" y="240" fill="#B47B32">顺序·记忆 · 茉雅</text><text x="10" y="450" fill="#6E5BA8">压缩·生成 · 西娅</text></g>
+      <!-- 카드 틀 -->
+      <g class="mini" data-k="01" tabindex="0" role="button" aria-label="01 FNN"><rect x="20" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="34" y="64" font-size="15" fill="#1E2F5C">01 FNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="60" y="90" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="130" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="170" width="18" height="18" fill="#cfe8c9"/><rect x="140" y="80" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="115" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="150" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="185" width="18" height="18" fill="#f8e3a3"/><rect x="220" y="115" width="18" height="18" fill="#f6c6cf"/><rect x="220" y="155" width="18" height="18" fill="#f6c6cf"/></g>
+        <path d="M78 99L140 89M78 99L140 124M78 139L140 159M78 179L140 194M78 139L140 89M78 179L140 124M158 89L220 124M158 124L220 164M158 159L220 124M158 194L220 164" stroke="#1E2F5C" opacity=".35"/></g>
+      <g class="mini" data-k="02" tabindex="0" role="button" aria-label="02 CNN"><rect x="330" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="344" y="64" font-size="15" fill="#1E2F5C">02 CNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="350" y="90" width="80" height="80" fill="#c9d6ea"/><rect x="350" y="90" width="30" height="30" fill="none" stroke="#D9707E" stroke-width="3"/><rect x="456" y="100" width="50" height="50" fill="#dbe7fb"/><rect x="448" y="108" width="50" height="50" fill="#dbe7fb"/><rect x="526" y="120" width="28" height="28" fill="#d8efd9"/><rect x="572" y="112" width="14" height="14" fill="#f6c6cf"/><rect x="572" y="136" width="14" height="14" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="09" tabindex="0" role="button" aria-label="09 Transformer"><rect x="640" y="40" width="300" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="654" y="64" font-size="15" fill="#1E2F5C">09 TRANSFORMER</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="680" y="80" width="90" height="110" rx="8" fill="#eef8ef" stroke="#2e8b57"/><rect x="690" y="150" width="70" height="28" fill="#f6c6cf"/><rect x="690" y="100" width="70" height="28" fill="#dbe7fb"/><rect x="810" y="80" width="100" height="110" rx="8" fill="#fff4f5" stroke="#D9707E"/><rect x="820" y="150" width="80" height="26" fill="#f6c6cf"/><rect x="820" y="118" width="80" height="24" fill="#e6dcf5"/><rect x="820" y="88" width="80" height="24" fill="#dbe7fb"/></g><path d="M770 130 H806" stroke="#2e8b57" stroke-width="2"/></g>
+      <g class="mini" data-k="03" tabindex="0" role="button" aria-label="03 RNN"><rect x="20" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="34" y="274" font-size="15" fill="#1E2F5C">03 RNN</text>
+        <g stroke="#1E2F5C" stroke-width="2" fill="#cfe8c9"><rect x="50" y="320" width="44" height="34" rx="5"/><rect x="130" y="320" width="44" height="34" rx="5"/><rect x="210" y="320" width="44" height="34" rx="5"/></g><path d="M94 337H130M174 337H210" stroke="#B47B32" stroke-width="3"/>
+        <g fill="#cfe0f7" stroke="#1E2F5C"><circle cx="72" cy="395" r="10"/><circle cx="152" cy="395" r="10"/><circle cx="232" cy="395" r="10"/></g><g fill="#f6c6cf" stroke="#1E2F5C"><circle cx="72" cy="296" r="10"/><circle cx="152" cy="296" r="10"/><circle cx="232" cy="296" r="10"/></g></g>
+      <g class="mini" data-k="04" tabindex="0" role="button" aria-label="04 LSTM"><rect x="330" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="344" y="274" font-size="15" fill="#1E2F5C">04 LSTM</text>
+        <path d="M345 300H595" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="370" y="350" width="40" height="30" fill="#fbecc0"/><rect x="420" y="350" width="40" height="30" fill="#dbe7fb"/><rect x="470" y="350" width="40" height="30" fill="#e6dcf5"/><rect x="530" y="360" width="40" height="30" fill="#fbecc0"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="390" cy="300" r="9"/><circle cx="465" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="05" tabindex="0" role="button" aria-label="05 GRU"><rect x="640" y="250" width="300" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="654" y="274" font-size="15" fill="#1E2F5C">05 GRU</text>
+        <path d="M655 300H925" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="700" y="350" width="44" height="30" fill="#fbecc0"/><rect x="770" y="350" width="44" height="30" fill="#fbecc0"/><rect x="840" y="350" width="50" height="30" fill="#dbe7fb"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="820" cy="300" r="9"/><circle cx="880" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="06" tabindex="0" role="button" aria-label="06 自编码器"><rect x="20" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="34" y="484" font-size="15" fill="#1E2F5C">06 AUTOENCODER</text>
+        <path d="M70 500 L140 535 L140 575 L70 610 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><rect x="150" y="540" width="20" height="30" fill="#e6dcf5" stroke="#1E2F5C" stroke-width="2"/><path d="M250 500 L180 535 L180 575 L250 610 Z" fill="#d8efd9" stroke="#1E2F5C" stroke-width="2"/></g>
+      <g class="mini" data-k="07" tabindex="0" role="button" aria-label="07 DBN"><rect x="330" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="344" y="484" font-size="15" fill="#1E2F5C">07 DBN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="380" y="590" width="180" height="22" rx="6" fill="#cfe0f7"/><rect x="395" y="556" width="150" height="22" rx="6" fill="#e6dcf5"/><rect x="410" y="522" width="120" height="22" rx="6" fill="#e6dcf5"/><rect x="440" y="496" width="60" height="18" rx="6" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="08" tabindex="0" role="button" aria-label="08 GAN"><rect x="640" y="460" width="300" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="654" y="484" font-size="15" fill="#1E2F5C">08 GAN</text>
+        <path d="M670 520 L740 535 L740 585 L670 600 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><path d="M820 520 L890 535 L890 585 L820 600 Z" fill="#f6c6cf" stroke="#1E2F5C" stroke-width="2"/><path d="M744 560 H816" stroke="#1E2F5C" stroke-width="2"/><path d="M855 600 C 855 625, 705 625, 705 602" stroke="#d9443a" stroke-dasharray="4 3" fill="none" stroke-width="2"/></g>
+      <!-- 관계 -->
+      <g stroke="#9aa4b8" stroke-width="2.5" fill="none" stroke-dasharray="7 5">
+        <path d="M300 125 H326" marker-end="url(#ar10)"/><path d="M160 210 V246" marker-end="url(#ar10)"/>
+        <path d="M300 335 H326" marker-end="url(#ar10)"/><path d="M610 335 H636" marker-end="url(#ar10)"/>
+        <path d="M610 220 C 625 240, 640 230, 650 214" marker-end="url(#ar10)"/>
+        <path d="M300 545 H326" marker-end="url(#ar10)"/><path d="M610 545 H636" marker-end="url(#ar10)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="readout" id="pick10" aria-live="polite">请点击一张图纸。</div>
+  <p class="dwg-cap">箭头只画了主要的关系。例如，CNN、GAN、Transformer 里面也都以部件的形式包含着 01 FNN 的层。</p>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2><span class="no">04</span>审阅方法 — 两人的检查表</h2>
+  <div class="daily">
+    <div><b>果蝇的检查表 · 怀疑</b>① 有没有“全部、总是、克服、保证”这类大的说法 → 找证据<br>② 这个模型现在还在大量使用吗 → 确认日期<br>③ 类型名称（生成·判别·监督·无监督）是否正确 → 与定义对照</div>
+    <div><b>算盘宝的检查表 · 数一数</b>① 编号是否按 1、2、3… 连贯<br>② 表格的列与行是否对齐，有没有其他行的内容混入<br>③ 词的拼写与符号是否正确<br>④ 把图纸中的“用数字算一遍”用计算器重新算一次</div>
+  </div>
+  <div class="recap"><b>算盘宝的计算确认</b> · 九张图的手算示例（加权和 0.5、边界 3、笔记 0.762→0.0014、记忆 0.567、混合 0.62、部件 75%、误差 1.0、概率 0.711、D* 0.881、比例 0.401·0.198·0.401）全部重新计算并确认无误。实验台也得到相同的值。</div>
+</div></section>
+
+<section id="errata"><div class="wrap">
+  <h2><span class="no">05</span>审阅意见书 — 红笔记录</h2>
+  <p class="lead">参考资料为《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。图纸全部重新绘制，并反映了下列各项。</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:760px">
+    <tr><th>编号</th><th>图纸</th><th>参考资料</th><th>问题在哪</th><th>图纸中的处理</th><th>审校</th></tr>
+    <tr><td>E1</td><td><a href="03_rnn.html#memo">03 RNN</a></td><td class="bad">情感分析示例的隐藏状态 h₁、h₂、h₂、h₃、h₅ · 第四个输入 xₜ</td><td>编号重复且缺漏，每一步的笔记是不同的值</td><td class="good">h₁~h₅、x₁~x₅ <b>(已修正)</b></td><td>算盘宝</td></tr>
+    <tr><td>E2</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">“DBN vs 其他模型”表：列错位，“Supervised modelen”，“pɑd”，CNN 行写着“压缩·重建”，RNN 行写着“空间数据·图像”</td><td>乱码，其他行内容混入</td><td class="good">重新制作表格 <b>(已修正)</b></td><td>算盘宝</td></tr>
+    <tr><td>E3</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">自编码器类型 = “生成式（Generative）”</td><td>基本自编码器不是生成新数据的装置（VAE 才是生成模型）</td><td class="good">“表示学习” <b>(已修正)</b></td><td>果蝇</td></tr>
+    <tr><td>E4</td><td><a href="08_gan.html#memo">08 GAN</a></td><td class="bad">"G ninimizes the chance…"</td><td>拼写错误</td><td class="good">minimizes（减少）<b>(已修正)</b></td><td>算盘宝</td></tr>
+    <tr><td>E5</td><td><a href="01_fnn.html#memo">01 FNN</a></td><td class="bad">“所有深度学习模型的基本模块”</td><td>说法太绝对。RBM 等也有不是这种形式的部件</td><td class="good">“许多深度学习模型内部的部件” <b>(已修正)</b></td><td>果蝇</td></tr>
+    <tr><td>E6</td><td><a href="04_lstm.html#memo">04 LSTM</a></td><td class="bad">“克服（overcomes）”梯度消失</td><td>遗忘门小于 1 时，久远的过去仍然会衰减</td><td class="good">“大幅缓解” <b>(已修正)</b></td><td>果蝇</td></tr>
+    <tr><td>E7</td><td>总览卡片</td><td class="bad">CNN = “计算机视觉的最佳选择（Best choice）”</td><td>断言。现在视觉 Transformer 也广泛使用，需根据数据与资源选择</td><td class="good">“照片与视频工作的基本设计” <b>(已修正)</b></td><td>果蝇</td></tr>
+    <tr><td>S1</td><td><a href="02_cnn.html#memo">02 CNN</a></td><td>卷积计算</td><td>该工具不翻转滤波器（互相关）</td><td>补充说明 <b>(补充)</b></td><td>果蝇</td></tr>
+    <tr><td>S2</td><td><a href="05_gru.html#memo">05 GRU</a></td><td>hₜ = (1 − zₜ)h̃ₜ + zₜhₜ₋₁</td><td>不同资料对 zₜ 的含义有相反的情况</td><td>统一为“zₜ 越大，保留越多旧笔记” <b>(补充)</b></td><td>算盘宝</td></tr>
+    <tr><td>S3</td><td><a href="06_autoencoder.html#memo">06 AE</a></td><td>自编码器 vs PCA 表</td><td>线性自编码器找到的空间与 PCA 相同</td><td>补充说明 <b>(补充)</b></td><td>果蝇</td></tr>
+    <tr><td>S4</td><td><a href="09_transformer.html#memo">09 Transformer</a></td><td>编码器-解码器结构图</td><td>现在的 GPT 系列只用解码器，没有交叉注意力</td><td>补充说明 <b>(补充)</b></td><td>果蝇</td></tr>
+  </table>
+  </div>
+  <div class="say-row neutral" style="margin-top:20px"><img src="assets/img/chars/doc_e10.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士 · 最终判定</b>确认了修正 7 项与补充 4 项均已反映。<b>九张图纸批准。</b>参考资料虽然是便于一目了然的摘要，但图表无论由人还是 AI 制作，都可能出错。请数一数数字，怀疑大的说法——把两位审阅者的习惯带回你们自己的工作中。</div></div>
+</div></section>
+
+<section id="spot"><div class="wrap">
+  <h2><span class="no">06</span>AI 判断角 — 亲自找出错误之处</h2>
+  <p class="lead">请遮住审阅意见书，只看参考资料中的句子，找出问题。就当作收到了 AI 生成的摘要图吧。</p>
+  <div class="judge">
+    <h3>① 这个顺序中哪里奇怪？</h3>
+    <div class="ai-out">词:   I    love   deep   learning   !
+输入: x₁   x₂     x₃     xₜ         x₅
+笔记: h₁   h₂     h₂     h₃         h₅</div>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="단어 다섯 개에 입력 다섯 개라 개수는 맞아요. 이름을 하나씩 세어 보세요.">词数与输入数不一致</button><button data-k="b">笔记编号重复使用了 h₂，缺了 h₄，第四个输入写成了 xₜ 而不是 x₄</button><button data-k="c" data-why="RNN은 단어마다 메모를 하나씩 만들어서 이 모양 자체는 맞아요.">RNN 并不是为每个词都生成笔记</button></div>
+    <p class="feedback" data-ok="맞아요. 주판봇의 방법: 1, 2, 3, 4, 5로 소리 내어 세어 보기."></p>
+  </div>
+  <div class="judge">
+    <h3>② 这句话中哪里需要怀疑？</h3>
+    <div class="ai-out">“LSTM 克服了标准 RNN 的梯度消失问题。”</div>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="LSTM이 RNN의 한 종류인 건 맞아요.">“LSTM”和“RNN”没有关系</button><button data-k="b" data-why="기울기 소실은 실제로 RNN의 대표적인 문제예요.">“梯度消失”是 RNN 中不存在的问题</button><button data-k="c">“克服”——只是大幅减少；遗忘门小于 1 时，久远的过去仍然会衰减</button></div>
+    <p class="feedback" data-ok="맞아요. 초파리의 방법: 큰 말(극복·모든·항상)을 만나면 '정말 완전히?'라고 되묻기."></p>
+  </div>
+  <div class="judge">
+    <h3>③ 这张表的这一行哪里奇怪？</h3>
+    <div class="ai-out">模型: CNN | 类型: 判别 | 学习: 监督 | 擅长: 良好的压缩·重建，降维</div>
+    <div class="choices" data-answer="a"><button data-k="a">“良好的压缩·重建，降维”是自编码器那一行的内容。CNN 擅长处理图像、视频这类空间数据</button><button data-k="b" data-why="CNN은 정답표로 배우는 지도 학습에 주로 써요.">CNN 只能通过无监督学习</button><button data-k="c" data-why="분류에 쓰는 CNN은 판별 모델이 맞아요.">CNN 是生成模型</button></div>
+    <p class="feedback" data-ok="맞아요. 표는 줄마다 다른 모델을 보고 '이 설명이 이 줄에 맞나'를 확인해야 해요."></p>
+  </div>
+</div></section>
+
+<section id="choose"><div class="wrap">
+  <h2><span class="no">07</span>该拿哪张设计图 — 审阅者整理</h2>
+  <p class="lead">先按数据形态与目的缩小范围，再按数据量与计算资源选择。“现在的用途”是 2026 年审阅者的定性意见，并不是排名。</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:720px">
+    <tr><th>数据 · 目的</th><th>先拿出的图纸</th><th>一起比较的图纸</th><th>现在的用途（审阅意见）</th></tr>
+    <tr><td>表格数据的判定·预测</td><td><a href="01_fnn.html">01 FNN</a></td><td>树类机器学习</td><td>大量使用（也作为其他模型的部件）</td></tr>
+    <tr><td>照片·视频判定</td><td><a href="02_cnn.html">02 CNN</a></td><td><a href="09_transformer.html">09 视觉 Transformer</a></td><td>大量使用</td></tr>
+    <tr><td>短时间序列·顺序</td><td><a href="05_gru.html">05 GRU</a> · <a href="04_lstm.html">04 LSTM</a></td><td><a href="03_rnn.html">03 RNN</a>（比较基准）</td><td>视情况而定（时间序列·小型设备）</td></tr>
+    <tr><td>长文·文档·对话</td><td><a href="09_transformer.html">09 Transformer</a></td><td>预训练语言模型</td><td>大量使用</td></tr>
+    <tr><td>无标签找异常</td><td><a href="06_autoencoder.html">06 自编码器</a></td><td>统计性异常检测</td><td>视情况而定</td></tr>
+    <tr><td>制作逼真的数据</td><td><a href="08_gan.html">08 GAN</a></td><td>扩散模型、VAE</td><td>视情况而定（图像生成的主力是扩散模型）</td></tr>
+    <tr><td>理解深度学习的历史</td><td><a href="07_dbn.html">07 DBN</a></td><td>—</td><td>新项目几乎不用（历史性）</td></tr>
+  </table>
+  </div>
+  <div class="talk" style="margin-top:20px">
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="56" height="56"><p><b>算盘宝</b>那么把最大的 Transformer 用在所有事情上就行了！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="果蝇" width="56" height="56"><p><b>果蝇研究员</b>所有事情？又是大的说法。对于一千行表格数据的工作，用 Transformer 又慢，甚至可能做不好。先从小的试起，再往上加。</p></div>
+    <div class="line"><img src="assets/img/chars/doc_e08.webp" alt="博士" width="56" height="56"><p><b>博士</b>两种意见都有道理。大模型确实很强，但判定要靠数据来做。用同样的数据并排试验小设计与大设计，再来选择。您可以在最后一章的实战练习场亲自试试。</p></div>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>本次审阅的局限 → 实战练习场</h2>
+  <div class="limit"><b>局限 1 · 只对照了一份参考资料</b> — 对原论文（各图纸附带的参考文献）只核对了关键公式与名称，并没有检查所有细节。<br>
+    <b>局限 2 · “现在的用途”是定性意见</b> — 不是测量使用统计得出的数值，而是 2026 年审阅者的判断。可能会因领域与时间而不同。<br>
+    <b>局限 3 · 实验台做了简化</b> — 九个实验台为了说明概念，把数字取小、公式简化。真实模型要大得多，结果也会随数据而变化。</div>
+  <div class="recap"><b>小结</b> · 通过审阅，修正 7 项、补充 4 项已反映，九张图纸获得批准。若想根据现场委托书挑选所学的设计图，请前往 <a href="practice/index.html">实战练习场 · 设计委托受理处</a>。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>随堂小测</h2>
+  <div class="quiz"><p class="qq">Q1. 算盘宝的审阅方法最接近下面哪一项？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="큰 말을 의심하는 것은 초파리의 방법이에요.">怀疑“总是”“克服”这类词</button><button data-k="b">逐个数编号、表格的列、拼写与计算，重新确认</button><button data-k="c" data-why="감수는 그림의 예쁨보다 정확성을 봐요.">看看图的颜色是否好看</button></div>
+    <p class="feedback" data-ok="맞아요. 이번 주판봇은 크게 말하는 대신 정확하게 셌어요."></p></div>
+  <div class="quiz"><p class="qq">Q2. 把基本自编码器从“生成模型”改为“表示学习”的理由是？</p>
+    <div class="choices" data-answer="a"><button data-k="a">它只是压缩再还原的装置，并不是为了生成新数据而设计的装置（这样修改后的 VAE 才是生成模型）</button><button data-k="b" data-why="오토인코더도 정답표 없이 배우는 게 맞아요. 문제는 '생성'이라는 분류예요.">因为自编码器必须要有答案表</button><button data-k="c" data-why="오토인코더는 신경망이 맞아요.">因为自编码器不是神经网络</button></div>
+    <p class="feedback" data-ok="맞아요. 종류 이름은 정의와 대조해서 확인해요."></p></div>
+</div></section>
+
+<script>
+(function(){
+  var I={'01':['Haru','基本结构','输入→输出单向流动。相乘、相加、再弯曲。','01_fnn.html'],'02':['Haru','基本结构','把一个滤波器滑过整张图。用于照片、视频判定。','02_cnn.html'],'09':['Haru','基本结构','分数→比例→混合。当今 AI 的基础。','09_transformer.html'],
+    '03':['Moa','序列·记忆','按顺序传递笔记。太长就会模糊。','03_rnn.html'],'04':['Moa','序列·记忆','三扇门 + 记忆传送带。','04_lstm.html'],'05':['Moa','序列·记忆','两扇门，参数约为 75%。','05_gru.html'],
+    '06':['西娅','压缩·生成','先收窄成细颈再恢复。用于异常检测。','06_autoencoder.html'],'07':['西娅','压缩·生成','RBM 逐层预训练。历史性设计。','07_dbn.html'],'08':['西娅','压缩·生成','伪造者与鉴定师的对抗。','08_gan.html']};
+  function pick(g){var k=g.getAttribute('data-k'),d=I[k];BP.$$('#sheet10 .mini rect:first-child').forEach(function(r){r.setAttribute('stroke-width',3)});g.querySelector('rect').setAttribute('stroke-width',6);
+    BP.$('#pick10').innerHTML='<b>'+k+'</b> · '+d[1]+' 系列 · '+d[0]+' 绘制 — '+d[2]+' <a href="'+d[3]+'">展开图纸 →</a>';}
+  BP.$$('#sheet10 .mini').forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){pick(g)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>展开其他图纸</h2>
+  <div class="pnav"><a href="09_transformer.html"><small>← 上一张图纸 DL-09</small>Transformer · 变换器</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="practice/index.html"><small>最后一张 →</small>实战练习室 · 设计委托受理处</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "10_review", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "zh": "前馈神经网络"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "한 방향으로만 흐르는 기본 신경망.", "zh": "只朝一个方向流动的基础神经网络。"}, "page": "10_review"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "zh": "卷积神经网络"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "zh": "用滤波器寻找空间图案的神经网络。"}, "page": "10_review"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "은닉 상태로 순서를 기억하는 신경망.", "zh": "用隐藏状态记住顺序的神经网络。"}, "page": "10_review"}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "zh": "用三扇门守住长记忆的 RNN。"}, "page": "10_review"}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 두 개의 가벼운 RNN.", "zh": "两扇门的轻量 RNN。"}, "page": "10_review"}, {"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "zh": "自编码器"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "줄였다 되살리며 표현을 배우는 신경망.", "zh": "先压缩再恢复、从而学习表示的神经网络。"}, "page": "10_review"}, {"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network", "zh": "深度信念网络"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 층별로 쌓는 생성 모델.", "zh": "逐层堆叠 RBM 的生成模型。"}, "page": "10_review"}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "적대적 생성 신경망", "en": "Generative adversarial network", "zh": "生成对抗网络"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "생성자와 판별자의 겨루기.", "zh": "生成器与判别器的对抗。"}, "page": "10_review"}, {"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "zh": "Transformer"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "어텐션만으로 만든 구조.", "zh": "仅由注意力构成的结构。"}, "page": "10_review"}, {"id": "lab:claim/review-errata", "type": "Claim", "label": {"ko": "참고 인포그래픽에 고칠 곳이 있다", "en": "The reference infographics contain errors", "zh": "参考信息图有需要修改之处"}, "anchor": "#errata", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.", "zh": "在审校中确认了 RNN 示例的编号错误、DBN 对比表错位的列与乱码、GAN 说明的错字，以及 FNN 摘要中的夸大表述。"}, "page": "10_review"}, {"id": "lab:question/which-model", "type": "Question", "label": {"ko": "내 데이터에는 어느 설계도가 맞나", "en": "Which blueprint fits my data?", "zh": "我的数据适合哪种图纸？"}, "anchor": "#choose", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.", "zh": "先按数据形态（表格·图像·序列）和目的（判定·预测·生成）缩小范围，再按数据量与计算资源选择。"}, "page": "10_review"}], "edges": [{"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/transformer", "anchor": "#overview", "confidence": "high"}, {"s": "lab:claim/review-errata", "p": "lab:relatedTo", "o": "lab:method/dbn", "anchor": "#errata", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/10","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-10 총괄 도면 감수 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"한 방향으로만 흐르는 기본 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"은닉 상태로 순서를 기억하는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/transformer"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"문 두 개의 가벼운 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"줄였다 되살리며 표현을 배우는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 층별로 쌓는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 생성 신경망","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자의 겨루기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"어텐션만으로 만든 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:claim/review-errata","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"참고 인포그래픽에 고칠 곳이 있다","@language":"ko"},{"@value":"The reference infographics contain errors","@language":"en"}],"skos:definition":[{"@value":"RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#errata","lab:relatedTo":[{"@id":"lab:method/dbn"}],"skos:related":[{"@id":"lab:method/dbn"}]},{"@id":"lab:question/which-model","@type":["lab:Question","schema:Question"],"skos:prefLabel":[{"@value":"내 데이터에는 어느 설계도가 맞나","@language":"ko"},{"@value":"Which blueprint fits my data?","@language":"en"}],"skos:definition":[{"@value":"데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#choose"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-10 总览图纸审校设计图", "number": "10", "series": "深度学习设计图纸实验室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/10_review.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "安相善 (2026). DL-10 总览图纸审校设计图. 深度学习设计图纸实验室 01 v1.0.", "title_ko": "DL-10 총괄 도면 감수 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-10 총괄 도면 감수 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["zh"], "translationOf": "10_review.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新创作，并修正了错误之处（<a href="10_review.html#errata">审核意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

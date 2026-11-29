@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_fnn.html", "en": "01_fnn.en.html", "zh": "01_fnn.zh.html", "ja": "01_fnn.ja.html", "uz": "01_fnn.uz.html", "ru": "01_fnn.ru.html", "vi": "01_fnn.vi.html"}, "cur": "vi", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-01 FNN — Bản vẽ thiết kế mạng nơ-ron truyền thẳng | Phòng thí nghiệm bản vẽ học sâu 01</title>
+<meta name="description" content="Bộ phận cơ bản của mọi mạng nơ-ron, chỉ chảy một chiều từ đầu vào đến đầu ra. Chỉ cần biết hai thứ: tổng có trọng số và hàm kích hoạt là đọc được.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-01 FNN — Bản vẽ thiết kế mạng nơ-ron truyền thẳng | Phòng thí nghiệm bản vẽ học sâu 01">
+<meta property="og:description" content="Bộ phận cơ bản của mọi mạng nơ-ron, chỉ chảy một chiều từ đầu vào đến đầu ra. Chỉ cần biết hai thứ: tổng có trọng số và hàm kích hoạt là đọc được.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.vi.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bản vẽ thiết kế DL-01 mạng nơ-ron truyền thẳng">
+<meta name="dc.title" content="Bản vẽ thiết kế DL-01 mạng nơ-ron truyền thẳng">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng nghiên cứu bản vẽ học sâu 01">
+<meta name="dc.source" content="doi:10.1038/323533a0">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="01_fnn.html"><link rel="alternate" hreflang="en" href="01_fnn.en.html"><link rel="alternate" hreflang="zh-CN" href="01_fnn.zh.html"><link rel="alternate" hreflang="ja" href="01_fnn.ja.html"><link rel="alternate" hreflang="uz" href="01_fnn.uz.html"><link rel="alternate" hreflang="ru" href="01_fnn.ru.html"><link rel="alternate" hreflang="vi" href="01_fnn.vi.html"><link rel="alternate" hreflang="x-default" href="01_fnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<nav class="topnav" aria-label="Danh mục bản vẽ"><div class="wrap"><a class="home" href="index.html">Phòng thí nghiệm bản vẽ học sâu</a><a href="01_fnn.html" class="here" aria-current="page">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Duyệt</a><a href="practice/index.html">Sân tập thực hành</a></div></nav>
+<header class="cover" id="cover" data-img="cover_01"><picture><img src="assets/img/covers/cover_01.webp" width="1600" height="900" alt="Pixel art: Haru trải bản vẽ mạng nơ-ron có các đường chỉ đi từ trái sang phải trên bàn vẽ, Tiến sĩ, Nhà nghiên cứu Ruồi giấm và AbaBot cúi nhìn" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Phòng thí nghiệm bản vẽ học sâu 01 · DL-01</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-01_FNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-01_FNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Chân dung pixel art trợ lý Haru, giơ ngón trỏ khi giải thích" width="192" height="192"></div>
+        <div>
+          <h1>FNN</h1>
+          <div class="sub">Bản vẽ cơ bản chỉ chảy về phía trước</div>
+          <p class="by">DL-01 · Mạng nơ-ron truyền thẳng (Feedforward Neural Network) · Haru soạn</p>
+          <span class="motto pix">Chỉ có hai bộ phận — cộng, và bẻ cong.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Khung tên bản vẽ">
+        <tr><th>Số bản vẽ</th><td>DL-01</td><th>Họ</th><td>Dòng cấu trúc cơ bản (Haru phụ trách)</td></tr>
+        <tr><th>Soạn</th><td>Trợ lý Haru</td><th>Thẩm định</th><td>Nhà nghiên cứu Ruồi giấm · AbaBot (<a href="10_review.html">10 bản vẽ duyệt</a>)</td></tr>
+        <tr><th>Mô hình</th><td>FNN · Mạng nơ-ron truyền thẳng</td><th>Ngày · phiên bản</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Dành cho người mới — bản vẽ trong 3 dòng</h2>
+  <p class="lead">Đây là bản vẽ học sâu đầu tiên do trợ lý Haru tự vẽ và đưa cho bạn. Trong chín bản vẽ, nó là đơn giản nhất, và tám bản còn lại đều mượn bộ phận của bản này.</p>
+  <div class="three">
+    <div><b>Nó làm gì</b>Nhận vài con số, nhân rồi cộng, bẻ cong nhẹ, rồi chuyển sang lớp tiếp theo — lặp lại nhiều lần.</div>
+    <div><b>Vì sao quan trọng</b>Đây là dạng cơ bản nhất khi tín hiệu chỉ đi tới, nên bộ phận này nằm sẵn bên trong CNN, RNN và Transformer.</div>
+    <div><b>Trong công việc</b>Dùng ngay cho bài toán dữ liệu bảng: đoán khách có hủy hợp đồng không từ thông tin khách hàng, hoặc dự đoán giá nhà từ điều kiện nhà.</div>
+  </div>
+  <p class="nocode">Không cần biết code hay công thức. Công thức sẽ có đồng nghiệp đứng bên cạnh giải thích từng mảnh.</p>
+  <details><summary>Giải nghĩa các chữ viết tắt tiếng Anh trong bản vẽ này</summary>
+    <dl class="abbr">
+      <dt>FNN</dt><dd>Feedforward Neural Network, mạng nơ-ron truyền thẳng. Tín hiệu chỉ đi về phía trước</dd>
+      <dt>ReLU</dt><dd>Rectified Linear Unit, hàm cắt số âm về 0 và giữ nguyên số dương</dd>
+      <dt>MLP</dt><dd>Multi-Layer Perceptron, perceptron nhiều lớp. Tên khác của FNN khi có nhiều lớp</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Những người chuyển giao bản vẽ</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Trợ lý Haru" width="84" height="84"><b>Trợ lý Haru</b>Người vẽ bản này<br><span class="tag">Thiết kế · báo số</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Thực tập sinh Moa" width="84" height="84"><b>Thực tập sinh Moa</b>Hỏi thay công thức<br><span class="tag">Phụ trách câu hỏi</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Tiến sĩ" width="84" height="84"><b>Tiến sĩ</b>Hỏi và giải thích tại hiện trường<br><span class="tag">Giảng dạy · phán quyết</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Nhà nghiên cứu Ruồi giấm" width="84" height="84"><b>Nhà nghiên cứu Ruồi giấm</b>Nghi ngờ mọi thứ to và phức tạp<br><span class="tag">Duyệt</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>Thích những con số lớn<br><span class="tag">Duyệt</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>Xin chào, tôi là Haru. Bản đầu tiên tôi chọn là bản đơn giản nhất. Chỉ có hai bộ phận: <b>cộng</b> và <b>bẻ cong</b>. Khi quen với hai thứ này, tám bản vẽ phía sau sẽ dễ đọc hơn nhiều.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Sơ đồ cấu trúc tổng thể — SHEET 1</h2>
+  <p class="lead">Mũi tên chỉ đi từ trái sang phải. Không có đường nào quay ngược lại, và đó chính là tên của bản vẽ này.</p>
+  <div class="dwg scroll-x"><span class="stamp">Soạn · Haru</span>
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="d1t">
+      <title id="d1t">Cấu trúc FNN tổng thể: ba lớp đầu vào, hai lớp ẩn (mỗi lớp bốn nơ-ron) và hai lớp đầu ra nối nhau từ trái sang phải</title>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g stroke="#1E2F5C" stroke-width="1" opacity=".35">
+        <!-- 입력→은닉1 -->
+        <path d="M150 120 L330 90 M150 120 L330 170 M150 120 L330 250 M150 120 L330 330 M150 210 L330 90 M150 210 L330 170 M150 210 L330 250 M150 210 L330 330 M150 300 L330 90 M150 300 L330 170 M150 300 L330 250 M150 300 L330 330"/>
+        <path d="M370 90 L530 90 M370 90 L530 170 M370 90 L530 250 M370 90 L530 330 M370 170 L530 90 M370 170 L530 170 M370 170 L530 250 M370 170 L530 330 M370 250 L530 90 M370 250 L530 170 M370 250 L530 250 M370 250 L530 330 M370 330 L530 90 M370 330 L530 170 M370 330 L530 250 M370 330 L530 330"/>
+        <path d="M570 90 L730 160 M570 90 L730 260 M570 170 L730 160 M570 170 L730 260 M570 250 L730 160 M570 250 L730 260 M570 330 L730 160 M570 330 L730 260"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="3">
+        <g fill="#cfe8c9"><rect x="112" y="102" width="36" height="36" rx="4"/><rect x="112" y="192" width="36" height="36" rx="4"/><rect x="112" y="282" width="36" height="36" rx="4"/></g>
+        <g fill="#f8e3a3"><rect x="332" y="72" width="36" height="36" rx="4"/><rect x="332" y="152" width="36" height="36" rx="4"/><rect x="332" y="232" width="36" height="36" rx="4"/><rect x="332" y="312" width="36" height="36" rx="4"/>
+          <rect x="532" y="72" width="36" height="36" rx="4"/><rect x="532" y="152" width="36" height="36" rx="4"/><rect x="532" y="232" width="36" height="36" rx="4"/><rect x="532" y="312" width="36" height="36" rx="4"/></g>
+        <g fill="#f6c6cf"><rect x="732" y="142" width="36" height="36" rx="4"/><rect x="732" y="242" width="36" height="36" rx="4"/></g>
+      </g>
+      <g fill="#1E2F5C" font-size="15">
+        <text x="70" y="126">x₁</text><text x="70" y="216">x₂</text><text x="70" y="306">x₃</text>
+        <path d="M768 160 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/><path d="M768 260 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="842" y="165">ŷ₁</text><text x="842" y="265">ŷ₂</text>
+        <text x="96" y="52">Lớp đầu vào</text><text x="312" y="52">Lớp ẩn 1</text><text x="512" y="52">Lớp ẩn 2</text><text x="716" y="110">Lớp đầu ra</text>
+      </g>
+      <!-- 치수선 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M130 380 H750"/><path d="M130 372 V388 M750 372 V388"/></g>
+      <text x="300" y="404" fill="#2f5fa8" font-size="14">Chiều tín hiệu: trái → phải (không có đường quay lại)</text>
+      <!-- 번호 표시 -->
+      <g font-size="14" fill="#fff"><circle cx="130" cy="78" r="13" fill="#D9707E"/><text x="125" y="83">1</text>
+        <circle cx="250" cy="70" r="13" fill="#D9707E"/><text x="245" y="75">2</text>
+        <circle cx="395" cy="60" r="13" fill="#D9707E"/><text x="390" y="65">3</text>
+        <circle cx="790" cy="120" r="13" fill="#D9707E"/><text x="785" y="125">4</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Các số ①~④ theo đúng thứ tự trong bảng bộ phận bên dưới. Mỗi ô bo góc là một nơ-ron (một hộp nhỏ tính toán).</p>
+  <div class="review30"><b>Ôn nhanh 30 giây · Hàm bậc nhất</b> Hãy nhớ y = ax + b học ở trường. a là độ dốc, b là giá trị dịch lên xuống. Phép tính của một nơ-ron chính là dạng này, nhưng mở rộng thành nhiều đầu vào.</div>
+  <p><b>Vị trí của bản này</b> · Bản này (FNN) → xem hình ảnh thì sang <a href="02_cnn.html">02 CNN</a>, nhớ thứ tự thì sang <a href="03_rnn.html">03 RNN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Bảng bộ phận — điều gì xảy ra khi tín hiệu đi qua một lần</h2>
+  <p class="lead">Đây là đường đi của tín hiệu theo các số trên bản vẽ. Dòng xám là lời Haru nói ngoài hiện trường.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="1" fill="#1E2F5C"/><rect x="2" y="9" width="12" height="1" fill="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Đầu vào — đưa vào một dòng của bảng</h3><p>Một dòng của bảng, ví dụ tuổi, thời gian sử dụng, số lần khiếu nại của một khách, được đưa vào dưới dạng vài con số. Mỗi con số gọi là <b>đặc trưng (feature)</b>.</p>
+      <p class="say">"Nếu các đơn vị khác nhau quá (tuổi 40, doanh thu 40.000.000), tôi sẽ đưa chúng về cùng quy mô trước."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#D9707E"/><rect x="2" y="7" width="12" height="2" fill="#D9707E"/></svg></div>
+      <div><h3><span>②</span>Tổng có trọng số — nhân mức quan trọng rồi cộng</h3><p>Mỗi đầu vào được nhân với mức quan trọng (<b>trọng số w</b>), cộng lại, rồi cộng thêm giá trị dịch chuyển (<b>độ lệch b</b>). Kết quả gọi là z.</p>
+      <p class="say">"Nếu cho số lần khiếu nại trọng số lớn, khách khiếu nại nhiều sẽ có z lớn hơn."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="12" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="10" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="7" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="3" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Kích hoạt — bẻ cong nhẹ</h3><p>Đưa z vào hàm kích hoạt để bẻ cong. Nếu không bẻ cong, dù xếp bao nhiêu lớp cũng chỉ thành một đường thẳng. Lớp ẩn thường dùng ReLU (âm thành 0, dương giữ nguyên).</p>
+      <p class="say">"Có bộ phận bẻ cong thì mới học được quy luật gấp khúc kiểu 'khiếu nại đến 3 lần thì ổn, từ lần 4 thì nguy hiểm'."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Đầu ra — đưa ra dự đoán ŷ</h3><p>Lớp cuối đưa ra đáp án. Nếu cần xác suất như "có hủy không?" thì dùng sigmoid nén về 0~1; nếu cần một con số bất kỳ như giá thì để tuyến tính.</p>
+      <p class="say">"ŷ (y mũ) nghĩa là 'y mà mô hình đoán'. Đội mũ để phân biệt với đáp án đúng y."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="2" height="12" fill="#1E2F5C"/><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="2" fill="#2e8b57"/><rect x="7" y="7" width="2" height="2" fill="#2e8b57"/><rect x="10" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>Học — sửa trọng số theo mức sai</h3><p>Đo độ chênh giữa dự đoán ŷ và đáp án y (<b>hàm mất mát</b>), rồi sửa trọng số từng chút theo chiều làm mất mát giảm. Chiều sửa do lan truyền ngược quyết định, bước sửa do hạ gradient quyết định.</p>
+      <p class="say">"Không sửa mạnh một lần, mà sửa nhỏ hàng nghìn lần."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Vì sao chọn thiết kế này · Công thức có đồng nghiệp hỏi thay</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Tiến sĩ</b>Giả sử công ty có bảng khách hàng và muốn biết trước "khách nào sẽ hủy hợp đồng tháng sau". Người viết từng quy tắc một thì điều kiện quá nhiều. Đây là thiết kế mà bản này đưa ra đầu tiên.</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Vì sao chọn thiết kế này</h3>
+      <ol>
+        <li><b>Tình huống</b> · Nhiều đầu vào đan vào nhau để quyết định đáp án, và con người không thể liệt kê hết quy tắc.</li>
+        <li><b>Hạn chế của cách cũ</b> · Một đường thẳng (hồi quy tuyến tính, hồi quy logistic) không vẽ được quy tắc kiểu "vượt qua ngưỡng này thì nguy hiểm" với các chỗ gãy hay cong.</li>
+        <li><b>Hướng giải</b> · Nếu xếp nhiều lớp cộng-và-bẻ-cong, có thể ghép nhiều quy tắc gấp khúc để xấp xỉ hầu hết các hình dạng.</li>
+      </ol>
+      <p class="easy"><b>Nói đơn giản</b> · Một cây thước chỉ kẻ được đường thẳng, nhưng nối nhiều thước ngắn gấp khúc thì có thể vẽ theo đường cong.</p>
+      <p class="calm">Dừng lại ở đây cũng được. Chỉ cần một câu: "xếp lớp lại thì nối các đường gấp khúc." Thế là đủ.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "z = Σwx + b… cái chữ E nhọn kia là gì vậy? Chị dạy em cách đọc trước đi!"</p></div>
+      <p class="school">Nhìn theo toán học phổ thông · Hàm bậc nhất y = ax + b mở rộng ra nhiều đầu vào (bảng liên kết chương 5: mạng nơ-ron = hàm hợp)</p>
+      <div class="formula">z = w₁x₁ + w₂x₂ + b &nbsp;&nbsp;→&nbsp;&nbsp; ŷ = f(z)</div>
+      <table class="pieces"><tr><th>Thành phần</th><th>Cách đọc · ý nghĩa</th></tr>
+        <tr><td>Σ</td><td>"Sigma". Ký hiệu nghĩa là cộng tất cả lại. Ở đây là cách viết gọn của w₁x₁ + w₂x₂</td></tr>
+        <tr><td>wᵢ</td><td>"Vê i". Mức quan trọng (trọng số) của đầu vào thứ i. Được xác định khi học</td></tr>
+        <tr><td>b</td><td>"Bê". Độ lệch. Giá trị dịch đồ thị lên xuống</td></tr>
+        <tr><td>f(z)</td><td>"Ép của zê". Giá trị khi đưa z vào hàm kích hoạt</td></tr>
+      </table>
+      <div class="calc"><b class="t">Thử tính bằng số</b>
+        <ol><li>Đầu vào x₁ = 1, x₂ = 2, trọng số w₁ = 0.6, w₂ = 0.2, độ lệch b = −0.5</li>
+          <li>Tổng có trọng số z = 0.6×1 + 0.2×2 − 0.5 = 0.6 + 0.4 − 0.5 = <b>0.5</b></li>
+          <li>Nếu là ReLU thì f(0.5) = <b>0.5</b> (số dương giữ nguyên)</li>
+          <li>Nếu là sigmoid thì f(0.5) = 1 ÷ (1 + e<sup>−0.5</sup>) ≈ <b>0.622</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Nhân, cộng, rồi đưa vào một hàm là xong nhỉ. Em sẽ tự chạy thử ở bàn lắp ráp bên dưới!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Trong đời thường</b>Giống như chấm hồ sơ ứng tuyển: kinh nghiệm, chứng chỉ, điểm phỏng vấn nhân với tỉ trọng rồi cộng lại (tổng có trọng số), rồi lọc bằng "có vượt điểm đạt không" (kích hoạt). Nếu hội đồng có nhiều vòng thì đó là nhiều lớp.</div>
+    <div><b>Ngoài hiện trường</b>Dùng cho <b>dữ liệu dạng bảng</b> như dự đoán hủy dịch vụ viễn thông, điểm bất thường giao dịch thẻ, dự đoán giá bất động sản. Tuy nhiên nếu chỉ có dữ liệu bảng, các mô hình họ cây thường khớp hơn, nên hãy so sánh hai bên.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Thí nghiệm — bàn lắp một nơ-ron</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Tiến sĩ" width="56" height="56"><p><b>Tiến sĩ</b>Nếu bỏ hàm kích hoạt thì điều gì thay đổi? Hãy xem kết quả có hợp lý không.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Không cần hàm gì cả! Cứ tăng trọng số, tăng nữa! Chỉ cần tăng số là đoán trúng hết!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Ruồi giấm" width="56" height="56"><p><b>Ruồi giấm</b>Lớn hơn là tốt á? Nghe đáng ngờ. Chọn 'tuyến tính' bên dưới rồi tăng z hết cỡ xem đầu ra có cong không.</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b>Các giá trị để tôi đọc cho. Kéo thanh trượt là phép tính đổi từng dòng.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">neuron_bench.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="x1">Đầu vào x₁ <span class="val" data-for="x1" data-d="1"></span></label><input type="range" id="x1" min="-3" max="3" step="0.1" value="1">
+        <label for="x2">Đầu vào x₂ <span class="val" data-for="x2" data-d="1"></span></label><input type="range" id="x2" min="-3" max="3" step="0.1" value="2">
+        <label for="w1">Trọng số w₁ <span class="val" data-for="w1" data-d="1"></span></label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.6">
+        <label for="w2">Trọng số w₂ <span class="val" data-for="w2" data-d="1"></span></label><input type="range" id="w2" min="-2" max="2" step="0.1" value="0.2">
+        <label for="bb">Độ lệch b <span class="val" data-for="bb" data-d="1"></span></label><input type="range" id="bb" min="-3" max="3" step="0.1" value="-0.5">
+        <label>Hàm kích hoạt</label>
+        <div id="acts"><button class="btn" data-a="relu">ReLU</button><button class="btn ghost" data-a="sig">Sigmoid</button><button class="btn ghost" data-a="tanh">tanh</button><button class="btn ghost" data-a="lin">Tuyến tính</button></div>
+        <button class="btn ghost" id="reset1" type="button">Về giá trị ban đầu</button>
+      </div>
+      <div>
+        <svg id="plot1" viewBox="0 0 520 300" role="img" aria-label="Đồ thị hàm kích hoạt và vị trí z hiện tại"></svg>
+        <div class="readout" id="out1" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Báo cáo của Haru</b> · Với giá trị ban đầu (x₁=1, x₂=2, w₁=0.6, w₂=0.2, b=−0.5), z = 0.5, đầu ra ReLU là 0.5, đầu ra sigmoid là 0.622. Giống với phép tính tay ở trên.</p>
+    <p><b>Nhận định của Tiến sĩ</b> · Sigmoid cho 0.622 có thể đọc là "xác suất hủy khoảng 62%". Nhưng nếu chọn 'tuyến tính', đồ thị là đường thẳng, z càng lớn thì đầu ra càng lớn không giới hạn. Kết quả có thể vượt 1, không thể đọc như xác suất. Vì vậy khi cần xác suất, đầu ra nên dùng sigmoid.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Góc phán đoán AI — có nên tin câu trả lời này không?</h2>
+  <div class="judge">
+    <h3>Trợ lý AI đã trả lời như sau</h3>
+    <div class="ai-out">Hỏi. Có thể đổi tất cả hàm kích hoạt lớp ẩn thành 'tuyến tính (cho đi thẳng qua)' không?
+Đáp. Được ạ. Vì đã xếp 10 lớp nên vẫn học được mẫu phức tạp. Tính toán cũng nhanh hơn.</div>
+    <p>Câu nào có vấn đề? Chọn một.</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="계산이 빨라지는 건 맞아요. 문제는 그다음 문장입니다.">Nói tính toán nhanh hơn là sai</button>
+      <button data-k="b">Xếp nhiều phép tính đường thẳng vẫn chỉ ra một đường thẳng, nên hiệu quả của việc xếp lớp biến mất</button>
+      <button data-k="c" data-why="층 수는 문제의 핵심이 아니에요. 100층이어도 선형만 겹치면 한 층과 같아요.">Xếp 100 lớp thay vì 10 là giải quyết được</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 직선을 직선에 넣으면 또 직선이에요. 실험대에서 '선형'을 고르면 그래프가 곧게 펴지는 걸 확인할 수 있어요. 이렇게 확인 질문(가정이 맞나?)을 던지는 습관이 AI 결과를 읽는 힘입니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Hạn chế của thiết kế này → bản vẽ tiếp theo</h2>
+  <div class="limit"><b>Hạn chế 1 · Không có trí nhớ</b> — mỗi đầu vào được xem riêng lẻ. Dữ liệu có thứ tự như "doanh thu hôm qua → doanh thu hôm nay" cần bản vẽ <a href="03_rnn.html">03 RNN</a>.<br>
+    <b>Hạn chế 2 · Không biết vị trí</b> — khi trải ảnh thành một dãy số, thông tin "các pixel cạnh nhau" bị mất. Vì vậy bản vẽ <a href="02_cnn.html">02 CNN</a> ra đời.<br>
+    <b>Hạn chế 3 · Bộ phận nhanh chóng nhiều lên</b> — vì nối mọi nơ-ron với nhau, khi đầu vào lớn số trọng số tăng bùng nổ.</div>
+  <div class="recap"><b>Tóm lại</b> · FNN lặp lại ① nhân rồi cộng và ② bẻ cong theo từng lớp, tín hiệu chỉ đi về phía trước. Học là sửa trọng số để thu hẹp chênh lệch giữa dự đoán và đáp án.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Câu hỏi kiểm tra</h2>
+  <div class="quiz"><p class="qq">Hỏi 1. Trong FNN tín hiệu chảy thế nào?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Lớp đầu vào → lớp ẩn → lớp đầu ra, chỉ một chiều</button><button data-k="b" data-why="되돌아가는 선이 있는 것은 03 RNN 도면이에요.">Từ đầu ra quay ngược về đầu vào rồi quay vòng</button><button data-k="c" data-why="층 순서대로 차례차례 갑니다.">Mọi lớp tính theo thứ tự ngẫu nhiên</button></div>
+    <p class="feedback" data-ok="맞아요. 되돌아가는 선이 없어서 '피드포워드'예요."></p></div>
+  <div class="quiz"><p class="qq">Hỏi 2. Muốn đưa ra "xác suất khách này sẽ hủy", hàm kích hoạt nào hợp với lớp đầu ra?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="ReLU는 0부터 끝없이 커질 수 있어서 확률(0~1)로 읽기 어려워요.">ReLU</button><button data-k="b">Sigmoid</button><button data-k="c" data-why="선형은 1을 넘는 값도 그대로 내보내요.">Tuyến tính</button></div>
+    <p class="feedback" data-ok="맞아요. 시그모이드는 어떤 z든 0과 1 사이로 눌러 줘요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ghi chú duyệt — những chỗ khác với tài liệu tham khảo</h2>
+  <div class="memo">Thẻ tóm tắt trong infographic tham khảo viết rằng FNN là "khối nền tảng của mọi mô hình học sâu". <b>Trên trang này, cách diễn đạt đó được đổi thành "nằm sẵn như một bộ phận trong nhiều mô hình học sâu".</b> Lớp kết nối đầy đủ có trong CNN và Transformer là đúng, nhưng có bộ phận không theo dạng này, như RBM. Chi tiết nằm trong <a href="10_review.html#errata">ý kiến duyệt của bản vẽ 10</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, act='relu';
+  var F={relu:function(z){return Math.max(0,z)},sig:BP.sig,tanh:BP.tanh,lin:function(z){return z}};
+  var NM={relu:'ReLU',sig:'Sigmoid',tanh:'tanh',lin:'Tuyến tính'};
+  var ids=['x1','x2','w1','w2','bb'], init={x1:1,x2:2,w1:0.6,w2:0.2,bb:-0.5};
+  function v(i){return +document.getElementById(i).value}
+  function draw(){
+    var z=v('w1')*v('x1')+v('w2')*v('x2')+v('bb'), y=F[act](z), s=$('#plot1');
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(t){return 260+t*40}, Y=function(t){return 150-t*40};
+    for(var g=-6;g<=6;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:290,stroke:'#e6eef9'}))}
+    for(g=-3;g<=3;g++){s.appendChild(BP.svg('line',{x1:20,y1:Y(g),x2:500,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:20,y1:150,x2:500,y2:150,stroke:'#1E2F5C','stroke-width':1.5}));
+    s.appendChild(BP.svg('line',{x1:260,y1:10,x2:260,y2:290,stroke:'#1E2F5C','stroke-width':1.5}));
+    var d='',pen=false;for(var t=-6;t<=6.001;t+=0.05){var yy=F[act](t);if(Math.abs(yy)>3.5){pen=false;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+    s.appendChild(BP.svg('path',{d:d,fill:'none',stroke:'#D9707E','stroke-width':3}));
+    var zc=Math.max(-6,Math.min(6,z)), yc=Math.max(-3.5,Math.min(3.5,y));
+    s.appendChild(BP.svg('line',{x1:X(zc),y1:150,x2:X(zc),y2:Y(yc),stroke:'#2f5fa8','stroke-dasharray':'4 3'}));
+    s.appendChild(BP.svg('circle',{cx:X(zc),cy:Y(yc),r:7,fill:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:28,y:28,'font-size':15,fill:'#1E2F5C'},NM[act]+' · f(z)'));
+    s.appendChild(BP.svg('text',{x:470,y:170,'font-size':14,fill:'#6b6b7a'},'z'));
+    $('#out1').innerHTML='<b>① Tổng có trọng số</b> z = '+BP.fmt(v('w1'),1)+'×'+BP.fmt(v('x1'),1)+' + '+BP.fmt(v('w2'),1)+'×'+BP.fmt(v('x2'),1)+' + ('+BP.fmt(v('bb'),1)+') = <b>'+BP.fmt(z,2)+'</b><br>'+
+      '<b>② Kích hoạt</b> '+NM[act]+'('+BP.fmt(z,2)+') = <b>'+BP.fmt(y,3)+'</b>'+
+      (act==='sig'?' → Đọc như xác suất khoảng '+Math.round(y*100)+'%':'')+(act==='lin'&&Math.abs(y)>1?' → Vượt quá 1, không thể đọc như xác suất':'');
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',draw)});
+  BP.$$('#acts button').forEach(function(b){b.type='button';b.addEventListener('click',function(){act=b.getAttribute('data-a');BP.$$('#acts button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#reset1').addEventListener('click',function(){ids.forEach(function(i){var e=document.getElementById(i);e.value=init[i];e.dispatchEvent(new Event('input'))});});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Mở các bản vẽ khác</h2>
+  <div class="pnav"><a href="index.html"><small>← Về trang chủ</small>INDEX · Danh mục bản vẽ</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="02_cnn.html"><small>Bản vẽ tiếp theo DL-02 →</small>CNN · Mạng nơ-ron tích chập</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối ứng sinh học, nhận định và câu hỏi mở xuất hiện trên trang này. Có thể tìm kiếm, bấm từng mục để xem quan hệ với mục lân cận, và quay lại phần giải thích bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "01_fnn", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "vi": "Mạng nơ-ron truyền thẳng"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.", "vi": "Mạng nơ-ron mà tín hiệu chỉ chảy một chiều từ đầu vào đến đầu ra. Không có vòng lặp."}, "page": "01_fnn"}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "vi": "Tổng có trọng số"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.", "vi": "Nhân mỗi đầu vào với mức quan trọng (trọng số), cộng lại và cộng thêm độ lệch: z = Σwx + b."}, "page": "01_fnn"}, {"id": "lab:concept/activation", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function", "vi": "Hàm kích hoạt"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.", "vi": "Hàm bẻ cong tổng có trọng số để thêm tính phi tuyến. Gồm ReLU, sigmoid, tanh…"}, "page": "01_fnn"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "Loss", "vi": "Hàm mất mát"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.", "vi": "Giá trị trung bình của độ chênh giữa dự đoán và đáp án. Học là sửa trọng số theo chiều giảm giá trị này."}, "page": "01_fnn"}, {"id": "lab:limit/fnn-no-memory", "type": "Limitation", "label": {"ko": "앞의 입력을 기억하지 못함", "en": "No memory of previous inputs", "vi": "Không nhớ đầu vào trước đó"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.", "vi": "Mỗi đầu vào được xem riêng lẻ. Dữ liệu có thứ tự cần họ RNN."}, "page": "01_fnn"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "vi": "Mạng nơ-ron tích chập"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "vi": "Mạng nơ-ron dùng bộ lọc để tìm hoa văn không gian."}}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "vi": "Bản vẽ 03."}}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/weighted-sum", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/activation", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/activation", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:hasLimitation", "o": "lab:limit/fnn-no-memory", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-01 피드포워드 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/rumelhart1986"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}],"lab:uses":[{"@id":"lab:concept/weighted-sum"},{"@id":"lab:concept/activation"}],"lab:hasLimitation":[{"@id":"lab:limit/fnn-no-memory"}],"lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math"},{"@id":"lab:concept/activation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"Loss","@language":"en"}],"skos:definition":[{"@value":"예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:limit/fnn-no-memory","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"앞의 입력을 기억하지 못함","@language":"ko"},{"@value":"No memory of previous inputs","@language":"en"}],"skos:definition":[{"@value":"입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"rumelhart1986","type":"article-journal","title":"Learning representations by back-propagating errors","author":[{"family":"Rumelhart","given":"David E."},{"family":"Hinton","given":"Geoffrey E."},{"family":"Williams","given":"Ronald J."}],"container-title":"Nature","volume":"323","page":"533-536","issued":{"date-parts":[[1986]]},"DOI":"10.1038/323533a0","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Bản vẽ thiết kế DL-01 mạng nơ-ron truyền thẳng", "number": "01", "series": "Phòng nghiên cứu bản vẽ học sâu 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["rumelhart1986", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/01_fnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). Bản vẽ thiết kế DL-01 mạng nơ-ron truyền thẳng. Phòng thí nghiệm bản vẽ học sâu 01 v1.0.", "title_ko": "DL-01 피드포워드 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-01 피드포워드 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["vi"], "translationOf": "01_fnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Tác giả · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Nhân vật: Trợ lý Haru · Thực tập sinh Moa · Thực tập sinh Sia · Nhà nghiên cứu Ruồi giấm · AbaBot · Tiến sĩ — bộ nhân vật pixel art <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Hình vẽ bản đồ được vẽ mới trong kho lưu trữ này.</p>
+    <p>Tài liệu tham khảo: infographic "9 Deep Learning Algorithms Every Engineer Should Know" 10 trang (không ghi tác giả). Chỉ tham khảo nội dung; hình và câu văn được làm mới, phần sai đã được sửa (<a href="10_review.html#errata">ý kiến duyệt</a>).</p>
+    <p>Kho lưu trữ: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

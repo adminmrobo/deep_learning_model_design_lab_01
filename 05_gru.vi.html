@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "05_gru.html", "en": "05_gru.en.html", "zh": "05_gru.zh.html", "ja": "05_gru.ja.html", "uz": "05_gru.uz.html", "ru": "05_gru.ru.html", "vi": "05_gru.vi.html"}, "cur": "vi", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-05 GRU — Bản vẽ thiết kế đơn vị hồi quy có cổng | Phòng thí nghiệm bản vẽ thiết kế học sâu 01</title>
+<meta name="description" content="Giảm số bộ phận bằng cách rút ba cửa của LSTM xuống còn hai. Hiệu quả tương đương ở nhiều việc.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-05 GRU — Bản vẽ thiết kế đơn vị hồi quy có cổng | Phòng thí nghiệm bản vẽ thiết kế học sâu 01">
+<meta property="og:description" content="Giảm số bộ phận bằng cách rút ba cửa của LSTM xuống còn hai. Hiệu quả tương đương ở nhiều việc.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_05.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.vi.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-05 Bản vẽ thiết kế đơn vị hồi quy có cổng">
+<meta name="dc.title" content="DL-05 Bản vẽ thiết kế đơn vị hồi quy có cổng">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng nghiên cứu bản vẽ học sâu 01">
+<meta name="dc.source" content="doi:10.3115/v1/D14-1179">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="05_gru.html"><link rel="alternate" hreflang="en" href="05_gru.en.html"><link rel="alternate" hreflang="zh-CN" href="05_gru.zh.html"><link rel="alternate" hreflang="ja" href="05_gru.ja.html"><link rel="alternate" hreflang="uz" href="05_gru.uz.html"><link rel="alternate" hreflang="ru" href="05_gru.ru.html"><link rel="alternate" hreflang="vi" href="05_gru.vi.html"><link rel="alternate" hreflang="x-default" href="05_gru.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<nav class="topnav" aria-label="Danh mục bản vẽ"><div class="wrap"><a class="home" href="index.html">Phòng thí nghiệm bản vẽ DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html" class="here" aria-current="page">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Thẩm định</a><a href="practice/index.html">Sân tập thực hành</a></div></nav>
+<header class="cover" id="cover" data-img="cover_05"><picture><img src="assets/img/covers/cover_05.webp" width="1600" height="900" alt="Pixel art: Moa rót trà đã pha trộn từ ấm có hai núm xoay màu, còn Tiến sĩ, Nhà nghiên cứu Ruồi giấm và AbaBot đang nhìn" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Phòng thí nghiệm bản vẽ thiết kế học sâu 01 · DL-05</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-05_GRU.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-05_GRU.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="Chân dung pixel-art của thực tập sinh Moa, đang giơ ngón trỏ giải thích" width="192" height="192"></div>
+        <div>
+          <h1>GRU</h1>
+          <div class="sub">Bản vẽ nhẹ hơn với hai cửa</div>
+          <p class="by">DL-05 · Đơn vị hồi quy có cổng (Gated Recurrent Unit) · Bản vẽ của thực tập sinh Moa</p>
+          <span class="motto pix">Một tỉ lệ pha trộn: ghi chú cũ và ghi chú mới.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Khung tên bản vẽ">
+        <tr><th>Số bản vẽ</th><td>DL-05</td><th>Họ</th><td>Nhóm thứ tự·trí nhớ (Moa phụ trách)</td></tr>
+        <tr><th>Soạn</th><td>Thực tập sinh Moa</td><th>Thẩm định</th><td>Nhà nghiên cứu Ruồi giấm · AbaBot (<a href="10_review.html">10 bản vẽ duyệt</a>)</td></tr>
+        <tr><th>Mô hình</th><td>GRU · Đơn vị hồi quy có cổng</td><th>Ngày · phiên bản</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Dành cho người mới — bản vẽ trong 3 dòng</h2>
+  <p class="lead">Đây là bản vẽ thứ ba và cũng là cuối cùng của Moa. Từ kho và ba cửa của 04 LSTM, tôi vẽ lại với một ghi chú và hai cửa.</p>
+  <div class="three">
+    <div><b>Làm gì</b>Chỉ bằng hai cửa, quyết định "trộn bao nhiêu" ghi chú cũ và ứng viên mới (cổng cập nhật), và khi tạo ứng viên mới "tham khảo bao nhiêu" ghi chú cũ (cổng reset).</div>
+    <div><b>Vì sao quan trọng</b>Số bộ phận khoảng 75% so với LSTM nên học nhanh và tốn ít bộ nhớ, nhưng hiệu quả ở nhiều việc tương đương.</div>
+    <div><b>Trong công việc</b>Dùng cho các việc giống LSTM (dự đoán cảm biến, dự báo nhu cầu, giọng nói và văn bản). Đặc biệt nên thử trước khi thiết bị nhỏ hoặc dữ liệu chưa nhiều.</div>
+  </div>
+  <p class="nocode">Không cần biết mã hay công thức. Chỉ cần đọc "bao nhiêu % ghi chú cũ, bao nhiêu % ghi chú mới".</p>
+  <details><summary>Giải nghĩa các chữ viết tắt tiếng Anh trong bản vẽ này</summary>
+    <dl class="abbr">
+      <dt>GRU</dt><dd>Gated Recurrent Unit, đơn vị hồi quy có cổng. Là thiết bị RNN có cửa (cổng).</dd>
+      <dt>zₜ</dt><dd>Cổng cập nhật. Tỉ lệ giữ lại ghi chú cũ</dd>
+      <dt>rₜ</dt><dd>Cổng reset. Tỉ lệ tham khảo ghi chú cũ khi tạo ứng viên mới</dd>
+      <dt>h̃ₜ</dt><dd>"H-tilde". Ứng viên ghi chú mới</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Những người chuyển giao bản vẽ</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="Thực tập sinh Moa" width="84" height="84"><b>Thực tập sinh Moa</b>Người soạn sơ đồ này<br><span class="tag">Thiết kế · trình bày số</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Trợ lý Haru" width="84" height="84"><b>Trợ lý Haru</b>Hỏi thay các công thức<br><span class="tag">Phụ trách hỏi đáp</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Tiến sĩ" width="84" height="84"><b>Tiến sĩ</b>Hỏi và giải thích tại hiện trường<br><span class="tag">Giảng dạy · phán quyết</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Nhà nghiên cứu Ruồi giấm" width="84" height="84"><b>Nhà nghiên cứu Ruồi giấm</b>Nghi ngờ mọi thứ to và phức tạp<br><span class="tag">Duyệt</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>Thích những con số lớn<br><span class="tag">Duyệt</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Moa</b>Khi pha trà, chỉ cần quyết định tỉ lệ trộn lá trà cũ và lá mới là xong. Bản vẽ này giải quyết bằng một ấm trà thay vì kho riêng. Chỉ có hai cửa nên vẽ cũng nhẹ đi nhiều.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Sơ đồ cấu trúc tổng thể — TỜ 5</h2>
+  <p class="lead">Không giống LSTM, đường đi phía trên chỉ có một ghi chú hₜ. Tại dấu cộng (+) bên phải, ghi chú cũ và ứng viên mới trộn theo tỉ lệ.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">Soạn · Moa</span>
+    <svg viewBox="0 0 900 400" role="img" aria-labelledby="d5t">
+      <title id="d5t">Cấu trúc ô GRU: trên đường ghi chú, ghi chú cũ nhân với cổng cập nhật z, và ứng viên h̃ được lọc bởi cổng reset r nhân với 1−z rồi cộng vào.</title>
+      <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="280" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar5)"/>
+      <text x="26" y="72" font-size="15" fill="#B47B32">hₜ₋₁</text><text x="836" y="72" font-size="15" fill="#B47B32">hₜ</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="560" cy="90" r="18"/><circle cx="680" cy="90" r="18"/><circle cx="680" cy="200" r="16"/><circle cx="330" cy="200" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="553" y="96">×</text><text x="673" y="96">+</text><text x="674" y="206">×</text><text x="324" y="206">×</text></g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="210" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="390" y="250" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="500" y="250" width="100" height="50" rx="6" fill="#dbe7fb"/><rect x="532" y="150" width="56" height="34" rx="16" fill="#f6c6cf"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="250" y="272">① Reset</text><text x="250" y="291">σ → rₜ</text><text x="430" y="272">② Cập nhật</text><text x="430" y="291">σ → zₜ</text><text x="550" y="272">③ Ứng viên</text><text x="550" y="291">tanh → h̃ₜ</text><text x="560" y="172">1−zₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M250 250 V216 H314" marker-end="url(#ar5)"/>
+        <path d="M190 90 V200 H314" marker-end="url(#ar5)"/>
+        <path d="M346 200 H520 V246" marker-end="url(#ar5)"/>
+        <path d="M430 250 V120 H542 V108" marker-end="url(#ar5)"/>
+        <path d="M430 167 H528" marker-end="url(#ar5)"/>
+        <path d="M588 167 H640 V200 H664" marker-end="url(#ar5)"/>
+        <path d="M600 275 H700 V216" marker-end="url(#ar5)"/>
+        <path d="M680 184 V108" marker-end="url(#ar5)"/>
+      </g>
+      <path d="M40 360 H620" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M250 360 V304M430 360 V304M560 360 V304"/></g>
+      <text x="26" y="352" font-size="14" fill="#1E2F5C">xₜ</text><text x="60" y="388" font-size="12" fill="#6b6b7a">Đầu vào hiện tại đi vào ba hộp (cùng với ghi chú trước)</text>
+      <g fill="#fff" font-size="13"><circle cx="560" cy="56" r="12" fill="#B47B32"/><text x="556" y="61">④</text></g>
+      <text x="586" y="60" font-size="13" fill="#B47B32">zₜ × ghi chú cũ</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">④ là bước cuối trong bảng thông số bộ phận bên dưới (trộn). Ghi chú cũ đi vào với tỉ lệ zₜ, ứng viên mới với 1−zₜ, nên tổng tỉ lệ hai bên luôn là 1.</p>
+  <div class="review30"><b>Ôn nhanh 30 giây · Trung bình có trọng số</b> Trộn điểm 80 và 60 theo tỉ lệ 7:3 cho 0.7×80 + 0.3×60 = 74 điểm. Phép trộn của GRU chính là trung bình có trọng số này.</div>
+  <p><b>Vị trí trong sơ đồ</b> · <a href="03_rnn.html">03 RNN</a> → <a href="04_lstm.html">04 LSTM</a> (ba cửa + kho) → bản này (hai cửa + một ghi chú). Nhóm mô hình chuỗi và bộ nhớ dừng ở đây; tiếp theo là nhóm nén và sinh của Sia, <a href="06_autoencoder.html">06 Autoencoder</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Bảng thông số bộ phận — trộn bằng hai cửa</h2>
+  <p class="lead">Thứ tự là ①~④ trên sơ đồ. Dòng xám là lời Moa nói với hiện trường dự báo doanh số cửa hàng.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="6" width="3" height="4" fill="#1E2F5C"/><rect x="9" y="6" width="3" height="4" fill="#ddd"/></svg></div>
+      <div><h3><span>①</span>Cổng reset rₜ — Tham khảo bao nhiêu ghi chú cũ?</h3><p>Trước khi tạo ứng viên mới, nhân ghi chú cũ với 0~1. Gần 0 nghĩa là "bỏ ghi chú cũ, chỉ nhìn đầu vào hiện tại" để tạo ứng viên.</p>
+      <p class="say">"Kỳ nghỉ lễ đã hết, nên tôi không tham khảo mẫu bán hàng ngày lễ mà xem lại từ đầu."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="2" y="3" width="8" height="10" fill="#B47B32"/></svg></div>
+      <div><h3><span>②</span>Cổng cập nhật zₜ — Tỉ lệ giữ ghi chú cũ</h3><p>Quyết định giữ bao nhiêu % ghi chú cũ và trộn bao nhiêu % ứng viên mới. Trên trang này, <b>zₜ càng lớn thì giữ ghi chú cũ càng nhiều</b>. Đây là gộp cổng quên và cổng vào của LSTM thành một.</p>
+      <p class="say">"Thứ ba bình thường thì giữ 70% ghi chú tuần trước và trộn 30% của hôm nay."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="5" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Ứng viên h̃ₜ — Ghi chú mới sẽ viết</h3><p>Tạo ứng viên ghi chú mới trong khoảng −1~1 từ đầu vào hiện tại và ghi chú cũ (đã được lọc bởi cổng reset).</p>
+      <p class="say">"Tôi tạo ứng viên ghi chú: hôm nay trời mưa nên ô bán chạy."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="4" fill="#B47B32"/><rect x="10" y="6" width="5" height="4" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Trộn — Ghi chú mới bằng trung bình có trọng số</h3><p>Ghi chú mới hₜ = (1−zₜ) × ứng viên mới + zₜ × ghi chú cũ. Không có kho riêng, một ghi chú này đảm nhiệm cả ký ức ngắn hạn và dài hạn.</p>
+      <p class="say">"Tôi dự đoán doanh số ngày mai bằng ghi chú đã trộn."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Vì sao chọn thiết kế này · Công thức có đồng nghiệp hỏi thay</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Tiến sĩ</b>Giả sử phải học lại doanh số của 300 cửa hàng mỗi đêm, máy chủ nhỏ và chỉ có hai giờ. Dù 04 LSTM phù hợp, nhưng nếu bộ phận nặng thì sao?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Vì sao chọn thiết kế này</h3>
+      <ol>
+        <li><b>Tình huống</b> · Cần bộ nhớ dài hạn nhưng tài nguyên tính toán và thời gian học không dư dả.</li>
+        <li><b>Hạn chế của cách trước</b> · 04 LSTM có bốn hộp (ba cửa + ứng viên) và kho cùng ghi chú mang theo riêng, nên bộ phận nhiều.</li>
+        <li><b>Lời giải</b> · Gộp việc "bỏ" và "ghi" thành một tỉ lệ (zₜ), và hợp kho với ghi chú làm một. Còn ba hộp nên bộ phận giảm khoảng 25%.</li>
+      </ol>
+      <p class="easy"><b>Nói dễ hiểu</b> · Từ nhà có tủ lạnh và tủ kim chi riêng, chuyển sang một tủ lạnh có núm chỉnh nhiệt đảm nhận cả hai vai trò.</p>
+      <p class="calm">Có thể bạn vẫn thấy rối với "khác gì LSTM?". Chỉ cần so sánh hai dòng số bộ phận trong bảng dưới là thấy khác biệt.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Hạ Ru</b> · "Sao lại có 1 trừ z? Chỉ z nhân ứng viên thì không được à?"</p></div>
+      <p class="school">Nhìn theo toán học phổ thông · trung bình có trọng số (trộn hai giá trị theo tỉ lệ p và 1−p)</p>
+      <div class="formula">hₜ = (1 − zₜ) ⊙ h̃ₜ + zₜ ⊙ hₜ₋₁</div>
+      <table class="pieces"><tr><th>Thành phần</th><th>Cách đọc · ý nghĩa</th></tr>
+        <tr><td>zₜ</td><td>"Z-tilde". Tỉ lệ giữ lại ghi chú cũ (0~1)</td></tr>
+        <tr><td>1 − zₜ</td><td>Phần còn lại là tỉ lệ ứng viên mới. Cộng hai phần luôn bằng 1 nên độ lớn ghi chú không bị thất thường</td></tr>
+        <tr><td>h̃ₜ</td><td>Ứng viên ghi chú mới</td></tr>
+        <tr><td>hₜ₋₁</td><td>Ghi chú cũ</td></tr>
+      </table>
+      <div class="calc"><b class="t">Thử tính bằng số</b>
+        <ol><li>Ghi chú cũ hₜ₋₁ = 0.8, ứng viên mới h̃ₜ = 0.2, cổng cập nhật zₜ = 0.7</li>
+          <li>hₜ = (1 − 0.7)×0.2 + 0.7×0.8 = 0.06 + 0.56 = <b>0.62</b></li>
+          <li>Số bộ phận (đầu vào 128, ghi chú 128): LSTM 4×(128×256 + 128) = <b>131,584</b></li>
+          <li>GRU 3×(128×256 + 128) = <b>98,688</b> → <b>75%</b> của LSTM</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Hạ Ru</b> · "Trung bình có trọng số 7:3 đúng rồi! Bộ phận giảm từ bốn hộp xuống ba hộp nên đúng 3/4."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Nói theo đời thường</b>Giống khi pha trà: giữ 70% trà còn lại trong ấm (ghi chú cũ) và rót 30% trà pha mới (ứng viên) để chỉnh vị. Cổng reset là "khi pha trà mới, có dùng lại bao nhiêu lá cũ".</div>
+    <div><b>Ngoài hiện trường</b>Được dùng nhiều ở nơi thiết bị nhỏ: dự báo nhu cầu theo cửa hàng và khu vực, mô hình giọng nói và cảm biến chạy trên thiết bị. LSTM hay GRU tốt hơn còn tùy dữ liệu nên thường thử cả hai để so sánh.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Thí nghiệm — núm trộn và cân bộ phận</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Tiến sĩ" width="56" height="56"><p><b>Tiến sĩ</b>Nếu đẩy zₜ về hai đầu 0 và 1, mỗi cực sẽ hoạt động như thiết bị nào? Và bộ phận có thật sự là 75% không?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Bộ phận ít thì hiệu quả cũng ít! Ghi chú 512, 1024! Lớn hơn là thắng!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Ruồi giấm" width="56" height="56"><p><b>Nhà nghiên cứu Ruồi giấm</b>Lớn hơn là thắng? Đáng ngờ. Trước tiên hãy xem tăng gấp đôi kích thước ghi chú thì bộ phận nhân lên bao nhiêu lần.</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>Moa</b>Đồ thị trên là phép trộn, cột dưới là số bộ phận. Số thì để tôi đọc cho.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">mix_dial.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="z5">Cổng cập nhật zₜ <span class="val" data-for="z5" data-d="2"></span></label><input type="range" id="z5" min="0" max="1" step="0.05" value="0.7">
+        <label for="hp5">Ghi chú cũ hₜ₋₁ <span class="val" data-for="hp5" data-d="2"></span></label><input type="range" id="hp5" min="-1" max="1" step="0.05" value="0.8">
+        <label for="hc5">Ứng viên mới h̃ₜ <span class="val" data-for="hc5" data-d="2"></span></label><input type="range" id="hc5" min="-1" max="1" step="0.05" value="0.2">
+        <label for="n5">Kích thước ghi chú n (kích thước đầu vào m = 128) <span class="val" data-for="n5" data-d="0"></span></label><input type="range" id="n5" min="32" max="1024" step="32" value="128">
+        <button class="btn ghost" id="reset5" type="button">Về giá trị ban đầu</button>
+      </div>
+      <div>
+        <svg id="plot5" viewBox="0 0 540 290" role="img" aria-label="Vị trí trộn ghi chú cũ và ứng viên mới, cùng cột so sánh số bộ phận của LSTM và GRU"></svg>
+        <div class="readout" id="out5" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Báo cáo của Moa</b> · Với giá trị ban đầu (zₜ = 0.7, cũ 0.8, ứng viên 0.2), ghi chú mới là 0.62. Với kích thước ghi chú 128, số linh kiện LSTM là 131.584, còn GRU là 98.688 (75%). Nếu tăng ghi chú lên 256 (gấp đôi), số linh kiện GRU thành 295.680, tức khoảng gấp 3 lần.</p>
+    <p><b>Nhận xét của Tiến sĩ</b> · Khi zₜ = 1, ghi chú cũ được giữ nguyên (bỏ qua đầu vào); khi zₜ = 0, ghi chú cũ bị bỏ và thay bằng ứng viên mới. GRU là thiết bị học điểm nằm giữa hai đầu này. Tăng kích thước ghi chú thì bộ phận tăng gần theo bình phương, nên như AbaBot nói, chỉ tăng lên thôi thì thời gian học và nguy cơ quá khớp đều tăng. Hãy chọn kích thước bằng cách xem hiệu quả trên dữ liệu kiểm định.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Góc phán đoán AI — có nên tin câu trả lời này không?</h2>
+  <div class="judge">
+    <h3>Trợ lý AI đã trả lời như sau</h3>
+    <div class="ai-out">Hỏi. Dự đoán doanh số nên dùng LSTM hay GRU?
+Đáp. Hãy dùng GRU. GRU là bản cải tiến ra sau LSTM và bộ phận cũng ít hơn nên luôn chính xác hơn LSTM trong mọi trường hợp.</div>
+    <p>Chỗ nào không đúng?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">"Ra sau" và "ít bộ phận" không phải là căn cứ cho "luôn chính xác hơn". Có những dữ liệu LSTM tốt hơn, nên phải so sánh cả hai trên dữ liệu kiểm định.</button>
+      <button data-k="b" data-why="GRU가 LSTM보다 부품이 적은 건 맞아요(같은 크기에서 75%).">GRU có nhiều bộ phận hơn LSTM</button>
+      <button data-k="c" data-why="GRU도 순서 데이터를 위한 장치라 판매량 예측에 쓸 수 있어요.">GRU không thể dùng để dự đoán doanh số</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '항상', '모든 경우'라는 말이 나오면 근거 데이터가 있는지 되물어 보세요. 실무에서는 같은 데이터로 둘을 돌려 오차를 비교합니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Hạn chế của thiết kế này → bản vẽ tiếp theo</h2>
+  <div class="limit"><b>Hạn chế 1 · Chuỗi rất dài</b> — Vì không có kho riêng, đã có báo cáo rằng ở một số chuỗi rất dài GRU kém LSTM. Cần kiểm chứng trên dữ liệu.<br>
+    <b>Hạn chế 2 · Vẫn xử lý tuần tự</b> — Thuộc nhóm RNN nên khó tính đồng thời (<a href="09_transformer.html">09 Transformer</a>).<br>
+    <b>Hạn chế 3 · Cần đáp án</b> — Ba bản vẽ thuộc nhóm chuỗi và bộ nhớ đều cần đáp án (giá trị tiếp theo, nhãn cảm xúc) để học. Thiết kế học cấu trúc dữ liệu mà không cần đáp án bắt đầu từ <a href="06_autoencoder.html">06 Autoencoder</a> của Sia.</div>
+  <div class="recap"><b>Tóm lại</b> · GRU dùng hai cửa reset và cập nhật cùng một ghi chú để làm nhẹ việc của LSTM. Ghi chú mới là trung bình có trọng số của ghi chú cũ và ứng viên mới (zₜ : 1−zₜ).</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Câu hỏi kiểm tra</h2>
+  <div class="quiz"><p class="qq">Q1. Ghi chú cũ 0.8, ứng viên mới 0.2, zₜ = 0.7 thì ghi chú mới là bao nhiêu? (theo công thức trên trang này)</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="z와 1−z를 바꿔 넣으면 0.3×0.8 + 0.7×0.2 = 0.38이 나와요.">0.38</button><button data-k="b">0.62</button><button data-k="c" data-why="두 값을 그냥 더하면 1.0이에요. 비율을 곱해야 해요.">1.0</button></div>
+    <p class="feedback" data-ok="맞아요. 0.3×0.2 + 0.7×0.8 = 0.62."></p></div>
+  <div class="quiz"><p class="qq">Q2. Vì sao số bộ phận GRU bằng khoảng 75% LSTM cùng kích thước?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="활성화 함수는 부품 수(가중치)에 거의 영향을 주지 않아요.">Vì dùng ReLU thay cho tanh</button><button data-k="b" data-why="메모 크기는 같게 놓고 비교했어요.">Vì kích thước ghi chú nhỏ</button><button data-k="c">Vì số hộp có trọng số giảm từ bốn (ba cửa + ứng viên) xuống ba (hai cửa + ứng viên)</button></div>
+    <p class="feedback" data-ok="맞아요. 상자 하나의 부품 수가 같으니 3/4 = 75%예요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ghi chú duyệt — những chỗ khác với tài liệu tham khảo</h2>
+  <div class="memo">Không tìm thấy giá trị cần sửa trong phần GRU của tài liệu tham khảo. <b>Xin lưu ý khi đọc</b>: có tài liệu dùng ngược ý nghĩa của cổng cập nhật, viết dạng hₜ = zₜ ⊙ h̃ₜ + (1 − zₜ) ⊙ hₜ₋₁. Trang này thống nhất theo tài liệu gốc và bài báo gốc (Cho và cộng sự, 2014): <b>zₜ càng lớn thì giữ ghi chú cũ càng nhiều</b>. Tỉ lệ bộ phận (75%) là giá trị trang này tự tính và bổ sung.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$;
+  function P(k,n,m){return k*(n*(n+m)+n)}
+  function draw(){
+    var z=+$('#z5').value, hp=+$('#hp5').value, hc=+$('#hc5').value, n=+$('#n5').value, m=128, h=(1-z)*hc+z*hp;
+    var s=$('#plot5');while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(v){return 70+(v+1)*200};
+    s.appendChild(BP.svg('line',{x1:70,y1:60,x2:470,y2:60,stroke:'#1E2F5C','stroke-width':2}));
+    [-1,0,1].forEach(function(v){s.appendChild(BP.svg('line',{x1:X(v),y1:54,x2:X(v),y2:66,stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(v)-6,y:84,'font-size':12,fill:'#6b6b7a'},v+''))});
+    s.appendChild(BP.svg('circle',{cx:X(hp),cy:60,r:9,fill:'#B47B32'}));s.appendChild(BP.svg('text',{x:X(hp)-14,y:40,'font-size':12,fill:'#B47B32'},'Ghi chú cũ'));
+    s.appendChild(BP.svg('circle',{cx:X(hc),cy:60,r:9,fill:'#2f5fa8'}));s.appendChild(BP.svg('text',{x:X(hc)-14,y:40,'font-size':12,fill:'#2f5fa8'},'Ứng viên mới'));
+    s.appendChild(BP.svg('rect',{x:X(h)-7,y:53,width:14,height:14,fill:'#D9707E',stroke:'#1E2F5C'}));s.appendChild(BP.svg('text',{x:X(h)-14,y:104,'font-size':13,fill:'#D9707E'},'Ghi chú mới '+BP.fmt(h,2)));
+    var pl=P(4,n,m), pg=P(3,n,m), mx=P(4,1024,m);
+    s.appendChild(BP.svg('text',{x:20,y:150,'font-size':13,fill:'#1E2F5C'},'Số bộ phận (ghi chú '+n+', đầu vào 128)'));
+    [['LSTM',pl,'#bbb'],['GRU',pg,'#B47B32']].forEach(function(r,i){var y=170+i*50;
+      s.appendChild(BP.svg('text',{x:20,y:y+22,'font-size':14,fill:'#1E2F5C'},r[0]));
+      s.appendChild(BP.svg('rect',{x:80,y:y,width:Math.max(2,380*r[1]/mx),height:32,fill:r[2]}));
+      s.appendChild(BP.svg('text',{x:Math.min(84+380*r[1]/mx,400),y:y+22,'font-size':13,fill:'#1E2F5C'},r[1].toLocaleString('ko-KR')));});
+    $('#out5').innerHTML='<b>Trộn</b> (1−'+BP.fmt(z,2)+')×'+BP.fmt(hc,2)+' + '+BP.fmt(z,2)+'×'+BP.fmt(hp,2)+' = <b>'+BP.fmt(h,3)+'</b>'+
+      (z>=0.999?' · zₜ = 1: giữ nguyên ghi chú cũ':'')+(z<=0.001?' · zₜ = 0: thay hoàn toàn bằng ứng viên mới':'')+
+      '<br><b>Bộ phận</b> LSTM '+pl.toLocaleString('ko-KR')+'linh kiện · GRU '+pg.toLocaleString('ko-KR')+'linh kiện (GRU/LSTM = '+Math.round(pg/pl*100)+'%) · so với 128 ghi chú thì GRU '+BP.fmt(pg/P(3,128,128),2)+'lần';
+  }
+  ['z5','hp5','hc5','n5'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+  $('#reset5').addEventListener('click',function(){$('#z5').value=0.7;$('#hp5').value=0.8;$('#hc5').value=0.2;$('#n5').value=128;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Mở các bản vẽ khác</h2>
+  <div class="pnav"><a href="04_lstm.html"><small>← Bản vẽ trước DL-04</small>LSTM · Mạng nơ-ron bộ nhớ dài-ngắn hạn</a><a class="ix" href="index.html">MỤC LỤC</a><a class="nx" href="06_autoencoder.html"><small>Bản vẽ tiếp theo DL-06 →</small>AE · Autoencoder</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối ứng sinh học, nhận định và câu hỏi mở xuất hiện trên trang này. Có thể tìm kiếm, bấm từng mục để xem quan hệ với mục lân cận, và quay lại phần giải thích bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "05_gru", "nodes": [{"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.", "vi": "Biến thể RNN nhẹ chỉ dùng hai cổng reset và cập nhật. Không có trạng thái ô, nhớ bằng một trạng thái ẩn duy nhất."}, "page": "05_gru"}, {"id": "lab:concept/update-gate", "type": "Concept", "label": {"ko": "업데이트 게이트", "en": "Update gate", "vi": "Cổng cập nhật"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 메모와 새 후보를 섞는 비율 z_t.", "vi": "Tỉ lệ trộn ghi chú cũ và ứng viên mới z_t."}, "page": "05_gru"}, {"id": "lab:concept/reset-gate", "type": "Concept", "label": {"ko": "리셋 게이트", "en": "Reset gate", "vi": "Cổng reset"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.", "vi": "Quyết định khi tạo ứng viên mới tham khảo bao nhiêu ghi chú cũ, r_t."}, "page": "05_gru"}, {"id": "lab:concept/param-count", "type": "Metric", "label": {"ko": "부품 수(파라미터 수)", "en": "Parameter count", "vi": "Số bộ phận (số tham số)"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "학습으로 정하는 숫자의 개수. 많을수록 무겁다.", "vi": "Số lượng con số được học. Càng nhiều thì càng nặng."}, "page": "05_gru"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "vi": "mạng nơ-ron hồi quy"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "vi": "Bản vẽ 03."}}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "vi": "RNN giữ trí nhớ dài bằng ba cánh cửa."}}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate", "vi": "Cổng"}, "page": "05_gru", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "vi": "Cửa quyết định cho bao nhiêu thông tin đi qua, bằng giá trị 0~1 (sigmoid)."}}], "edges": [{"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/update-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:uses", "o": "lab:concept/reset-gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/update-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-05 게이트 순환 유닛 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/cho2014"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"리셋·업데이트 문 두 개만 쓰는 가벼운 RNN 변형. 셀 상태 없이 은닉 상태 하나로 기억한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/update-gate"},{"@id":"lab:concept/reset-gate"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/update-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"업데이트 게이트","@language":"ko"},{"@value":"Update gate","@language":"en"}],"skos:definition":[{"@value":"옛 메모와 새 후보를 섞는 비율 z_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#math","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/reset-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"리셋 게이트","@language":"ko"},{"@value":"Reset gate","@language":"en"}],"skos:definition":[{"@value":"새 후보를 만들 때 옛 메모를 얼마나 참고할지 정하는 r_t.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#spec"},{"@id":"lab:concept/param-count","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"부품 수(파라미터 수)","@language":"ko"},{"@value":"Parameter count","@language":"en"}],"skos:definition":[{"@value":"학습으로 정하는 숫자의 개수. 많을수록 무겁다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"05_gru","lab:anchor":"#lab"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"05_gru","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"cho2014","type":"paper-conference","title":"Learning phrase representations using RNN encoder–decoder for statistical machine translation","author":[{"family":"Cho","given":"Kyunghyun"},{"literal":"외"}],"container-title":"Proceedings of EMNLP 2014","page":"1724-1734","issued":{"date-parts":[[2014]]},"DOI":"10.3115/v1/D14-1179","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-05 Bản vẽ thiết kế đơn vị hồi quy có cổng", "number": "05", "series": "Phòng nghiên cứu bản vẽ học sâu 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gru"], "basedOn": ["cho2014", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/05_gru.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-05 Bản vẽ thiết kế đơn vị hồi quy có cổng. Phòng thí nghiệm bản vẽ thiết kế học sâu 01 v1.0.", "title_ko": "DL-05 게이트 순환 유닛 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-05 게이트 순환 유닛 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["vi"], "translationOf": "05_gru.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Tác giả · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · Giám đốc điều hành M-Robo</p>
+    <p>Nhân vật: Trợ lý Haru · Thực tập sinh Moa · Thực tập sinh Sia · Nhà nghiên cứu Ruồi giấm · AbaBot · Tiến sĩ — bộ nhân vật pixel art <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Hình vẽ bản đồ được vẽ mới trong kho lưu trữ này.</p>
+    <p>Tài liệu tham khảo: infographic "9 Deep Learning Algorithms Every Engineer Should Know" 10 trang (không ghi tác giả). Chỉ tham khảo nội dung; hình và câu văn được làm mới, phần sai đã được sửa (<a href="10_review.html#errata">ý kiến duyệt</a>).</p>
+    <p>Kho lưu trữ: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

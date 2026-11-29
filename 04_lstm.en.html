@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_lstm.html", "en": "04_lstm.en.html", "zh": "04_lstm.zh.html", "ja": "04_lstm.ja.html", "uz": "04_lstm.uz.html", "ru": "04_lstm.ru.html", "vi": "04_lstm.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-04 LSTM — Long short-term memory design drawing | Deep Learning Design Drawing Lab 01</title>
+<meta name="description" content="Three doors (gates) decide what to forget, what to write, and what to show, while the long memory flows like a conveyor.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-04 LSTM — Long short-term memory design drawing | Deep Learning Design Drawing Lab 01">
+<meta property="og:description" content="Three doors (gates) decide what to forget, what to write, and what to show, while the long memory flows like a conveyor.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_04.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-04 Long short-term memory design drawing">
+<meta name="dc.title" content="DL-04 Long short-term memory design drawing">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<meta name="dc.source" content="doi:10.1162/neco.1997.9.8.1735">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="04_lstm.html"><link rel="alternate" hreflang="en" href="04_lstm.en.html"><link rel="alternate" hreflang="zh-CN" href="04_lstm.zh.html"><link rel="alternate" hreflang="ja" href="04_lstm.ja.html"><link rel="alternate" hreflang="uz" href="04_lstm.uz.html"><link rel="alternate" hreflang="ru" href="04_lstm.ru.html"><link rel="alternate" hreflang="vi" href="04_lstm.vi.html"><link rel="alternate" hreflang="x-default" href="04_lstm.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Design Drawing Lab</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html" class="here" aria-current="page">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice room</a></div></nav>
+<header class="cover" id="cover" data-img="cover_04"><picture><img src="assets/img/covers/cover_04.webp" width="1600" height="900" alt="Pixel art of Moa adjusting the levers of three small doors beside a brass conveyor carrying small memory boxes, with the Doctor, the Fruit Fly Researcher and AbaBot watching" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Design Drawing Lab 01 · DL-04</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-04_LSTM.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-04_LSTM.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="Pixel-art portrait of Intern Moa, index finger raised as she explains" width="192" height="192"></div>
+        <div>
+          <h1>LSTM</h1>
+          <div class="sub">A design drawing that keeps memory with three doors</div>
+          <p class="by">DL-04 · Long short-term memory · Written by Intern Moa</p>
+          <span class="motto pix">Discard, write, or show — the door decides.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Title block">
+        <tr><th>Drawing number</th><td>DL-04</td><th>Series</th><td>Sequence and memory family (Moa in charge)</td></tr>
+        <tr><th>Drawn by</th><td>Intern Moa</td><th>Reviewed by</th><td>Fruit Fly Researcher · AbaBot (<a href="10_review.html">10 review drawing</a>)</td></tr>
+        <tr><th>Model</th><td>LSTM · Long short-term memory</td><th>Date · edition</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this drawing in three lines</h2>
+  <p class="lead">This is Moa's second drawing. It is the design that blocks the fading of the memo seen in the 03 RNN drawing with three doors (gates) and a memory conveyor.</p>
+  <div class="three">
+    <div><b>What</b>It sends long memory (the cell state) along like a conveyor, and three doors decide with values between 0 and 1 "what to forget, what to write, and what to show."</div>
+    <div><b>Why it matters</b>Memory is carried along by addition rather than by repeated multiplication, so information and gradients from the distant past survive much longer.</div>
+    <div><b>In the workplace</b>It was widely used for jobs with <b>long sequences</b>, such as failure prediction from long sensor records, demand forecasting, speech recognition, and translation before Transformers, and it is still used today.</div>
+  </div>
+  <p class="nocode">You don't need to know code or formulas. Just follow how far the doors open and close (0 to 1).</p>
+  <details><summary>Glossary of English abbreviations in this drawing</summary>
+    <dl class="abbr">
+      <dt>LSTM</dt><dd>Long Short-Term Memory. It means "keep short-term memory for a long time"</dd>
+      <dt>Cₜ</dt><dd>Cell state. The conveyor along which long memory flows</dd>
+      <dt>σ</dt><dd>"Sigma" (lowercase). The sigmoid function. It squashes values to 0–1 and is used as the degree to which a door is open</dd>
+      <dt>⊙</dt><dd>Multiply matching elements (element-wise product)</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>The people who pass this drawing along</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="Intern Moa" width="84" height="84"><b>Intern Moa</b>Author of this drawing<br><span class="tag">Design · presents numbers</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Assistant Haru" width="84" height="84"><b>Assistant Haru</b>Asks about the formulas for you<br><span class="tag">Question duty</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doctor" width="84" height="84"><b>Doctor</b> field questions and interpretation<br><span class="tag">Teaching · verdicts</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly Researcher" width="84" height="84"><b>Fruit Fly Researcher</b> suspicious of anything big and complicated<br><span class="tag">Review</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> loves big numbers<br><span class="tag">Review</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e12.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Moa</b>My notebook in drawing 03 kept being rewritten line by line, so old records vanished quickly. So this time I added a <b>storage box</b> beside the notebook. The storage box has three doors, so I decide separately what to discard, what to put in, and what to show.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Overall structure — SHEET 4</h2>
+  <p class="lead">The thick line running across the top is the long-memory conveyor (cell state). The four boxes below are the three doors and the new-content candidate.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">Drawn · Moa</span>
+    <svg viewBox="0 0 900 420" role="img" aria-labelledby="d4t">
+      <title id="d4t">LSTM cell structure: on the upper cell-state line, the product with the forget gate is taken and the product of the input gate and candidate value is added. From below, the previous hidden state and this input enter four boxes (forget, input, candidate, output); through the output gate and tanh, the new hidden state comes out.</title>
+      <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="300" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <!-- 셀 상태 -->
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar4)"/>
+      <text x="30" y="72" font-size="15" fill="#B47B32">Cₜ₋₁</text><text x="835" y="72" font-size="15" fill="#B47B32">Cₜ</text>
+      <text x="360" y="40" font-size="14" fill="#B47B32">Long-memory conveyor (cell state)</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="270" cy="90" r="18"/><circle cx="470" cy="90" r="18"/><circle cx="470" cy="190" r="16"/><circle cx="660" cy="250" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="263" y="96">×</text><text x="463" y="96">+</text><text x="464" y="196">×</text><text x="654" y="256">×</text></g>
+      <!-- 상자 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="230" y="270" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="360" y="270" width="80" height="50" rx="6" fill="#dbe7fb"/><rect x="480" y="270" width="80" height="50" rx="6" fill="#e6dcf5"/><rect x="600" y="300" width="80" height="44" rx="6" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="270" y="292">① Forget</text><text x="270" y="311">σ → fₜ</text><text x="400" y="292">② Input</text><text x="400" y="311">σ → iₜ</text><text x="520" y="292">③ Candidate</text><text x="520" y="311">tanh → C̃ₜ</text><text x="640" y="320">④ Output</text><text x="640" y="337">σ → oₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M270 270 V110" marker-end="url(#ar4)"/>
+        <path d="M400 270 V210 H452" marker-end="url(#ar4)"/><path d="M520 270 V210 H488" marker-end="url(#ar4)"/><path d="M470 174 V110" marker-end="url(#ar4)"/>
+        <path d="M640 300 V268" marker-end="url(#ar4)"/>
+        <path d="M600 90 V150" marker-end="url(#ar4)"/>
+        <path d="M676 250 H860" marker-end="url(#ar4)"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="575" y="152" width="50" height="30" rx="14" fill="#f6c6cf"/></g><text x="584" y="172" font-size="13" fill="#1E2F5C">tanh</text>
+      <path d="M600 182 V230 H644" fill="none" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar4)"/>
+      <!-- 입력 -->
+      <path d="M40 380 H700" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M270 380 V324M400 380 V324M520 380 V324M640 380 V348"/></g>
+      <text x="20" y="372" font-size="14" fill="#1E2F5C">hₜ₋₁ , xₜ</text><text x="20" y="402" font-size="12" fill="#6b6b7a">The previous memo and this input both enter the four boxes</text>
+      <text x="770" y="240" font-size="15" fill="#1E2F5C">hₜ</text><text x="770" y="275" font-size="12" fill="#6b6b7a">New memo (output)</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">On the conveyor there is only one multiply (×) and one add (+). This simplicity is the secret to keeping long memory intact.</p>
+  <div class="review30"><b>30-second review · sigmoid</b> In 01 the sigmoid squashed any number into the range 0 to 1. LSTM uses this value as "how open the gate is." 0 means fully closed, 1 means wide open.</div>
+  <p><b>Where this fits</b> · <a href="03_rnn.html">03 RNN</a> (memory fades) → this blueprint (three gates + conveyor) → <a href="05_gru.html">05 GRU</a>, which trims the gates down to two.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Parts spec: three gates and one candidate</h2>
+  <p class="lead">The numbered steps ①–④ follow the blueprint. All four boxes take the previous memory h_{t-1} and the current input x_t. The grey line is what Moa says to the plant maintenance crew.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="2" fill="#d9443a"/></svg></div>
+      <div><h3><span>①</span>Forget gate f_t: what to throw away</h3><p>Multiplies the old memory in the storage box by a value between 0 and 1. <b>Close to 1 keeps it, close to 0 erases it.</b> Despite the name "forget," it really decides how much to keep.</p>
+      <p class="say">"We replaced the part, so I'll erase the old wear records (f_t → 0)."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#2e8b57"/><rect x="5" y="7" width="6" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>②</span>Input gate i_t: how much to write</h3><p>Decides, from 0 to 1, how much of the new candidate content goes into the storage box. 0 ignores it, 1 writes it in full.</p>
+      <p class="say">"I won't record normal vibration, only the sudden spikes."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="6" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Candidate C̃_t: the new content to write</h3><p>Builds the "new content worth writing" from the current input and the previous memory, as a value between −1 and 1 (tanh). Whether to actually write it is decided by the input gate in step ②.</p>
+      <p class="say">"I'll draft a candidate note: 'vibration spike at 10 a.m.'"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="9" y="3" width="5" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="11" y="7" width="1" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Output gate o_t: what to show</h3><p>Opens the long-term memory in the storage box by 0 to 1, only as much as the current memory h_t needs. Even if something is stored, it stays hidden when it isn't needed now.</p>
+      <p class="say">"If it isn't near a predicted failure point, I'll store that record and leave it unopened."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Why this design — a colleague explains the formulas</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doctor</b>Say a machine took a big hit three months ago and has been slowly getting worse. Each day adds records, so that shock is now tens or hundreds of steps back. In the 03 RNN memory, it almost vanished within a few steps. How can we keep it?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Why this design</h3>
+      <ol>
+        <li><b>Problem</b> · Many datasets have distant past events that determine present outcomes.</li>
+        <li><b>Limit of the previous method</b> · 03 RNN squeezes the whole memory through tanh at every step and multiplies repeatedly, so signals and gradients from far back fade quickly to 0.</li>
+        <li><b>Fix</b> · Keep a separate long-term memory lane where the only operations are "multiply by a keep ratio, then add new content." If the keep ratio f_t stays near 1, the memory flows along almost unchanged.</li>
+      </ol>
+      <p class="easy"><b>Simply put</b> · Instead of a chalkboard that gets overwritten every day, you have a storage box where you throw out only what's obsolete and add the new.</p>
+      <p class="calm">Three gates can be confusing. Just remember three verbs: discard, write, show.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "What does the wave (~) on top of C mean? And the multiplication sign with a dot in a circle?"</p></div>
+      <p class="school">In school math terms · a ratio times plus an addition (e.g. balance = keep ratio × previous balance + new deposit)</p>
+      <div class="formula">Cₜ = fₜ ⊙ Cₜ₋₁ + iₜ ⊙ C̃ₜ &nbsp;&nbsp;·&nbsp;&nbsp; hₜ = oₜ ⊙ tanh(Cₜ)</div>
+      <table class="pieces"><tr><th>Piece</th><th>How to read it</th></tr>
+        <tr><td>C̃ₜ</td><td>"C tilde t." The tilde marks a candidate, new content that might or might not be written.</td></tr>
+        <tr><td>⊙</td><td>Multiplied element by element. For a single number, it's just ordinary multiplication.</td></tr>
+        <tr><td>fₜ ⊙ Cₜ₋₁</td><td>the part of the old memory to keep</td></tr>
+        <tr><td>iₜ ⊙ C̃ₜ</td><td>the part of the new content to write</td></tr>
+      </table>
+      <div class="calc"><b class="t">Try it once with numbers</b>
+        <ol><li>Old memory C_{t-1} = 0.8, forget gate f_t = 0.9, input gate i_t = 0.5, candidate C̃_t = 0.6</li>
+          <li>Cₜ = 0.9×0.8 + 0.5×0.6 = 0.72 + 0.30 = <b>1.02</b></li>
+          <li>With output gate o_t = 0.5, h_t = 0.5 × tanh(1.02) ≈ 0.5 × 0.770 = <b>0.385</b></li>
+          <li>Long-term memory alone: write 0.9 at step 1 and set f_t = 0.95. At step 10, 0.9 × 0.95⁹ ≈ <b>0.567</b> (03 RNN at the same spot: 0.0014)</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "Multiply to keep, multiply and add! Even at step ten it's still 0.567."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>In everyday terms</b> it's like a bank balance. Each month you spend part of it (forget gate), deposit part of your salary (input gate), and show only what's needed to others (output gate). The balance carries forward instead of being overwritten every month.</div>
+    <div><b>On the shop floor</b> this has been used for remaining-life prediction on equipment, power and logistics demand forecasting, speech recognition, and financial time series. When data is very large and sequences are very long, it's worth comparing with 09 Transformer.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Experiment: memory conveyor side by side</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doctor" width="56" height="56"><p><b>Doctor</b>Let's compare how much of a memory written at step one survives until step twelve, side by side with 03 RNN.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>The bigger the forget gate, the more you forget! Crank it to 1 and you forget cleanly!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly" width="56" height="56"><p><b>Fruit Fly</b>You judged by the name alone, didn't you? Suspicious. Set f_t to 1 and watch what the brown bars do.</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>Moa</b>Brown is the LSTM long-term memory, grey is the 03 RNN memory (w_h = 0.5). I'll read the numbers for you.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">memory_conveyor.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="f4">Forget gate f_t (keep ratio) <span class="val" data-for="f4" data-d="2"></span></label><input type="range" id="f4" min="0" max="1" step="0.01" value="0.95">
+        <label for="c4">Content written at step one, i₁·C̃₁ <span class="val" data-for="c4" data-d="2"></span></label><input type="range" id="c4" min="0" max="1" step="0.05" value="0.9">
+        <label for="o4">Output gate o_t <span class="val" data-for="o4" data-d="2"></span></label><input type="range" id="o4" min="0" max="1" step="0.05" value="1">
+        <label><input type="checkbox" id="kick4"> Step 7: "part replaced", so f_t = 0 at that step only</label>
+        <button class="btn ghost" id="reset4" type="button">Reset to initial values</button>
+      </div>
+      <div>
+        <svg id="plot4" viewBox="0 0 540 280" role="img" aria-label="Bar chart comparing the LSTM long-term memory and the RNN memory step by step"></svg>
+        <div class="readout" id="out4" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Moa's report</b> · With the starting values (f_t = 0.95, first content 0.9), the long-term memory slowly declines: 0.900 → 0.855 → 0.812 … 0.567 at step ten, 0.512 at step twelve. The 03 RNN memory at the same spot is 0.0014 at step ten. If you set f_t to 1, the memory <b>does not decrease at all</b>.</p>
+    <p><b>Doctor's reading</b> · Contrary to what AbaBot said, a forget gate value of 1 means "keep everything." Don't trust the name. Look at the formula (f_t × old memory) and it's obvious. When you turn on "part replaced," the memory becomes 0 at that step. This is the benefit of having a gate: you can erase cleanly when needed. In real training, these gate values are not set by hand; the model learns them from data.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI judgment corner — can we trust this answer?</h2>
+  <div class="judge">
+    <h3>The AI assistant answered like this</h3>
+    <div class="ai-out">Q. After training, the forget gate values of an LSTM were mostly around 0.98. What does that mean?
+A. A large forget gate value means the model forgets most of the old information. Since the long-term memory is barely used, I recommend replacing the model with a simple RNN.</div>
+    <p>What's wrong here?</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="0.98은 0~1 범위 안이라 이상한 값이 아니에요.">A value of 0.98 is impossible.</button>
+      <button data-k="b" data-why="게이트 값을 직접 볼 수는 있어요. 문제는 해석 방향이에요.">The gate values cannot be seen.</button>
+      <button data-k="c">The interpretation is backwards. The forget gate is a "keep ratio," so 0.98 means 98% of the old memory is kept. That is a sign the long-term memory is being used well, not a reason to discard it.</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 이름(망각)과 실제 계산(곱해서 남기기)이 반대로 느껴지는 대표적인 함정이에요. AI의 해석은 식에 숫자를 직접 넣어 확인해 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Limits of this design → the next drawing</h2>
+  <div class="limit"><b>Limit 1 · Many parts</b> — three gates and one candidate, four boxes each with weights, so roughly four times the parts of 03 RNN. Training is slow and needs lots of data. Trimming the gates down to two gives <a href="05_gru.html">05 GRU</a>.<br>
+    <b>Limit 2 · Still step by step</b> — each step must be computed in turn, which makes parallel computation over long data hard (the problem <a href="09_transformer.html">09 Transformer</a> solves).<br>
+    <b>Limit 3 · Doesn't fully "eliminate" vanishing</b> — when f_t is less than 1, very distant past still shrinks. It only greatly eases the problem.</div>
+  <div class="recap"><b>Summary</b> · LSTM sets up a long-term memory conveyor (the cell state), and three gates (forget, input, output) decide with 0-to-1 values to "discard, write, show." Since the memory is carried by one multiply and one add, it survives a long time.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Check quiz</h2>
+  <div class="quiz"><p class="qq">Q1. If the forget gate f_t = 1, what happens to the old memory?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0이 되는 건 fₜ = 0일 때예요.">It is all erased.</button><button data-k="b">It stays as it is.</button><button data-k="c" data-why="곱하기 1이니 반이 되지 않아요.">Half of it remains.</button></div>
+    <p class="feedback" data-ok="맞아요. 1 × 옛 기억 = 옛 기억 그대로."></p></div>
+  <div class="quiz"><p class="qq">Q2. With C_{t-1} = 0.8, f_t = 0.9, i_t = 0.5, C̃_t = 0.6, what is C_t?</p>
+    <div class="choices" data-answer="a"><button data-k="a">1.02</button><button data-k="b" data-why="0.72만 계산하고 새 내용(0.5×0.6)을 더하지 않았어요.">0.72</button><button data-k="c" data-why="곱하기 대신 모두 더하면 이 값이 나와요.">2.8</button></div>
+    <p class="feedback" data-ok="맞아요. 0.9×0.8 + 0.5×0.6 = 1.02."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Editor's note — where this differs from the reference material</h2>
+  <div class="memo">The reference infographic's LSTM section says it "<span class="redpen">overcomes</span>" the vanishing gradient problem of standard RNNs. <b>On this page, I rewrote that phrase as "greatly eases."</b> When the forget gate is less than 1, signals from far in the past still shrink. The rest of the structure and gate explanations match the source.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, L=12;
+  function draw(){
+    var f=+$('#f4').value, c0=+$('#c4').value, o=+$('#o4').value, kick=$('#kick4').checked, C=[], H=[], R=[], c=0, h=0;
+    for(var t=0;t<L;t++){var ft=(kick&&t===6)?0:f; c=(t===0)?c0:ft*c; C.push(c); H.push(o*BP.tanh(c)); h=BP.tanh(0.5*h+(t===0?1:0)); R.push(h)}
+    var s=$('#plot4');while(s.firstChild)s.removeChild(s.firstChild);
+    var bw=480/L, base=230;
+    s.appendChild(BP.svg('line',{x1:40,y1:base,x2:530,y2:base,stroke:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:40,y:20,'font-size':13,fill:'#B47B32'},'■ LSTM long-term memory C_t'));
+    s.appendChild(BP.svg('text',{x:200,y:20,'font-size':13,fill:'#999'},'■ 03 RNN memory (w_h = 0.5)'));
+    for(t=0;t<L;t++){var x0=44+t*bw;
+      s.appendChild(BP.svg('rect',{x:x0,y:base-190*C[t],width:bw*0.42,height:190*C[t],fill:'#B47B32'}));
+      s.appendChild(BP.svg('rect',{x:x0+bw*0.45,y:base-190*R[t],width:bw*0.42,height:190*R[t],fill:'#bbb'}));
+      s.appendChild(BP.svg('text',{x:x0+bw*0.25,y:base+18,'font-size':12,fill:'#1E2F5C'},(t+1)+''));}
+    if(kick)s.appendChild(BP.svg('text',{x:44+6*bw-6,y:base-8,'font-size':12,fill:'#d9443a'},'replaced'));
+    $('#out4').innerHTML='<b>LSTM long-term memory</b> step 1 '+BP.fmt(C[0],3)+' → step 10 <b>'+BP.fmt(C[9],3)+'</b> → 12번째 '+BP.fmt(C[11],3)+
+      '<br><b>Shown memory h_t</b> step 10 '+BP.fmt(H[9],3)+' (output gate '+BP.fmt(o,2)+')'+
+      '<br><b>03 RNN memory</b> step 10 '+BP.fmt(R[9],4)+(f>=0.999&&!kick?'<br>f_t = 1: the memory doesn\'t shrink at all. "Forget gate 1 = keep everything"':'');
+  }
+  ['f4','c4','o4','kick4'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset4').addEventListener('click',function(){$('#f4').value=0.95;$('#c4').value=0.9;$('#o4').value=1;$('#kick4').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Open other drawings</h2>
+  <div class="pnav"><a href="03_rnn.html"><small>← Previous blueprint DL-03</small>RNN · recurrent neural network</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="05_gru.html"><small>Next blueprint DL-05 →</small>GRU · gated recurrent unit</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "04_lstm", "nodes": [{"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.", "en": "An RNN variant that keeps long-term memory using a cell state and three gates (forget, input, output)."}, "page": "04_lstm"}, {"id": "lab:concept/cell-state", "type": "Concept", "label": {"ko": "셀 상태", "en": "Cell state"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.", "en": "Long-term memory that flows along the time steps. It changes only by multiplication (forgetting) and addition (new content)."}, "page": "04_lstm"}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "en": "A valve that uses values between 0 and 1 (sigmoid) to decide how much information passes through."}, "page": "04_lstm"}, {"id": "lab:concept/forget-gate", "type": "Concept", "label": {"ko": "망각 게이트", "en": "Forget gate"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.", "en": "The gate that decides how much of the old memory to keep. Close to 1 means keep."}, "page": "04_lstm"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "en": "See drawing 03."}}, {"id": "lab:limit/vanishing-gradient", "type": "Limitation", "label": {"ko": "기울기 소실", "en": "Vanishing gradient"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.", "en": "A problem where the influence of the distant past shrinks toward 0 through repeated multiplication, so learning fails."}}], "edges": [{"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/cell-state", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/forget-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:limit/vanishing-gradient", "p": "lab:addressedBy", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-04 장단기 기억 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/lstm"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hochreiter1997"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/cell-state"},{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/cell-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀 상태","@language":"ko"},{"@value":"Cell state","@language":"en"}],"skos:definition":[{"@value":"시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#math"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec"},{"@id":"lab:concept/forget-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"망각 게이트","@language":"ko"},{"@value":"Forget gate","@language":"en"}],"skos:definition":[{"@value":"옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit"},{"@id":"lab:limit/vanishing-gradient","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"기울기 소실","@language":"ko"},{"@value":"Vanishing gradient","@language":"en"}],"skos:definition":[{"@value":"먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit","lab:addressedBy":[{"@id":"lab:method/lstm"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hochreiter1997","type":"article-journal","title":"Long short-term memory","author":[{"family":"Hochreiter","given":"Sepp"},{"family":"Schmidhuber","given":"Jürgen"}],"container-title":"Neural Computation","volume":"9","issue":"8","page":"1735-1780","issued":{"date-parts":[[1997]]},"DOI":"10.1162/neco.1997.9.8.1735","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-04 Long short-term memory design drawing", "number": "04", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/lstm"], "basedOn": ["hochreiter1997", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/04_lstm.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-04 Long Short-Term Memory Network blueprint. Deep Learning Blueprint Lab 01 v1.0.", "title_ko": "DL-04 장단기 기억 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-04 장단기 기억 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "04_lstm.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

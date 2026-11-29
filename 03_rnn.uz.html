@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "03_rnn.html", "en": "03_rnn.en.html", "zh": "03_rnn.zh.html", "ja": "03_rnn.ja.html", "uz": "03_rnn.uz.html", "ru": "03_rnn.ru.html", "vi": "03_rnn.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-03 RNN — Rekurrent neyron tarmoq loyiha chizmasi | Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01</title>
+<meta name="description" content="Bir vaqtda bittadan o‘qib, oldingi o‘qilganini xotira (yashirin holat)ga o‘tkazadi. Tartibi bor ma’lumotlar uchun asosiy loyiha.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-03 RNN — Rekurrent neyron tarmoq loyiha chizmasi | Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01">
+<meta property="og:description" content="Bir vaqtda bittadan o‘qib, oldingi o‘qilganini xotira (yashirin holat)ga o‘tkazadi. Tartibi bor ma’lumotlar uchun asosiy loyiha.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_03.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-03 Rekurrent neyron tarmoq loyiha chizmasi">
+<meta name="dc.title" content="DL-03 Rekurrent neyron tarmoq loyiha chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta name="dc.source" content="doi:10.1207/s15516709cog1402_1">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="03_rnn.html"><link rel="alternate" hreflang="en" href="03_rnn.en.html"><link rel="alternate" hreflang="zh-CN" href="03_rnn.zh.html"><link rel="alternate" hreflang="ja" href="03_rnn.ja.html"><link rel="alternate" hreflang="uz" href="03_rnn.uz.html"><link rel="alternate" hreflang="ru" href="03_rnn.ru.html"><link rel="alternate" hreflang="vi" href="03_rnn.vi.html"><link rel="alternate" hreflang="x-default" href="03_rnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL loyiha chizmalari laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html" class="here" aria-current="page">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Sharh</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_03"><picture><img src="assets/img/covers/cover_03.webp" width="1600" height="900" alt="Moa bir qatorda turgan to‘rtta bir xil yashil quti orasida kichik daftarni keyingi qutiga uzatadi; Doktor, Meva pashshasi tadqiqotchisi va AbaBot tomosha qiladi — piksel san’at" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01 · DL-03</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-03_RNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-03_RNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="Moa piksel san’at portreti, barmog‘ini ko‘tarib tushuntirayotgan holati" width="192" height="192"></div>
+        <div>
+          <h1>RNN</h1>
+          <div class="sub">Xotirani qo‘lida tutib keyingi tartibga uzatuvchi loyiha chizmasi</div>
+          <p class="by">DL-03 · Rekurrent neyron tarmoq (Recurrent Neural Network) · Stajyor Moa tuzgan</p>
+          <span class="motto pix">O‘qilganini xotiraga yig‘ib, keyingisiga uzataman.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-03</td><th>Oila</th><td>Tartib·xotira oilasi (Moa mas’ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Stajyor Moa</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>RNN · Rekurrent neyron tarmoq</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Stajyor Moa chizgan birinchi chizma. Yozuvlarni yig‘ishni yaxshi ko‘radigan Moa tartib·xotira oilasining uchta varag‘ini (03 RNN · 04 LSTM · 05 GRU) oldi.</p>
+  <div class="three">
+    <div><b>Nima</b> Gap yoki savdo kabi tartibi bor ma’lumotlarni bir vaqtda bittadan o‘qiydi va o‘qilganini xotira (yashirin holat)ga yozib, keyingi tartibga uzatadi.</div>
+    <div><b>Nega muhim</b> 01 FNN kirishni alohida ko‘rib, "oldin nima bo‘lganini" bilmasdi. RNN shu bitta xotira orqali oldingi va keyingi kontekstni bog‘laydi.</div>
+    <div><b>Ishda</b> sensor vaqt qatoridagi anomaliyani aniqlash, keyingi hafta sotuvini bashorat qilish, qisqa gap hissiyotini tasniflash kabi <b>tartibi ma’noga ega</b> ishlarda ishlatiladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Xotira qanday uzatilishi va qanday so‘nishini kuzatsangiz kifoya.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>RNN</dt><dd>Recurrent Neural Network, rekurrent neyron tarmoq. Bir xil qurilmani har tartibda qayta ishlatishni anglatadi</dd>
+      <dt>hₜ</dt><dd>"Ha te". t-chi tartibning yashirin holati (xotira)</dd>
+      <dt>tanh</dt><dd>"Tangens ha". Qiymatni −1 va 1 orasiga bosuvchi funksiya</dd>
+      <dt>BPTT</dt><dd>Backpropagation Through Time. Tartibni teskari bosib chiqib vaznlarni tuzatuvchi o‘rganish</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b>bu chizma muallifi<br><span class="tag">loyiha · raqamlar taqdimoti</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b>formulalarni so‘rab turadi<br><span class="tag">savollar mas’uli</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Moa</b>Salom, men Moa. Har kuni gul sug‘orilgan kunni daftarimga yozib boraman. Bugun suv berish kerakmi-yo‘qmi, faqat bugungi tuproqqa qarab bilolmaysiz — oxirgi bir necha kunlik yozuvlarga birga qarash kerak. RNN aynan shu daftarni olib yuradigan qurilma.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma — VARAQ 3</h2>
+  <p class="lead">Chapda yig‘ilgan shakl, o‘ngda tartib bo‘yicha yoyilgan shakl. Yoyilganda bir xil qurilma (yashil to‘rtburchak) har tartibda qayta chiqadi va xotira o‘ngga o‘tadi.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">Muallif · Moa</span>
+    <svg viewBox="0 0 940 380" role="img" aria-labelledby="d3t">
+      <title id="d3t">RNN tuzilmasi: yig‘ilgan shaklda yashirin holat h o‘ziga qaytadigan halqa bor; yoyilgan shaklda x₁ dan x₄ gacha kirishlar kirganda h₁ dan h₄ gacha ketma-ket bog‘lanadi va har biri o‘z chiqishi y ni beradi</title>
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 접은 그림 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="60" y="150" width="70" height="56" rx="6" fill="#cfe8c9"/><circle cx="95" cy="290" r="24" fill="#cfe0f7"/><circle cx="95" cy="66" r="24" fill="#f6c6cf"/></g>
+      <g fill="#1E2F5C" font-size="17"><text x="86" y="184">h</text><text x="86" y="296">x</text><text x="86" y="72">y</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M95 266 V210" marker-end="url(#ar3)"/><path d="M95 150 V94" marker-end="url(#ar3)"/><path d="M130 168 C 175 150, 175 210, 133 196" marker-end="url(#ar3)"/></g>
+      <text x="150" y="150" font-size="13" fill="#B47B32">xotira o‘ziga</text><text x="150" y="166" font-size="13" fill="#B47B32">qaytadi</text>
+      <text x="40" y="350" font-size="14" fill="#2f5fa8">yig‘ilgan shakl</text>
+      <path d="M220 228 H262" stroke="#2f5fa8" stroke-width="3" marker-end="url(#ar3)"/><text x="214" y="252" font-size="13" fill="#2f5fa8">yoyilsa</text>
+      <!-- 펼친 그림 -->
+      <g id="cells">
+        <g stroke="#1E2F5C" stroke-width="2.5"><rect x="300" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="460" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="620" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="780" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/></g>
+        <g stroke="#1E2F5C" stroke-width="2.5" fill="#cfe0f7"><circle cx="340" cy="290" r="24"/><circle cx="500" cy="290" r="24"/><circle cx="660" cy="290" r="24"/><circle cx="820" cy="290" r="24"/></g>
+        <g stroke="#1E2F5C" stroke-width="2.5" fill="#f6c6cf"><circle cx="340" cy="66" r="24"/><circle cx="500" cy="66" r="24"/><circle cx="660" cy="66" r="24"/><circle cx="820" cy="66" r="24"/></g>
+        <g fill="#1E2F5C" font-size="16"><text x="326" y="184">h₁</text><text x="486" y="184">h₂</text><text x="646" y="184">h₃</text><text x="806" y="184">h₄</text>
+          <text x="328" y="296">x₁</text><text x="488" y="296">x₂</text><text x="648" y="296">x₃</text><text x="808" y="296">x₄</text>
+          <text x="328" y="72">y₁</text><text x="488" y="72">y₂</text><text x="648" y="72">y₃</text><text x="808" y="72">y₄</text></g>
+        <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M340 266V210" marker-end="url(#ar3)"/><path d="M340 150V94" marker-end="url(#ar3)"/><path d="M500 266V210" marker-end="url(#ar3)"/><path d="M500 150V94" marker-end="url(#ar3)"/><path d="M660 266V210" marker-end="url(#ar3)"/><path d="M660 150V94" marker-end="url(#ar3)"/><path d="M820 266V210" marker-end="url(#ar3)"/><path d="M820 150V94" marker-end="url(#ar3)"/></g>
+        <g stroke="#B47B32" stroke-width="3" fill="none"><path d="M380 178H456" marker-end="url(#ar3)"/><path d="M540 178H616" marker-end="url(#ar3)"/><path d="M700 178H776" marker-end="url(#ar3)"/></g>
+        <g fill="#B47B32" font-size="13"><text x="392" y="170">xotira</text><text x="552" y="170">xotira</text><text x="712" y="170">xotira</text></g>
+        <g fill="#fff" font-size="13"><circle cx="300" cy="140" r="12" fill="#B47B32"/><text x="296" y="145">1</text><circle cx="418" cy="200" r="12" fill="#B47B32"/><text x="414" y="205">2</text><circle cx="382" cy="102" r="12" fill="#B47B32"/><text x="378" y="107">3</text><circle cx="870" cy="140" r="12" fill="#B47B32"/><text x="866" y="145">4</text></g>
+      </g>
+      <text x="300" y="350" font-size="14" fill="#2f5fa8">Yoyilgan shakl — to‘rtta yashil to‘rtburchak bir xil vaznlarni ishlatadi</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">①~④ raqamlari quyidagi qismlar tavsifining tartibi. Yashil to‘rtburchak to‘rtta bo‘lsa ham aslida bitta qurilma.</p>
+  <div class="review30"><b>30 soniyalik takror · rekurrent formula</b> Ketma-ketlikda "keyingi had = oldingi had bilan hisoblanadi" degan formulani o‘rgandingiz (masalan aₙ₊₁ = 0.5·aₙ + 1). RNN xotirasi ham "hozirgi xotira = oldingi xotira va hozirgi kirish bilan hisoblanadi" degan rekurrent formula.</div>
+  <p><b>Chizmaning o‘rni</b> · <a href="01_fnn.html">01 FNN</a> (xotira yo‘q) → bu chizma (bitta xotira orqali eslash) → xotira so‘nishini eshik bilan to‘sgan <a href="04_lstm.html">04 LSTM</a>, <a href="05_gru.html">05 GRU</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Qismlar tavsifi — bitta tartibni o‘qishda nima bo‘ladi</h2>
+  <p class="lead">Chizmadagi ①~④ tartibi. Kulrang qator Moa sensor sexida aytadigan gap.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="9" width="3" height="5" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="6.5" y="6" width="3" height="8" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="11" y="3" width="3" height="11" fill="#B47B32" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Hozirgi tartibdagi kirish xₜ</h3><p>Gap bo‘lsa bitta so‘z, sensor bo‘lsa 1 daqiqalik o‘lchov qiymati kiritiladi. Bir vaqtda bittadan, tartibni saqlab.</p>
+      <p class="say">"Tebranish sensori qiymatini har daqiqada bittadan kiritaman. Tartibni aralashtirish mumkin emas."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="4" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="10" y="6" width="5" height="4" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="6" y="7" width="4" height="2" fill="#B47B32"/></svg></div>
+      <div><h3><span>②</span>Xotirani uzatish — oldingi xotira hₜ₋₁ + hozirgi kirish</h3><p>Oldingi xotira va hozirgi kirish har biri vazn bilan ko‘paytirilib qo‘shiladi va tanh bilan −1~1 orasiga bosilib yangi xotira hₜ hosil bo‘ladi. 01 chizmadagi "ko‘paytir, qo‘sh, egib ol" qoidasiga bir kirish (oldingi xotira) qo‘shilgan.</p>
+      <p class="say">"So‘nggi 10 daqiqada tebranish asta-sekin oshgani xotirada saqlanib qoldi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="5" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="7" y="7" width="2" height="4" fill="#1E2F5C"/><rect x="4" y="11" width="8" height="3" fill="#cfe8c9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Chiqish yₜ — faqat kerak bo‘lganda</h3><p>Xotiraga qarab hozirgi tartib uchun javob chiqaradi. Har tartibda chiqarish mumkin (keyingi qiymatni bashorat), yoki oxirida bir marta (butun gapning hissiyoti).</p>
+      <p class="say">"Gap hissiyoti uchun oxirgi so‘zgacha o‘qib, bir marta 'ijobiy·salbiy' deb chiqaraman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="7" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="12" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="10" width="13" height="2" fill="#B47B32"/></svg></div>
+      <div><h3><span>④</span>Vaznlarni ulashish — har tartibda bir xil qurilma</h3><p>Birinchi tartib va yuzinchi tartib bir xil vaznlarni ishlatadi. Shuning uchun uzunligi 5 ta so‘zli gap ham, 500 ta so‘zli gap ham bir qurilma bilan o‘qiladi. O‘qitish tartibni teskari bosib vaznlarni tuzatadi (BPTT).</p>
+      <p class="say">"Dushanba uchun alohida, seshanba uchun alohida qurilma yo‘q — bittasini har kuni ishlatamiz."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>"Yetkazib berish tez bo‘ldi, lekin qadoqlash xunuk edi" va "Qadoqlash chiroyli edi, lekin yetkazib berish sekin bo‘ldi" ikkalasi bir xil so‘zlardan iborat, lekin mijozning kayfiyati boshqacha. So‘zlar tartibiga qaramaydigan qurilma ularni ajrata oladimi?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Tartib o‘zgarsa ma’no o‘zgaradi, ma’lumot uzunligi ham har safar boshqa.</li>
+        <li><b>Oldingi usulning cheklovi</b> · 01 FNN kirish o‘lchami qat’iy va xotirasi yo‘q. Hamma so‘zni qo‘shib yuborsangiz, tartib yo‘qoladi.</li>
+        <li><b>Yechim</b> · Bir vaqtda bittadan o‘qib, shu paytgacha bo‘lgan mazmunni bitta xotiraga jamlab keyingi tartibga uzatamiz. Qurilma bitta narsani takror ishlatgani uchun uzunlikdan qat’i nazar o‘qiy oladi.</li>
+      </ol>
+      <p class="easy"><b>Oddiyroq aytganda</b> · Kitobni bir varaqdan o‘girib, "hozirgacha syujet" degan yozuvni bir qatorga qayta yozib borish kabi.</p>
+      <p class="calm">"Xotira" degan so‘zni eslab qolsangiz, bu chizmaning yarmini o‘qigan bo‘lasiz. Formula — shu xotirani qayta yozish qoidasi, xolos.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "h yonida t−1 yozilgan! Bu 'oldingisi' degani-mi? Hisoblash tartibini ham ayting."</p></div>
+      <p class="school">Maktab matematikasi bilan · Rekurrent formula (keyingi hadni oldingi had bilan hisoblash) + 01 chizmadagi chiziqli ifoda</p>
+      <div class="formula">hₜ = tanh( wₕ · hₜ₋₁ + wₓ · xₜ + b )</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>hₜ₋₁</td><td>"Ha te ayirish bir". Bevosita oldingi tartibning xotirasi</td></tr>
+        <tr><td>wₕ</td><td>Oldingi xotirani qanchalik davom ettirishni belgilovchi vazn</td></tr>
+        <tr><td>wₓ · xₜ</td><td>Hozirgi kirishning vazn bilan ko‘paytmasi</td></tr>
+        <tr><td>tanh</td><td>Yig‘indini −1 va 1 orasiga bosib, xotira cheksiz o‘smasligini ta’minlaydi</td></tr>
+      </table>
+      <div class="calc"><b class="t">Raqamlar bilan bir marta hisoblab ko‘ring (wₕ = 0.5, wₓ = 1, b = 0)</b>
+        <ol><li>Faqat birinchi tartibda kirish 1, qolganlarida 0. Boshlang‘ich xotira h₀ = 0</li>
+          <li>h₁ = tanh(0.5×0 + 1×1) = tanh(1) ≈ <b>0.762</b></li>
+          <li>h₂ = tanh(0.5×0.762 + 0) = tanh(0.381) ≈ <b>0.363</b></li>
+          <li>h₃ = tanh(0.5×0.363) ≈ <b>0.180</b>, h₄ ≈ <b>0.090</b> … h₁₀ ≈ <b>0.0014</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "Har tartibda xotira deyarli yarmiga kamayadi! O‘ninchi tartibda birinchi kirish deyarli qolmadi."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b> quloqdan-quloqqa aytiladigan o‘yinga o‘xshaydi. Har kim eshitganini keyingisiga aytadi, zanjir uzaygan sari birinchi odamning gapi xiralashib boradi. Shu xiralashish bu chizmaning eng katta muammosi.</div>
+    <div><b>Amaliyotda</b> sexdagi mashina tebranishi va haroratining vaqt qatorini anomaliyasini aniqlash, qisqa muddatli sotuvni bashorat qilish, qisqa gaplarni tasniflash uchun ishlatiladi. Lekin hozir uzun tartiblarda 04 LSTM·05 GRU yoki 09 Transformer avval sinab ko‘riladi, oddiy RNN esa solishtirish uchun asos sifatida qoldiriladi.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — xotiraning xiralashishini o‘lchash stendi</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Birinchi tartibda kirgan signal o‘ninchi tartibda qancha qoladi? O‘rganishda tuzatiladigan signal (gradiyent)-chi?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Xotira bor, demak yuzinchi tartibda ham aynan shuncha qoladi! Xotira o‘chmaydi!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b>Aynan shunchami? Shubhali. Ustunlarga qarang: har tartibda qancha kamayadi. wₕ ni 1 ga yaqinlashtirsangiz nima bo‘ladi.</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="Moa" width="56" height="56"><p><b>Moa</b>Jigarrang ustunlar — xotira qiymati, qizil ustunlar — birinchi kirishga nisbatan gradiyent (tuzatish signali). Raqamlarni men o‘qib beraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">memo_fade.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="wh">Oldingi xotira vazni wₕ <span class="val" data-for="wh" data-d="2"></span></label><input type="range" id="wh" min="0" max="1.5" step="0.05" value="0.5">
+        <label for="x1v">Birinchi tartib kirishi x₁ <span class="val" data-for="x1v" data-d="1"></span></label><input type="range" id="x1v" min="0" max="3" step="0.1" value="1">
+        <label for="len3">Ketma-ketlik uzunligi <span class="val" data-for="len3" data-d="0"></span></label><input type="range" id="len3" min="4" max="20" step="1" value="10">
+        <button class="btn ghost" id="reset3" type="button">Boshlang'ich qiymatga</button>
+      </div>
+      <div>
+        <svg id="plot3" viewBox="0 0 540 280" role="img" aria-label="Har tartib bo‘yicha xotira qiymati va birinchi kirishga nisbatan gradiyent ustunlari"></svg>
+        <div class="readout" id="out3" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Moaning hisoboti</b> · Boshlang‘ich qiymatlarda (wₕ = 0.5, x₁ = 1) xotira 0.762 → 0.363 → 0.180 → 0.090 bo‘lib, har tartibda deyarli yarmiga kamayadi, o‘ninchisida 0.0014. Birinchi kirishga nisbatan gradiyent ham 0.420 dan o‘ninchi tartibda 0.0007 gacha kamayadi.</p>
+    <p><b>Doktorning sharhi</b> · Xotira qiymatining kichrayishidan ko‘ra gradiyentning kichrayishi kattaroq muammo. Gradiyent "birinchi kirish tomonidagi vaznni qanchaga tuzatish kerak"ni ko‘rsatuvchi signal, u nolga yaqin bo‘lsa, o‘qitish uzoq o‘tmishni o‘rgana olmaydi. Bu <b>gradiyent yo‘qolishi</b>. wₕ ni 1 ga yaqin qilsangiz ham, tanh egilgani uchun baribir kamayadi. Har tartibda ko‘paytiriladigan qiymat 1 dan kichik bo‘lsa yo‘qoladi, katta bo‘lsa aksincha portlab ketishi mumkin.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. Oddiy RNN bilan bir oylik (taxminan 40 ming daqiqalik) sensor ma’lumotini har daqiqada o‘qib, birinchi kun ertalabki zarba bugungi nosozlik bilan bog‘liqmi, shuni o‘rgatmoqchiman. Bo‘ladimi?
+J. Ha. RNN yashirin holatda oldingi ma’lumotlarni saqlaydi, shuning uchun tartib qanchalik uzun bo‘lsa ham birinchi kun ma’lumotini eslab qoladi deb o‘ylaysiz.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="1분 단위 자체가 문제는 아니에요. 문제는 그 길이를 기본 RNN이 기억할 수 있느냐예요.">Har daqiqada emas, har soniyada o‘qish kerak</button>
+      <button data-k="b">Xotira har tartibda ko‘paytirilib xiralashadi, gradiyent ham yo‘qoladi. 40 ming tartib oldingi ma’lumotni oddiy RNN bilan o‘rgatish qiyin. Vaqt qadamlarini guruhlab kamaytirish yoki LSTM·GRU·Transformerni ko‘rib chiqish kerak</button>
+      <button data-k="c" data-why="tanh는 메모를 −1~1에 눌러 줄 뿐, 흐려짐을 막지는 못해요.">tanh xotirani saqlab turgani uchun muammo yo‘q</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대에서 길이 20만 돼도 첫 입력의 기울기가 거의 0이었죠. '그대로 기억한다'는 말에는 늘 '몇 순서까지?'를 되물어 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Cheklov 1 · Uzoq o‘tmishni unutadi (gradiyent yo‘qolishi)</b> — Har tartibda ko‘paytirish takrorlanib, uzoq o‘tmish ta’siri nolga yaqinlashadi. Aksincha katta bo‘lsa gradiyent portlashi bo‘ladi. Xotira xiralashmasligi uchun eshik (gate) qo‘shilgan — bu <a href="04_lstm.html">04 LSTM</a>.<br>
+    <b>Cheklov 2 · Ketma-ket ishlaydi, sekin</b> — Keyingisini hisoblash uchun oldingilari hisoblanishi kerak, shuning uchun uzun ma’lumotni bir vaqtda hisoblash qiyin. Bu cheklovni <a href="09_transformer.html">09 Transformer</a> hal qildi.</div>
+  <div class="recap"><b>Xulosa</b> · RNN bir qurilmani har tartibda qayta ishlatadi, oldingi xotira va hozirgi kirish bilan yangi xotira hosil qilib uzatadi. Xotira tufayli kontekstni bog‘laydi, lekin uzayganda uzoq o‘tmish xiralashadi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. RNN 01 FNN dan eng ko‘p nimasi bilan farq qiladi?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="tanh 같은 활성화 함수는 FNN에도 있어요.">Faollashtirish funksiyasi</button><button data-k="b" data-why="가중치는 FNN에도 있어요.">Vaznlar</button><button data-k="c">Oldingi tartibdan uzatilgan xotira (yashirin holat)</button></div>
+    <p class="feedback" data-ok="맞아요. 메모가 다음 순서로 넘어가는 길이 RNN의 이름(순환)이에요."></p></div>
+  <div class="quiz"><p class="qq">S2. wₕ = 0.5 bo‘lganda birinchi kirish izi har tartibda deyarli yarmiga kamaydi. Bu o‘rganishda qanday muammo keltirib chiqaradi?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Uzoq o‘tmish kirishiga nisbatan gradiyent nolga yaqinlashib, o‘sha qism o‘rganilmaydi</button><button data-k="b" data-why="메모가 줄어든다고 계산이 빨라지지는 않아요.">Hisoblash juda tez bo‘lib ketadi</button><button data-k="c" data-why="반대예요. 줄어드는 쪽은 '소실', 커지는 쪽이 '폭발'이에요.">Gradiyent portlaydi</button></div>
+    <p class="feedback" data-ok="맞아요. 이것이 기울기 소실이고, 04 LSTM이 나온 이유예요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Ma’lumot infografikasining RNN bobidagi "hissiyot tahlili misoli" rasmida yashirin holat raqamlari <span class="redpen">h₁, h₂, h₂, h₃, h₅</span> deb, to‘rtinchi kirish <span class="redpen">xₜ</span> deb yozilgan edi. <b>Asl ma’lumotdagi bu raqamlarni bu sahifada h₁, h₂, h₃, h₄, h₅ va x₁~x₅ ga o‘zgartiramiz.</b> Bir qurilma besh marta ishlatilsa ham xotira har tartibda boshqa qiymat bo‘lgani uchun shunday. Batafsil ma’lumot <a href="10_review.html#errata">10 sharh chizmasining izohida</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$;
+  function draw(){
+    var wh=+$('#wh').value, x1=+$('#x1v').value, L=+$('#len3').value, h=0, H=[], G=[], g=1;
+    for(var t=0;t<L;t++){var x=t===0?x1:0;h=BP.tanh(wh*h+x);H.push(h);g=(t===0)?(1-h*h):g*wh*(1-h*h);G.push(g)}
+    var s=$('#plot3');while(s.firstChild)s.removeChild(s.firstChild);
+    var bw=480/L, base=230;
+    s.appendChild(BP.svg('line',{x1:40,y1:base,x2:530,y2:base,stroke:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:40,y:20,'font-size':13,fill:'#B47B32'},'■ Xotira hₜ'));
+    s.appendChild(BP.svg('text',{x:130,y:20,'font-size':13,fill:'#d9443a'},'■ Birinchi kirishga nisbatan gradiyent'));
+    for(t=0;t<L;t++){var x0=44+t*bw;
+      s.appendChild(BP.svg('rect',{x:x0,y:base-190*Math.abs(H[t]),width:bw*0.42,height:190*Math.abs(H[t]),fill:'#B47B32'}));
+      s.appendChild(BP.svg('rect',{x:x0+bw*0.45,y:base-190*Math.min(1,Math.abs(G[t])),width:bw*0.42,height:190*Math.min(1,Math.abs(G[t])),fill:'#d9443a'}));
+      if(L<=12||t%2===0)s.appendChild(BP.svg('text',{x:x0+bw*0.2,y:base+18,'font-size':12,fill:'#1E2F5C'},(t+1)+''));}
+    s.appendChild(BP.svg('text',{x:470,y:base+36,'font-size':12,fill:'#6b6b7a'},'Tartib t'));
+    $('#out3').innerHTML='<b>Xotira</b> h₁ = '+BP.fmt(H[0],3)+', h₂ = '+BP.fmt(H[1],3)+', h₃ = '+BP.fmt(H[2],3)+' … h<sub>'+L+'</sub> = <b>'+BP.fmt(H[L-1],4)+'</b><br><b>Birinchi kirishga nisbatan gradiyent</b> 1-chi '+BP.fmt(G[0],3)+' → '+L+'-chi <b>'+BP.fmt(G[L-1],4)+'</b>'+(Math.abs(G[L-1])<0.01?' · nolga yaqin: uzoq o‘tmishni o‘rgatish qiyin':'');
+  }
+  ['wh','x1v','len3'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+  $('#reset3').addEventListener('click',function(){$('#wh').value=0.5;$('#x1v').value=1;$('#len3').value=10;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="02_cnn.html"><small>← oldingi chizma DL-02</small>CNN · konvolyutsion neyron tarmoq</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="04_lstm.html"><small>keyingi chizma DL-04 →</small>LSTM · uzun-qisqa xotirali neyron tarmoq</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "03_rnn", "nodes": [{"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순서대로 하나씩 읽으며 은닉 상태를 다음 시점으로 넘기는 신경망.", "uz": "Har bir ma’lumotni tartib bo‘yicha o‘qib, yashirin holatni keyingi vaqtga uzatuvchi neyron tarmoq."}, "page": "03_rnn"}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "은닉 상태", "en": "Hidden state", "uz": "Yashirin holat"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "지금까지 읽은 내용을 요약한 숫자 묶음(메모). h_t로 쓴다.", "uz": "Shu paytgacha o‘qilganlarning qisqacha raqamli yig‘indisi (xotira). h_t deb yoziladi."}, "page": "03_rnn"}, {"id": "lab:concept/shared-weights-time", "type": "Concept", "label": {"ko": "시점 간 가중치 공유", "en": "Weights shared across time", "uz": "Vaqt bo‘yicha vaznlarni ulashish"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "모든 시점에 같은 가중치를 쓴다. 길이가 달라도 같은 부품으로 읽는다.", "uz": "Har bir vaqt qadamida bir xil vaznlar ishlatiladi. Uzunlik turlicha bo‘lsa ham bir xil qurilma o‘qiydi."}, "page": "03_rnn"}, {"id": "lab:limit/vanishing-gradient", "type": "Limitation", "label": {"ko": "기울기 소실", "en": "Vanishing gradient", "uz": "Gradiyent yo'qolishi"}, "anchor": "#lab", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.", "uz": "Uzoq o‘tmish ta’siri ko‘paytirilib nolga yaqinlashib, o‘qitish ishlamay qolishi."}, "page": "03_rnn"}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "page": "03_rnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "uz": "Uchta eshik bilan uzoq xotirani saqlaydigan RNN."}}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "uz": "Feedforward neyron tarmoq"}, "page": "03_rnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "uz": "01 chizma."}}], "edges": [{"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:uses", "o": "lab:concept/hidden-state", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:uses", "o": "lab:concept/shared-weights-time", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:hasLimitation", "o": "lab:limit/vanishing-gradient", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:limit/vanishing-gradient", "p": "lab:addressedBy", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-03 순환 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/rnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/elman1990"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"순서대로 하나씩 읽으며 은닉 상태를 다음 시점으로 넘기는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}],"lab:uses":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/shared-weights-time"}],"lab:hasLimitation":[{"@id":"lab:limit/vanishing-gradient"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"은닉 상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 내용을 요약한 숫자 묶음(메모). h_t로 쓴다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#math"},{"@id":"lab:concept/shared-weights-time","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시점 간 가중치 공유","@language":"ko"},{"@value":"Weights shared across time","@language":"en"}],"skos:definition":[{"@value":"모든 시점에 같은 가중치를 쓴다. 길이가 달라도 같은 부품으로 읽는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#spec"},{"@id":"lab:limit/vanishing-gradient","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"기울기 소실","@language":"ko"},{"@value":"Vanishing gradient","@language":"en"}],"skos:definition":[{"@value":"먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#lab","lab:addressedBy":[{"@id":"lab:method/lstm"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"03_rnn","lab:anchor":"#limit"},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"03_rnn","lab:anchor":"#limit","lab:prerequisiteOf":[{"@id":"lab:method/rnn"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"elman1990","type":"article-journal","title":"Finding structure in time","author":[{"family":"Elman","given":"Jeffrey L."}],"container-title":"Cognitive Science","volume":"14","issue":"2","page":"179-211","issued":{"date-parts":[[1990]]},"DOI":"10.1207/s15516709cog1402_1","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-03 Rekurrent neyron tarmoq loyiha chizmasi", "number": "03", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/rnn"], "basedOn": ["elman1990", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/03_rnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-03 Rekurrent neyron tarmoq loyiha chizmasi. Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-03 순환 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-03 순환 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "03_rnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

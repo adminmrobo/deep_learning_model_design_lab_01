@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_fnn.html", "en": "01_fnn.en.html", "zh": "01_fnn.zh.html", "ja": "01_fnn.ja.html", "uz": "01_fnn.uz.html", "ru": "01_fnn.ru.html", "vi": "01_fnn.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-01 FNN — Feedforward neyron tarmoq chizmasi | Chuqur o'rganish chizmalar laboratoriyasi 01</title>
+<meta name="description" content="Kirishdan chiqishga bir yo'nalishda oqadigan barcha neyron tarmoqlarning asosiy bo'lagi. Faqat ikki narsani bilish kifoya: og'irlikli yig'indi va faollashtirish funksiyasi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-01 FNN — Feedforward neyron tarmoq chizmasi | Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta property="og:description" content="Kirishdan chiqishga bir yo'nalishda oqadigan barcha neyron tarmoqlarning asosiy bo'lagi. Faqat ikki narsani bilish kifoya: og'irlikli yig'indi va faollashtirish funksiyasi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-01 Feedforward neyron tarmoq chizmasi">
+<meta name="dc.title" content="DL-01 Feedforward neyron tarmoq chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta name="dc.source" content="doi:10.1038/323533a0">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="01_fnn.html"><link rel="alternate" hreflang="en" href="01_fnn.en.html"><link rel="alternate" hreflang="zh-CN" href="01_fnn.zh.html"><link rel="alternate" hreflang="ja" href="01_fnn.ja.html"><link rel="alternate" hreflang="uz" href="01_fnn.uz.html"><link rel="alternate" hreflang="ru" href="01_fnn.ru.html"><link rel="alternate" hreflang="vi" href="01_fnn.vi.html"><link rel="alternate" hreflang="x-default" href="01_fnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL chizmalar laboratoriyasi</a><a href="01_fnn.html" class="here" aria-current="page">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Ko'rib chiqish</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_01"><picture><img src="assets/img/covers/cover_01.webp" width="1600" height="900" alt="Haru chizmachilik stolida chapdan o'ngga faqat chiziqlar bilan bog'langan neyron tarmoq chizmasini yozadi; Doktor, jajji pashsha tadqiqotchisi va AbaBot unga qarab turishibdi. Piksel-art sahna." fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o'rganish chizmalar laboratoriyasi 01 · DL-01</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-01_FNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-01_FNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Yordamchi Haru piksel-art portreti, ko'rsatkich barmoq bilan tushuntiryapti" width="192" height="192"></div>
+        <div>
+          <h1>FNN</h1>
+          <div class="sub">Faqat oldinga oqadigan asosiy chizma</div>
+          <p class="by">DL-01 · Feedforward neyron tarmoq (Feedforward Neural Network) · Yordamchi Haru tomonidan tuzilgan</p>
+          <span class="motto pix">Bo'laklar ikkita — qo'shish va egish.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-01</td><th>Oila</th><td>Asosiy tuzilma oilasi (Haru mas'ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Yordamchi Haru</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>FNN · Feedforward neyron tarmoq</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Bu Haru o'zi chizgan birinchi chuqur o'rganish chizmasi. Sakkiztadan eng sodda, qolgan sakkiz chizma ham shu chizmaning bo'laklarini ishlatadi.</p>
+  <div class="three">
+    <div><b>Nima qiladi</b> — bir nechta sonni olib, ko'paytiradi va qo'shadi, so'ng biroz egib, keyingi qatlamga uzatadi; buni bir necha bor takrorlaydi.</div>
+    <div><b>Nega muhim</b> — signal faqat oldinga oqadigan eng asosiy shakl; CNN, RNN va transformer ichida ham shu bo'lak bor.</div>
+    <div><b>Ishda qayerda</b> — mijoz ma'lumoti bo'yicha ketish-ketmasligini baholash yoki uy sharoitidan narxni bashorat qilish kabi jadval ma'lumotlari bilan ishda bevosita qo'llaniladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Formulani hamkasb yonida bo'lakma-bo'lak so'rab turadi.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>FNN</dt><dd>Feedforward Neural Network — oldinga uzatiladigan neyron tarmoq; signal faqat oldinga oqadi</dd>
+      <dt>ReLU</dt><dd>Rectified Linear Unit — manfiy qiymatni 0 qiladi, musbatni o'zgartirmaydi</dd>
+      <dt>MLP</dt><dd>Multi-Layer Perceptron — ko'p qatlamli perseptron; ko'p qatlamli FNN ning boshqa nomi</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b> bu chizma muallifi<br><span class="tag">Loyiha · raqamlarni e'lon qiladi</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b> formulani o'rniga so'raydi<br><span class="tag">Savollar uchun mas'ul</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>Salom, men Haruman. Birinchi chizmani eng sodda qilib tanladim. Bo'laklar atigi ikki: <b>qo'shish</b> va <b>egish</b>. Shu ikkitasi qo'lingizga o'rganilsa, keyingi sakkiz chizmani o'qish ancha yengil bo'ladi.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma — 1-VARAQ</h2>
+  <p class="lead">Chapdan o'ngga faqat o'qlar boradi. Orqaga qaytadigan chiziq yo'qligi bu chizmaning nomini belgilaydi.</p>
+  <div class="dwg scroll-x"><span class="stamp">Muallif · Haru</span>
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="d1t">
+      <title id="d1t">FNN umumiy tuzilmasi: uchta kirish qatlami, ikkita yashirin qatlam (har biri to'rttadan) va ikkita chiqish qatlami chapdan o'ngga ulangan rasm</title>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g stroke="#1E2F5C" stroke-width="1" opacity=".35">
+        <!-- 입력→은닉1 -->
+        <path d="M150 120 L330 90 M150 120 L330 170 M150 120 L330 250 M150 120 L330 330 M150 210 L330 90 M150 210 L330 170 M150 210 L330 250 M150 210 L330 330 M150 300 L330 90 M150 300 L330 170 M150 300 L330 250 M150 300 L330 330"/>
+        <path d="M370 90 L530 90 M370 90 L530 170 M370 90 L530 250 M370 90 L530 330 M370 170 L530 90 M370 170 L530 170 M370 170 L530 250 M370 170 L530 330 M370 250 L530 90 M370 250 L530 170 M370 250 L530 250 M370 250 L530 330 M370 330 L530 90 M370 330 L530 170 M370 330 L530 250 M370 330 L530 330"/>
+        <path d="M570 90 L730 160 M570 90 L730 260 M570 170 L730 160 M570 170 L730 260 M570 250 L730 160 M570 250 L730 260 M570 330 L730 160 M570 330 L730 260"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="3">
+        <g fill="#cfe8c9"><rect x="112" y="102" width="36" height="36" rx="4"/><rect x="112" y="192" width="36" height="36" rx="4"/><rect x="112" y="282" width="36" height="36" rx="4"/></g>
+        <g fill="#f8e3a3"><rect x="332" y="72" width="36" height="36" rx="4"/><rect x="332" y="152" width="36" height="36" rx="4"/><rect x="332" y="232" width="36" height="36" rx="4"/><rect x="332" y="312" width="36" height="36" rx="4"/>
+          <rect x="532" y="72" width="36" height="36" rx="4"/><rect x="532" y="152" width="36" height="36" rx="4"/><rect x="532" y="232" width="36" height="36" rx="4"/><rect x="532" y="312" width="36" height="36" rx="4"/></g>
+        <g fill="#f6c6cf"><rect x="732" y="142" width="36" height="36" rx="4"/><rect x="732" y="242" width="36" height="36" rx="4"/></g>
+      </g>
+      <g fill="#1E2F5C" font-size="15">
+        <text x="70" y="126">x₁</text><text x="70" y="216">x₂</text><text x="70" y="306">x₃</text>
+        <path d="M768 160 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/><path d="M768 260 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="842" y="165">ŷ₁</text><text x="842" y="265">ŷ₂</text>
+        <text x="96" y="52">Kirish qatlami</text><text x="312" y="52">Yashirin qatlam 1</text><text x="512" y="52">Yashirin qatlam 2</text><text x="716" y="110">Chiqish qatlami</text>
+      </g>
+      <!-- 치수선 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M130 380 H750"/><path d="M130 372 V388 M750 372 V388"/></g>
+      <text x="300" y="404" fill="#2f5fa8" font-size="14">Signal yo'nalishi: chapdan o'ngga (orqaga chiziq yo'q)</text>
+      <!-- 번호 표시 -->
+      <g font-size="14" fill="#fff"><circle cx="130" cy="78" r="13" fill="#D9707E"/><text x="125" y="83">1</text>
+        <circle cx="250" cy="70" r="13" fill="#D9707E"/><text x="245" y="75">2</text>
+        <circle cx="395" cy="60" r="13" fill="#D9707E"/><text x="390" y="65">3</text>
+        <circle cx="790" cy="120" r="13" fill="#D9707E"/><text x="785" y="125">4</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">①~④ raqamlari pastdagi bo'laklar tavsifi tartibiga mos keladi. Har bir yumaloq burchakli to'rtburchak — neyron (hisoblaydigan kichik quti).</p>
+  <div class="review30"><b>30 soniyali takror · chiziqli funksiya</b> Maktabda o'rganilgan y = ax + b ni eslang: a — og'ish, b — yuqoriga-pastga siljitish. Bitta neyron qiladigan hisob shu narsaning ko'p kirishli shakli.</div>
+  <p><b>Chizmadagi o'rni</b> · Bu chizma (FNN) → rasm uchun <a href="02_cnn.html">02 CNN</a>, ketma-ketlikni eslash uchun <a href="03_rnn.html">03 RNN</a> ga ajraladi.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Bo'laklar tavsifi — bir marta o'tganda nima bo'ladi</h2>
+  <p class="lead">Signal bir marta o'tadigan yo'l, chizmadagi raqamlar bo'yicha. Kulrang chiziqlar — Haru amaliyotda aytadigan gaplar.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="1" fill="#1E2F5C"/><rect x="2" y="9" width="12" height="1" fill="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Kirish — jadval qatorini beramiz</h3><p>Bitta mijozning yoshi, foydalanish muddati, shikoyatlar soni kabi jadval qatorini bir necha son bilan beramiz. Har bir son <b>xususiyat (feature)</b> deyiladi.</p>
+      <p class="say">"Birliklar juda farq qilsa (yosh 40, savdo 4,000 mln), avval ularni yaqin oʻlchamga keltiraman."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#D9707E"/><rect x="2" y="7" width="12" height="2" fill="#D9707E"/></svg></div>
+      <div><h3><span>②</span>Og'irlikli yig'indi — muhimlik bilan ko'paytirib qo'shamiz</h3><p>Har bir kirishni muhimligiga (<b>og'irlik w</b>) ko'paytirib yig'amiz, so'ng siljitish qiymati (<b>siljish b</b>) qo'shamiz. Natija z deyiladi.</p>
+      <p class="say">"Shikoyatlar soniga katta og'irlik bersak, shikoyati ko'p mijozda z katta bo'ladi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="12" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="10" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="7" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="3" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Faollashtirish — biroz egamiz</h3><p>z ni faollashtirish funksiyasiga beramiz va egamiz. Egilmasa, qatlamlarni qancha qo'ysak ham natija bitta to'g'ri chiziq bo'lib qoladi. Yashirin qatlamda odatda ReLU (manfiy — 0, musbat — o'zgarishsiz) ishlatiladi.</p>
+      <p class="say">"Egadigan bo'lak bo'lsagina '3 shikoyatgacha xavfsiz, 4 dan keyin xavfli' kabi sinishli qoidani o'rganadi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Chiqish — bashorat ŷ ni beramiz</h3><p>Oxirgi qatlam javob beradi. "Ketadimi?" kabi ehtimol kerak bo'lsa 0–1 ga keltiruvchi sigmoidni, narx kabi istalgan son chiqishi kerak bo'lsa o'zgartirmasdan chiziqli chiqishni ishlatamiz.</p>
+      <p class="say">"ŷ (vay-hat) — 'model taxmin qilgan y' degani; javobdagi haqiqiy y dan ajratish uchun shapka qo'yilgan."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="2" height="12" fill="#1E2F5C"/><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="2" fill="#2e8b57"/><rect x="7" y="7" width="2" height="2" fill="#2e8b57"/><rect x="10" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>O'rganish — xato qadar og'irliklarni tuzatamiz</h3><p>Bashorat ŷ va haqiqiy y orasidagi farq (<b>yo'qotish</b>) o'lchanadi va yo'qotish kamayadigan tomonga og'irliklar bir oz-bir oz tuzatiladi. Qaysi yo'nalishga tuzatishni teskari tarqalish, qancha qadam bilan tuzatishni gradiyent tushish belgilaydi.</p>
+      <p class="say">"Bir marta katta tuzatmaymiz, minglab marta sekin-sekin tuzatamiz."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Kompaniyada mijozlar jadvali bor va "keyingi oyda ketadigan mijozni" oldindan bilmoqchisiz, deylik. Odam qoidalarni bittalab yozishga shartlar juda ko'p. Shunday paytda bu chizma birinchi bo'lib ishlatiladi.</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Bir nechta kirish bir-biriga bog'liq holda javobni belgilaydi, qoidalarni odam to'liq yoza olmaydi.</li>
+        <li><b>Oldingi usulning chegarasi</b> · Bitta to'g'ri chiziq (chiziqli yoki logistik regressiya) "shu chegaradan o'tsa xavf" kabi sinadigan yoki egiladigan qoidani chiza olmaydi.</li>
+        <li><b>Yechim</b> · Og'irlikli yig'indi va egishni bir necha qatlamga qo'ysak, sinishli qoidalarni ulab, ko'p shaklni taxminan ifodalay olamiz.</li>
+      </ol>
+      <p class="easy"><b>Oddiy qilib aytsak</b> · Bitta chizg'ich faqat to'g'ri chiziq chizadi; qisqa chizg'ichlarni bukib ulasangiz, egri chiziqni ham kuzatish mumkin.</p>
+      <p class="calm">Bu yerda to'xtasangiz ham bo'ladi. "Qatlamlarni qo'ysak, sinishli chiziqlar ulanadi" — shu bir gap yetarli.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "z = Σwx + b… Bu o'tkir E belgisi nima? O'qish usulini avval ayting!"</p></div>
+      <p class="school">Maktab matematikasi bilan qaraganda · y = ax + b chiziqli funksiyani ko'p kirishga kengaytirish (5-bob bog'lanishi: neyron tarmoq = murakkab funksiya)</p>
+      <div class="formula">z = w₁x₁ + w₂x₂ + b &nbsp;&nbsp;→&nbsp;&nbsp; ŷ = f(z)</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>Σ</td><td>"Sigma". Hammasini qo'shish belgisi. Bu yerda w₁x₁ + w₂x₂ ning qisqa yozilishi</td></tr>
+        <tr><td>wᵢ</td><td>"ve i". i-chi kirishning muhimligi (og'irlik). O'rganish orqali aniqlanadi</td></tr>
+        <tr><td>b</td><td>"be". Siljish. Grafikni yuqoriga-pastga suradigan qiymat</td></tr>
+        <tr><td>f(z)</td><td>"ef of ze". z ni faollashtirish funksiyasiga bergandan keyingi qiymat</td></tr>
+      </table>
+      <div class="calc"><b class="t">Raqamda bir marta ko'raylik</b>
+        <ol><li>Kirish x₁ = 1, x₂ = 2, og'irliklar w₁ = 0.6, w₂ = 0.2, siljish b = −0.5</li>
+          <li>Og'irlikli yig'indi z = 0.6×1 + 0.2×2 − 0.5 = 0.6 + 0.4 − 0.5 = <b>0.5</b></li>
+          <li>ReLU bo'lsa f(0.5) = <b>0.5</b> (musbat — o'zgarmaydi)</li>
+          <li>Sigmoid bo'lsa f(0.5) = 1 ÷ (1 + e<sup>−0.5</sup>) ≈ <b>0.622</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Ko'paytirib qo'shib, bitta funksiyaga berilsa tugadi ekan! Pastdagi yig'ish stolida o'zim sinab ko'raman!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b> — ishga ariza baholashga o'xshaydi: tajriba, sertifikat, suhbat ballariga har biriga vazn berib qo'shasiz (og'irlikli yig'indi), so'ng "o'tish chizig'idan oshdimi" deb bir marta saralaysiz (faollashtirish). Komissiya bosqichlari ko'p bo'lsa — qatlamlar ko'p.</div>
+    <div><b>Amaliyotda</b> — telekom ketishni bashorat qilishda, bank kartasi bo'yicha shubhali operatsiyalarni baholashda, ko'chmas mulk narxini bashoratda <b>jadval ma'lumotlari</b> bilan ishlatiladi. Jadval ma'lumotlarida daraxtga asoslangan modellar ko'pincha yaxshiroq mos keladi, shuning uchun ikkalasini solishtirib ko'ramiz.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — bitta neyron yig'ish stoli</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b> faollashtirish funksiyasini olib tashlasak nima o'zgaradi? Avval natija ishonarli ko'rinadimi, shuni ko'raylik.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b> Funksiya kerak emas! Og'irlikni katta qiling, yana katta! Faqat sonlarni oshirsangiz, hammasini topasiz!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b> Katta bo'lsa yaxshi deysizmi? Gumonliman. Pastda 'chiziqli'ni tanlab, z ni qancha oshirmang — chiqish egiladimi, tekshirib ko'ring.</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b> Qiymatlarni men o'qib beraman. Suringichni siljitsangiz, hisob har safar bitta qatorda o'zgaradi.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">neuron_bench.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="x1">Kirish x₁ <span class="val" data-for="x1" data-d="1"></span></label><input type="range" id="x1" min="-3" max="3" step="0.1" value="1">
+        <label for="x2">Kirish x₂ <span class="val" data-for="x2" data-d="1"></span></label><input type="range" id="x2" min="-3" max="3" step="0.1" value="2">
+        <label for="w1">Og'irlik w₁ <span class="val" data-for="w1" data-d="1"></span></label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.6">
+        <label for="w2">Og'irlik w₂ <span class="val" data-for="w2" data-d="1"></span></label><input type="range" id="w2" min="-2" max="2" step="0.1" value="0.2">
+        <label for="bb">Siljish b <span class="val" data-for="bb" data-d="1"></span></label><input type="range" id="bb" min="-3" max="3" step="0.1" value="-0.5">
+        <label>Faollashtirish funksiyasi</label>
+        <div id="acts"><button class="btn" data-a="relu">ReLU</button><button class="btn ghost" data-a="sig">Sigmoid</button><button class="btn ghost" data-a="tanh">tanh</button><button class="btn ghost" data-a="lin">Chiziqli</button></div>
+        <button class="btn ghost" id="reset1" type="button">Boshlang'ich qiymatga</button>
+      </div>
+      <div>
+        <svg id="plot1" viewBox="0 0 520 300" role="img" aria-label="Faollashtirish funksiyasi grafigi va joriy z ning o'rni"></svg>
+        <div class="readout" id="out1" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Harning hisoboti</b> · Boshlang'ich qiymatlarda (x₁=1, x₂=2, w₁=0.6, w₂=0.2, b=−0.5) z = 0.5, ReLU chiqishi 0.5, sigmoid chiqishi 0.622. Yuqoridagi qo'lda hisob bilan bir xil.</p>
+    <p><b>Doktorning izohi</b> · Sigmoid 0.622 ni "ketish ehtimoli taxminan 62%" deb o'qiymiz. "Chiziqli"ni tanlasangiz, grafik to'g'ri chiziq bo'ladi va z oshgani sari chiqish cheksiz o'sadi — ehtimol 1 dan katta bo'lib qoladi, bu mantiqsiz. Shuning uchun ehtimol chiqarishda oxirida sigmoid ishlatiladi.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. Yashirin qatlamdagi barcha faollashtirish funksiyalarini 'chiziqli (o'zgarishsiz o'tadigan)' qilsak bo'ladimi?
+J. Ha, bo'ladi. 10 ta qatlam qurilgan, shuning uchun murakkab naqshlarni o'rganadi. Hisob ham tezlashadi.</div>
+    <p>Qayerda xato? Bittasini tanlang.</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="계산이 빨라지는 건 맞아요. 문제는 그다음 문장입니다.">Hisob tezlashadi degani noto'g'ri</button>
+      <button data-k="b">To'g'ri chiziqli hisoblarni bir necha marta ustma-ust qo'ysangiz ham natija baribir bitta to'g'ri chiziq bo'ladi, qatlamlar qo'yishning foydasi yo'qoladi</button>
+      <button data-k="c" data-why="층 수는 문제의 핵심이 아니에요. 100층이어도 선형만 겹치면 한 층과 같아요.">10 ta emas, 100 ta qatlam qo'ysak hal bo'ladi</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 직선을 직선에 넣으면 또 직선이에요. 실험대에서 '선형'을 고르면 그래프가 곧게 펴지는 걸 확인할 수 있어요. 이렇게 확인 질문(가정이 맞나?)을 던지는 습관이 AI 결과를 읽는 힘입니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Chegara 1 · Xotira yo'q</b> — har bir kirishni alohida ko'radi. "Kechagi savdo → bugungi savdo" kabi tartib muhim bo'lgan ma'lumot uchun <a href="03_rnn.html">03 RNN</a> chizmasi kerak.<br>
+    <b>Chegara 2 · Joylashuvni bilmaydi</b> — rasmni bitta qatorga yoyib bersak, "yonma-yon piksellar bog'liq" degan ma'lumot yo'qoladi. Shuning uchun <a href="02_cnn.html">02 CNN</a> chizmasi kerak bo'ldi.<br>
+    <b>Chegara 3 · Bo'laklar tez ko'payadi</b> — har bir neyron boshqalarning hammasiga ulanadi, shuning uchun kirish katta bo'lsa og'irliklar tez ko'payadi.</div>
+  <div class="recap"><b>Xulosa</b> · FNN ① ko'paytirib qo'shadi va ② har qatlamda egadi, signal faqat oldinga oqadi. O'rganish — bashorat bilan javob orasidagi farqni kamaytiradigan qilib og'irliklarni tuzatish.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. FNN da signal qanday oqadi?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Kirish qatlami → yashirin qatlam → chiqish qatlami, faqat bir yo'nalishda</button><button data-k="b" data-why="되돌아가는 선이 있는 것은 03 RNN 도면이에요.">Chiqishdan yana kirishga qaytib aylanadi</button><button data-k="c" data-why="층 순서대로 차례차례 갑니다.">Barcha qatlamlar tasodifiy tartibda hisoblanadi</button></div>
+    <p class="feedback" data-ok="맞아요. 되돌아가는 선이 없어서 '피드포워드'예요."></p></div>
+  <div class="quiz"><p class="qq">S2. "Bu mijoz ketish ehtimoli"ni chiqarmoqchi bo'lsangiz, chiqish qatlamiga qaysi faollashtirish funksiyasi mos?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="ReLU는 0부터 끝없이 커질 수 있어서 확률(0~1)로 읽기 어려워요.">ReLU</button><button data-k="b">Sigmoid</button><button data-k="c" data-why="선형은 1을 넘는 값도 그대로 내보내요.">Chiziqli</button></div>
+    <p class="feedback" data-ok="맞아요. 시그모이드는 어떤 z든 0과 1 사이로 눌러 줘요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Ma'lumot infografikasidagi xulosa kartasi FNN ni "barcha chuqur o'rganish modellarining asosiy bloki" deb yozgan. <b>Manbadagi bu ibora bu sahifada "ko'p chuqur o'rganish modellari ichida bo'lak sifatida mavjud" deb o'zgartirildi.</b> CNN va transformer ichida to'liq ulangan qatlam bor, lekin RBM kabi bu shaklga mos kelmaydigan bo'laklar ham bor. Batafsil ma'lumot <a href="10_review.html#errata">10-chizmaning ko'rib chiqish xatida</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, act='relu';
+  var F={relu:function(z){return Math.max(0,z)},sig:BP.sig,tanh:BP.tanh,lin:function(z){return z}};
+  var NM={relu:'ReLU',sig:'Sigmoid',tanh:'tanh',lin:'Chiziqli'};
+  var ids=['x1','x2','w1','w2','bb'], init={x1:1,x2:2,w1:0.6,w2:0.2,bb:-0.5};
+  function v(i){return +document.getElementById(i).value}
+  function draw(){
+    var z=v('w1')*v('x1')+v('w2')*v('x2')+v('bb'), y=F[act](z), s=$('#plot1');
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(t){return 260+t*40}, Y=function(t){return 150-t*40};
+    for(var g=-6;g<=6;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:290,stroke:'#e6eef9'}))}
+    for(g=-3;g<=3;g++){s.appendChild(BP.svg('line',{x1:20,y1:Y(g),x2:500,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:20,y1:150,x2:500,y2:150,stroke:'#1E2F5C','stroke-width':1.5}));
+    s.appendChild(BP.svg('line',{x1:260,y1:10,x2:260,y2:290,stroke:'#1E2F5C','stroke-width':1.5}));
+    var d='',pen=false;for(var t=-6;t<=6.001;t+=0.05){var yy=F[act](t);if(Math.abs(yy)>3.5){pen=false;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+    s.appendChild(BP.svg('path',{d:d,fill:'none',stroke:'#D9707E','stroke-width':3}));
+    var zc=Math.max(-6,Math.min(6,z)), yc=Math.max(-3.5,Math.min(3.5,y));
+    s.appendChild(BP.svg('line',{x1:X(zc),y1:150,x2:X(zc),y2:Y(yc),stroke:'#2f5fa8','stroke-dasharray':'4 3'}));
+    s.appendChild(BP.svg('circle',{cx:X(zc),cy:Y(yc),r:7,fill:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:28,y:28,'font-size':15,fill:'#1E2F5C'},NM[act]+' · f(z)'));
+    s.appendChild(BP.svg('text',{x:470,y:170,'font-size':14,fill:'#6b6b7a'},'z'));
+    $('#out1').innerHTML='<b>① Og\'irlikli yig\'indi</b> z = '+BP.fmt(v('w1'),1)+'×'+BP.fmt(v('x1'),1)+' + '+BP.fmt(v('w2'),1)+'×'+BP.fmt(v('x2'),1)+' + ('+BP.fmt(v('bb'),1)+') = <b>'+BP.fmt(z,2)+'</b><br>'+
+      '<b>② Faollashtirish</b> '+NM[act]+'('+BP.fmt(z,2)+') = <b>'+BP.fmt(y,3)+'</b>'+
+      (act==='sig'?' → ehtimol sifatida o\'qilsa taxminan '+Math.round(y*100)+'%':'')+(act==='lin'&&Math.abs(y)>1?' → 1 dan oshib ketdi, ehtimol sifatida o\'qib bo\'lmaydi':'');
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',draw)});
+  BP.$$('#acts button').forEach(function(b){b.type='button';b.addEventListener('click',function(){act=b.getAttribute('data-a');BP.$$('#acts button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#reset1').addEventListener('click',function(){ids.forEach(function(i){var e=document.getElementById(i);e.value=init[i];e.dispatchEvent(new Event('input'))});});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="index.html"><small>← Bosh sahifa</small>INDEX · Chizmalar ro'yxati</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="02_cnn.html"><small>Keyingi chizma DL-02 →</small>CNN · Konvolyutsion neyron tarmoq</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "01_fnn", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "uz": "Feedforward neyron tarmoq"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.", "uz": "Kirishdan chiqishga faqat bir yo'nalishda signal oqadigan neyron tarmoq. Aylanish yo'q."}, "page": "01_fnn"}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "uz": "Og'irlikli yig'indi"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.", "uz": "Har bir kirishni muhimligiga (og'irlik) ko'paytirib yig'ilgan va siljish qo'shilgan qiymat z = Σwx + b."}, "page": "01_fnn"}, {"id": "lab:concept/activation", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function", "uz": "Faollashtirish funksiyasi"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.", "uz": "Og'irlikli yig'indini egib, chiziqsizlik qo'shadigan funksiya. ReLU, sigmoid, tanh va boshqalar."}, "page": "01_fnn"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "Loss", "uz": "Yo'qotish"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.", "uz": "Bashorat bilan javob orasidagi farqning o'rtachasi. O'rganish bu qiymatni kamaytiradigan tomonga og'irliklarni tuzatadi."}, "page": "01_fnn"}, {"id": "lab:limit/fnn-no-memory", "type": "Limitation", "label": {"ko": "앞의 입력을 기억하지 못함", "en": "No memory of previous inputs", "uz": "Oldingi kirishni eslay olmaydi"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.", "uz": "Har bir kirishni alohida ko'radi. Tartibli ma'lumot uchun RNN oilasi kerak bo'ladi."}, "page": "01_fnn"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "uz": "Konvolyutsion neyron tarmoq"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "uz": "Filtr bilan fazoviy naqshlarni topadigan neyron tarmoq."}}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "uz": "03-chizma."}}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/weighted-sum", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/activation", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/activation", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:hasLimitation", "o": "lab:limit/fnn-no-memory", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-01 피드포워드 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/rumelhart1986"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}],"lab:uses":[{"@id":"lab:concept/weighted-sum"},{"@id":"lab:concept/activation"}],"lab:hasLimitation":[{"@id":"lab:limit/fnn-no-memory"}],"lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math"},{"@id":"lab:concept/activation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"Loss","@language":"en"}],"skos:definition":[{"@value":"예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:limit/fnn-no-memory","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"앞의 입력을 기억하지 못함","@language":"ko"},{"@value":"No memory of previous inputs","@language":"en"}],"skos:definition":[{"@value":"입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"rumelhart1986","type":"article-journal","title":"Learning representations by back-propagating errors","author":[{"family":"Rumelhart","given":"David E."},{"family":"Hinton","given":"Geoffrey E."},{"family":"Williams","given":"Ronald J."}],"container-title":"Nature","volume":"323","page":"533-536","issued":{"date-parts":[[1986]]},"DOI":"10.1038/323533a0","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-01 Feedforward neyron tarmoq chizmasi", "number": "01", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["rumelhart1986", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/01_fnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-01 Feedforward neyron tarmoq chizmasi. Chuqur o'rganish chizmalar laboratoriyasi 01 v1.0.", "title_ko": "DL-01 피드포워드 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-01 피드포워드 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "01_fnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

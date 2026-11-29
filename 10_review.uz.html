@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "10_review.html", "en": "10_review.en.html", "zh": "10_review.zh.html", "ja": "10_review.ja.html", "uz": "10_review.uz.html", "ru": "10_review.ru.html", "vi": "10_review.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-10 ekspertiza — umumiy chizma ekspertizasi | Chuqur o'rganish loyiha chizmalari laboratoriyasi 01</title>
+<meta name="description" content="To'qqiz chizmani bitta varaqqa jamlagan umumiy chizmani Meva pashshasi tadqiqotchisi va AbaBot ekspertiza qiladi. Manba hujjatda topilgan xato va tuzatishlar qizil qalam bilan belgilanadi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-10 ekspertiza — umumiy chizma ekspertizasi | Chuqur o'rganish loyiha chizmalari laboratoriyasi 01">
+<meta property="og:description" content="To'qqiz chizmani bitta varaqqa jamlagan umumiy chizmani Meva pashshasi tadqiqotchisi va AbaBot ekspertiza qiladi. Manba hujjatda topilgan xato va tuzatishlar qizil qalam bilan belgilanadi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_10.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-10 umumiy chizma ekspertizasi">
+<meta name="dc.title" content="DL-10 umumiy chizma ekspertizasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="10_review.html"><link rel="alternate" hreflang="en" href="10_review.en.html"><link rel="alternate" hreflang="zh-CN" href="10_review.zh.html"><link rel="alternate" hreflang="ja" href="10_review.ja.html"><link rel="alternate" hreflang="uz" href="10_review.uz.html"><link rel="alternate" hreflang="ru" href="10_review.ru.html"><link rel="alternate" hreflang="vi" href="10_review.vi.html"><link rel="alternate" hreflang="x-default" href="10_review.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL loyiha chizmalari laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html" class="here" aria-current="page">10 ekspertiza</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_10"><picture><img src="assets/img/covers/cover_10.webp" width="1600" height="900" alt="Meva pashshasi tadqiqotchisi to'qqiz varaqli chizma taxtasidagi bir joyni qizil qalam bilan doira qilmoqda, AbaBot esa abak va chek-listi bilan sanayapti, Doktor va Haru · Moa · Sia orqadan kuzatmoqda — piksel-art" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o'rganish loyiha chizmalari laboratoriyasi 01 · DL-10</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-10_REVIEW.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>fly+robo@lab</b>:~$ open DL-10_REVIEW.blueprint</p>
+      <div class="hero">
+        <div class="who two"><img src="assets/img/chars/fly_e10.webp" alt="Qisqichli taxtani ushlagan Meva pashshasi tadqiqotchisi" width="192" height="192"><img src="assets/img/chars/robo_e10.webp" alt="Belgi qo'yayotgan AbaBot" width="192" height="192"></div>
+        <div>
+          <h1>REVIEW</h1>
+          <div class="sub">Meva pashshasi va AbaBot to'qqiz varaqni bitta varaqqa qo'yib ekspertiza qilishmoqda</div>
+          <p class="by">DL-10 · Umumiy chizma ekspertizasi (Design review of 9 models) · Ekspertiza · Meva pashshasi tadqiqotchisi &amp; AbaBot tomonidan tayyorlangan</p>
+          <span class="motto pix">Kattani shubha bilan qarang, raqamlarni sanab ko'ring.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-10</td><th>Oila</th><td>Tekshiruv</td></tr>
+        <tr><th>Tuzuvchi</th><td>To'qqiz chizma tayyorlagan: yordamchi Haru · stajyor Moa · stajyor Sia</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot</td></tr>
+        <tr><th>Model</th><td>9 model umumiy nazorati · umumiy chizmani ekspertiza qilish</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Yangi kelganlar uchun — ekspertiza chizmasi 3 qatorda</h2>
+  <p class="lead">Haru, Moa va Sia chizgan to'qqiz varaqni bitta varaqqa jamlab, Meva pashshasi tadqiqotchisi va AbaBot ekspertiza qildi. Yakuniy tasdiqni Doktor berdi.</p>
+  <div class="three">
+    <div><b>Nima qilindi</b>To'qqiz chizma bitta varaqda (umumiy chizma) joylashtirildi va manba hujjatdagi raqamlar, nomlar va da'volar bir-biri bilan solishtirildi.</div>
+    <div><b>Nega muhim</b>Chizmalar aynan shu holida ishonib ishlatiladigan hujjat, shuning uchun bitta raqam xato bo'lsa ham o'quvchi chalg'iydi. Manba hujjatdan haqiqatan noto'g'ri bo'lgan 4 joy va ortiqcha ta'kidlangan 3 ibora topildi.</div>
+    <div><b>Ishda qo'llash</b>AI yasagan rasm yoki xulosani olganda "raqamlarni sanash, katta da'volarga shubha bilan qarash" odatidan foydalanish mumkin.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Bu sahifa uchun to'qqiz chizmani to'liq o'qimagan bo'lsangiz ham, umumiy chizmadan teskari o'qib chiqsangiz bo'ladi.</p>
+  <details><summary>Ekspertizada ishlatilgan izohlar</summary>
+    <dl class="abbr">
+      <dt>Tuzatish</dt><dd>Manba hujjat noto'g'ri bo'lgani uchun chizmada o'zgartirilgan joylar</dd>
+      <dt>To'ldirish</dt><dd>Noto'g'ri emas, lekin chalg'itishi mumkin bo'lgani uchun izoh qo'shilgan joylar</dd>
+      <dt>Umumiy chizma</dt><dd>Bir nechta chizmani bitta varaqqa jamlab, ular orasidagi bog'liqlikni ko'rsatadigan chizma</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Ekspertizada qatnashganlar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/fly_e10.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b>ekspertiza · shubha qiluvchi<br><span class="tag">katta da'volarni tekshirish</span></div>
+    <div class="me"><img src="assets/img/chars/robo_e10.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b>ekspertiza · sanovchi<br><span class="tag">raqam va son tekshiruvi</span></div>
+    <div><img src="assets/img/chars/doc_e10.webp" alt="Doktor" width="84" height="84"><b>Doktor</b>yakuniy tasdiq<br><span class="tag">hukm</span></div>
+    <div><img src="assets/img/chars/asst_e13.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b>01 · 02 · 09 tayyorlagan<br><span class="tag">asosiy tuzilma</span></div>
+    <div><img src="assets/img/chars/moa_e13.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b>03 · 04 · 05 tayyorlagan<br><span class="tag">tartib · xotira</span></div>
+    <div><img src="assets/img/chars/sia_e13.webp" alt="Stajyor Sia" width="84" height="84"><b>Stajyor Sia</b>06 · 07 · 08 tayyorlagan<br><span class="tag">siqish · generatsiya</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/fly_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Meva pashshasi</b>Men kichkinaman, shuning uchun katta gapni eshitsam avval shubhalanaman. "Hamma", "doim", "yengib o'tadi" kabi so'zlar chiqsa, haqiqatan shunday ekanini dalil bilan qidirib ko'raman.</div></div>
+  <div class="say-row right"><img src="assets/img/chars/robo_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">AbaBot</b>Men sanashni yaxshi ko'raman! Raqamlar 1, 2, 3, 4, 5 tartibida ketayaptimi, jadval ustunlari to'g'rimi, so'z harflari to'g'rimi — hammasini sanab chiqdim! Bu safar baland gapirmay, aniq sanadim!</div></div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy chizma — SHEET 10 · to'qqiz varaq bitta varaqda</h2>
+  <p class="lead">Uchta qator uchta guruh. Chizmani bossangiz, pastda bir qatorli izoh va tezkor havola chiqadi. Kulrang o'qlar "bu qismni ijaraga olib ishlatadi" degan bog'liqlikni bildiradi.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#d9443a;border-color:#d9443a">Ekspertiza · Meva pashshasi · AbaBot</span>
+    <svg viewBox="0 0 960 640" role="img" aria-labelledby="d10t" id="sheet10">
+      <title id="d10t">Umumiy chizma: birinchi qator asosiy tuzilma guruhi (FNN, CNN, Transformer, Haru), ikkinchi qator tartib · xotira guruhi (RNN, LSTM, GRU, Moa), uchinchi qator siqish · generatsiya guruhi (autoencoder, DBN, GAN, Sia). FNN dan CNN va RNN ga, RNN dan LSTM, GRU va Transformer ga o'qlar bog'lanadi</title>
+      <defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b8"/></marker></defs>
+      <g font-size="13"><text x="10" y="30" fill="#D9707E">Asosiy tuzilma · Haru</text><text x="10" y="240" fill="#B47B32">Tartib · xotira · Moa</text><text x="10" y="450" fill="#6E5BA8">Siqish · generatsiya · Sia</text></g>
+      <!-- 카드 틀 -->
+      <g class="mini" data-k="01" tabindex="0" role="button" aria-label="01 FNN"><rect x="20" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="34" y="64" font-size="15" fill="#1E2F5C">01 FNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="60" y="90" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="130" width="18" height="18" fill="#cfe8c9"/><rect x="60" y="170" width="18" height="18" fill="#cfe8c9"/><rect x="140" y="80" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="115" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="150" width="18" height="18" fill="#f8e3a3"/><rect x="140" y="185" width="18" height="18" fill="#f8e3a3"/><rect x="220" y="115" width="18" height="18" fill="#f6c6cf"/><rect x="220" y="155" width="18" height="18" fill="#f6c6cf"/></g>
+        <path d="M78 99L140 89M78 99L140 124M78 139L140 159M78 179L140 194M78 139L140 89M78 179L140 124M158 89L220 124M158 124L220 164M158 159L220 124M158 194L220 164" stroke="#1E2F5C" opacity=".35"/></g>
+      <g class="mini" data-k="02" tabindex="0" role="button" aria-label="02 CNN"><rect x="330" y="40" width="280" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="344" y="64" font-size="15" fill="#1E2F5C">02 CNN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="350" y="90" width="80" height="80" fill="#c9d6ea"/><rect x="350" y="90" width="30" height="30" fill="none" stroke="#D9707E" stroke-width="3"/><rect x="456" y="100" width="50" height="50" fill="#dbe7fb"/><rect x="448" y="108" width="50" height="50" fill="#dbe7fb"/><rect x="526" y="120" width="28" height="28" fill="#d8efd9"/><rect x="572" y="112" width="14" height="14" fill="#f6c6cf"/><rect x="572" y="136" width="14" height="14" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="09" tabindex="0" role="button" aria-label="09 Transformer"><rect x="640" y="40" width="300" height="170" rx="10" fill="#fff" stroke="#D9707E" stroke-width="3"/><text x="654" y="64" font-size="15" fill="#1E2F5C">09 TRANSFORMER</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="680" y="80" width="90" height="110" rx="8" fill="#eef8ef" stroke="#2e8b57"/><rect x="690" y="150" width="70" height="28" fill="#f6c6cf"/><rect x="690" y="100" width="70" height="28" fill="#dbe7fb"/><rect x="810" y="80" width="100" height="110" rx="8" fill="#fff4f5" stroke="#D9707E"/><rect x="820" y="150" width="80" height="26" fill="#f6c6cf"/><rect x="820" y="118" width="80" height="24" fill="#e6dcf5"/><rect x="820" y="88" width="80" height="24" fill="#dbe7fb"/></g><path d="M770 130 H806" stroke="#2e8b57" stroke-width="2"/></g>
+      <g class="mini" data-k="03" tabindex="0" role="button" aria-label="03 RNN"><rect x="20" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="34" y="274" font-size="15" fill="#1E2F5C">03 RNN</text>
+        <g stroke="#1E2F5C" stroke-width="2" fill="#cfe8c9"><rect x="50" y="320" width="44" height="34" rx="5"/><rect x="130" y="320" width="44" height="34" rx="5"/><rect x="210" y="320" width="44" height="34" rx="5"/></g><path d="M94 337H130M174 337H210" stroke="#B47B32" stroke-width="3"/>
+        <g fill="#cfe0f7" stroke="#1E2F5C"><circle cx="72" cy="395" r="10"/><circle cx="152" cy="395" r="10"/><circle cx="232" cy="395" r="10"/></g><g fill="#f6c6cf" stroke="#1E2F5C"><circle cx="72" cy="296" r="10"/><circle cx="152" cy="296" r="10"/><circle cx="232" cy="296" r="10"/></g></g>
+      <g class="mini" data-k="04" tabindex="0" role="button" aria-label="04 LSTM"><rect x="330" y="250" width="280" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="344" y="274" font-size="15" fill="#1E2F5C">04 LSTM</text>
+        <path d="M345 300H595" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="370" y="350" width="40" height="30" fill="#fbecc0"/><rect x="420" y="350" width="40" height="30" fill="#dbe7fb"/><rect x="470" y="350" width="40" height="30" fill="#e6dcf5"/><rect x="530" y="360" width="40" height="30" fill="#fbecc0"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="390" cy="300" r="9"/><circle cx="465" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="05" tabindex="0" role="button" aria-label="05 GRU"><rect x="640" y="250" width="300" height="170" rx="10" fill="#fff" stroke="#B47B32" stroke-width="3"/><text x="654" y="274" font-size="15" fill="#1E2F5C">05 GRU</text>
+        <path d="M655 300H925" stroke="#B47B32" stroke-width="5"/><g stroke="#1E2F5C" stroke-width="2"><rect x="700" y="350" width="44" height="30" fill="#fbecc0"/><rect x="770" y="350" width="44" height="30" fill="#fbecc0"/><rect x="840" y="350" width="50" height="30" fill="#dbe7fb"/></g><g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="820" cy="300" r="9"/><circle cx="880" cy="300" r="9"/></g></g>
+      <g class="mini" data-k="06" tabindex="0" role="button" aria-label="06 Autoencoder"><rect x="20" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="34" y="484" font-size="15" fill="#1E2F5C">06 AUTOENCODER</text>
+        <path d="M70 500 L140 535 L140 575 L70 610 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><rect x="150" y="540" width="20" height="30" fill="#e6dcf5" stroke="#1E2F5C" stroke-width="2"/><path d="M250 500 L180 535 L180 575 L250 610 Z" fill="#d8efd9" stroke="#1E2F5C" stroke-width="2"/></g>
+      <g class="mini" data-k="07" tabindex="0" role="button" aria-label="07 DBN"><rect x="330" y="460" width="280" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="344" y="484" font-size="15" fill="#1E2F5C">07 DBN</text>
+        <g stroke="#1E2F5C" stroke-width="2"><rect x="380" y="590" width="180" height="22" rx="6" fill="#cfe0f7"/><rect x="395" y="556" width="150" height="22" rx="6" fill="#e6dcf5"/><rect x="410" y="522" width="120" height="22" rx="6" fill="#e6dcf5"/><rect x="440" y="496" width="60" height="18" rx="6" fill="#f6c6cf"/></g></g>
+      <g class="mini" data-k="08" tabindex="0" role="button" aria-label="08 GAN"><rect x="640" y="460" width="300" height="170" rx="10" fill="#fff" stroke="#6E5BA8" stroke-width="3"/><text x="654" y="484" font-size="15" fill="#1E2F5C">08 GAN</text>
+        <path d="M670 520 L740 535 L740 585 L670 600 Z" fill="#dbe7fb" stroke="#1E2F5C" stroke-width="2"/><path d="M820 520 L890 535 L890 585 L820 600 Z" fill="#f6c6cf" stroke="#1E2F5C" stroke-width="2"/><path d="M744 560 H816" stroke="#1E2F5C" stroke-width="2"/><path d="M855 600 C 855 625, 705 625, 705 602" stroke="#d9443a" stroke-dasharray="4 3" fill="none" stroke-width="2"/></g>
+      <!-- 관계 -->
+      <g stroke="#9aa4b8" stroke-width="2.5" fill="none" stroke-dasharray="7 5">
+        <path d="M300 125 H326" marker-end="url(#ar10)"/><path d="M160 210 V246" marker-end="url(#ar10)"/>
+        <path d="M300 335 H326" marker-end="url(#ar10)"/><path d="M610 335 H636" marker-end="url(#ar10)"/>
+        <path d="M610 220 C 625 240, 640 230, 650 214" marker-end="url(#ar10)"/>
+        <path d="M300 545 H326" marker-end="url(#ar10)"/><path d="M610 545 H636" marker-end="url(#ar10)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="readout" id="pick10" aria-live="polite">Chizmalardan birini bosing.</div>
+  <p class="dwg-cap">O'qlar faqat asosiy bog'liqliklarni ko'rsatadi. Masalan, CNN, GAN va Transformer ichida ham 01 FNN qatlamlari qism sifatida bor.</p>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2><span class="no">04</span>Ekspertiza usuli — ikki kishining tekshiruv varaqlari</h2>
+  <div class="daily">
+    <div><b>Meva pashshasining varag'i · shubha qilish</b>① "hamma · doim · yengib o'tadi" kabi katta so'zlar bormi → dalil izlanadi<br>② Bu model hozir ham ko'p ishlatiladimi → sana tekshiriladi<br>③ Tur nomlari (generativ, diskriminativ, nazoratli, nazoratsiz) to'g'rimi → ta'rif bilan solishtiriladi</div>
+    <div><b>AbaBotning varag'i · sanash</b>① Raqamlar 1, 2, 3… ketma-ketligida ketyaptimi<br>② Jadval ustunlari va qatorlari to'g'rimi, boshqa qator matni aralashmaganmi<br>③ So'z harflari va belgilar to'g'rimi<br>④ Chizmadagi "sonlar bilan bir marta hisoblash"ni kalkulyatorda qayta sanash</div>
+  </div>
+  <div class="recap"><b>AbaBotning hisob tekshiruvi</b> · To'qqiz chizmaning qo'lda hisoblangan misollari (og'irlik yig'indisi 0.5, chegara 3, xotira 0.762→0.0014, eslab qolish 0.567, aralashtirish 0.62, qism 75%, xato 1.0, ehtimol 0.711, D* 0.881, nisbat 0.401·0.198·0.401) hammasi qayta sanaldi va to'g'ri chiqdi. Tajriba stendi ham bir xil qiymat beradi.</div>
+</div></section>
+
+<section id="errata"><div class="wrap">
+  <h2><span class="no">05</span>Ekspertiza xulosasi — qizil qalam yozuvlari</h2>
+  <p class="lead">Manba — "9 Deep Learning Algorithms Every Engineer Should Know" infografikasining 10 sahifasi (muallif ko'rsatilmagan). Chizmalar hammasi qaytadan chizildi va quyidagi bandlar hisobga olindi.</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:760px">
+    <tr><th>Raqam</th><th>Chizma</th><th>Manba hujjat</th><th>Nima noto'g'ri edi</th><th>Chizmada</th><th>Tekshiruv</th></tr>
+    <tr><td>E1</td><td><a href="03_rnn.html#memo">03 RNN</a></td><td class="bad">Hissiyot tahlili misolidagi yashirin holat h₁, h₂, h₂, h₃, h₅ · to'rtinchi kirish xₜ</td><td>Raqamlar takrorlanib, biri tushib qolgan. Har bir tartibda xotira boshqa qiymat</td><td class="good">h₁~h₅, x₁~x₅ <b>(tuzatildi)</b></td><td>AbaBot</td></tr>
+    <tr><td>E2</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">"DBN vs boshqa modellar" jadvali: ustunlar siljigan, "Supervised modelen", "pɑd", CNN qatorida "siqish · qayta tiklash", RNN qatorida "fazoviy ma'lumot · tasvir"</td><td>Buzilgan harflar, boshqa qator matni aralashgan</td><td class="good">Jadval qaytadan yasaldi <b>(tuzatildi)</b></td><td>AbaBot</td></tr>
+    <tr><td>E3</td><td><a href="07_dbn.html#memo">07 DBN</a></td><td class="bad">Autoencoder turi = "generativ (Generative)"</td><td>Oddiy autoencoder yangi ma'lumot chiqaradigan qurilma emas (VAE esa generativ model)</td><td class="good">"Tasvir o'rganish" <b>(tuzatildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>E4</td><td><a href="08_gan.html#memo">08 GAN</a></td><td class="bad">"G ninimizes the chance…"</td><td>Imlo xatosi</td><td class="good">minimizes (kamaytiradi) <b>(tuzatildi)</b></td><td>AbaBot</td></tr>
+    <tr><td>E5</td><td><a href="01_fnn.html#memo">01 FNN</a></td><td class="bad">"Ko'p chuqur o'rganish modellarining asosiy bloki"</td><td>Katta gap. RBM kabi bu shaklga kirmaydigan qismlar ham bor</td><td class="good">"Ko'p chuqur o'rganish modellari ichida qism sifatida" <b>(tuzatildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>E6</td><td><a href="04_lstm.html#memo">04 LSTM</a></td><td class="bad">Gradient yo'qolishini "yengib o'tadi (overcomes)"</td><td>Unutish eshigi 1 dan kichik bo'lsa, uzoq o'tmish baribir kamayib boradi</td><td class="good">"Keskin yengillashtiradi" <b>(tuzatildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>E7</td><td>Umumiy karta</td><td class="bad">CNN = "kompyuter ko'rishining eng yaxshi tanlovi (Best choice)"</td><td>Qat'iy hukm. Hozir vision transformer ham keng ishlatiladi, ma'lumot va resursga qarab tanlanadi</td><td class="good">"Foto va video ishlarining asosiy loyihasi" <b>(tuzatildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>S1</td><td><a href="02_cnn.html#memo">02 CNN</a></td><td>Konvolyutsiya hisobi</td><td>Vosita filtrni teskari qilmaydi (kross-korrelyatsiya)</td><td>Izoh qo'shildi <b>(to'ldirildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>S2</td><td><a href="05_gru.html#memo">05 GRU</a></td><td>hₜ = (1 − zₜ)h̃ₜ + zₜhₜ₋₁</td><td>Ba'zi manbalarda zₜ ma'nosi teskari berilgan</td><td>"zₜ katta bo'lsa eski xotira saqlanadi" qilib birxillashtirildi <b>(to'ldirildi)</b></td><td>AbaBot</td></tr>
+    <tr><td>S3</td><td><a href="06_autoencoder.html#memo">06 AE</a></td><td>Autoencoder va PCA jadvali</td><td>Chiziqli autoencoder PCA bilan bir xil fazoni topadi</td><td>Izoh qo'shildi <b>(to'ldirildi)</b></td><td>Pashsha</td></tr>
+    <tr><td>S4</td><td><a href="09_transformer.html#memo">09 Transformer</a></td><td>Enkoder-dekoder tuzilmasi</td><td>Hozirgi GPT turkumi faqat dekoderni ishlatadi, cross-attention yo'q</td><td>Izoh qo'shildi <b>(to'ldirildi)</b></td><td>Pashsha</td></tr>
+  </table>
+  </div>
+  <div class="say-row neutral" style="margin-top:20px"><img src="assets/img/chars/doc_e10.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor · yakuniy hukm</b>7 ta tuzatish va 4 ta to'ldirish hammasi aks etgani tasdiqlandi. <b>To'qqiz chizma tasdiqlandi.</b> Manba xulosasi ko'z bilan tez ko'rish uchun qulay, lekin rasm va jadvallarni odam ham, AI ham yasaganda xato qilishi mumkin. Raqamlarni sanang, katta gaplarga shubha qiling — ikki ekspertning odatini o'zingiz ham oling.</div></div>
+</div></section>
+
+<section id="spot"><div class="wrap">
+  <h2><span class="no">06</span>AI hukm burchagi — xatoni o'zingiz toping</h2>
+  <p class="lead">Ekspertiza xulosasini yoping va faqat manba hujjat jumlalariga qarab muammoni toping. AI yasagan xulosa rasmini olganingizni tasavvur qiling.</p>
+  <div class="judge">
+    <h3>① Bu ketma-ketlikda qaysi joy g'alati?</h3>
+    <div class="ai-out">So'z:   I    love   deep   learning   !
+Kirish:  x₁   x₂     x₃     xₜ         x₅
+Xotira:  h₁   h₂     h₂     h₃         h₅</div>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="단어 다섯 개에 입력 다섯 개라 개수는 맞아요. 이름을 하나씩 세어 보세요.">So'zlar soni va kirishlar soni bir xil emas</button><button data-k="b">Xotira raqami h₂ ni ikki marta yozgan, h₄ tushib qolgan va to'rtinchi kirish x₄ o'rniga xₜ deb yozilgan</button><button data-k="c" data-why="RNN은 단어마다 메모를 하나씩 만들어서 이 모양 자체는 맞아요.">RNN har bir so'z uchun xotira yaratmaydi</button></div>
+    <p class="feedback" data-ok="맞아요. 주판봇의 방법: 1, 2, 3, 4, 5로 소리 내어 세어 보기."></p>
+  </div>
+  <div class="judge">
+    <h3>② Bu gapda qaysi so'zga shubha qilish kerak?</h3>
+    <div class="ai-out">"LSTM standart RNN ning gradient yo'qolish muammosini yengib o'tadi."</div>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="LSTM이 RNN의 한 종류인 건 맞아요.">"LSTM" va "RNN" o'rtasida bog'liqlik yo'q</button><button data-k="b" data-why="기울기 소실은 실제로 RNN의 대표적인 문제예요.">"Gradient yo'qolishi" RNN da mavjud emas</button><button data-k="c">"Yengib o'tadi" — faqat keskin kamaytiradi, unutish eshigi 1 dan kichik bo'lsa uzoq o'tmish baribir kamayadi</button></div>
+    <p class="feedback" data-ok="맞아요. 초파리의 방법: 큰 말(극복·모든·항상)을 만나면 '정말 완전히?'라고 되묻기."></p>
+  </div>
+  <div class="judge">
+    <h3>③ Bu jadval qatorida qaysi joy g'alati?</h3>
+    <div class="ai-out">Model: CNN | Tur: diskriminativ | O'rganish: nazoratli | Yaxshi bajaradigan ish: yaxshi siqish · qayta tiklash, o'lchamni kamaytirish</div>
+    <div class="choices" data-answer="a"><button data-k="a">"Yaxshi siqish · qayta tiklash, o'lchamni kamaytirish" autoencoder qatorining mazmuni. CNN esa rasm va videodagi fazoviy ma'lumotni yaxshi qayta ishlaydi</button><button data-k="b" data-why="CNN은 정답표로 배우는 지도 학습에 주로 써요.">CNN faqat nazoratsiz o'rganadi</button><button data-k="c" data-why="분류에 쓰는 CNN은 판별 모델이 맞아요.">CNN generativ model</button></div>
+    <p class="feedback" data-ok="맞아요. 표는 줄마다 다른 모델을 보고 '이 설명이 이 줄에 맞나'를 확인해야 해요."></p>
+  </div>
+</div></section>
+
+<section id="choose"><div class="wrap">
+  <h2><span class="no">07</span>Qaysi chizmani olish kerak — ekspertlar xulosasi</h2>
+  <p class="lead">Avval ma'lumot shakli va maqsad bo'yicha toraytiriladi, keyin ma'lumot hajmi va hisoblash resursi bo'yicha tanlanadi. "Hozirgi qo'llanilishi" 2026 yildagi ekspertlarning sifat bahosi, reyting emas.</p>
+  <div class="scroll-x">
+  <table class="diff" style="min-width:720px">
+    <tr><th>Ma'lumot · maqsad</th><th>Avval olinadigan chizma</th><th>Birga solishtiriladigan chizma</th><th>Hozirgi qo'llanilishi (ekspert bahosi)</th></tr>
+    <tr><td>Jadval ma'lumoti bilan hukm chiqarish/bashorat</td><td><a href="01_fnn.html">01 FNN</a></td><td>Daraxt oilasidagi mashinaviy o'rganish</td><td>Ko'p ishlatiladi (boshqa modellar qismi sifatida ham)</td></tr>
+    <tr><td>Foto va video hukmi</td><td><a href="02_cnn.html">02 CNN</a></td><td><a href="09_transformer.html">09 vision transformer</a></td><td>Ko'p ishlatiladi</td></tr>
+    <tr><td>Qisqa vaqt qatori · ketma-ketlik</td><td><a href="05_gru.html">05 GRU</a> · <a href="04_lstm.html">04 LSTM</a></td><td><a href="03_rnn.html">03 RNN</a> (solishtirish uchun)</td><td>Vaziyatga qarab (vaqt qatori · kichik qurilma)</td></tr>
+    <tr><td>Uzun matn · hujjat · suhbat</td><td><a href="09_transformer.html">09 Transformer</a></td><td>Oldindan o'qitilgan til modeli</td><td>Ko'p ishlatiladi</td></tr>
+    <tr><td>Javobsiz anomaliya topish</td><td><a href="06_autoencoder.html">06 Autoencoder</a></td><td>Statistik anomaliya aniqlash</td><td>Vaziyatga qarab</td></tr>
+    <tr><td>Haqiqiyga o'xshash ma'lumot yasash</td><td><a href="08_gan.html">08 GAN</a></td><td>Diffuziya modeli, VAE</td><td>Vaziyatga qarab (rasm generatsiyasida asosiy — diffuziya modeli)</td></tr>
+    <tr><td>Chuqur o'rganish tarixini tushunish</td><td><a href="07_dbn.html">07 DBN</a></td><td>—</td><td>Yangi loyihada deyarli ishlatilmaydi (tarixiy)</td></tr>
+  </table>
+  </div>
+  <div class="talk" style="margin-top:20px">
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Unda eng katta transformerni hamma ish uchun ishlatsa bo'ladi!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b>Hamma ish uchunmi? Yana katta gap. Jadval ma'lumoti ming qatorli ishga transformer qo'ysangiz sekin bo'ladi va balki yomonroq ishlaydi. Avval kichikini sinab ko'ring, keyin kattalashtiring.</p></div>
+    <div class="line"><img src="assets/img/chars/doc_e08.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b>Ikkalangiz ham to'g'ri aytdingiz. Katta model kuchli bo'lishi rost, ammo hukm ma'lumot bilan chiqariladi. Bir xil ma'lumotda kichik va katta loyihani yonma-yon sinab tanlang. Buni oxirgi bo'limdagi amaliyot maydonida o'zingiz ham qilib ko'rishingiz mumkin.</p></div>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu ekspertizaning cheklovlari → amaliyot maydoni</h2>
+  <div class="limit"><b>Cheklov 1 · faqat bitta manba bilan solishtirildi</b> — asl maqola (har bir chizma to'plamidagi adabiyotlar ro'yxati) faqat asosiy formula va nomlar bo'yicha solishtirildi, hamma tafsilotlar tekshirilmadi.<br>
+    <b>Cheklov 2 · "hozirgi qo'llanilishi" sifat bahosi</b> — qo'llanish statistikasi o'lchangan qiymat emas, 2026 yildagi ekspertlar mulohazasi. Soha va vaqtga qarab o'zgarishi mumkin.<br>
+    <b>Cheklov 3 · tajriba stendi soddalashtirildi</b> — to'qqiz tajriba stendi tushunchani ko'rsatish uchun sonlarni kichik, formulalarni sodda qilgan. Haqiqiy modellar ancha katta, natija ma'lumotga qarab o'zgaradi.</div>
+  <div class="recap"><b>Xulosa</b> · Ekspertiza bilan 7 ta tuzatish va 4 ta to'ldirish kiritilib, to'qqiz chizma tasdiqlandi. O'rgangan loyihani mijoz topshirig'iga mos tanlab ko'rish uchun <a href="practice/index.html">amaliyot maydoni · loyiha buyurtma qabulxonasi</a>ga o'ting.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">Q1. AbaBotning ekspertiza usuliga eng yaqini qaysi?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="큰 말을 의심하는 것은 초파리의 방법이에요.">"Hamma", "doim" kabi so'zlarga shubha qiladi</button><button data-k="b">Raqam, jadval ustuni, harf va hisoblarni birma-bir sanab qayta tekshiradi</button><button data-k="c" data-why="감수는 그림의 예쁨보다 정확성을 봐요.">Rasmning rangi chiroyli-chiroyli emasligini ko'radi</button></div>
+    <p class="feedback" data-ok="맞아요. 이번 주판봇은 크게 말하는 대신 정확하게 셌어요."></p></div>
+  <div class="quiz"><p class="qq">Q2. Oddiy autoencoderni "generativ model" emas, "tasvir o'rganish" deb tuzatishning sababi nima?</p>
+    <div class="choices" data-answer="a"><button data-k="a">U siqib, qayta tiklaydigan qurilma, yangi ma'lumot chiqarish uchun yasalmagan (shunday tuzatilgan VAE esa generativ model)</button><button data-k="b" data-why="오토인코더도 정답표 없이 배우는 게 맞아요. 문제는 '생성'이라는 분류예요.">Autoencoder doim javob kaliti talab qiladi</button><button data-k="c" data-why="오토인코더는 신경망이 맞아요.">Autoencoder neyron tarmoq emas</button></div>
+    <p class="feedback" data-ok="맞아요. 종류 이름은 정의와 대조해서 확인해요."></p></div>
+</div></section>
+
+<script>
+(function(){
+  var I={'01':['Haru','Asosiy tuzilma','Kirish→chiqish bir yo‘nalishda. Ko‘paytirib qo‘shish, so‘ng egish.','01_fnn.html'],'02':['Haru','Asosiy tuzilma','Bitta filtr butun rasm bo‘ylab. Foto va video tasnifi.','02_cnn.html'],'09':['Haru','Asosiy tuzilma','Ball→nisbat→aralashtirish. Bugungi AI ning asosi.','09_transformer.html'],
+    '03':['Moa','Ketma-ketlik·xotira','Xotirani keyingi tartibda uzatish. Uzun bo‘lsa xiralashadi.','03_rnn.html'],'04':['Moa','Ketma-ketlik·xotira','Uchta eshik + xotira konveyeri.','04_lstm.html'],'05':['Moa','Ketma-ketlik·xotira','Ikkita eshik, qismlar 75%.','05_gru.html'],
+    '06':['Sia','Siqish·generatsiya','Tor bo‘yindan siqib, qayta tiklash. Anomaliyani aniqlash.','06_autoencoder.html'],'07':['Sia','Siqish·generatsiya','RBM ni qatlam-qatlam oldindan o‘rgatish. Tarixiy loyiha.','07_dbn.html'],'08':['Sia','Siqish·generatsiya','Soxtachi va ekspert o‘rtasidagi bellashuv.','08_gan.html']};
+  function pick(g){var k=g.getAttribute('data-k'),d=I[k];BP.$$('#sheet10 .mini rect:first-child').forEach(function(r){r.setAttribute('stroke-width',3)});g.querySelector('rect').setAttribute('stroke-width',6);
+    BP.$('#pick10').innerHTML='<b>'+k+'</b> · '+d[1]+' oilasi · '+d[0]+' muallif — '+d[2]+' <a href="'+d[3]+'">Chizmani ochish →</a>';}
+  BP.$$('#sheet10 .mini').forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){pick(g)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="09_transformer.html"><small>← Oldingi chizma DL-09</small>Transformer · Transformer</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="practice/index.html"><small>Oxirgi varaq →</small>Amaliyot xonasi · Loyiha buyurtma qabulxonasi</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "10_review", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "uz": "Feedforward neyron tarmoq"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "한 방향으로만 흐르는 기본 신경망.", "uz": "Faqat bir yo‘nalishda oqadigan asosiy neyron tarmoq."}, "page": "10_review"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "uz": "Konvolyutsion neyron tarmoq"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "uz": "Filtr bilan fazoviy naqshlarni topadigan neyron tarmoq."}, "page": "10_review"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "uz": "rekurrent neyron tarmoq"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "은닉 상태로 순서를 기억하는 신경망.", "uz": "Yashirin holat orqali ketma-ketlikni eslab qoladigan neyron tarmoq."}, "page": "10_review"}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "uz": "Uchta eshik bilan uzoq xotirani saqlaydigan RNN."}, "page": "10_review"}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU", "en": "Gated recurrent unit"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 두 개의 가벼운 RNN.", "uz": "Ikki eshikli yengil RNN."}, "page": "10_review"}, {"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "uz": "Avtoenkoder"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "줄였다 되살리며 표현을 배우는 신경망.", "uz": "Siqib qayta tiklash orqali tasvirni o‘rganadigan neyron tarmoq."}, "page": "10_review"}, {"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network", "uz": "Chuqur ishonch tarmog'i"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 층별로 쌓는 생성 모델.", "uz": "RBM larni qatlamma-qatlam yig‘adigan generativ model."}, "page": "10_review"}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "적대적 생성 신경망", "en": "Generative adversarial network", "uz": "Generativ raqobatlashuvchi tarmoq"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "생성자와 판별자의 겨루기.", "uz": "Generator va diskriminator bellashuvi."}, "page": "10_review"}, {"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "uz": "Transformer"}, "anchor": "#overview", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "어텐션만으로 만든 구조.", "uz": "Faqat attention asosida qurilgan tuzilma."}, "page": "10_review"}, {"id": "lab:claim/review-errata", "type": "Claim", "label": {"ko": "참고 인포그래픽에 고칠 곳이 있다", "en": "The reference infographics contain errors", "uz": "Ma’lumotnoma infografikasida tuzatish kerak joylar bor"}, "anchor": "#errata", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.", "uz": "RNN misolidagi raqam xatosi, DBN taqqoslash jadvalidagi siljigan ustun va buzilgan harflar, GAN tavsifidagi imlo xatosi, FNN xulosasidagi mubolag‘a iboralari tekshiruvda aniqlandi."}, "page": "10_review"}, {"id": "lab:question/which-model", "type": "Question", "label": {"ko": "내 데이터에는 어느 설계도가 맞나", "en": "Which blueprint fits my data?", "uz": "Mening ma’lumotimga qaysi chizma mos?"}, "anchor": "#choose", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.", "uz": "Avval ma’lumot shakli (jadval·rasm·ketma-ketlik) va maqsad (tasnif·bashorat·generatsiya) bo‘yicha torting, so‘ng ma’lumot hajmi va hisoblash resursi bilan tanlang."}, "page": "10_review"}], "edges": [{"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gru", "p": "lab:relatedTo", "o": "lab:method/lstm", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/gan", "p": "lab:relatedTo", "o": "lab:method/autoencoder", "anchor": "#overview", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:prerequisiteOf", "o": "lab:method/transformer", "anchor": "#overview", "confidence": "high"}, {"s": "lab:claim/review-errata", "p": "lab:relatedTo", "o": "lab:method/dbn", "anchor": "#errata", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/10","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-10 총괄 도면 감수 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"한 방향으로만 흐르는 기본 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"은닉 상태로 순서를 기억하는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:prerequisiteOf":[{"@id":"lab:method/transformer"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU","@language":"ko"},{"@value":"Gated recurrent unit","@language":"en"}],"skos:definition":[{"@value":"문 두 개의 가벼운 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"skos:broader":[{"@id":"lab:method/rnn"}],"lab:relatedTo":[{"@id":"lab:method/lstm"}],"skos:related":[{"@id":"lab:method/lstm"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"줄였다 되살리며 표현을 배우는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 층별로 쌓는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 생성 신경망","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자의 겨루기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview","lab:relatedTo":[{"@id":"lab:method/autoencoder"}],"skos:related":[{"@id":"lab:method/autoencoder"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"어텐션만으로 만든 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"10_review","lab:anchor":"#overview"},{"@id":"lab:claim/review-errata","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"참고 인포그래픽에 고칠 곳이 있다","@language":"ko"},{"@value":"The reference infographics contain errors","@language":"en"}],"skos:definition":[{"@value":"RNN 예시의 번호 오류, DBN 비교표의 어긋난 열과 깨진 글자, GAN 설명의 오타, FNN 요약의 과장 문구를 감수에서 확인했다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#errata","lab:relatedTo":[{"@id":"lab:method/dbn"}],"skos:related":[{"@id":"lab:method/dbn"}]},{"@id":"lab:question/which-model","@type":["lab:Question","schema:Question"],"skos:prefLabel":[{"@value":"내 데이터에는 어느 설계도가 맞나","@language":"ko"},{"@value":"Which blueprint fits my data?","@language":"en"}],"skos:definition":[{"@value":"데이터 모양(표·그림·순서)과 목적(판정·예측·생성)으로 먼저 좁히고, 데이터 양과 계산 자원으로 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"10_review","lab:anchor":"#choose"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-10 umumiy chizma ekspertizasi", "number": "10", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/10_review.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-10 umumiy chizma nazorati. Chuqur o‘rganish chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-10 총괄 도면 감수 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-10 총괄 도면 감수 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "10_review.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修</title>
+<meta name="description" content="助手のハル、インターンのモアとシアがディープラーニングモデル9種を一枚ずつ設計図面に描いて届け、ショウジョウバエとアバボットが総括図面を監修する。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修">
+<meta property="og:description" content="助手のハル、インターンのモアとシアがディープラーニングモデル9種を一枚ずつ設計図面に描いて届け、ショウジョウバエとアバボットが総括図面を監修する。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_00.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ja.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修">
+<meta name="dc.title" content="ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ディープラーニング設計図研究室 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">本文へスキップ</a>
+<nav class="topnav" aria-label="図面目録"><div class="wrap"><a class="home" href="index.html">DL設計図面研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 監修</a><a href="practice/index.html">実践演習室</a></div></nav>
+<header class="cover" id="cover" data-img="cover_00"><picture><img src="assets/img/covers/cover_00.webp" width="1600" height="900" alt="白い製図室で、ハル、モア、シアがピンク・キャメル・紫の設計図筒を持って立ち、後ろで博士が九枚綴りの図面板を指さし、ショウジョウバエ研究員とアバボットが両脇で見守るピクセルアート" fetchpriority="high" decoding="async"></picture><span class="cover-chip">ディープラーニング設計図面研究室 01 · INDEX</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · INDEX</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>lab</b>:~$ ls blueprints/ &nbsp;<span style="color:var(--mute)"># 図面10枚 + 実践演習室</span></p>
+      <div class="hero">
+        <div class="who" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+          <img src="assets/img/chars/asst_e07.webp" alt="助手ハル" width="192" height="192"><img src="assets/img/chars/moa_e07.webp" alt="インターンのモア" width="192" height="192"><img src="assets/img/chars/sia_e07.webp" alt="インターンのシア" width="192" height="192">
+          <img src="assets/img/chars/fly_e10.webp" alt="ショウジョウバエ研究員" width="192" height="192"><img src="assets/img/chars/robo_e10.webp" alt="アバボット" width="192" height="192"><img src="assets/img/chars/doc_e10.webp" alt="博士" width="192" height="192">
+        </div>
+        <div>
+          <h1>DL<br>BLUEPRINT</h1>
+          <div class="sub">ディープラーニング設計図研究室 01</div>
+          <p class="by">ハル・モア・シアがディープラーニングモデル9種を一枚ずつ直接描いて届け、ショウジョウバエとアバボットが監修します。</p>
+          <span class="motto pix">部品が分かれば、設計図が読める。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初めての方へ — この研究室を3行で</h2>
+  <div class="three">
+    <div><b>何を</b>FNNからトランスフォーマーまで、代表的なディープラーニングモデル9種を、研究室の三人が「設計図面」一枚ずつに描いて届けます。最後の10枚目は監修図面です。</div>
+    <div><b>なぜ大事か</b>九つのモデルは互いに部品を借り合っています。「掛けて足し、曲げる」「メモを次へ渡す」「縮めて復元する」「スコアで混ぜる」を押さえれば、残りも読めます。</div>
+    <div><b>仕事では</b>表・写真・順序・文章・異常検知・生成のうち、自分の仕事にどの図面を使うかを選び、AIが出した説明を監修する目を養います。</div>
+  </div>
+  <p class="nocode">コードや数式を知らなくても大丈夫です。数式は図面ごとに仲間が一つずつ代わりに質問し、数字は小さな例で一度ずつ手計算して見せます。</p>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <h2><span class="no">02</span>図面一枚の読み方</h2>
+  <p class="lead">十枚とも同じ順序で作られています。最初の一枚だけ覚えれば、残りは速く読めます。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="8" fill="#f1f5fb" stroke="#1E2F5C"/><rect x="1" y="8" width="14" height="1" fill="#1E2F5C"/><rect x="6" y="4" width="1" height="8" fill="#1E2F5C"/></svg></div><div><h3><span>①</span>表題欄</h3><p>図面番号、系統、作成者、監修者、日付が書かれた見出し表です。誰がどの系統を描いたかはここで見ます。</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#fff" stroke="#1E2F5C"/><rect x="3" y="5" width="3" height="3" fill="#cfe8c9"/><rect x="8" y="3" width="3" height="3" fill="#f8e3a3"/><rect x="8" y="9" width="3" height="3" fill="#f8e3a3"/><rect x="12" y="6" width="2" height="3" fill="#f6c6cf"/></svg></div><div><h3><span>②</span>3行要約 → 全体構造図 → 部品明細</h3><p>何を・なぜ・仕事ではの3行でまず捉え、方眼の上の構造図の番号をたどって部品を一つずつ説明します。</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="12" fill="#fff" stroke="#1E2F5C"/><rect x="9" y="2" width="6" height="12" fill="#fbfdff" stroke="#1E2F5C"/><rect x="10" y="5" width="4" height="1" fill="#1E2F5C"/><rect x="10" y="8" width="3" height="1" fill="#1E2F5C"/></svg></div><div><h3><span>③</span>なぜこの設計 | 数式は仲間が代わりに質問</h3><p>前の図面の限界から、この設計がなぜ生まれたかを見て、数式記号の読み方と小さな数字の手計算を並べて示します。</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="1" y="3" width="14" height="2" fill="#1E2F5C"/><rect x="3" y="8" width="5" height="1" fill="#D9707E"/><rect x="9" y="7" width="4" height="4" fill="#cfe0f7"/></svg></div><div><h3><span>④</span>実験台</h3><p>スライダーとボタンで直接動かします。アバボットの性急な確信が正しいか、ショウジョウバエが指摘した箇所を押して確かめます。</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#fffafa" stroke="#d9443a"/><rect x="7" y="3" width="2" height="6" fill="#d9443a"/><rect x="7" y="11" width="2" height="2" fill="#d9443a"/></svg></div><div><h3><span>⑤</span>AI判断コーナー · 限界 · クイズ · 監修メモ</h3><p>AIが出したもっともらしい答えの誤りを見つけ、この設計の限界、次の図面、参考資料との違いを確認します。</p></div></div>
+  </div>
+</div></section>
+
+<section id="list"><div class="wrap">
+  <h2><span class="no">03</span>図面一覧 — 十枚と実践演習室</h2>
+  <p class="lead">系統ごとにまとめています。初めてなら <b>01 FNN → 03 RNN → 09 トランスフォーマー</b> の順で読み、残りを埋めていくのがおすすめです。</p>
+<h3>基本構造 系統 · ハル</h3>
+<div class="cards">
+  <a class="card fam-haru" href="01_fnn.html"><img class="th" src="assets/img/covers/thumb_01.webp" alt="DL-01 表紙" width="420" height="280" loading="lazy"><span class="no">DL-01</span><b>FNN · フィードフォワード・ニューラルネットワーク</b><span class="d">入力から出力へ一方向にだけ流れる、すべてのニューラルネットワークの基本部品。加重和と活性化関数の二つを知れば読める。</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">作成 · 助手ハル</span></a>
+  <a class="card fam-haru" href="02_cnn.html"><img class="th" src="assets/img/covers/thumb_02.webp" alt="DL-02 表紙" width="420" height="280" loading="lazy"><span class="no">DL-02</span><b>CNN · 畳み込みニューラルネットワーク</b><span class="d">小さなフィルタを絵の上で滑らせ、同じ模様をどこにあっても見つける。写真判定の基本設計。</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">作成 · 助手ハル</span></a>
+  <a class="card fam-haru" href="09_transformer.html"><img class="th" src="assets/img/covers/thumb_09.webp" alt="DL-09 表紙" width="420" height="280" loading="lazy"><span class="no">DL-09</span><b>Transformer · トランスフォーマー</b><span class="d">順番に読まず、すべての単語が互いにどれだけ注目するか（アテンション）を一度に計算する。今のAIの基本設計。</span><span class="au"><img src="assets/img/chars/asst_e13.webp" alt="" width="28" height="28">作成 · 助手ハル</span></a>
+</div>
+<h3>順序・記憶 系統 · モア</h3>
+<div class="cards">
+  <a class="card fam-moa" href="03_rnn.html"><img class="th" src="assets/img/covers/thumb_03.webp" alt="DL-03 表紙" width="420" height="280" loading="lazy"><span class="no">DL-03</span><b>RNN · 再帰型ニューラルネットワーク</b><span class="d">一度に一つずつ読み、前に読んだことをメモ（隠れ状態）として次へ渡す。順序のあるデータの基本設計。</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">作成 · インターンのモア</span></a>
+  <a class="card fam-moa" href="04_lstm.html"><img class="th" src="assets/img/covers/thumb_04.webp" alt="DL-04 表紙" width="420" height="280" loading="lazy"><span class="no">DL-04</span><b>LSTM · 長短期記憶ネットワーク</b><span class="d">忘れること・書くこと・取り出すことを三つのゲートが決め、長い記憶はコンベアのように流れていく。</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">作成 · インターンのモア</span></a>
+  <a class="card fam-moa" href="05_gru.html"><img class="th" src="assets/img/covers/thumb_05.webp" alt="DL-05 表紙" width="420" height="280" loading="lazy"><span class="no">DL-05</span><b>GRU · ゲート付き再帰ユニット</b><span class="d">LSTMの三つのゲートを二つに減らし、部品数を減らした。多くの仕事で似た働きをする。</span><span class="au"><img src="assets/img/chars/moa_e13.webp" alt="" width="28" height="28">作成 · インターンのモア</span></a>
+</div>
+<h3>圧縮・生成 系統 · シア</h3>
+<div class="cards">
+  <a class="card fam-sia" href="06_autoencoder.html"><img class="th" src="assets/img/covers/thumb_06.webp" alt="DL-06 表紙" width="420" height="280" loading="lazy"><span class="no">DL-06</span><b>AE · オートエンコーダ</b><span class="d">入力を小さな要約に縮め、再び広げて元どおりに復元する。正解表なしで学ぶ。</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">作成 · インターンのシア</span></a>
+  <a class="card fam-sia" href="07_dbn.html"><img class="th" src="assets/img/covers/thumb_07.webp" alt="DL-07 表紙" width="420" height="280" loading="lazy"><span class="no">DL-07</span><b>DBN · 深層信念ネットワーク</b><span class="d">小さな確率部品（RBM）を一層ずつ事前に学習して積み、最後に正解表で仕上げる。深い学習を再び可能にした歴史的設計。</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">作成 · インターンのシア</span></a>
+  <a class="card fam-sia" href="08_gan.html"><img class="th" src="assets/img/covers/thumb_08.webp" alt="DL-08 表紙" width="420" height="280" loading="lazy"><span class="no">DL-08</span><b>GAN · 敵対的生成ネットワーク</b><span class="d">作る側（生成器）と見分ける側（判別器）が競い合い、両方の腕が上がる。本物らしいデータを作る。</span><span class="au"><img src="assets/img/chars/sia_e13.webp" alt="" width="28" height="28">作成 · インターンのシア</span></a>
+</div>
+<h3>監修 · ショウジョウバエ & アバボット</h3>
+<div class="cards">
+  <a class="card fam-review" href="10_review.html"><img class="th" src="assets/img/covers/thumb_10.webp" alt="DL-10 表紙" width="420" height="280" loading="lazy"><span class="no">DL-10</span><b>監修図面 · 総括図面の監修</b><span class="d">九枚の図面を一枚にまとめた総括図面を、ショウジョウバエとアバボットが監修する。参考資料で見つけた誤りと直した箇所を赤ペンで残す。</span><span class="au"><img src="assets/img/chars/fly_e10.webp" alt="" width="28" height="28"><img src="assets/img/chars/robo_e10.webp" alt="" width="28" height="28">監修 · ショウジョウバエ研究員 &amp; アバボット</span></a>
+  <a class="card fam-review" href="practice/index.html"><img class="th" src="assets/img/covers/thumb_00.webp" alt="実践演習室 表紙" width="420" height="280" loading="lazy"><span class="no">最後の一枚</span><b>実践演習室 · 設計依頼受付</b><span class="d">現場からの依頼書四枚を受け、九つの設計図面から一つを選び、条件を変えてみて、監修者の判定を受ける演習室。</span><span class="au"><img src="assets/img/chars/doc_e08.webp" alt="" width="28" height="28">判定 · 博士</span></a>
+</div>
+</div></section>
+
+<section id="authors"><div class="wrap">
+  <h2><span class="no">04</span>なぜこう分けて描いたか</h2>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64"><div class="bubble"><b class="nm">ハル · 基本構造</b>私は、他の図面がみな借りる基本部品（FNN）、絵を見る部品（CNN）、そして両方を含む今の設計（トランスフォーマー）を担当しました。</div></div>
+  <div class="say-row"><img src="assets/img/chars/moa_e16.webp" alt="" width="64" height="64"><div class="bubble" style="background:#fdf6ec;border-color:#B47B32"><b class="nm" style="color:#B47B32">モア · 順序・記憶</b>記録をためておくのが好きなので、メモを渡し守る三枚（RNN・LSTM・GRU）を担当しました。</div></div>
+  <div class="say-row"><img src="assets/img/chars/sia_e07.webp" alt="" width="64" height="64"><div class="bubble" style="background:#f5f2fb;border-color:#6E5BA8"><b class="nm" style="color:#6E5BA8">シア · 圧縮・生成</b>整理して見守るのが私の役目なので、縮めて（オートエンコーダ）積んで（DBN）見分ける（GAN）三枚を担当しました。</div></div>
+  <div class="say-row right"><img src="assets/img/chars/fly_e10.webp" alt="" width="64" height="64"><div class="bubble" style="background:#fff5f4;border-color:#d9443a"><b class="nm" style="color:#d9443a">ショウジョウバエ & アバボット · 監修</b>私たちは九枚を一枚にまとめて監修したよ。参考資料で直すべき箇所を7件、補うべき箇所を4件見つけたんだ。詳しくは <a href="10_review.html#errata">監修意見書</a> へ。</div></div>
+</div></section>
+</main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、手法、生物学的対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を確認し、「説明を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの結合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:area/dl-blueprints", "type": "Topic", "label": {"ko": "딥러닝 설계도면 9종", "en": "Nine deep learning blueprints", "ja": "ディープラーニング設計図面 9種"}, "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "기본 구조 · 순서·기억 · 압축·생성 세 계열로 묶은 9개 모델.", "ja": "基本構造・順序と記憶・圧縮と生成の三系統にまとめた9つのモデル。"}, "page": "index"}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "ja": "フィードフォワードニューラルネットワーク"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "ja": "01の設計図。"}, "page": "index"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "ja": "03 図面。"}, "page": "index"}, {"id": "lab:method/autoencoder", "type": "Method", "label": {"ko": "오토인코더", "en": "Autoencoder", "ja": "オートエンコーダ"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "06 도면.", "ja": "06 図面。"}, "page": "index"}, {"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "ja": "Transformer"}, "anchor": "#list", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "09 도면.", "ja": "09 図面。"}, "page": "index"}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/autoencoder", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:area/dl-blueprints", "anchor": "#map", "confidence": "high"}, {"s": "lab:area/dl-blueprints", "p": "lab:broader", "o": "lab:area/nn-basics", "anchor": "#map", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/00","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:area/dl-blueprints"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:area/dl-blueprints","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥러닝 설계도면 9종","@language":"ko"},{"@value":"Nine deep learning blueprints","@language":"en"}],"skos:definition":[{"@value":"기본 구조 · 순서·기억 · 압축·생성 세 계열로 묶은 9개 모델.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:area/nn-basics"}],"skos:broader":[{"@id":"lab:area/nn-basics"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/autoencoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"오토인코더","@language":"ko"},{"@value":"Autoencoder","@language":"en"}],"skos:definition":[{"@value":"06 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"09 도면.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#list","lab:broader":[{"@id":"lab:area/dl-blueprints"}],"skos:broader":[{"@id":"lab:area/dl-blueprints"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修", "number": "00", "series": "ディープラーニング設計図研究室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:area/dl-blueprints"], "basedOn": ["ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "アン・サンソン (2026). ディープラーニング設計図面研究室 01 — ハル・モア・シアが直接描いたディープラーニング設計図面9枚 + 監修. ディープラーニング設計図面研究室 01 v1.0.", "title_ko": "딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). 딥러닝 설계도면 연구실 01 — 하루·모아·시아가 직접 그린 딥러닝 설계도면 9장 + 감수. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>執筆 · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>キャラクター：助手ハル · インターンのモア · インターンのシア · ショウジョウバエ研究員 · アバボット · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> ピクセルアートキャラクターパック。図面の絵はこのリポジトリで新たに描きました。</p>
+    <p>参考資料：「9 Deep Learning Algorithms Every Engineer Should Know」インフォグラフィック10枚（作成者の表記なし）。内容のみ参考にし、絵と文は新たに作り、誤りは直しました（<a href="10_review.html#errata">監修意見書</a>）。</p>
+    <p>リポジトリ：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

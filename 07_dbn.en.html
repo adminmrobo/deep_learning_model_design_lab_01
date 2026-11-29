@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "07_dbn.html", "en": "07_dbn.en.html", "zh": "07_dbn.zh.html", "ja": "07_dbn.ja.html", "uz": "07_dbn.uz.html", "ru": "07_dbn.ru.html", "vi": "07_dbn.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-07 DBN — Deep Belief Network design drawing | Deep Learning Design Drawing Lab 01</title>
+<meta name="description" content="Stack small probabilistic parts (RBMs) by pre-learning one layer at a time, then fine-tune with an answer key at the end. A historic design that made deep learning workable again.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-07 DBN — Deep Belief Network design drawing | Deep Learning Design Drawing Lab 01">
+<meta property="og:description" content="Stack small probabilistic parts (RBMs) by pre-learning one layer at a time, then fine-tune with an answer key at the end. A historic design that made deep learning workable again.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_07.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-07 Deep Belief Network design sheet">
+<meta name="dc.title" content="DL-07 Deep Belief Network design sheet">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<meta name="dc.source" content="doi:10.1162/neco.2006.18.7.1527">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="07_dbn.html"><link rel="alternate" hreflang="en" href="07_dbn.en.html"><link rel="alternate" hreflang="zh-CN" href="07_dbn.zh.html"><link rel="alternate" hreflang="ja" href="07_dbn.ja.html"><link rel="alternate" hreflang="uz" href="07_dbn.uz.html"><link rel="alternate" hreflang="ru" href="07_dbn.ru.html"><link rel="alternate" hreflang="vi" href="07_dbn.vi.html"><link rel="alternate" hreflang="x-default" href="07_dbn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Design Drawing Lab</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html" class="here" aria-current="page">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice room</a></div></nav>
+<header class="cover" id="cover" data-img="cover_07"><picture><img src="assets/img/covers/cover_07.webp" width="1600" height="900" alt="Pixel art of Sia pulling out a drawer from the history archive starting from the bottom drawer, with the Doctor unrolling an old blueprint while the Fruit Fly Researcher and AbaBot watch" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Design Drawing Lab 01 · DL-07</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-07_DBN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-07_DBN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Pixel-art portrait of Intern Sia, index finger raised as she explains" width="192" height="192"></div>
+        <div>
+          <h1>DBN</h1>
+          <div class="sub">An old blueprint stacked layer by layer</div>
+          <p class="by">DL-07 · Deep Belief Network · drawn by Intern Sia</p>
+          <span class="motto pix">One layer at a time, carefully stacked.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Title block">
+        <tr><th>Drawing number</th><td>DL-07</td><th>Series</th><td>Compression & generation track (Sia's domain)</td></tr>
+        <tr><th>Drawn by</th><td>Intern Sia</td><th>Reviewed by</th><td>Fruit Fly Researcher · AbaBot (<a href="10_review.html">10 review drawing</a>)</td></tr>
+        <tr><th>Model</th><td>DBN · Deep Belief Network</td><th>Date · edition</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this drawing in three lines</h2>
+  <p class="lead">Sia's second drawing. It is the oldest of the nine sheets, so Sia noted on the cover that it is "a drawing pulled from the history archive."</p>
+  <div class="three">
+    <div><b>What</b> Two-layer small probabilistic parts (RBMs) are pre-trained one layer at a time from the bottom without an answer key and stacked. A classifier is then placed on top and the whole thing is fine-tuned with the answer key.</div>
+    <div><b>Why it matters</b> In 2006, when deep neural networks were hard to train, it showed that "if you pre-learn one layer at a time, you can stack deeply," which helped deep learning get attention again.</div>
+    <div><b>On the job</b> It is hardly used in new projects today. Instead, the idea of "pre-learn first and fine-tune later" led to today's pretraining and fine-tuning.</div>
+  </div>
+  <p class="nocode">You don't need to know code or formulas. Just take away the picture of "stacking one layer at a time."</p>
+  <details><summary>Glossary of English abbreviations in this drawing</summary>
+    <dl class="abbr">
+      <dt>DBN</dt><dd>Deep Belief Network. "Belief" refers to probability (degree of belief).</dd>
+      <dt>RBM</dt><dd>Restricted Boltzmann Machine. A probabilistic model that connects only the visible and hidden layers, not neurons within the same layer.</dd>
+      <dt>CD</dt><dd>Contrastive Divergence. An approximate method for training RBMs quickly.</dd>
+      <dt>Fine-tune</dt><dd>Fine-tuning. Slightly refining a pre-trained model with an answer key.</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>The people who pass this drawing along</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Intern Sia" width="84" height="84"><b>Intern Sia</b> Author of this drawing<br><span class="tag">Design · number reporting</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Assistant Haru" width="84" height="84"><b>Assistant Haru</b>Asks about the formulas for you<br><span class="tag">Question duty</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doctor" width="84" height="84"><b>Doctor</b> field questions and interpretation<br><span class="tag">Teaching · verdicts</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly Researcher" width="84" height="84"><b>Fruit Fly Researcher</b> suspicious of anything big and complicated<br><span class="tag">Review</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> loves big numbers<br><span class="tag">Review</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Sia</b>I drew this sheet like tidying a drawer. First tidy the bottom drawer completely, then tidy the drawer above based on that result… Tidying everything at once feels impossible, but one drawer at a time you can do it. The researchers in 2006 apparently thought the same way.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Overall structure — SHEET 7</h2>
+  <p class="lead">The top is the finished DBN; the bottom is the order for building it. Two adjacent layers pair up as one RBM, and RBMs are stacked up one layer at a time.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Drawn · Sia</span>
+    <svg viewBox="0 0 900 470" role="img" aria-labelledby="d7t">
+      <title id="d7t">DBN structure: the visible layer and hidden layer 1, hidden layer 1 and hidden layer 2, and hidden layer 2 and hidden layer 3 each form an RBM and are stacked in turn, with a classifier attached at the top. Below are five steps: learn RBM 1, transform, learn RBM 2, repeat, and fine-tune.</title>
+      <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g id="layers7">
+        <g stroke="#1E2F5C" stroke-width="2.5"><rect x="60" y="60" width="44" height="200" rx="12" fill="#cfe0f7"/><rect x="230" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="400" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="570" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="720" y="110" width="44" height="100" rx="12" fill="#f6c6cf"/></g>
+        <g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="82" cy="90" r="10"/><circle cx="82" cy="130" r="10"/><circle cx="82" cy="170" r="10"/><circle cx="82" cy="230" r="10"/><circle cx="252" cy="90" r="10"/><circle cx="252" cy="130" r="10"/><circle cx="252" cy="170" r="10"/><circle cx="252" cy="230" r="10"/><circle cx="422" cy="110" r="10"/><circle cx="422" cy="160" r="10"/><circle cx="422" cy="210" r="10"/><circle cx="592" cy="120" r="10"/><circle cx="592" cy="200" r="10"/><circle cx="742" cy="140" r="10"/><circle cx="742" cy="180" r="10"/></g>
+        <g stroke="#1E2F5C" stroke-width="1" opacity=".5"><path d="M104 90L230 130M104 90L230 170M104 130L230 90M104 130L230 230M104 170L230 90M104 170L230 230M104 230L230 130M104 230L230 170M104 90L230 90M104 230L230 230"/><path d="M274 90L400 160M274 130L400 110M274 130L400 210M274 170L400 110M274 170L400 210M274 230L400 160M274 90L400 110M274 230L400 210"/><path d="M444 110L570 200M444 160L570 120M444 160L570 200M444 210L570 120M444 110L570 120M444 210L570 200"/><path d="M614 120L720 140M614 120L720 180M614 200L720 140M614 200L720 180"/></g>
+        <g stroke="#6E5BA8" stroke-width="2" fill="none"><path d="M104 290 H226" marker-end="url(#ar7)"/><path d="M226 290 H108" marker-end="url(#ar7)"/><path d="M274 290 H396" marker-end="url(#ar7)"/><path d="M396 290 H278" marker-end="url(#ar7)"/><path d="M444 290 H566" marker-end="url(#ar7)"/><path d="M566 290 H448" marker-end="url(#ar7)"/></g>
+        <g font-size="14" fill="#6E5BA8"><text x="140" y="312">RBM 1</text><text x="310" y="312">RBM 2</text><text x="480" y="312">RBM 3</text></g>
+        <g font-size="14" fill="#1E2F5C"><text x="40" y="44">Visible layer v</text><text x="214" y="44">Hidden layer 1</text><text x="384" y="44">Hidden layer 2</text><text x="554" y="44">Hidden layer 3</text><text x="704" y="94">Classifier</text></g>
+      </g>
+      <!-- 단계 -->
+      <g id="steps7" font-size="13">
+        <g data-s="1"><rect x="40" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="52" y="374" fill="#6E5BA8">① Learn RBM 1</text><text x="52" y="396" fill="#1E2F5C">with the original data</text><text x="52" y="414" fill="#1E2F5C">learn basic patterns</text></g>
+        <g data-s="2"><rect x="210" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="222" y="374" fill="#6E5BA8">② Transform</text><text x="222" y="396" fill="#1E2F5C">use hidden layer 1's responses</text><text x="222" y="414" fill="#1E2F5C">as the new data</text></g>
+        <g data-s="3"><rect x="380" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="392" y="374" fill="#6E5BA8">③ Learn RBM 2</text><text x="392" y="396" fill="#1E2F5C">with the transformed data</text><text x="392" y="414" fill="#1E2F5C">one level higher patterns</text></g>
+        <g data-s="4"><rect x="550" y="350" width="140" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="562" y="374" fill="#6E5BA8">④ Repeat</text><text x="562" y="396" fill="#1E2F5C">up to the last layer</text><text x="562" y="414" fill="#1E2F5C">one layer at a time</text></g>
+        <g data-s="5"><rect x="710" y="350" width="160" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="722" y="374" fill="#6E5BA8">⑤ Fine-tune</text><text x="722" y="396" fill="#1E2F5C">attach a classifier and use the answer key</text><text x="722" y="414" fill="#1E2F5C">to refine the whole thing</text></g>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M190 390 H206" marker-end="url(#ar7)"/><path d="M360 390 H376" marker-end="url(#ar7)"/><path d="M530 390 H546" marker-end="url(#ar7)"/><path d="M690 390 H706" marker-end="url(#ar7)"/></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">The purple double arrows mean signals flow both up and down inside an RBM. Unlike the earlier sheets, the RBM is a part with no direction (connecting both ways).</p>
+  <div class="review30"><b>30-second review · probability</b> Like "70% chance of rain," probability is a number between 0 and 1 showing "how likely" something is. A hidden neuron is either on (1) or off (0), and the chance it turns on is calculated with the sigmoid from sheet 01.</div>
+  <p><b>Where this sheet fits</b> · <a href="06_autoencoder.html">06 Autoencoder</a> (shrink and restore) ↔ this sheet (stacking probabilistic parts layer by layer; also used to pre-train deep autoencoders) → <a href="08_gan.html">08 GAN</a>, which creates data that looks real.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Parts list — one RBM and the stacking order</h2>
+  <p class="lead">Steps ①–⑤ at the bottom of the drawing. The gray lines are what Sia would say to the field team for handwritten digit recognition (the task where this design first showed its ability).</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="4" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="10" width="12" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="8" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="11" y="6" width="1" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Learn RBM 1 — learn basic patterns from the original</h3><p>Build an RBM from the visible layer (pixels) and one hidden layer, and learn the connection weights without an answer key so that "the probability of this data rises." Learning uses a fast approximation called contrastive divergence (CD).</p>
+      <p class="say">"One hidden neuron turns on for 'short strokes at the top left,' and another for 'round strokes at the bottom.'"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="4" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="6" y="7" width="4" height="2" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Transform — turn the responses into new data</h3><p>Fix RBM 1 and collect the hidden layer's responses (the probabilities of turning on) when the original data is fed in. These become the 'new data' for the next layer.</p>
+      <p class="say">"A 784-pixel picture turned into a 500-element set of stroke responses."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="11" width="12" height="3" fill="#cfe0f7" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Learn RBM 2 — one level higher patterns</h3><p>Train a second RBM the same way on the transformed data. This time it learns not "strokes" but "combinations of strokes."</p>
+      <p class="say">"Neurons appeared that turn on for combinations of 'round stroke + vertical stroke.' They often fire on 6s and 9s."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="11" width="10" height="3" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="3" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="7" y="1" width="2" height="1" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>④</span>Repeat — up to the desired depth</h3><p>Repeat steps ② and ③ to stack layers. Each layer is learned separately, and greedily: each layer does its best without worrying about the others.</p>
+      <p class="say">"I've stacked three layers. Up to here I haven't used the answer key even once."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="7" width="10" height="7" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="2" width="6" height="4" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="7" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>Fine-tune — attach a classifier and refine</h3><p>Attach a classifier (the softmax output from the 01 drawing) on top, and only now use the answer key to gently refine all weights with backpropagation. The pre-learned weights serve as a good starting point.</p>
+      <p class="say">"Even with few labeled pictures, the good starting point let it get things right quickly."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Why this design — a colleague explains the formulas</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doctor</b>Let's go back to the early 2000s. When deep networks were trained directly from random weights, the signal faded as it passed through layers, so learning didn't work well. The vanishing gradient from sheet 03 also happened across layers. How could they stack deeply?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Why this design was used</h3>
+      <ol>
+        <li><b>Problem</b> · Deep networks should be better, but with the methods of the time, stacking deeply made learning fail. Labeled data was also scarce.</li>
+        <li><b>Limits of earlier methods</b> · When all weights were trained at once from random values, the signal to correct the lower layers barely reached them.</li>
+        <li><b>Solution</b> · Instead of training everything at once, pre-train two-layer RBMs one at a time without answers to build a good starting point, then refine the whole network (Hinton et al., 2006).</li>
+      </ol>
+      <p class="easy"><b>In plain terms</b> · If you build a tower all at once it collapses, so you harden one layer at a time and then stack the next.</p>
+      <p class="calm">This sheet is easier to read as material for understanding "why deep learning came back to life," not as a technique to use today.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Haru</b> · "How do I read P(h=1 | v)? There's a vertical bar in it!"</p></div>
+      <p class="school">In school math terms · conditional probability P(A | B) + the sigmoid from sheet 01</p>
+      <div class="formula">P(hⱼ = 1 | v) = σ( Σᵢ wᵢⱼ vᵢ + cⱼ )</div>
+      <table class="pieces"><tr><th>Piece</th><th>How to read it</th></tr>
+        <tr><td>P(hⱼ=1 | v)</td><td>"The probability that the j-th hidden neuron turns on given v." The vertical bar means 'given'.</td></tr>
+        <tr><td>wᵢⱼ</td><td>The strength of the connection between the i-th visible neuron and the j-th hidden neuron</td></tr>
+        <tr><td>cⱼ</td><td>The bias of the j-th hidden neuron (how easily it turns on)</td></tr>
+        <tr><td>σ</td><td>Sigmoid. Turns the sum into a 0–1 probability</td></tr>
+      </table>
+      <div class="calc"><b class="t">Try it once with numbers (3 visible neurons, 1 hidden neuron)</b>
+        <ol><li>Visible layer v = (1, 0, 1). Weights w = (0.8, −0.4, 0.6), bias c = −0.5</li>
+          <li>Sum = 0.8×1 + (−0.4)×0 + 0.6×1 − 0.5 = <b>0.9</b></li>
+          <li>Chance to turn on = σ(0.9) = 1 ÷ (1 + e<sup>−0.9</sup>) ≈ <b>0.711</b></li>
+          <li>If v = (0, 1, 0), sum = −0.4 − 0.5 = −0.9 → probability ≈ <b>0.289</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Haru</b> · "71% for the pattern with both ends on, 29% for the pattern with only the middle on! This neuron is a 'both-ends pattern detector.'"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>In everyday terms</b> When learning a foreign language, you first learn pronunciation (sound patterns) alone, then words (combinations of sounds), then sentences (combinations of words) separately, and finally refine with test questions (the answer key). It resembles that order.</div>
+    <div><b>On the shop floor</b> Around 2006–2012, this approach produced big results in handwriting and speech recognition research. Today, thanks to ReLU, better weight initialization, normalization layers, lots of data, and GPUs, deep models can be trained directly without this pretraining, so it is hardly used in new projects.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Experiment — RBM pattern detectors and the layer-stacking order</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doctor" width="56" height="56"><p><b>Doctor</b>If you turn the visible neurons on and off, how do the turn-on probabilities of the two hidden neurons change? What pattern is each hidden neuron looking for?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Pre-learning is a waste of time! Stack 100 layers and run the answer key all at once from the start, done!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly" width="56" height="56"><p><b>Fruit Fly</b>100 at once? They couldn't do that in 2006. Follow the order with the 'one step' button below. Notice at which step the answer key first appears.</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Sia" width="56" height="56"><p><b>Sia</b>These three squares are the visible neurons. Toggle them on and off, and I'll summarize the hidden neuron probabilities for you.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">rbm_probe.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label>Visible neurons v (click to toggle on/off)</label>
+        <div id="vis7" style="display:flex;gap:8px"></div>
+        <p style="font-size:14px;color:var(--mute)">Hidden neuron h₁: w = (0.8, −0.4, 0.6), c = −0.5<br>Hidden neuron h₂: w = (−0.6, 1.2, −0.6), c = −0.3</p>
+        <label>Layer-stacking order</label>
+        <button class="btn" id="step7" type="button">Step by step ▶</button><button class="btn ghost" id="rst7" type="button">From the start</button>
+        <div class="readout" id="stepout7" aria-live="polite" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <svg id="plot7" viewBox="0 0 520 240" role="img" aria-label="Bar chart of the turn-on probabilities of the two hidden neurons"></svg>
+        <div class="readout" id="out7" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Sia's report</b> · With v = (1, 0, 1), the turn-on probability of h₁ is 0.711 and h₂ is 0.182. Changing v to (0, 1, 0) flips them to h₁ 0.289 and h₂ 0.711. In the layer-stacking order, the answer key is first used at <b>step ⑤ Fine-tune</b> out of the five steps.</p>
+    <p><b>Doctor's interpretation</b> · h₁ behaves like a "both-ends pattern" detector and h₂ like a "center pattern" detector. Building such detectors from data alone, without labels, is pretraining. As AbaBot says, many cases today can be trained from scratch in one go, but that rests on a decade of techniques that came later. At the time, this ordering was the key that made deep training possible.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI judgment corner — can we trust this answer?</h2>
+  <div class="judge">
+    <h3>The AI assistant answered like this</h3>
+    <div class="ai-out">Q. In 2026 you're starting a new image classification project. Which model would you start with?
+A. I recommend DBN. Thanks to unsupervised pretraining, DBN is the latest technique guaranteed to deliver top performance on any image classification problem.</div>
+    <p>What's wrong here?</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="DBN도 이미지 분류에 쓸 수는 있어요. 문제는 다른 데 있어요.">DBN cannot handle images at all</button>
+      <button data-k="b" data-why="DBN 사전학습은 정답표 없이(비지도) 하는 게 맞아요.">DBN's pretraining requires a labeled answer sheet</button>
+      <button data-k="c">DBN is a 2006 design, not 'the latest', and there is no basis for 'guaranteed top performance on any problem'. Today, image classification usually starts with a CNN or a vision transformer (importing a pretrained model)</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '최신', '보장' 같은 말은 날짜와 근거를 확인해야 해요. AI의 지식이 오래된 자료에 기대고 있을 수도 있어요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Limits of this design → the next drawing</h2>
+  <div class="limit"><b>Limit 1 · Training is cumbersome and slow</b> — each layer is trained separately, and RBM training relies on an approximation (CD) with many knobs to tune.<br>
+    <b>Limit 2 · Simpler paths exist now</b> — ReLU, weight initialization, normalization layers, and large datasets let deep models train directly without pretraining, so it is rarely used now.<br>
+    <b>Limit 3 · Weak at producing realistic pictures</b> — although a generative model, it struggled to draw sharp photos. <a href="08_gan.html">08 GAN</a> overcame this in a different way.</div>
+  <div class="recap"><b>Summary</b> · DBN stacks RBMs, training them one layer at a time from the bottom without labels, and finally fine-tunes the whole with the answer sheet. It is rarely used now, but it left the idea of "learn in advance, refine later".</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Check quiz</h2>
+  <div class="quiz"><p class="qq">Q1. In DBN, at which stage is the label (answer sheet) first used?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="RBM 1은 정답 없이 데이터만으로 학습해요.">① Learn RBM 1</button><button data-k="b" data-why="RBM 2도 정답 없이 배워요.">③ Learn RBM 2</button><button data-k="c">⑤ Fine-tune</button></div>
+    <p class="feedback" data-ok="맞아요. 그 전까지는 모두 비지도 사전학습이에요."></p></div>
+  <div class="quiz"><p class="qq">Q2. With v = (1, 0, 1), w = (0.8, −0.4, 0.6), c = −0.5, roughly what is the probability that the hidden neuron turns on?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0.9는 시그모이드에 넣기 전의 합이에요.">0.9</button><button data-k="b">0.711</button><button data-k="c" data-why="0.289는 합이 −0.9일 때예요.">0.289</button></div>
+    <p class="feedback" data-ok="맞아요. σ(0.9) ≈ 0.711."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Editor's note — where this differs from the reference material</h2>
+  <div class="memo">In the source infographic's DBN section, the <b>"DBN vs other models" table</b> had misaligned columns, contained broken text such as <span class="redpen">"Supervised modelen" and "pɑd"</span>, and mixed content from other rows: "good compression/reconstruction" appeared in the CNN row and "excels at spatial data·images, video" in the RNN/LSTM row. <b>On this page, that source table is replaced with the table below.</b>
+    <table class="diff" style="margin-top:12px">
+      <tr><th>Model</th><th>Type</th><th>Training</th><th>What it's good at</th></tr>
+      <tr><td>DBN</td><td>Generative model</td><td>Unsupervised pretraining → supervised fine-tuning</td><td>Layer-wise feature learning (now historical)</td></tr>
+      <tr><td>Autoencoder</td><td>Representation learning (basic form not considered generative; VAE is generative)</td><td>Unsupervised</td><td>Compression/reconstruction, dimensionality reduction, anomaly detection</td></tr>
+      <tr><td>CNN</td><td>Discriminative model</td><td>Supervised</td><td>Spatial data (images, video)</td></tr>
+      <tr><td>RNN / LSTM</td><td>Discriminative model (mainly)</td><td>Supervised</td><td>Sequential data (text, time series)</td></tr>
+    </table>
+    <p style="margin:10px 0 0">The source listed the autoencoder type as "Generative", but a basic autoencoder is not a device that produces new data, so this page uses "representation learning". Details are in the <a href="10_review.html#errata">review notes on sheet 10</a>.</p></div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, v=[1,0,1], W=[[0.8,-0.4,0.6],[-0.6,1.2,-0.6]], C=[-0.5,-0.3], st=0;
+  var STEPS=['① Train RBM 1: visible layer ↔ hidden layer 1. No labels used','② Transform: turn hidden layer 1\'s responses into new data. No labels used','③ Train RBM 2: hidden layer 1 ↔ hidden layer 2. No labels used','④ Repeat: up to hidden layer 2 ↔ hidden layer 3. No labels used','⑤ Fine-tune: attach a classifier and <b>use the labels for the first time</b> to refine the whole'];
+  var box=$('#vis7');
+  v.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.className='cellbtn';b.style.cssText='width:56px;height:56px;border:2px solid #1E2F5C;border-radius:6px;cursor:pointer;font:14px Galmuri11,monospace';b.setAttribute('aria-label','visible neurons v'+(i+1));b.addEventListener('click',function(){v[i]=1-v[i];draw()});box.appendChild(b)});
+  function draw(){
+    BP.$$('button',box).forEach(function(b,i){b.style.background=v[i]?'#6E5BA8':'#fff';b.style.color=v[i]?'#fff':'#1E2F5C';b.textContent='v'+(i+1)+'='+v[i]});
+    var z=W.map(function(w,j){return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]+C[j]}), p=z.map(BP.sig);
+    var s=$('#plot7');while(s.firstChild)s.removeChild(s.firstChild);
+    ['h₁ (both-ends pattern?)','h₂ (center pattern?)'].forEach(function(n,j){var y=40+j*90;
+      s.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':14,fill:'#1E2F5C'},n));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320*p[j],height:36,fill:'#6E5BA8'}));
+      s.appendChild(BP.svg('text',{x:476,y:y+24,'font-size':14,fill:'#1E2F5C'},BP.fmt(p[j],3)));
+      s.appendChild(BP.svg('text',{x:150,y:y+54,'font-size':12,fill:'#6b6b7a'},'sum '+BP.fmt(z[j],2)+' → σ'));});
+    $('#out7').innerHTML='v = ('+v.join(', ')+') · <b>h₁ on probability '+BP.fmt(p[0],3)+'</b> · <b>h₂ on probability '+BP.fmt(p[1],3)+'</b>';
+  }
+  function steps(){
+    BP.$$('#steps7 g').forEach(function(g){var k=+g.getAttribute('data-s'),r=g.querySelector('rect');r.setAttribute('fill',k<=st?(k===5?'#fff4f5':'#f5f2fb'):'#fff');r.setAttribute('stroke-width',k===st?4:2)});
+    $('#stepout7').innerHTML=st?STEPS[st-1]:'Press the button to light up the bottom steps of the structure diagram one at a time.';
+    $('#step7').disabled=st>=5;
+  }
+  $('#step7').addEventListener('click',function(){if(st<5)st++;steps()});
+  $('#rst7').addEventListener('click',function(){st=0;steps()});
+  draw();steps();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Open other drawings</h2>
+  <div class="pnav"><a href="06_autoencoder.html"><small>← previous sheet DL-06</small>AE · Autoencoder</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="08_gan.html"><small>next sheet DL-08 →</small>GAN · Generative Adversarial Network</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "07_dbn", "nodes": [{"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.", "en": "A generative model that stacks RBMs layer by layer with unsupervised pretraining and fine-tunes with labels."}, "page": "07_dbn"}, {"id": "lab:method/rbm", "type": "Method", "label": {"ko": "제한 볼츠만 머신", "en": "Restricted Boltzmann machine"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.", "en": "A probabilistic model with only two layers, visible and hidden, linked to each other. Neurons within the same layer are not linked."}, "page": "07_dbn"}, {"id": "lab:concept/pretraining", "type": "Concept", "label": {"ko": "층별 사전학습", "en": "Greedy layer-wise pretraining"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.", "en": "Training layers one at a time from the bottom up to create a good starting point."}, "page": "07_dbn"}, {"id": "lab:concept/cd", "type": "Method", "label": {"ko": "대조 발산", "en": "Contrastive divergence"}, "anchor": "#spec", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 빠르게 학습시키는 근사 방법.", "en": "A fast approximate method for training RBMs."}, "page": "07_dbn"}], "edges": [{"s": "lab:method/dbn", "p": "lab:broader", "o": "lab:topic/unsupervised-learning", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:method/rbm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:concept/pretraining", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rbm", "p": "lab:uses", "o": "lab:concept/cd", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/pretraining", "p": "lab:relatedTo", "o": "lab:topic/transfer-learning", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-07 심층 신뢰 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/dbn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hinton2006nc"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/unsupervised-learning"}],"skos:broader":[{"@id":"lab:topic/unsupervised-learning"}],"lab:uses":[{"@id":"lab:method/rbm"},{"@id":"lab:concept/pretraining"}]},{"@id":"lab:method/rbm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"제한 볼츠만 머신","@language":"ko"},{"@value":"Restricted Boltzmann machine","@language":"en"}],"skos:definition":[{"@value":"보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#math","lab:uses":[{"@id":"lab:concept/cd"}]},{"@id":"lab:concept/pretraining","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"층별 사전학습","@language":"ko"},{"@value":"Greedy layer-wise pretraining","@language":"en"}],"skos:definition":[{"@value":"아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#spec","lab:relatedTo":[{"@id":"lab:topic/transfer-learning"}],"skos:related":[{"@id":"lab:topic/transfer-learning"}]},{"@id":"lab:concept/cd","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"대조 발산","@language":"ko"},{"@value":"Contrastive divergence","@language":"en"}],"skos:definition":[{"@value":"RBM을 빠르게 학습시키는 근사 방법.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"07_dbn","lab:anchor":"#spec"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hinton2006nc","type":"article-journal","title":"A fast learning algorithm for deep belief nets","author":[{"family":"Hinton","given":"Geoffrey E."},{"family":"Osindero","given":"Simon"},{"family":"Teh","given":"Yee-Whye"}],"container-title":"Neural Computation","volume":"18","issue":"7","page":"1527-1554","issued":{"date-parts":[[2006]]},"DOI":"10.1162/neco.2006.18.7.1527","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-07 Deep Belief Network design sheet", "number": "07", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dbn"], "basedOn": ["hinton2006nc", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/07_dbn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-07 Deep Belief Network design sheet. Deep Learning Design Sheet Lab 01 v1.0.", "title_ko": "DL-07 심층 신뢰 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-07 심층 신뢰 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "07_dbn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

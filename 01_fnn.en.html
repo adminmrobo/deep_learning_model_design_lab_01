@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_fnn.html", "en": "01_fnn.en.html", "zh": "01_fnn.zh.html", "ja": "01_fnn.ja.html", "uz": "01_fnn.uz.html", "ru": "01_fnn.ru.html", "vi": "01_fnn.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-01 FNN — Feedforward Neural Network Design Drawing | Deep Learning Design Drawing Lab 01</title>
+<meta name="description" content="The basic building block of every neural network: signals flow in one direction only, from input to output. Two things are enough to read it: the weighted sum and the activation function.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-01 FNN — Feedforward Neural Network Design Drawing | Deep Learning Design Drawing Lab 01">
+<meta property="og:description" content="The basic building block of every neural network: signals flow in one direction only, from input to output. Two things are enough to read it: the weighted sum and the activation function.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-01 Feedforward Neural Network Design Drawing">
+<meta name="dc.title" content="DL-01 Feedforward Neural Network Design Drawing">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<meta name="dc.source" content="doi:10.1038/323533a0">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="01_fnn.html"><link rel="alternate" hreflang="en" href="01_fnn.en.html"><link rel="alternate" hreflang="zh-CN" href="01_fnn.zh.html"><link rel="alternate" hreflang="ja" href="01_fnn.ja.html"><link rel="alternate" hreflang="uz" href="01_fnn.uz.html"><link rel="alternate" hreflang="ru" href="01_fnn.ru.html"><link rel="alternate" hreflang="vi" href="01_fnn.vi.html"><link rel="alternate" hreflang="x-default" href="01_fnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Design Drawing Lab</a><a href="01_fnn.html" class="here" aria-current="page">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice Room</a></div></nav>
+<header class="cover" id="cover" data-img="cover_01"><picture><img src="assets/img/covers/cover_01.webp" width="1600" height="900" alt="Pixel art: Haru spreads a drafting sheet showing a neural network whose lines run only from left to right, while the Doctor, the Fruit Fly Researcher, and AbaBot look on." fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Design Drawing Lab 01 · DL-01</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-01_FNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-01_FNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Pixel-art portrait of assistant Haru, index finger raised as if explaining" width="192" height="192"></div>
+        <div>
+          <h1>FNN</h1>
+          <div class="sub">The basic design that flows only forward</div>
+          <p class="by">DL-01 · Feedforward Neural Network · drawn by assistant Haru</p>
+          <span class="motto pix">Only two parts: adding, and bending.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Title block">
+        <tr><th>Drawing number</th><td>DL-01</td><th>Series</th><td>Basic structure series (Haru's area)</td></tr>
+        <tr><th>Drawn by</th><td>Assistant Haru</td><th>Reviewed by</th><td>Fruit Fly Researcher · AbaBot (<a href="10_review.html">10 review drawing</a>)</td></tr>
+        <tr><th>Model</th><td>FNN · Feedforward Neural Network</td><th>Date · edition</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this drawing in three lines</h2>
+  <p class="lead">The first deep learning design drawing, drawn by assistant Haru. It is the simplest of the nine, and the other eight all borrow parts from this one.</p>
+  <div class="three">
+    <div><b>What it does</b> Multiplies and adds several numbers, bends the result slightly, and passes it on to the next layer, repeating this a few times.</div>
+    <div><b>Why it matters</b> It is the most basic form of signal flowing forward only, so these same parts sit inside CNNs, RNNs, and Transformers too.</div>
+    <div><b>On the job</b> It is used directly for tabular data work, such as judging whether a customer will cancel from their information, or predicting a price from house conditions.</div>
+  </div>
+  <p class="nocode">You do not need to know code or formulas. The formulas are explained one piece at a time by a colleague beside you.</p>
+  <details><summary>Glossary of English abbreviations in this drawing</summary>
+    <dl class="abbr">
+      <dt>FNN</dt><dd>Feedforward Neural Network: a network where signals flow only forward</dd>
+      <dt>ReLU</dt><dd>Rectified Linear Unit: cuts negatives to 0 and keeps positives as they are</dd>
+      <dt>MLP</dt><dd>Multi-Layer Perceptron: another name for an FNN with several layers</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>The people who pass this drawing along</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Assistant Haru" width="84" height="84"><b>Assistant Haru</b> author of this drawing<br><span class="tag">Design · presents numbers</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Intern Moa" width="84" height="84"><b>Intern Moa</b> asks for the formulas<br><span class="tag">Questions</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doctor" width="84" height="84"><b>Doctor</b> field questions and interpretation<br><span class="tag">Teaching · verdicts</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly Researcher" width="84" height="84"><b>Fruit Fly Researcher</b> suspicious of anything big and complicated<br><span class="tag">Review</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> loves big numbers<br><span class="tag">Review</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>Hello, it's Haru. I picked the simplest drawing for the first sheet. There are only two parts: <b>adding</b> and <b>bending</b>. Once these two feel familiar, the other eight drawings become much lighter to read.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Overall structure — SHEET 1</h2>
+  <p class="lead">Arrows run only from left to right. There is not a single line that goes back, and that is the name of this drawing.</p>
+  <div class="dwg scroll-x"><span class="stamp">Drawn · Haru</span>
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="d1t">
+      <title id="d1t">Overall FNN structure: three input neurons, two hidden layers of four each, and two output neurons, connected only from left to right.</title>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g stroke="#1E2F5C" stroke-width="1" opacity=".35">
+        <!-- 입력→은닉1 -->
+        <path d="M150 120 L330 90 M150 120 L330 170 M150 120 L330 250 M150 120 L330 330 M150 210 L330 90 M150 210 L330 170 M150 210 L330 250 M150 210 L330 330 M150 300 L330 90 M150 300 L330 170 M150 300 L330 250 M150 300 L330 330"/>
+        <path d="M370 90 L530 90 M370 90 L530 170 M370 90 L530 250 M370 90 L530 330 M370 170 L530 90 M370 170 L530 170 M370 170 L530 250 M370 170 L530 330 M370 250 L530 90 M370 250 L530 170 M370 250 L530 250 M370 250 L530 330 M370 330 L530 90 M370 330 L530 170 M370 330 L530 250 M370 330 L530 330"/>
+        <path d="M570 90 L730 160 M570 90 L730 260 M570 170 L730 160 M570 170 L730 260 M570 250 L730 160 M570 250 L730 260 M570 330 L730 160 M570 330 L730 260"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="3">
+        <g fill="#cfe8c9"><rect x="112" y="102" width="36" height="36" rx="4"/><rect x="112" y="192" width="36" height="36" rx="4"/><rect x="112" y="282" width="36" height="36" rx="4"/></g>
+        <g fill="#f8e3a3"><rect x="332" y="72" width="36" height="36" rx="4"/><rect x="332" y="152" width="36" height="36" rx="4"/><rect x="332" y="232" width="36" height="36" rx="4"/><rect x="332" y="312" width="36" height="36" rx="4"/>
+          <rect x="532" y="72" width="36" height="36" rx="4"/><rect x="532" y="152" width="36" height="36" rx="4"/><rect x="532" y="232" width="36" height="36" rx="4"/><rect x="532" y="312" width="36" height="36" rx="4"/></g>
+        <g fill="#f6c6cf"><rect x="732" y="142" width="36" height="36" rx="4"/><rect x="732" y="242" width="36" height="36" rx="4"/></g>
+      </g>
+      <g fill="#1E2F5C" font-size="15">
+        <text x="70" y="126">x₁</text><text x="70" y="216">x₂</text><text x="70" y="306">x₃</text>
+        <path d="M768 160 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/><path d="M768 260 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="842" y="165">ŷ₁</text><text x="842" y="265">ŷ₂</text>
+        <text x="96" y="52">Input layer</text><text x="312" y="52">Hidden layer 1</text><text x="512" y="52">Hidden layer 2</text><text x="716" y="110">Output layer</text>
+      </g>
+      <!-- 치수선 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M130 380 H750"/><path d="M130 372 V388 M750 372 V388"/></g>
+      <text x="300" y="404" fill="#2f5fa8" font-size="14">Signal direction: left → right (no return lines)</text>
+      <!-- 번호 표시 -->
+      <g font-size="14" fill="#fff"><circle cx="130" cy="78" r="13" fill="#D9707E"/><text x="125" y="83">1</text>
+        <circle cx="250" cy="70" r="13" fill="#D9707E"/><text x="245" y="75">2</text>
+        <circle cx="395" cy="60" r="13" fill="#D9707E"/><text x="390" y="65">3</text>
+        <circle cx="790" cy="120" r="13" fill="#D9707E"/><text x="785" y="125">4</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">The numbers ①–④ match the order in the parts specification below. Each rounded box is a neuron, a small box that does a calculation.</p>
+  <div class="review30"><b>30-second review · linear function</b> Recall y = ax + b from school. a was the slope, b shifted the line up or down. What one neuron computes is exactly this, stretched to several inputs.</div>
+  <p><b>Where this drawing sits</b> · This drawing (FNN) → for pictures see <a href="02_cnn.html">02 CNN</a>, for remembering order see <a href="03_rnn.html">03 RNN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Parts specification — what happens in one pass</h2>
+  <p class="lead">This is the path a signal takes once, following the drawing's numbers. The grey lines are what Haru says on site.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="1" fill="#1E2F5C"/><rect x="2" y="9" width="12" height="1" fill="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Input — feed in one row of the table</h3><p>One row of the table, such as a customer's age, months of use, and number of complaints, is fed in as a few numbers. Each of these numbers is called a <b>feature</b>.</p>
+      <p class="say">"If the units are too different (age 40, sales 40,000,000), I'll first bring them to a similar scale."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#D9707E"/><rect x="2" y="7" width="12" height="2" fill="#D9707E"/></svg></div>
+      <div><h3><span>②</span>Weighted sum — multiply by importance, then add</h3><p>Each input is multiplied by its importance (<b>weight w</b>) and summed, and a value that shifts the baseline (<b>bias b</b>) is added. The result is called z.</p>
+      <p class="say">"If complaints get a large weight, customers with many complaints get a larger z."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="12" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="10" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="7" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="3" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Activation — bend it slightly</h3><p>z goes into the activation function and gets bent. Without bending, however many layers you stack, the result is equivalent to one straight line. Hidden layers mostly use ReLU (negatives become 0, positives stay as they are).</p>
+      <p class="say">"Only with a bending part can you learn rules like 'fine up to 3 complaints, risky from the 4th'."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Output — produce the prediction ŷ</h3><p>The last layer produces the answer. For something like "will they cancel?" where a probability is needed, use sigmoid to squash it into 0–1; for something like a price where any number should come out, leave it as a linear output.</p>
+      <p class="say">"ŷ (y-hat) means 'the y the model guessed'. The hat distinguishes it from the true answer y."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="2" height="12" fill="#1E2F5C"/><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="2" fill="#2e8b57"/><rect x="7" y="7" width="2" height="2" fill="#2e8b57"/><rect x="10" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>Learning — adjust the weights by the error</h3><p>Measure the gap between prediction ŷ and answer y (the <b>loss</b>), and nudge the weights in the direction that reduces the loss. Backpropagation decides which direction to adjust, and gradient descent decides the step size.</p>
+      <p class="say">"We don't correct it all at once; we correct it a little, thousands of times."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Why this design — a colleague explains the formulas</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doctor</b>Suppose the company has a customer table and wants to know in advance "which customers will cancel next month". There are too many conditions for a person to write rules for each one. That is when this drawing is the first design to reach for.</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Why this design</h3>
+      <ol>
+        <li><b>Problem</b> · Many inputs are tangled together to decide the answer, and people cannot write down all the rules.</li>
+        <li><b>Limit of earlier methods</b> · A single straight line (linear or logistic regression) cannot draw rules like "danger once you cross this line" that bend or break.</li>
+        <li><b>Solution</b> · Stacking weighted sums and bending in several layers lets you chain many bent rules together and approximate most shapes.</li>
+      </ol>
+      <p class="easy"><b>Put simply</b> · One ruler can only draw straight lines, but joining several short bent rulers lets you trace curves too.</p>
+      <p class="calm">It's fine to stop here. "Stacking layers joins bent lines together" — that one sentence is enough.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "z = Σwx + b… what's that curly E-like thing? Please show me how to read it first!"</p></div>
+      <p class="school">Seen through school math · the linear function y = ax + b stretched to several inputs (Chapter 5 link table: a neural network = composite function)</p>
+      <div class="formula">z = w₁x₁ + w₂x₂ + b &nbsp;&nbsp;→&nbsp;&nbsp; ŷ = f(z)</div>
+      <table class="pieces"><tr><th>Piece</th><th>How to read it</th></tr>
+        <tr><td>Σ</td><td>"Sigma". The symbol for adding all of them up. Here it abbreviates w₁x₁ + w₂x₂.</td></tr>
+        <tr><td>wᵢ</td><td>"w i". The importance (weight) of the i-th input. Determined by learning.</td></tr>
+        <tr><td>b</td><td>"b". The bias. The value that shifts the graph up or down.</td></tr>
+        <tr><td>f(z)</td><td>"f of z". The value obtained by putting z into the activation function.</td></tr>
+      </table>
+      <div class="calc"><b class="t">Try it once with numbers</b>
+        <ol><li>Inputs x₁ = 1, x₂ = 2, weights w₁ = 0.6, w₂ = 0.2, bias b = −0.5</li>
+          <li>Weighted sum z = 0.6×1 + 0.2×2 − 0.5 = 0.6 + 0.4 − 0.5 = <b>0.5</b></li>
+          <li>With ReLU, f(0.5) = <b>0.5</b> (positive stays as is)</li>
+          <li>With sigmoid, f(0.5) = 1 ÷ (1 + e<sup>−0.5</sup>) ≈ <b>0.622</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Multiply, add, then put it through one function, and that's it! I'll run it myself on the assembly bench below!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>In everyday terms</b>It is like scoring a job application. You multiply career, certifications, and interview scores by their weights and add them (weighted sum), then screen with "did they pass the cutoff?" (activation). If there are several review stages, that's several layers.</div>
+    <div><b>On the shop floor</b>It is used on <b>tabular data</b> such as telecom cancellation prediction, credit-card anomaly scores, and real-estate price prediction. But if you only have tabular data, tree-based models often fit better, so we'll compare the two.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Experiment — single-neuron assembly bench</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doctor" width="56" height="56"><p><b>Doctor</b> What changes if we remove the activation function? Let's first check whether the result looks plausible.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b> You don't need any function! Make the weights bigger, bigger! Just raise the numbers and it gets everything right!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly" width="56" height="56"><p><b>Fruit fly</b> Bigger is better, you say? Suspicious. Pick 'linear' below and raise z as much as you like. See whether the output ever bends.</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b> I'll read the values for you. Move a slider and the calculation changes one line at a time.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">neuron_bench.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="x1">Input x₁ <span class="val" data-for="x1" data-d="1"></span></label><input type="range" id="x1" min="-3" max="3" step="0.1" value="1">
+        <label for="x2">Input x₂ <span class="val" data-for="x2" data-d="1"></span></label><input type="range" id="x2" min="-3" max="3" step="0.1" value="2">
+        <label for="w1">Weight w₁ <span class="val" data-for="w1" data-d="1"></span></label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.6">
+        <label for="w2">Weight w₂ <span class="val" data-for="w2" data-d="1"></span></label><input type="range" id="w2" min="-2" max="2" step="0.1" value="0.2">
+        <label for="bb">Bias b <span class="val" data-for="bb" data-d="1"></span></label><input type="range" id="bb" min="-3" max="3" step="0.1" value="-0.5">
+        <label>Activation function</label>
+        <div id="acts"><button class="btn" data-a="relu">ReLU</button><button class="btn ghost" data-a="sig">Sigmoid</button><button class="btn ghost" data-a="tanh">tanh</button><button class="btn ghost" data-a="lin">Linear</button></div>
+        <button class="btn ghost" id="reset1" type="button">Reset to initial values</button>
+      </div>
+      <div>
+        <svg id="plot1" viewBox="0 0 520 300" role="img" aria-label="Activation function graph and the current position of z"></svg>
+        <div class="readout" id="out1" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Haru's report</b> · At the initial values (x₁=1, x₂=2, w₁=0.6, w₂=0.2, b=−0.5), z = 0.5, the ReLU output is 0.5, and the sigmoid output is 0.622. This matches the hand calculation above.</p>
+    <p><b>Doctor's reading</b> · A sigmoid output of 0.622 is read as "the probability of cancelling is about 62%". But if you choose 'linear', the graph is a straight line, so as z grows the output grows without limit. You get the odd answer of a probability above 1. That is why sigmoid is used at the end when producing a probability.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI judgment corner — can we trust this answer?</h2>
+  <div class="judge">
+    <h3>The AI assistant answered like this</h3>
+    <div class="ai-out">Q. Can I change all the hidden-layer activation functions to 'linear (pass straight through)'?
+A. Yes, that's fine. Since we stacked 10 layers, it can learn sufficiently complex patterns. It also speeds up the calculation.</div>
+    <p>Where is the problem? Pick one.</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="계산이 빨라지는 건 맞아요. 문제는 그다음 문장입니다.">The claim that it speeds up the calculation is wrong</button>
+      <button data-k="b">Stacking straight-line calculations, however many times, still reduces to one straight line, so the effect of stacking layers disappears</button>
+      <button data-k="c" data-why="층 수는 문제의 핵심이 아니에요. 100층이어도 선형만 겹치면 한 층과 같아요.">It would be solved by stacking 100 layers instead of 10</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 직선을 직선에 넣으면 또 직선이에요. 실험대에서 '선형'을 고르면 그래프가 곧게 펴지는 걸 확인할 수 있어요. 이렇게 확인 질문(가정이 맞나?)을 던지는 습관이 AI 결과를 읽는 힘입니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Limits of this design → the next drawing</h2>
+  <div class="limit"><b>Limit 1 · no memory</b> — each input is looked at on its own. Data where order matters, like "yesterday's sales → today's sales", needs the <a href="03_rnn.html">03 RNN</a> drawing.<br>
+    <b>Limit 2 · no sense of position</b> — if a picture is flattened into one line of numbers, the information that "neighbouring pixels are next to each other" is lost. That is why the <a href="02_cnn.html">02 CNN</a> drawing appeared.<br>
+    <b>Limit 3 · parts multiply quickly</b> — because every neuron connects to every other, the weights explode as the input grows.</div>
+  <div class="recap"><b>Summary</b> · An FNN repeats ① multiply and add, ② bend, layer by layer, and the signal flows forward only. Learning means adjusting the weights to shrink the gap between prediction and answer.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Check quiz</h2>
+  <div class="quiz"><p class="qq">Q1. How does the signal flow in an FNN?</p>
+    <div class="choices" data-answer="a"><button data-k="a">In one direction only: input layer → hidden layer → output layer</button><button data-k="b" data-why="되돌아가는 선이 있는 것은 03 RNN 도면이에요.">From output back to input, looping around</button><button data-k="c" data-why="층 순서대로 차례차례 갑니다.">Every layer computes in a random order</button></div>
+    <p class="feedback" data-ok="맞아요. 되돌아가는 선이 없어서 '피드포워드'예요."></p></div>
+  <div class="quiz"><p class="qq">Q2. If you want to output "the probability this customer will cancel", which activation function suits the output layer?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="ReLU는 0부터 끝없이 커질 수 있어서 확률(0~1)로 읽기 어려워요.">ReLU</button><button data-k="b">Sigmoid</button><button data-k="c" data-why="선형은 1을 넘는 값도 그대로 내보내요.">Linear</button></div>
+    <p class="feedback" data-ok="맞아요. 시그모이드는 어떤 z든 0과 1 사이로 눌러 줘요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Editor's note — where this differs from the reference material</h2>
+  <div class="memo">The summary card in the reference infographic calls the FNN "the basic block of every deep learning model". <b>On this page we change that wording to "it is included as a part inside many deep learning models".</b> It is true that fully connected layers sit inside CNNs and Transformers, but some parts, like the RBM, are not in this form. See the <a href="10_review.html#errata">review drawing's opinion note</a> for details.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, act='relu';
+  var F={relu:function(z){return Math.max(0,z)},sig:BP.sig,tanh:BP.tanh,lin:function(z){return z}};
+  var NM={relu:'ReLU',sig:'Sigmoid',tanh:'tanh',lin:'Linear'};
+  var ids=['x1','x2','w1','w2','bb'], init={x1:1,x2:2,w1:0.6,w2:0.2,bb:-0.5};
+  function v(i){return +document.getElementById(i).value}
+  function draw(){
+    var z=v('w1')*v('x1')+v('w2')*v('x2')+v('bb'), y=F[act](z), s=$('#plot1');
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(t){return 260+t*40}, Y=function(t){return 150-t*40};
+    for(var g=-6;g<=6;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:290,stroke:'#e6eef9'}))}
+    for(g=-3;g<=3;g++){s.appendChild(BP.svg('line',{x1:20,y1:Y(g),x2:500,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:20,y1:150,x2:500,y2:150,stroke:'#1E2F5C','stroke-width':1.5}));
+    s.appendChild(BP.svg('line',{x1:260,y1:10,x2:260,y2:290,stroke:'#1E2F5C','stroke-width':1.5}));
+    var d='',pen=false;for(var t=-6;t<=6.001;t+=0.05){var yy=F[act](t);if(Math.abs(yy)>3.5){pen=false;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+    s.appendChild(BP.svg('path',{d:d,fill:'none',stroke:'#D9707E','stroke-width':3}));
+    var zc=Math.max(-6,Math.min(6,z)), yc=Math.max(-3.5,Math.min(3.5,y));
+    s.appendChild(BP.svg('line',{x1:X(zc),y1:150,x2:X(zc),y2:Y(yc),stroke:'#2f5fa8','stroke-dasharray':'4 3'}));
+    s.appendChild(BP.svg('circle',{cx:X(zc),cy:Y(yc),r:7,fill:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:28,y:28,'font-size':15,fill:'#1E2F5C'},NM[act]+' · f(z)'));
+    s.appendChild(BP.svg('text',{x:470,y:170,'font-size':14,fill:'#6b6b7a'},'z'));
+    $('#out1').innerHTML='<b>① Weighted sum</b> z = '+BP.fmt(v('w1'),1)+'×'+BP.fmt(v('x1'),1)+' + '+BP.fmt(v('w2'),1)+'×'+BP.fmt(v('x2'),1)+' + ('+BP.fmt(v('bb'),1)+') = <b>'+BP.fmt(z,2)+'</b><br>'+
+      '<b>② Activation</b> '+NM[act]+'('+BP.fmt(z,2)+') = <b>'+BP.fmt(y,3)+'</b>'+
+      (act==='sig'?' → read as a probability, about '+Math.round(y*100)+'%':'')+(act==='lin'&&Math.abs(y)>1?' → exceeds 1. It cannot be read as a probability':'');
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',draw)});
+  BP.$$('#acts button').forEach(function(b){b.type='button';b.addEventListener('click',function(){act=b.getAttribute('data-a');BP.$$('#acts button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#reset1').addEventListener('click',function(){ids.forEach(function(i){var e=document.getElementById(i);e.value=init[i];e.dispatchEvent(new Event('input'))});});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Open other drawings</h2>
+  <div class="pnav"><a href="index.html"><small>← Home</small>INDEX · Drawing list</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="02_cnn.html"><small>Next drawing DL-02 →</small>CNN · Convolutional Neural Network</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "01_fnn", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.", "en": "A neural network in which the signal flows from input to output in one direction only. It has no loops."}, "page": "01_fnn"}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.", "en": "Each input multiplied by its importance (weight), summed, plus a bias: z = Σwx + b."}, "page": "01_fnn"}, {"id": "lab:concept/activation", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.", "en": "A function that bends the weighted sum to add nonlinearity. ReLU, sigmoid, tanh, and so on."}, "page": "01_fnn"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "Loss"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.", "en": "The average of the gaps between predictions and answers. Learning adjusts the weights in the direction that reduces this value."}, "page": "01_fnn"}, {"id": "lab:limit/fnn-no-memory", "type": "Limitation", "label": {"ko": "앞의 입력을 기억하지 못함", "en": "No memory of previous inputs"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.", "en": "Each input is looked at on its own. Data with order needs the RNN family."}, "page": "01_fnn"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "en": "A neural network that finds spatial patterns with filters."}}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "en": "See drawing 03."}}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/weighted-sum", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/activation", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/activation", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:hasLimitation", "o": "lab:limit/fnn-no-memory", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-01 피드포워드 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/rumelhart1986"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}],"lab:uses":[{"@id":"lab:concept/weighted-sum"},{"@id":"lab:concept/activation"}],"lab:hasLimitation":[{"@id":"lab:limit/fnn-no-memory"}],"lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math"},{"@id":"lab:concept/activation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"Loss","@language":"en"}],"skos:definition":[{"@value":"예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:limit/fnn-no-memory","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"앞의 입력을 기억하지 못함","@language":"ko"},{"@value":"No memory of previous inputs","@language":"en"}],"skos:definition":[{"@value":"입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"rumelhart1986","type":"article-journal","title":"Learning representations by back-propagating errors","author":[{"family":"Rumelhart","given":"David E."},{"family":"Hinton","given":"Geoffrey E."},{"family":"Williams","given":"Ronald J."}],"container-title":"Nature","volume":"323","page":"533-536","issued":{"date-parts":[[1986]]},"DOI":"10.1038/323533a0","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-01 Feedforward Neural Network Design Drawing", "number": "01", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["rumelhart1986", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/01_fnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-01 Feedforward Neural Network Design Drawing. Deep Learning Design Drawing Lab 01 v1.0.", "title_ko": "DL-01 피드포워드 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-01 피드포워드 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "01_fnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "07_dbn.html", "en": "07_dbn.en.html", "zh": "07_dbn.zh.html", "ja": "07_dbn.ja.html", "uz": "07_dbn.uz.html", "ru": "07_dbn.ru.html", "vi": "07_dbn.vi.html"}, "cur": "ru", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-07 DBN — глубокая сеть доверия | Лаборатория чертежей глубокого обучения 01</title>
+<meta name="description" content="Маленькие вероятностные блоки (RBM) заранее обучаются и укладываются слой за слоем, а в конце слой ответов доводит всё до точности. Историческая конструкция, вернувшая возможность глубокого обучения.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-07 DBN — глубокая сеть доверия | Лаборатория чертежей глубокого обучения 01">
+<meta property="og:description" content="Маленькие вероятностные блоки (RBM) заранее обучаются и укладываются слой за слоем, а в конце слой ответов доводит всё до точности. Историческая конструкция, вернувшая возможность глубокого обучения.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_07.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ru.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Чертёж DL-07 Глубокая сеть доверия">
+<meta name="dc.title" content="Чертёж DL-07 Глубокая сеть доверия">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория чертежей глубокого обучения 01">
+<meta name="dc.source" content="doi:10.1162/neco.2006.18.7.1527">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="07_dbn.html"><link rel="alternate" hreflang="en" href="07_dbn.en.html"><link rel="alternate" hreflang="zh-CN" href="07_dbn.zh.html"><link rel="alternate" hreflang="ja" href="07_dbn.ja.html"><link rel="alternate" hreflang="uz" href="07_dbn.uz.html"><link rel="alternate" hreflang="ru" href="07_dbn.ru.html"><link rel="alternate" hreflang="vi" href="07_dbn.vi.html"><link rel="alternate" hreflang="x-default" href="07_dbn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<nav class="topnav" aria-label="Список чертежей"><div class="wrap"><a class="home" href="index.html">Лаборатория чертежей DL</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html" class="here" aria-current="page">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Проверка</a><a href="practice/index.html">Практикум</a></div></nav>
+<header class="cover" id="cover" data-img="cover_07"><picture><img src="assets/img/covers/cover_07.webp" width="1600" height="900" alt="Сия разбирает нижний ящик архивного шкафа, Доктор разворачивает старый чертёж, Исследователь-дрозофила и АбаБот смотрят. Пиксель-арт" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Лаборатория чертежей глубокого обучения 01 · DL-07</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-07_DBN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-07_DBN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="Пиксель-арт портрет стажёрки Сии, объясняющей с поднятым указательным пальцем" width="192" height="192"></div>
+        <div>
+          <h1>DBN</h1>
+          <div class="sub">Старый чертёж с послойной кладкой</div>
+          <p class="by">DL-07 · Глубокая сеть доверия (Deep Belief Network) · автор стажёрка Сия</p>
+          <span class="motto pix">По одному слою, аккуратно и по порядку.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Основная надпись чертежа">
+        <tr><th>Номер схемы</th><td>DL-07</td><th>Серия</th><td>Сжатие и генерация (ведёт Сия)</td></tr>
+        <tr><th>Автор</th><td>Стажёрка Сия</td><th>Проверка</th><td>Исследователь-дрозофила · АбаБот (<a href="10_review.html">10 Проверка схем</a>)</td></tr>
+        <tr><th>Модель</th><td>DBN · глубокая сеть доверия</td><th>Дата · версия</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Для тех, кто здесь впервые — схема в 3 строках</h2>
+  <p class="lead">Второй чертёж Сии. Из девяти листов это самый старый проект, поэтому Сия на обложке написала: «чертёж из архива».</p>
+  <div class="three">
+    <div><b>Что это</b>Из двух слоёв строятся маленькие вероятностные блоки (RBM). Их учат снизу вверх по одному слою без таблицы ответов, а сверху добавляют классификатор и доводят всё целиком по таблице ответов.</div>
+    <div><b>Почему важно</b>В 2006 году, когда глубокие сети трудно было обучать, показали, что «сначала по слоям заранее, а потом сложить» позволяет строить глубокие сети. Это вернуло интерес к глубокому обучению.</div>
+    <div><b>В работе</b>Сейчас в новых проектах почти не используется. Но идея «сначала заранее научить, потом доточить» легла в основу современного предобучения и дообучения.</div>
+  </div>
+  <p class="nocode">Формулы знать не нужно. Достаточно картинки «строим слой за слоем».</p>
+  <details><summary>Расшифровка английских сокращений этой схемы</summary>
+    <dl class="abbr">
+      <dt>DBN</dt><dd>Deep Belief Network, глубокая сеть доверия. «belief» — вероятностная уверенность</dd>
+      <dt>RBM</dt><dd>Restricted Boltzmann Machine, ограниченная машина Больцмана. Модель, где связаны видимый и скрытый слои, но не связаны нейроны внутри одного слоя</dd>
+      <dt>CD</dt><dd>Contrastive Divergence, контрастивная дивергенция. Быстрый приближённый способ обучить RBM</dd>
+      <dt>Fine-tune</dt><dd>Дообучение (fine-tuning). Слегка доводим заранее обученную модель по таблице ответов</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Кто передаёт эту схему</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="Стажёрка Сия" width="84" height="84"><b>Стажёрка Сия</b>автор чертежа<br><span class="tag">проектирование · доклады с цифрами</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="Ассистент Хару" width="84" height="84"><b>Ассистент Хару</b>спрашивает про формулы<br><span class="tag">отвечает на вопросы</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Доктор" width="84" height="84"><b>Доктор</b>ответы на вопросы с производства и толкование<br><span class="tag">Обучение · вердикты</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Исследователь-дрозофила" width="84" height="84"><b>Исследователь-дрозофила</b>подозревает всё большое и сложное<br><span class="tag">Проверка</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="84" height="84"><b>АбаБот</b>любит большие числа<br><span class="tag">Проверка</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Сия</b>Этот чертёж я рисовала как разбор ящиков. Сначала разбираю нижний ящик, по результату разбираю следующий над ним… Разобрать всё сразу тяжело, а по одному ящику — можно. Исследователи в 2006 году, говорят, думали так же.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Общая схема — ЛИСТ 7</h2>
+  <p class="lead">Сверху готовая DBN, снизу порядок её сборки. Два соседних слоя образуют один RBM, RBM укладываются друг на друга слой за слоем.</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">Автор · Сия</span>
+    <svg viewBox="0 0 900 470" role="img" aria-labelledby="d7t">
+      <title id="d7t">Структура DBN: видимый слой и скрытый слой 1, скрытый слой 1 и скрытый слой 2, скрытый слой 2 и скрытый слой 3 образуют RBM, которые укладываются по порядку; сверху добавлен классификатор. Внизу пять шагов: обучение RBM 1, преобразование, обучение RBM 2, повтор, дообучение</title>
+      <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g id="layers7">
+        <g stroke="#1E2F5C" stroke-width="2.5"><rect x="60" y="60" width="44" height="200" rx="12" fill="#cfe0f7"/><rect x="230" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="400" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="570" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="720" y="110" width="44" height="100" rx="12" fill="#f6c6cf"/></g>
+        <g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="82" cy="90" r="10"/><circle cx="82" cy="130" r="10"/><circle cx="82" cy="170" r="10"/><circle cx="82" cy="230" r="10"/><circle cx="252" cy="90" r="10"/><circle cx="252" cy="130" r="10"/><circle cx="252" cy="170" r="10"/><circle cx="252" cy="230" r="10"/><circle cx="422" cy="110" r="10"/><circle cx="422" cy="160" r="10"/><circle cx="422" cy="210" r="10"/><circle cx="592" cy="120" r="10"/><circle cx="592" cy="200" r="10"/><circle cx="742" cy="140" r="10"/><circle cx="742" cy="180" r="10"/></g>
+        <g stroke="#1E2F5C" stroke-width="1" opacity=".5"><path d="M104 90L230 130M104 90L230 170M104 130L230 90M104 130L230 230M104 170L230 90M104 170L230 230M104 230L230 130M104 230L230 170M104 90L230 90M104 230L230 230"/><path d="M274 90L400 160M274 130L400 110M274 130L400 210M274 170L400 110M274 170L400 210M274 230L400 160M274 90L400 110M274 230L400 210"/><path d="M444 110L570 200M444 160L570 120M444 160L570 200M444 210L570 120M444 110L570 120M444 210L570 200"/><path d="M614 120L720 140M614 120L720 180M614 200L720 140M614 200L720 180"/></g>
+        <g stroke="#6E5BA8" stroke-width="2" fill="none"><path d="M104 290 H226" marker-end="url(#ar7)"/><path d="M226 290 H108" marker-end="url(#ar7)"/><path d="M274 290 H396" marker-end="url(#ar7)"/><path d="M396 290 H278" marker-end="url(#ar7)"/><path d="M444 290 H566" marker-end="url(#ar7)"/><path d="M566 290 H448" marker-end="url(#ar7)"/></g>
+        <g font-size="14" fill="#6E5BA8"><text x="140" y="312">RBM 1</text><text x="310" y="312">RBM 2</text><text x="480" y="312">RBM 3</text></g>
+        <g font-size="14" fill="#1E2F5C"><text x="40" y="44">видимый слой v</text><text x="214" y="44">Скрытый слой 1</text><text x="384" y="44">Скрытый слой 2</text><text x="554" y="44">скрытый слой 3</text><text x="704" y="94">классификатор</text></g>
+      </g>
+      <!-- 단계 -->
+      <g id="steps7" font-size="13">
+        <g data-s="1"><rect x="40" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="52" y="374" fill="#6E5BA8">① Обучение RBM 1</text><text x="52" y="396" fill="#1E2F5C">на исходных данных</text><text x="52" y="414" fill="#1E2F5C">учим базовые узоры</text></g>
+        <g data-s="2"><rect x="210" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="222" y="374" fill="#6E5BA8">② Преобразование</text><text x="222" y="396" fill="#1E2F5C">отклик скрытого слоя 1</text><text x="222" y="414" fill="#1E2F5C">делаем новыми данными</text></g>
+        <g data-s="3"><rect x="380" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="392" y="374" fill="#6E5BA8">③ Обучение RBM 2</text><text x="392" y="396" fill="#1E2F5C">на преобразованных данных</text><text x="392" y="414" fill="#1E2F5C">узоры следующего уровня</text></g>
+        <g data-s="4"><rect x="550" y="350" width="140" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="562" y="374" fill="#6E5BA8">④ Повтор</text><text x="562" y="396" fill="#1E2F5C">до последнего слоя</text><text x="562" y="414" fill="#1E2F5C">по одному слою</text></g>
+        <g data-s="5"><rect x="710" y="350" width="160" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="722" y="374" fill="#6E5BA8">⑤ Дообучение</text><text x="722" y="396" fill="#1E2F5C">классификатор и таблица ответов</text><text x="722" y="414" fill="#1E2F5C">доводим всё целиком</text></g>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M190 390 H206" marker-end="url(#ar7)"/><path d="M360 390 H376" marker-end="url(#ar7)"/><path d="M530 390 H546" marker-end="url(#ar7)"/><path d="M690 390 H706" marker-end="url(#ar7)"/></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Фиолетовые двусторонние стрелки означают, что сигнал в RBM идёт и вверх, и вниз. В отличие от предыдущих чертежей, RBM — блок без направления (связи в обе стороны).</p>
+  <div class="review30"><b>Повторение за 30 секунд · вероятность</b> «Вероятность дождя 70%» — вероятность выражается числом от 0 до 1, показывая, насколько что-то вероятно. Скрытый нейрон RBM либо включён (1), либо выключен (0), а вероятность включения считается сигмоидой из чертежа 01.</div>
+  <p><b>Место чертежа</b> · <a href="06_autoencoder.html">06 автоэнкодер</a> (сжать и восстановить) ↔ этот чертёж (вероятностные блоки, укладываемые по слоям; применялся для предобучения глубоких автоэнкодеров) → <a href="08_gan.html">08 GAN</a>, создающий настоящие на вид данные.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Спецификация деталей — один RBM и порядок укладки</h2>
+  <p class="lead">Порядок шагов ①–⑤ внизу чертежа. Серые строки — то, что Сия скажет на производстве при распознавании рукописных цифр (первая задача, где этот подход показал себя).</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="4" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="10" width="12" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="8" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="11" y="6" width="1" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Обучение RBM 1 — базовые узоры из исходных данных</h3><p>Строим RBM из видимого слоя (пиксели) и одного скрытого слоя, учим без ответов связи так, чтобы вероятность появления данных росла. Для обучения используют быстрый приближённый метод контрастивной дивергенции (CD).</p>
+      <p class="say">«Один скрытый нейрон стал срабатывать на короткую черту в левом верхнем углу, другой — на нижнюю округлую линию.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="4" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="6" y="7" width="4" height="2" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Преобразование — отклик делаем новыми данными</h3><p>RBM 1 фиксируем и подаём исходные данные; собираем вероятности включения скрытого слоя. Это и есть «новые данные» для следующего слоя.</p>
+      <p class="say">«Картинка из 784 пикселей превратилась в набор из 500 значений “откликов на черты”.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="11" width="12" height="3" fill="#cfe0f7" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Обучение RBM 2 — узоры следующего уровня</h3><p>На преобразованных данных второй RBM учится тем же способом. Теперь он учит не «черты», а «сочетания черт».</p>
+      <p class="say">«Появились нейроны, которые срабатывают на сочетание округлой линии и вертикальной черты. Часто включаются на 6 и 9.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="11" width="10" height="3" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="3" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="7" y="1" width="2" height="1" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>④</span>Повтор — до нужной глубины</h3><p>Повторяем ② и ③ и наращиваем слои. Каждый слой учится отдельно и жадно: лучшее для этого слоя, без оглядки на остальные.</p>
+      <p class="say">«Уложила три слоя. До сих пор ни разу не понадобилась таблица ответов.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="7" width="10" height="7" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="2" width="6" height="4" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="7" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>Дообучение — добавляем классификатор и доводим</h3><p>Сверху ставим классификатор (выход softmax из чертежа 01) и только теперь используем таблицу ответов, подстраивая все веса через обратное распространение ошибки. Заранее выученные веса дают хорошее стартовое положение.</p>
+      <p class="say">«Даже если размеченных картинок мало, со стартовой точки обучение быстро выходит на хороший результат.»</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Зачем нужна эта схема · формулы поясняет коллега</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Доктор</b>Вернёмся в начало 2000-х. Глубокую сеть с случайными весами обучить сразу было трудно: сигнал слабел по мере прохождения слоёв, и обучение не шло. На чертеже 03 мы видели затухание градиента, но здесь оно идёт вглубь слоёв. Как же удалось сделать сеть глубокой?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Зачем этот чертёж</h3>
+      <ol>
+        <li><b>Ситуация</b> · глубокая сеть, казалось бы, должна работать лучше, но прежними методами при большой глубине обучить её не получалось. Размеченных данных было мало.</li>
+        <li><b>Ограничения прежних методов</b> · при случайных весах и обучении всей сети сразу сигнал до нижних слоёв почти не доходил.</li>
+        <li><b>Решение</b> · вместо обучения всей сети сразу, по одному двуслойному RBM заранее без ответов, создаём хорошее стартовое положение, а потом доводим всё целиком (Хинтон и др., 2006).</li>
+      </ol>
+      <p class="easy"><b>Проще говоря</b> · башню сразу не построить, она упадёт. Нужно укладывать и закреплять по одному этажу.</p>
+      <p class="calm">Этот чертёж лучше читать как материал о том, почему глубокое обучение вообще снова ожило, а не как руководство к нынешним технологиям.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>Ханна</b> · «Как читается P(h=1 | v)? Там вертикальная черта!»</p></div>
+      <p class="school">Как в школьной математике: условная вероятность P(A | B) + сигмоида из чертежа 01</p>
+      <div class="formula">P(hⱼ = 1 | v) = σ( Σᵢ wᵢⱼ vᵢ + cⱼ )</div>
+      <table class="pieces"><tr><th>Часть</th><th>Как читать · смысл</th></tr>
+        <tr><td>P(hⱼ=1 | v)</td><td>«Вероятность, что j-й скрытый нейрон включится, при заданном v». Вертикальная черта означает «при условии»</td></tr>
+        <tr><td>wᵢⱼ</td><td>Сила связи между i-м видимым и j-м скрытым нейроном</td></tr>
+        <tr><td>cⱼ</td><td>Смещение j-го скрытого нейрона (насколько легко он включается)</td></tr>
+        <tr><td>σ</td><td>Сигмоида. Превращает сумму в вероятность от 0 до 1</td></tr>
+      </table>
+      <div class="calc"><b class="t">Один расчёт на числах (3 видимых нейрона, 1 скрытый)</b>
+        <ol><li>Видимый слой v = (1, 0, 1). Связи w = (0,8, −0,4, 0,6), смещение c = −0,5</li>
+          <li>Сумма = 0,8×1 + (−0,4)×0 + 0,6×1 − 0,5 = <b>0,9</b></li>
+          <li>Вероятность включения = σ(0.9) = 1 ÷ (1 + e<sup>−0.9</sup>) ≈ <b>0.711</b></li>
+          <li>Если v = (0, 1, 0), сумма = −0.4 − 0.5 = −0.9 → вероятность ≈ <b>0.289</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>Ханна</b> · «Для узора с включёнными краями — 71%, а для узора только с серединой — 29%! Значит, этот нейрон — детектор краевого узора.»</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>В быту</b>Когда учишь иностранный язык, сначала запоминаешь звуки (узоры звуков), затем слова (сочетания звуков), потом предложения (сочетания слов), а в конце доводишь знания тестом (таблицей ответов). Похоже на эту пошаговую укладку.</div>
+    <div><b>На производстве</b>В 2006–2012 годах подход дал крупные результаты в распознавании рукописного текста и речи. Сейчас благодаря ReLU, лучшей инициализации весов, слоям нормировки, большим данным и GPU глубокие модели обучаются напрямую без предобучения, поэтому в новых проектах этот подход почти не применяют.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Опыт — детектор узоров RBM и порядок укладки слоёв</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Доктор" width="56" height="56"><p><b>Доктор</b>Если включать и выключать видимые нейроны, как изменятся вероятности включения двух скрытых? Какие узоры ищет каждый скрытый нейрон?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="56" height="56"><p><b>АбаБот</b>: предварительное обучение — пустая трата времени! Сложим 100 слоёв и сразу прогоним через таблицу ответов, и всё!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Дрозофила" width="56" height="56"><p><b>Исследователь-дрозофила</b>: сразу 100 слоёв? В 2006 году так не получалось. Нажми кнопку «по одному шагу» и пройди по порядку. Посмотри, на каком шаге впервые появляется таблица ответов.</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="Сия" width="56" height="56"><p><b>Сия</b>Три квадрата — видимые нейроны. Включайте и выключайте их, а я приведу в порядок вероятности скрытых нейронов.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">rbm_probe.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label>Видимый слой v (нажмите, чтобы включить или выключить)</label>
+        <div id="vis7" style="display:flex;gap:8px"></div>
+        <p style="font-size:14px;color:var(--mute)">Скрытый нейрон h₁: w = (0,8, −0,4, 0,6), c = −0,5<br>Скрытый нейрон h₂: w = (−0,6, 1,2, −0,6), c = −0,3</p>
+        <label>Порядок укладки слоёв</label>
+        <button class="btn" id="step7" type="button">по одному шагу ▶</button><button class="btn ghost" id="rst7" type="button">сначала</button>
+        <div class="readout" id="stepout7" aria-live="polite" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <svg id="plot7" viewBox="0 0 520 240" role="img" aria-label="Столбцы вероятностей включения двух скрытых нейронов"></svg>
+        <div class="readout" id="out7" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Отчёт Сии</b> · При v = (1, 0, 1) вероятность включения h₁ равна 0.711, h₂ — 0.182. Если поменять v на (0, 1, 0), получим h₁ 0.289 и h₂ 0.711. Таблица ответов впервые используется на <b>⑤ этапе тонкой настройки</b> из пяти шагов послойного обучения.</p>
+    <p><b>Разбор доктора</b> · h₁ действует как детектор «узоров по краям», h₂ — как детектор «узоров в середине». Такие детекторы учат без ответов, по одним данным; это и есть предобучение. Как говорит АбаБот, сегодня часто достаточно обучать всё сразу, но это заслуга методов, появившихся за последние десять с лишним лет. Тогда именно этот порядок открыл путь к глубокому обучению.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Раздел суждений ИИ — можно ли доверять ответу?</h2>
+  <div class="judge">
+    <h3>Так ответил ИИ-помощник</h3>
+    <div class="ai-out">В. В 2026 году начинаем новый проект классификации изображений. С какой модели начнём?
+О. Рекомендую DBN. Благодаря безучительному предобучению DBN гарантирует лучшее качество в любой задаче классификации изображений — это современный метод.</div>
+    <p>Что здесь не так?</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="DBN도 이미지 분류에 쓸 수는 있어요. 문제는 다른 데 있어요.">DBN вообще не умеет работать с изображениями</button>
+      <button data-k="b" data-why="DBN 사전학습은 정답표 없이(비지도) 하는 게 맞아요.">Предобучению DBN обязательно нужна таблица ответов</button>
+      <button data-k="c">DBN — схема 2006 года, не «современная», и «лучшее качество в любой задаче» ничем не подтверждено. Сегодня для классификации изображений обычно начинают с CNN или визуального трансформера (берут заранее обученную модель)</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '최신', '보장' 같은 말은 날짜와 근거를 확인해야 해요. AI의 지식이 오래된 자료에 기대고 있을 수도 있어요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Ограничения этой схемы → следующая схема</h2>
+  <div class="limit"><b>Ограничение 1 · обучение громоздкое и медленное</b> — каждый слой учат отдельно, а обучение RBM опирается на приближение (CD) и требует много настроек.<br>
+    <b>Ограничение 2 · сегодня есть более простой путь</b> — ReLU, инициализация весов, слои нормализации и большие данные позволяют сразу обучать глубокие модели без предобучения, поэтому метод почти не используют.<br>
+    <b>Ограничение 3 · слабо рисует реалистичные картинки</b> — это порождающая модель, но создавать чёткие фотографии она плохо умела. Другой подход, который это преодолел, — <a href="08_gan.html">08 GAN</a>.</div>
+  <div class="recap"><b>Итог</b> · DBN — это стопка RBM, которые снизу вверх учат по слою без ответов, а в конце всю сеть дотачивают по таблице ответов. Сегодня её редко используют, но идея «сначала научиться, потом донастроить» осталась.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Проверочный тест</h2>
+  <div class="quiz"><p class="qq">В1. На каком этапе DBN впервые используются метки (ответы)?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="RBM 1은 정답 없이 데이터만으로 학습해요.">① Обучение RBM 1</button><button data-k="b" data-why="RBM 2도 정답 없이 배워요.">③ Обучение RBM 2</button><button data-k="c">⑤ Дообучение</button></div>
+    <p class="feedback" data-ok="맞아요. 그 전까지는 모두 비지도 사전학습이에요."></p></div>
+  <div class="quiz"><p class="qq">В2. При v = (1, 0, 1), w = (0.8, −0.4, 0.6), c = −0.5 примерно какова вероятность, что скрытый нейрон включится?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0.9는 시그모이드에 넣기 전의 합이에요.">0.9</button><button data-k="b">0.711</button><button data-k="c" data-why="0.289는 합이 −0.9일 때예요.">0.289</button></div>
+    <p class="feedback" data-ok="맞아요. σ(0.9) ≈ 0.711."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Заметки рецензента — где расходимся с источником</h2>
+  <div class="memo">В главе о DBN справочной инфографики <b>таблица «DBN vs другие модели»</b> была со сдвинутыми столбцами, в ней были искажённые символы вроде <span class="redpen">"Supervised modelen", "pɑd"</span>, а в строках CNN и RNN/LSTM содержимое других строк было перемешано, например «хорошее сжатие и реконструкция» или «отлично подходит для пространственных данных · изображения, видео». <b>На этой странице эта таблица из исходных материалов заменена таблицей ниже.</b>
+    <table class="diff" style="margin-top:12px">
+      <tr><th>Модель</th><th>Тип</th><th>Обучение</th><th>Что делает хорошо</th></tr>
+      <tr><td>DBN</td><td>Порождающая модель</td><td>Безучительное предобучение → дообучение с учителем</td><td>Послойное обучение признакам (сегодня — историческое значение)</td></tr>
+      <tr><td>Автоэнкодер</td><td>Обучение представлений (базовый вариант не считают порождающей моделью, VAE — порождающая)</td><td>Без учителя</td><td>Сжатие·восстановление, снижение размерности, поиск аномалий</td></tr>
+      <tr><td>CNN</td><td>Дискриминативная модель</td><td>С учителем</td><td>Пространственные данные (картинки·видео)</td></tr>
+      <tr><td>RNN / LSTM</td><td>Дискриминативная модель (в основном)</td><td>С учителем</td><td>Последовательные данные (тексты·временные ряды)</td></tr>
+    </table>
+    <p style="margin:10px 0 0">В исходнике тип автоэнкодера был назван «порождающим (Generative)», но базовый автоэнкодер не создаёт новые данные, поэтому на этой странице он назван «обучением представлений». Подробнее — в <a href="10_review.html#errata">заключении рецензента, 10 лист</a>.</p></div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, v=[1,0,1], W=[[0.8,-0.4,0.6],[-0.6,1.2,-0.6]], C=[-0.5,-0.3], st=0;
+  var STEPS=['① Обучение RBM 1: видимый слой ↔ скрытый слой 1. Таблица ответов не используется','② Преобразование: отклик скрытого слоя 1 становится новыми данными. Таблица ответов не используется','③ Обучение RBM 2: скрытый слой 1 ↔ скрытый слой 2. Таблица ответов не используется','④ Повтор: до скрытого слоя 2 ↔ скрытого слоя 3. Таблица ответов не используется','⑤ Дообучение: добавляем классификатор и <b>впервые используем таблицу ответов</b> для донастройки всей сети'];
+  var box=$('#vis7');
+  v.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.className='cellbtn';b.style.cssText='width:56px;height:56px;border:2px solid #1E2F5C;border-radius:6px;cursor:pointer;font:14px Galmuri11,monospace';b.setAttribute('aria-label','видимые нейроны v'+(i+1));b.addEventListener('click',function(){v[i]=1-v[i];draw()});box.appendChild(b)});
+  function draw(){
+    BP.$$('button',box).forEach(function(b,i){b.style.background=v[i]?'#6E5BA8':'#fff';b.style.color=v[i]?'#fff':'#1E2F5C';b.textContent='v'+(i+1)+'='+v[i]});
+    var z=W.map(function(w,j){return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]+C[j]}), p=z.map(BP.sig);
+    var s=$('#plot7');while(s.firstChild)s.removeChild(s.firstChild);
+    ['h₁ (узор по краям?)','h₂ (узор в середине?)'].forEach(function(n,j){var y=40+j*90;
+      s.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':14,fill:'#1E2F5C'},n));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320*p[j],height:36,fill:'#6E5BA8'}));
+      s.appendChild(BP.svg('text',{x:476,y:y+24,'font-size':14,fill:'#1E2F5C'},BP.fmt(p[j],3)));
+      s.appendChild(BP.svg('text',{x:150,y:y+54,'font-size':12,fill:'#6b6b7a'},'Сумма '+BP.fmt(z[j],2)+' → σ'));});
+    $('#out7').innerHTML='v = ('+v.join(', ')+') · <b>вероятность включения h₁ '+BP.fmt(p[0],3)+'</b> · <b>вероятность включения h₂ '+BP.fmt(p[1],3)+'</b>';
+  }
+  function steps(){
+    BP.$$('#steps7 g').forEach(function(g){var k=+g.getAttribute('data-s'),r=g.querySelector('rect');r.setAttribute('fill',k<=st?(k===5?'#fff4f5':'#f5f2fb'):'#fff');r.setAttribute('stroke-width',k===st?4:2)});
+    $('#stepout7').innerHTML=st?STEPS[st-1]:'Нажмите кнопку — шаги в нижней части схемы будут включаться по одному.';
+    $('#step7').disabled=st>=5;
+  }
+  $('#step7').addEventListener('click',function(){if(st<5)st++;steps()});
+  $('#rst7').addEventListener('click',function(){st=0;steps()});
+  draw();steps();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Открыть другие схемы</h2>
+  <div class="pnav"><a href="06_autoencoder.html"><small>← предыдущий лист DL-06</small>AE · автоэнкодер</a><a class="ix" href="index.html">ОГЛАВЛЕНИЕ</a><a class="nx" href="08_gan.html"><small>следующий лист DL-08 →</small>GAN · состязательная генеративная сеть</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по кнопке «Открыть объяснение».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "07_dbn", "nodes": [{"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network", "ru": "Глубокая сеть доверия"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.", "ru": "Порождающая модель: стопка RBM, каждый слой предобучается без учителя, затем дообучается по таблице ответов."}, "page": "07_dbn"}, {"id": "lab:method/rbm", "type": "Method", "label": {"ko": "제한 볼츠만 머신", "en": "Restricted Boltzmann machine", "ru": "Ограниченная машина Больцмана"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.", "ru": "Вероятностная модель с двумя слоями — видимым и скрытым, связанными между собой. Связей внутри одного слоя нет."}, "page": "07_dbn"}, {"id": "lab:concept/pretraining", "type": "Concept", "label": {"ko": "층별 사전학습", "en": "Greedy layer-wise pretraining", "ru": "Послойное предобучение"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.", "ru": "Метод, при котором нижние слои учатся по одному, создавая хорошую отправную точку."}, "page": "07_dbn"}, {"id": "lab:concept/cd", "type": "Method", "label": {"ko": "대조 발산", "en": "Contrastive divergence", "ru": "Контрастная дивергенция"}, "anchor": "#spec", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 빠르게 학습시키는 근사 방법.", "ru": "Приближённый метод быстрого обучения RBM."}, "page": "07_dbn"}], "edges": [{"s": "lab:method/dbn", "p": "lab:broader", "o": "lab:topic/unsupervised-learning", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:method/rbm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:concept/pretraining", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rbm", "p": "lab:uses", "o": "lab:concept/cd", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/pretraining", "p": "lab:relatedTo", "o": "lab:topic/transfer-learning", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-07 심층 신뢰 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/dbn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hinton2006nc"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/unsupervised-learning"}],"skos:broader":[{"@id":"lab:topic/unsupervised-learning"}],"lab:uses":[{"@id":"lab:method/rbm"},{"@id":"lab:concept/pretraining"}]},{"@id":"lab:method/rbm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"제한 볼츠만 머신","@language":"ko"},{"@value":"Restricted Boltzmann machine","@language":"en"}],"skos:definition":[{"@value":"보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#math","lab:uses":[{"@id":"lab:concept/cd"}]},{"@id":"lab:concept/pretraining","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"층별 사전학습","@language":"ko"},{"@value":"Greedy layer-wise pretraining","@language":"en"}],"skos:definition":[{"@value":"아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#spec","lab:relatedTo":[{"@id":"lab:topic/transfer-learning"}],"skos:related":[{"@id":"lab:topic/transfer-learning"}]},{"@id":"lab:concept/cd","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"대조 발산","@language":"ko"},{"@value":"Contrastive divergence","@language":"en"}],"skos:definition":[{"@value":"RBM을 빠르게 학습시키는 근사 방법.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"07_dbn","lab:anchor":"#spec"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hinton2006nc","type":"article-journal","title":"A fast learning algorithm for deep belief nets","author":[{"family":"Hinton","given":"Geoffrey E."},{"family":"Osindero","given":"Simon"},{"family":"Teh","given":"Yee-Whye"}],"container-title":"Neural Computation","volume":"18","issue":"7","page":"1527-1554","issued":{"date-parts":[[2006]]},"DOI":"10.1162/neco.2006.18.7.1527","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Чертёж DL-07 Глубокая сеть доверия", "number": "07", "series": "Лаборатория чертежей глубокого обучения 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dbn"], "basedOn": ["hinton2006nc", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/07_dbn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ан Сансун (2026). DL-07 Чертёж глубокой сети доверия. Лаборатория чертежей глубокого обучения 01, v1.0.", "title_ko": "DL-07 심층 신뢰 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-07 심층 신뢰 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ru"], "translationOf": "07_dbn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Автор · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo</p>
+    <p>Персонажи: ассистент Хару · стажёрка Моа · стажёрка Сия · Исследователь-дрозофила · АбаБот · Доктор — пак пиксель-арт персонажей <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Схемы нарисованы заново в этом репозитории.</p>
+    <p>Источник: инфографика «9 Deep Learning Algorithms Every Engineer Should Know» (10 слайдов, автор не указан). Использовано только содержание; рисунки и тексты созданы заново, ошибки исправлены (<a href="10_review.html#errata">заключение по проверке</a>).</p>
+    <p>Репозиторий: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

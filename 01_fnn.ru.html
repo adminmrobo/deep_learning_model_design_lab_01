@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_fnn.html", "en": "01_fnn.en.html", "zh": "01_fnn.zh.html", "ja": "01_fnn.ja.html", "uz": "01_fnn.uz.html", "ru": "01_fnn.ru.html", "vi": "01_fnn.vi.html"}, "cur": "ru", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-01 FNN — Схема полносвязной нейронной сети | Лаборатория схем глубокого обучения 01</title>
+<meta name="description" content="Базовый блок всех нейронных сетей: сигнал идёт от входа к выходу только в одном направлении. Чтобы его понять, достаточно двух вещей: взвешенной суммы и функции активации.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-01 FNN — Схема полносвязной нейронной сети | Лаборатория схем глубокого обучения 01">
+<meta property="og:description" content="Базовый блок всех нейронных сетей: сигнал идёт от входа к выходу только в одном направлении. Чтобы его понять, достаточно двух вещей: взвешенной суммы и функции активации.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ru.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-01 Схема полносвязной нейронной сети">
+<meta name="dc.title" content="DL-01 Схема полносвязной нейронной сети">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория чертежей глубокого обучения 01">
+<meta name="dc.source" content="doi:10.1038/323533a0">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="01_fnn.html"><link rel="alternate" hreflang="en" href="01_fnn.en.html"><link rel="alternate" hreflang="zh-CN" href="01_fnn.zh.html"><link rel="alternate" hreflang="ja" href="01_fnn.ja.html"><link rel="alternate" hreflang="uz" href="01_fnn.uz.html"><link rel="alternate" hreflang="ru" href="01_fnn.ru.html"><link rel="alternate" hreflang="vi" href="01_fnn.vi.html"><link rel="alternate" hreflang="x-default" href="01_fnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<nav class="topnav" aria-label="Список чертежей"><div class="wrap"><a class="home" href="index.html">Лаборатория схем глубокого обучения</a><a href="01_fnn.html" class="here" aria-current="page">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Проверка</a><a href="practice/index.html">Практикум</a></div></nav>
+<header class="cover" id="cover" data-img="cover_01"><picture><img src="assets/img/covers/cover_01.webp" width="1600" height="900" alt="Пиксель-арт: Хару раскладывает на чертёжном столе схему нейронной сети, где линии идут только слева направо; за ней наблюдают Доктор, Исследователь-дрозофила и АбаБот" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Лаборатория схем глубокого обучения 01 · DL-01</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-01_FNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-01_FNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Пиксель-арт портрет ассистента Хару, указывающего пальцем вверх в процессе объяснения" width="192" height="192"></div>
+        <div>
+          <h1>FNN</h1>
+          <div class="sub">Базовая схема: только вперёд</div>
+          <p class="by">DL-01 · Полносвязная нейронная сеть (Feedforward Neural Network) · Составила ассистент Хару</p>
+          <span class="motto pix">Деталей две — сложение и изгиб.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Основная надпись чертежа">
+        <tr><th>Номер схемы</th><td>DL-01</td><th>Серия</th><td>Серия базовых структур (ведёт Хару)</td></tr>
+        <tr><th>Автор</th><td>Ассистент Хару</td><th>Проверка</th><td>Исследователь-дрозофила · АбаБот (<a href="10_review.html">10 Проверка схем</a>)</td></tr>
+        <tr><th>Модель</th><td>FNN · Полносвязная нейронная сеть</td><th>Дата · версия</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Для тех, кто здесь впервые — схема в 3 строках</h2>
+  <p class="lead">Первая схема глубокого обучения, которую лично нарисовала ассистент Хару. Она самая простая из девяти, а остальные восемь заимствуют детали этой схемы.</p>
+  <div class="three">
+    <div><b>Что это</b> — устройство, которое берёт несколько чисел, перемножает и складывает их, слегка изгибает результат и передаёт дальше, и так несколько раз.</div>
+    <div><b>Почему важно</b> — это самая базовая форма потока, где сигнал идёт только вперёд; такие же детали есть внутри CNN, RNN и трансформеров.</div>
+    <div><b>В работе</b> — применяется прямо к табличным данным: определить по данным клиента, уйдёт ли он, или предсказать цену по параметрам жилья.</div>
+  </div>
+  <p class="nocode">Знать код или формулы не обязательно. Формулы по очереди поясняет коллега рядом.</p>
+  <details><summary>Расшифровка английских сокращений этой схемы</summary>
+    <dl class="abbr">
+      <dt>FNN</dt><dd>Feedforward Neural Network — нейронная сеть прямого распространения. Сигнал течёт только вперёд</dd>
+      <dt>ReLU</dt><dd>Rectified Linear Unit — функция, которая обнуляет отрицательные значения и оставляет положительные без изменений</dd>
+      <dt>MLP</dt><dd>Multi-Layer Perceptron — многослойный перцептрон. Другое название FNN с несколькими слоями</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Кто передаёт эту схему</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Ассистент Хару" width="84" height="84"><b>Ассистент Хару</b>автор этой схемы<br><span class="tag">Расчёты · озвучивание цифр</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Стажёрка Моа" width="84" height="84"><b>Стажёрка Моа</b>задаёт вопросы за других<br><span class="tag">Вопросы</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Доктор" width="84" height="84"><b>Доктор</b>ответы на вопросы с производства и толкование<br><span class="tag">Обучение · вердикты</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Исследователь-дрозофила" width="84" height="84"><b>Исследователь-дрозофила</b>подозревает всё большое и сложное<br><span class="tag">Проверка</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="84" height="84"><b>АбаБот</b>любит большие числа<br><span class="tag">Проверка</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Хару</b>Здравствуйте, это Хару. Первую схему я выбрала самую простую. Деталей всего две: <b>сложение</b> и <b>изгиб</b>. Как только вы освоите эти две, остальные восемь схем читаются заметно легче.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Общая структура — ЛИСТ 1</h2>
+  <p class="lead">Стрелки идут только слева направо. Ни одной линии, которая возвращалась бы назад, — в этом и смысл названия схемы.</p>
+  <div class="dwg scroll-x"><span class="stamp">Составила · Хару</span>
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="d1t">
+      <title id="d1t">Общая структура FNN: три входных слоя, два скрытых слоя (по четыре нейрона) и два выходных, соединённые только слева направо</title>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g stroke="#1E2F5C" stroke-width="1" opacity=".35">
+        <!-- 입력→은닉1 -->
+        <path d="M150 120 L330 90 M150 120 L330 170 M150 120 L330 250 M150 120 L330 330 M150 210 L330 90 M150 210 L330 170 M150 210 L330 250 M150 210 L330 330 M150 300 L330 90 M150 300 L330 170 M150 300 L330 250 M150 300 L330 330"/>
+        <path d="M370 90 L530 90 M370 90 L530 170 M370 90 L530 250 M370 90 L530 330 M370 170 L530 90 M370 170 L530 170 M370 170 L530 250 M370 170 L530 330 M370 250 L530 90 M370 250 L530 170 M370 250 L530 250 M370 250 L530 330 M370 330 L530 90 M370 330 L530 170 M370 330 L530 250 M370 330 L530 330"/>
+        <path d="M570 90 L730 160 M570 90 L730 260 M570 170 L730 160 M570 170 L730 260 M570 250 L730 160 M570 250 L730 260 M570 330 L730 160 M570 330 L730 260"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="3">
+        <g fill="#cfe8c9"><rect x="112" y="102" width="36" height="36" rx="4"/><rect x="112" y="192" width="36" height="36" rx="4"/><rect x="112" y="282" width="36" height="36" rx="4"/></g>
+        <g fill="#f8e3a3"><rect x="332" y="72" width="36" height="36" rx="4"/><rect x="332" y="152" width="36" height="36" rx="4"/><rect x="332" y="232" width="36" height="36" rx="4"/><rect x="332" y="312" width="36" height="36" rx="4"/>
+          <rect x="532" y="72" width="36" height="36" rx="4"/><rect x="532" y="152" width="36" height="36" rx="4"/><rect x="532" y="232" width="36" height="36" rx="4"/><rect x="532" y="312" width="36" height="36" rx="4"/></g>
+        <g fill="#f6c6cf"><rect x="732" y="142" width="36" height="36" rx="4"/><rect x="732" y="242" width="36" height="36" rx="4"/></g>
+      </g>
+      <g fill="#1E2F5C" font-size="15">
+        <text x="70" y="126">x₁</text><text x="70" y="216">x₂</text><text x="70" y="306">x₃</text>
+        <path d="M768 160 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/><path d="M768 260 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="842" y="165">ŷ₁</text><text x="842" y="265">ŷ₂</text>
+        <text x="96" y="52">Входной слой</text><text x="312" y="52">Скрытый слой 1</text><text x="512" y="52">Скрытый слой 2</text><text x="716" y="110">Выходной слой</text>
+      </g>
+      <!-- 치수선 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M130 380 H750"/><path d="M130 372 V388 M750 372 V388"/></g>
+      <text x="300" y="404" fill="#2f5fa8" font-size="14">Направление сигнала: слева направо (обратных линий нет)</text>
+      <!-- 번호 표시 -->
+      <g font-size="14" fill="#fff"><circle cx="130" cy="78" r="13" fill="#D9707E"/><text x="125" y="83">1</text>
+        <circle cx="250" cy="70" r="13" fill="#D9707E"/><text x="245" y="75">2</text>
+        <circle cx="395" cy="60" r="13" fill="#D9707E"/><text x="390" y="65">3</text>
+        <circle cx="790" cy="120" r="13" fill="#D9707E"/><text x="785" y="125">4</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Номера ①–④ соответствуют порядку в спецификации деталей ниже. Каждый скруглённый прямоугольник — нейрон, маленькая ячейка, которая что-то вычисляет.</p>
+  <div class="review30"><b>Повтор за 30 секунд · линейная функция</b> Вспомните y = ax + b из школы: a — наклон, b — сдвиг вверх-вниз. То, что делает один нейрон, — это та же формула, только входов может быть много.</div>
+  <p><b>Где эта схема в ряду</b> · эта схема (FNN) → для картинок смотрите <a href="02_cnn.html">02 CNN</a>, для запоминания порядка — <a href="03_rnn.html">03 RNN</a>.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Спецификация деталей — что происходит за один проход</h2>
+  <p class="lead">Путь сигнала за один проход по номерам схемы. Серые строки — то, что Хару скажет на производстве.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="1" fill="#1E2F5C"/><rect x="2" y="9" width="12" height="1" fill="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Вход — подаём строку таблицы</h3><p>Одну строку таблицы (например, возраст клиента, срок пользования, число жалоб) подаём как несколько чисел. Каждое такое число называют <b>признаком (feature)</b>.</p>
+      <p class="say">"Если единицы измерения сильно различаются (возраст 40, выручка 40 000 000), сначала приведу их к похожему масштабу."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#D9707E"/><rect x="2" y="7" width="12" height="2" fill="#D9707E"/></svg></div>
+      <div><h3><span>②</span>Взвешенная сумма — умножаем на важность и складываем</h3><p>Каждый вход умножаем на его важность (<b>вес w</b>), всё складываем и прибавляем величину сдвига (<b>смещение b</b>). Результат называем z.</p>
+      <p class="say">«Если вес на число жалоб большой, то чем больше жалоб у клиента, тем больше z.»</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="12" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="10" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="7" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="3" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>Активация — слегка изгибаем</h3><p>z подаём в функцию активации, она сгибает результат. Без изгиба сколько бы слоёв ни накладывали, всё равно получится одна прямая. Для скрытых слоёв обычно берут ReLU (отрицательное → 0, положительное — без изменений).</p>
+      <p class="say">«Нужна деталь, которая умеет изгибаться, чтобы выучить излом вроде “до 3-й жалобы всё нормально, с 4-й опасно”».</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>Выход — даём предсказание ŷ</h3><p>Последний слой выдаёт ответ. Если нужна вероятность, например «уйдёт ли клиент», сжимаем в диапазон 0–1 сигмоидой; если нужно любое число, например цену, оставляем линейный выход.</p>
+      <p class="say">«ŷ (игрек-шляпа) — это “y, которое угадала модель”. Шапочка отличает её от настоящего ответа y».</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="2" height="12" fill="#1E2F5C"/><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="2" fill="#2e8b57"/><rect x="7" y="7" width="2" height="2" fill="#2e8b57"/><rect x="10" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>Обучение — исправляем веса по ошибке</h3><p>Измеряем разницу между предсказанием ŷ и правильным ответом y (<b>функция потерь</b>) и понемногу меняем веса так, чтобы потери уменьшались. Направление исправления задаёт обратное распространение ошибки, а размер шага — градиентный спуск.</p>
+      <p class="say">«Не исправляем сильно за раз — исправляем тысячи раз понемногу.»</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Зачем нужна эта схема · формулы поясняет коллега</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Доктор</b>Допустим, в компании есть таблица клиентов, и вы хотите заранее знать «кто уйдёт в следующем месяце». Условий слишком много, чтобы человек записал правила вручную. Вот тут и пригодится эта схема.</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Зачем нужна эта схема</h3>
+      <ol>
+        <li><b>Ситуация</b> · на ответ влияют сразу много входов, и правила невозможно записать вручную.</li>
+        <li><b>Ограничение прежних методов</b> · одна прямая (линейная или логистическая регрессия) не может описать правило вида «после порога опасно».</li>
+        <li><b>Решение</b> · накладываем друг на друга взвешенные суммы и изгибы; ломаные правила склеиваются и приближают сложные формы.</li>
+      </ol>
+      <p class="easy"><b>Проще говоря</b> · одной линейкой можно провести только прямую, а если сложить из коротких ломаных отрезков, получится и кривая.</p>
+      <p class="calm">Здесь можно остановиться. Одной фразы достаточно: «слои из изгибов склеивают ломаные линии».</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Моа</b> · «z = Σwx + b… что за закорючка Σ? Объясните, как это читать!»</p></div>
+      <p class="school">Как это в школьной математике · линейная функция y = ax + b, растянутая на много входов (связка с главой 5: нейросеть = суперпозиция функций)</p>
+      <div class="formula">z = w₁x₁ + w₂x₂ + b &nbsp;&nbsp;→&nbsp;&nbsp; ŷ = f(z)</div>
+      <table class="pieces"><tr><th>Часть</th><th>Как читать · смысл</th></tr>
+        <tr><td>Σ</td><td>«Сигма». Знак суммирования: сложить всё. Здесь — короткая запись для w₁x₁ + w₂x₂</td></tr>
+        <tr><td>wᵢ</td><td>«Дабл-ю, i». Вес i-го входа (важность). Определяется обучением</td></tr>
+        <tr><td>b</td><td>«Бэ». Смещение. Величина, которая сдвигает график вверх-вниз</td></tr>
+        <tr><td>f(z)</td><td>«Эф от зет». Результат функции активации, в которую подставили z</td></tr>
+      </table>
+      <div class="calc"><b class="t">Пробуем с числами</b>
+        <ol><li>Входы x₁ = 1, x₂ = 2; веса w₁ = 0,6, w₂ = 0,2; смещение b = −0,5</li>
+          <li>Взвешенная сумма z = 0,6×1 + 0,2×2 − 0,5 = 0,6 + 0,4 − 0,5 = <b>0,5</b></li>
+          <li>Если ReLU, то f(0,5) = <b>0,5</b> (положительное без изменений)</li>
+          <li>Для сигмоиды f(0.5) = 1 ÷ (1 + e<sup>−0.5</sup>) ≈ <b>0.622</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Моа</b> · «Умножили, сложили, подставили в функцию — и всё. Сейчас проверю на сборочном столе ниже!»</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>В быту</b> — как оценка заявки при приёме на работу. Опыт, сертификаты и результаты собеседования умножаем на веса и складываем (взвешенная сумма), затем проверяем, проходит ли кандидат по порогу (активация). Если этапов несколько, это и есть несколько слоёв.</div>
+    <div><b>На производстве</b> — прогноз ухода абонентов у операторов связи, оценка подозрительных транзакций в банках, прогноз цен на жильё. Работает с <b>табличными данными</b>. Если данных только таблица, часто лучше подходят древовидные модели, поэтому сравните оба подхода.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Опыт — сборочный стол для одного нейрона</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Доктор" width="56" height="56"><p><b>Доктор</b>Что изменится, если убрать функцию активации? Сначала проверим, выглядит ли результат правдоподобно.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="АбаБот" width="56" height="56"><p><b>АбаБот</b>Функция не нужна! Веса — больше, больше! Просто увеличиваем числа, и всё сходится!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Дрозофила" width="56" height="56"><p><b>Дрозофила</b>Больше — лучше? Сомневаюсь. Выберите ниже «линейную» и увеличивайте z. Посмотрите, гнётся ли выход.</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Хару" width="56" height="56"><p><b>Хару</b>Значения зачитаю я. Двигаете ползунок — расчёт меняется построчно.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">neuron_bench.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="x1">Вход x₁ <span class="val" data-for="x1" data-d="1"></span></label><input type="range" id="x1" min="-3" max="3" step="0.1" value="1">
+        <label for="x2">Вход x₂ <span class="val" data-for="x2" data-d="1"></span></label><input type="range" id="x2" min="-3" max="3" step="0.1" value="2">
+        <label for="w1">Вес w₁ <span class="val" data-for="w1" data-d="1"></span></label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.6">
+        <label for="w2">Вес w₂ <span class="val" data-for="w2" data-d="1"></span></label><input type="range" id="w2" min="-2" max="2" step="0.1" value="0.2">
+        <label for="bb">Смещение b <span class="val" data-for="bb" data-d="1"></span></label><input type="range" id="bb" min="-3" max="3" step="0.1" value="-0.5">
+        <label>Функция активации</label>
+        <div id="acts"><button class="btn" data-a="relu">ReLU</button><button class="btn ghost" data-a="sig">Сигмоида</button><button class="btn ghost" data-a="tanh">tanh</button><button class="btn ghost" data-a="lin">Линейная</button></div>
+        <button class="btn ghost" id="reset1" type="button">К исходным значениям</button>
+      </div>
+      <div>
+        <svg id="plot1" viewBox="0 0 520 300" role="img" aria-label="График функции активации и текущее положение z"></svg>
+        <div class="readout" id="out1" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Отчёт Хару</b> · Для начальных значений (x₁=1, x₂=2, w₁=0.6, w₂=0.2, b=−0.5) получаем z = 0.5, выход ReLU 0.5, выход сигмоиды 0.622. Совпадает с ручным расчётом выше.</p>
+    <p><b>Пояснение Доктора</b> · Выход сигмоиды 0.622 читаем как «вероятность хеджирования около 62%». Если выбрать «линейную», график — прямая, и при росте z выход растёт без предела. Получается «вероятность» больше 1, что бессмысленно. Поэтому для вероятностей на выходе ставят сигмоиду.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>Раздел суждений ИИ — можно ли доверять ответу?</h2>
+  <div class="judge">
+    <h3>Так ответил ИИ-помощник</h3>
+    <div class="ai-out">Вопрос: Можно ли во всех скрытых слоях заменить функцию активации на «линейную (пропускает всё как есть)»?
+Ответ: Да, всё в порядке. Вы сложили 10 слоёв, поэтому сеть всё равно выучит достаточно сложные закономерности. Вычисления ещё и ускорятся.</div>
+    <p>Что здесь не так? Выберите один вариант.</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="계산이 빨라지는 건 맞아요. 문제는 그다음 문장입니다.">Утверждение «вычисления ускорятся» неверно</button>
+      <button data-k="b">Линейные вычисления, сколько их ни накладывай, всё равно дают одну прямую; эффект от слоёв пропадает</button>
+      <button data-k="c" data-why="층 수는 문제의 핵심이 아니에요. 100층이어도 선형만 겹치면 한 층과 같아요.">Проблема решится, если сложить не 10, а 100 слоёв</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 직선을 직선에 넣으면 또 직선이에요. 실험대에서 '선형'을 고르면 그래프가 곧게 펴지는 걸 확인할 수 있어요. 이렇게 확인 질문(가정이 맞나?)을 던지는 습관이 AI 결과를 읽는 힘입니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Ограничения этой схемы → следующая схема</h2>
+  <div class="limit"><b>Ограничение 1 · нет памяти</b> — каждый вход рассматривается отдельно. Для данных, где важен порядок (например, «продажи вчера → продажи сегодня»), нужна схема <a href="03_rnn.html">03 RNN</a>.<br>
+    <b>Ограничение 2 · не знает положения</b> — если картинку вытянуть в одну строку чисел, теряется информация о том, что соседние пиксели связаны. Поэтому появилась схема <a href="02_cnn.html">02 CNN</a>.<br>
+    <b>Ограничение 3 · деталей становится слишком много</b> — каждый нейрон соединён со всеми, поэтому при большом входе число весов растёт очень быстро.</div>
+  <div class="recap"><b>Итог</b> · FNN делает ① умножение и сложение и ② изгиб на каждом слое, а сигнал идёт только вперёд. Обучение — это исправление весов, чтобы разница между предсказанием и правильным ответом уменьшалась.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Проверочный тест</h2>
+  <div class="quiz"><p class="qq">Вопрос 1. Как течёт сигнал в FNN?</p>
+    <div class="choices" data-answer="a"><button data-k="a">Входной слой → скрытый слой → выходной слой, только в одном направлении</button><button data-k="b" data-why="되돌아가는 선이 있는 것은 03 RNN 도면이에요.">От выхода обратно ко входу, по кругу</button><button data-k="c" data-why="층 순서대로 차례차례 갑니다.">Все слои считаются в случайном порядке</button></div>
+    <p class="feedback" data-ok="맞아요. 되돌아가는 선이 없어서 '피드포워드'예요."></p></div>
+  <div class="quiz"><p class="qq">Вопрос 2. Если нужно получить «вероятность того, что этот клиент уйдёт», какая функция активации подходит выходному слою?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="ReLU는 0부터 끝없이 커질 수 있어서 확률(0~1)로 읽기 어려워요.">ReLU</button><button data-k="b">Сигмоида</button><button data-k="c" data-why="선형은 1을 넘는 값도 그대로 내보내요.">Линейная</button></div>
+    <p class="feedback" data-ok="맞아요. 시그모이드는 어떤 z든 0과 1 사이로 눌러 줘요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Заметки рецензента — где расходимся с источником</h2>
+  <div class="memo">В справочной инфографике сказано, что FNN — «базовый блок всех моделей глубокого обучения». <b>На этой странице формулировка изменена на: «многие модели глубокого обучения содержат её как деталь».</b> В CNN и трансформерах действительно есть полносвязные слои, но есть и детали другой формы, например RBM. Подробности — в <a href="10_review.html#errata">заключении по проверке схемы 10</a>.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, act='relu';
+  var F={relu:function(z){return Math.max(0,z)},sig:BP.sig,tanh:BP.tanh,lin:function(z){return z}};
+  var NM={relu:'ReLU',sig:'Сигмоида',tanh:'tanh',lin:'Линейная'};
+  var ids=['x1','x2','w1','w2','bb'], init={x1:1,x2:2,w1:0.6,w2:0.2,bb:-0.5};
+  function v(i){return +document.getElementById(i).value}
+  function draw(){
+    var z=v('w1')*v('x1')+v('w2')*v('x2')+v('bb'), y=F[act](z), s=$('#plot1');
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(t){return 260+t*40}, Y=function(t){return 150-t*40};
+    for(var g=-6;g<=6;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:290,stroke:'#e6eef9'}))}
+    for(g=-3;g<=3;g++){s.appendChild(BP.svg('line',{x1:20,y1:Y(g),x2:500,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:20,y1:150,x2:500,y2:150,stroke:'#1E2F5C','stroke-width':1.5}));
+    s.appendChild(BP.svg('line',{x1:260,y1:10,x2:260,y2:290,stroke:'#1E2F5C','stroke-width':1.5}));
+    var d='',pen=false;for(var t=-6;t<=6.001;t+=0.05){var yy=F[act](t);if(Math.abs(yy)>3.5){pen=false;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+    s.appendChild(BP.svg('path',{d:d,fill:'none',stroke:'#D9707E','stroke-width':3}));
+    var zc=Math.max(-6,Math.min(6,z)), yc=Math.max(-3.5,Math.min(3.5,y));
+    s.appendChild(BP.svg('line',{x1:X(zc),y1:150,x2:X(zc),y2:Y(yc),stroke:'#2f5fa8','stroke-dasharray':'4 3'}));
+    s.appendChild(BP.svg('circle',{cx:X(zc),cy:Y(yc),r:7,fill:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:28,y:28,'font-size':15,fill:'#1E2F5C'},NM[act]+' · f(z)'));
+    s.appendChild(BP.svg('text',{x:470,y:170,'font-size':14,fill:'#6b6b7a'},'z'));
+    $('#out1').innerHTML='<b>① Взвешенная сумма</b> z = '+BP.fmt(v('w1'),1)+'×'+BP.fmt(v('x1'),1)+' + '+BP.fmt(v('w2'),1)+'×'+BP.fmt(v('x2'),1)+' + ('+BP.fmt(v('bb'),1)+') = <b>'+BP.fmt(z,2)+'</b><br>'+
+      '<b>② Активация</b> '+NM[act]+'('+BP.fmt(z,2)+') = <b>'+BP.fmt(y,3)+'</b>'+
+      (act==='sig'?' → если читать как вероятность, около '+Math.round(y*100)+'%':'')+(act==='lin'&&Math.abs(y)>1?' → больше 1, как вероятность читать нельзя':'');
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',draw)});
+  BP.$$('#acts button').forEach(function(b){b.type='button';b.addEventListener('click',function(){act=b.getAttribute('data-a');BP.$$('#acts button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#reset1').addEventListener('click',function(){ids.forEach(function(i){var e=document.getElementById(i);e.value=init[i];e.dispatchEvent(new Event('input'))});});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Открыть другие схемы</h2>
+  <div class="pnav"><a href="index.html"><small>← На главную</small>INDEX · Список схем</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="02_cnn.html"><small>Следующая схема DL-02 →</small>CNN · Свёрточная нейронная сеть</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по кнопке «Открыть объяснение».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "01_fnn", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "ru": "Полносвязная нейронная сеть"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.", "ru": "Нейронная сеть, в которой сигнал течёт от входа к выходу только в одном направлении. Циклов нет."}, "page": "01_fnn"}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "ru": "Взвешенная сумма"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.", "ru": "Каждый вход умножается на свою важность (вес), результаты складываются, и добавляется смещение: z = Σwx + b."}, "page": "01_fnn"}, {"id": "lab:concept/activation", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function", "ru": "Функция активации"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.", "ru": "Функция, которая изгибает взвешенную сумму и добавляет нелинейность. Примеры: ReLU, сигмоида, tanh."}, "page": "01_fnn"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "Loss", "ru": "Функция потерь"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.", "ru": "Среднее значение разницы между предсказанием и правильным ответом. Обучение меняет веса так, чтобы это значение уменьшалось."}, "page": "01_fnn"}, {"id": "lab:limit/fnn-no-memory", "type": "Limitation", "label": {"ko": "앞의 입력을 기억하지 못함", "en": "No memory of previous inputs", "ru": "Не помнит предыдущие входы"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.", "ru": "Каждый вход рассматривается отдельно. Для данных с порядком требуются модели семейства RNN."}, "page": "01_fnn"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "ru": "Свёрточная нейронная сеть"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "ru": "Нейронная сеть, которая ищет пространственные узоры с помощью фильтров."}}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ru": "рекуррентная нейронная сеть"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "ru": "Схема 03."}}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/weighted-sum", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/activation", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/activation", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:hasLimitation", "o": "lab:limit/fnn-no-memory", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-01 피드포워드 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/rumelhart1986"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}],"lab:uses":[{"@id":"lab:concept/weighted-sum"},{"@id":"lab:concept/activation"}],"lab:hasLimitation":[{"@id":"lab:limit/fnn-no-memory"}],"lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math"},{"@id":"lab:concept/activation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"Loss","@language":"en"}],"skos:definition":[{"@value":"예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:limit/fnn-no-memory","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"앞의 입력을 기억하지 못함","@language":"ko"},{"@value":"No memory of previous inputs","@language":"en"}],"skos:definition":[{"@value":"입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"rumelhart1986","type":"article-journal","title":"Learning representations by back-propagating errors","author":[{"family":"Rumelhart","given":"David E."},{"family":"Hinton","given":"Geoffrey E."},{"family":"Williams","given":"Ronald J."}],"container-title":"Nature","volume":"323","page":"533-536","issued":{"date-parts":[[1986]]},"DOI":"10.1038/323533a0","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-01 Схема полносвязной нейронной сети", "number": "01", "series": "Лаборатория чертежей глубокого обучения 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["rumelhart1986", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/01_fnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-01 Схема полносвязной нейронной сети. Лаборатория схем глубокого обучения 01 v1.0.", "title_ko": "DL-01 피드포워드 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-01 피드포워드 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ru"], "translationOf": "01_fnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Автор · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo</p>
+    <p>Персонажи: ассистент Хару · стажёрка Моа · стажёрка Сия · Исследователь-дрозофила · АбаБот · Доктор — пак пиксель-арт персонажей <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Схемы нарисованы заново в этом репозитории.</p>
+    <p>Источник: инфографика «9 Deep Learning Algorithms Every Engineer Should Know» (10 слайдов, автор не указан). Использовано только содержание; рисунки и тексты созданы заново, ошибки исправлены (<a href="10_review.html#errata">заключение по проверке</a>).</p>
+    <p>Репозиторий: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

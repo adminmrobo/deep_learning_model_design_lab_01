@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "07_dbn.html", "en": "07_dbn.en.html", "zh": "07_dbn.zh.html", "ja": "07_dbn.ja.html", "uz": "07_dbn.uz.html", "ru": "07_dbn.ru.html", "vi": "07_dbn.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-07 DBN — 深度信念网络设计图 | 深度学习设计图研究室 01</title>
+<meta name="description" content="把小型概率组件（RBM）逐层预先学习并堆叠，最后用答案表微调。是让深度学习重新变得可行的历史性设计。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-07 DBN — 深度信念网络设计图 | 深度学习设计图研究室 01">
+<meta property="og:description" content="把小型概率组件（RBM）逐层预先学习并堆叠，最后用答案表微调。是让深度学习重新变得可行的历史性设计。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_07.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-07 深度信念网络设计图">
+<meta name="dc.title" content="DL-07 深度信念网络设计图">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图纸实验室 01">
+<meta name="dc.source" content="doi:10.1162/neco.2006.18.7.1527">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="07_dbn.html"><link rel="alternate" hreflang="en" href="07_dbn.en.html"><link rel="alternate" hreflang="zh-CN" href="07_dbn.zh.html"><link rel="alternate" hreflang="ja" href="07_dbn.ja.html"><link rel="alternate" hreflang="uz" href="07_dbn.uz.html"><link rel="alternate" hreflang="ru" href="07_dbn.ru.html"><link rel="alternate" hreflang="vi" href="07_dbn.vi.html"><link rel="alternate" hreflang="x-default" href="07_dbn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-sia">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="index.html">DL 设计图研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html" class="here" aria-current="page">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 审阅</a><a href="practice/index.html">实战练习场</a></div></nav>
+<header class="cover" id="cover" data-img="cover_07"><picture><img src="assets/img/covers/cover_07.webp" width="1600" height="900" alt="西娅从历史资料室的柜子里先整理最底层的抽屉，博士展开一张旧设计图，果蝇研究员和算盘宝在旁边观看的像素风插画" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深度学习设计图研究室 01 · DL-07</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-07_DBN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>sia@lab</b>:~$ open DL-07_DBN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/sia_e07.webp" alt="实习生西娅像素风肖像，竖起食指讲解的样子" width="192" height="192"></div>
+        <div>
+          <h1>DBN</h1>
+          <div class="sub">一层层堆叠起来的旧设计图</div>
+          <p class="by">DL-07 · 深度信念网络（Deep Belief Network）· 实习生西娅绘制</p>
+          <span class="motto pix">一次一层，一层层堆叠。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="图纸标题栏">
+        <tr><th>图纸编号</th><td>DL-07</td><th>系列</th><td>压缩与生成系列（西娅负责）</td></tr>
+        <tr><th>绘制</th><td>实习生西娅</td><th>审校</th><td>果蝇研究员 · 算盘宝（<a href="10_review.html">10 审核图纸</a>）</td></tr>
+        <tr><th>模型</th><td>DBN · 深度信念网络</td><th>日期 · 版本</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初次来访的你——三句话看懂这张图</h2>
+  <p class="lead">这是西娅的第二张图纸。在九张图中它最古老，所以西娅在封面上写道：“从历史资料室取出的图纸”。</p>
+  <div class="three">
+    <div><b>学什么</b>把两层的小型概率组件（RBM）从最下层开始，不用答案表逐层预先学习并堆叠，最后在顶部接上分类器，用答案表对整体进行微调。</div>
+    <div><b>为什么重要</b>2006 年，在深层神经网络难以训练的时期，它展示了“逐层预先学习就能深度堆叠”，让深度学习重新受到关注。</div>
+    <div><b>在工作中</b>如今新项目几乎不再使用。但“先预学习，之后再微调”的思路，发展成了今天的预训练与微调。</div>
+  </div>
+  <p class="nocode">不懂代码或公式也没关系，只需记住“一层层堆叠”这个画面即可。</p>
+  <details><summary>本图出现的英文缩写注解</summary>
+    <dl class="abbr">
+      <dt>DBN</dt><dd>Deep Belief Network，深度信念网络。“belief”指它处理概率（相信的程度）</dd>
+      <dt>RBM</dt><dd>Restricted Boltzmann Machine，受限玻尔兹曼机。只连接可见层与隐藏层之间、同层之间不连接的概率模型</dd>
+      <dt>CD</dt><dd>Contrastive Divergence，对比散度。快速训练 RBM 的近似方法</dd>
+      <dt>Fine-tune</dt><dd>微调。用答案表稍微调整已经预先学好的模型</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>传递图纸的人们</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/sia_e13.webp" alt="实习生西娅" width="84" height="84"><b>实习生西娅</b>本图作者<br><span class="tag">设计 · 数字汇报</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="助手 Haru" width="84" height="84"><b>助手 Haru</b>代为询问公式<br><span class="tag">提问负责</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>现场提问与解读<br><span class="tag">教学 · 判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="果蝇研究员" width="84" height="84"><b>果蝇研究员</b>怀疑庞大复杂的东西<br><span class="tag">审核</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="84" height="84"><b>算盘宝</b>喜欢大数字<br><span class="tag">审核</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/sia_e09.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">西娅</b>这张图我是按整理抽屉的方式画的。先把最底层的抽屉整理完，再根据整理的结果整理上面的抽屉……如果想一次全部整理，会觉得无从下手，但一个抽屉一个抽屉来就能做到。2006 年的研究者们也是这么想的。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>整体结构图 — SHEET 7</h2>
+  <p class="lead">上方是完成的 DBN，下方是构建它的顺序。相邻的两层组成一对，成为一个 RBM，RBM 一层层堆叠起来。</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#6E5BA8;border-color:#6E5BA8">作成 · 西娅</span>
+    <svg viewBox="0 0 900 470" role="img" aria-labelledby="d7t">
+      <title id="d7t">DBN 结构：可见层与隐藏层 1、隐藏层 1 与隐藏层 2、隐藏层 2 与隐藏层 3 各自构成 RBM，依次堆叠，顶部接上分类器。下方有 RBM 1 学习、变换、RBM 2 学习、重复、微调五个步骤</title>
+      <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g id="layers7">
+        <g stroke="#1E2F5C" stroke-width="2.5"><rect x="60" y="60" width="44" height="200" rx="12" fill="#cfe0f7"/><rect x="230" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="400" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="570" y="60" width="44" height="200" rx="12" fill="#e6dcf5"/><rect x="720" y="110" width="44" height="100" rx="12" fill="#f6c6cf"/></g>
+        <g fill="#fff" stroke="#1E2F5C" stroke-width="2"><circle cx="82" cy="90" r="10"/><circle cx="82" cy="130" r="10"/><circle cx="82" cy="170" r="10"/><circle cx="82" cy="230" r="10"/><circle cx="252" cy="90" r="10"/><circle cx="252" cy="130" r="10"/><circle cx="252" cy="170" r="10"/><circle cx="252" cy="230" r="10"/><circle cx="422" cy="110" r="10"/><circle cx="422" cy="160" r="10"/><circle cx="422" cy="210" r="10"/><circle cx="592" cy="120" r="10"/><circle cx="592" cy="200" r="10"/><circle cx="742" cy="140" r="10"/><circle cx="742" cy="180" r="10"/></g>
+        <g stroke="#1E2F5C" stroke-width="1" opacity=".5"><path d="M104 90L230 130M104 90L230 170M104 130L230 90M104 130L230 230M104 170L230 90M104 170L230 230M104 230L230 130M104 230L230 170M104 90L230 90M104 230L230 230"/><path d="M274 90L400 160M274 130L400 110M274 130L400 210M274 170L400 110M274 170L400 210M274 230L400 160M274 90L400 110M274 230L400 210"/><path d="M444 110L570 200M444 160L570 120M444 160L570 200M444 210L570 120M444 110L570 120M444 210L570 200"/><path d="M614 120L720 140M614 120L720 180M614 200L720 140M614 200L720 180"/></g>
+        <g stroke="#6E5BA8" stroke-width="2" fill="none"><path d="M104 290 H226" marker-end="url(#ar7)"/><path d="M226 290 H108" marker-end="url(#ar7)"/><path d="M274 290 H396" marker-end="url(#ar7)"/><path d="M396 290 H278" marker-end="url(#ar7)"/><path d="M444 290 H566" marker-end="url(#ar7)"/><path d="M566 290 H448" marker-end="url(#ar7)"/></g>
+        <g font-size="14" fill="#6E5BA8"><text x="140" y="312">RBM 1</text><text x="310" y="312">RBM 2</text><text x="480" y="312">RBM 3</text></g>
+        <g font-size="14" fill="#1E2F5C"><text x="40" y="44">可见层 v</text><text x="214" y="44">隐藏层 1</text><text x="384" y="44">隐藏层 2</text><text x="554" y="44">隐藏层 3</text><text x="704" y="94">分类器</text></g>
+      </g>
+      <!-- 단계 -->
+      <g id="steps7" font-size="13">
+        <g data-s="1"><rect x="40" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="52" y="374" fill="#6E5BA8">① RBM 1 学习</text><text x="52" y="396" fill="#1E2F5C">用原始数据</text><text x="52" y="414" fill="#1E2F5C">学习基本纹理</text></g>
+        <g data-s="2"><rect x="210" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="222" y="374" fill="#6E5BA8">② 变换</text><text x="222" y="396" fill="#1E2F5C">把隐藏层 1 的反应</text><text x="222" y="414" fill="#1E2F5C">作为新数据</text></g>
+        <g data-s="3"><rect x="380" y="350" width="150" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="392" y="374" fill="#6E5BA8">③ RBM 2 学习</text><text x="392" y="396" fill="#1E2F5C">用变换后的数据</text><text x="392" y="414" fill="#1E2F5C">学习上一层的纹理</text></g>
+        <g data-s="4"><rect x="550" y="350" width="140" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="562" y="374" fill="#6E5BA8">④ 重复</text><text x="562" y="396" fill="#1E2F5C">直到最后一层</text><text x="562" y="414" fill="#1E2F5C">一层一层地</text></g>
+        <g data-s="5"><rect x="710" y="350" width="160" height="80" rx="8" fill="#fff" stroke="#1E2F5C" stroke-width="2"/><text x="722" y="374" fill="#6E5BA8">⑤ 微调</text><text x="722" y="396" fill="#1E2F5C">接上分类器，用答案表</text><text x="722" y="414" fill="#1E2F5C">调整整体</text></g>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M190 390 H206" marker-end="url(#ar7)"/><path d="M360 390 H376" marker-end="url(#ar7)"/><path d="M530 390 H546" marker-end="url(#ar7)"/><path d="M690 390 H706" marker-end="url(#ar7)"/></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">紫色的双向箭头表示 RBM 内的信号可以向上也可以向下流动。与前面的图不同，RBM 是无方向（双向连接）的组件。</p>
+  <div class="review30"><b>30秒复习 · 概率</b>像“明天下雨的概率是 70%”一样，概率是 0 到 1 之间的数字，表示“有多可能”。RBM 的隐藏神经元要么亮（1）要么灭（0），亮起的概率用 01 图纸中的 sigmoid 来计算。</div>
+  <p><b>图纸位置</b> · <a href="06_autoencoder.html">06 自编码器</a>（压缩再还原）↔ 本图（逐层堆叠概率组件，也曾用于深层自编码器的预训练）→ 生成逼真新数据的 <a href="08_gan.html">08 GAN</a>。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>零件规格 — 一个 RBM 与堆叠顺序</h2>
+  <p class="lead">图纸下方 ①~⑤ 的顺序。灰线是西娅在手写数字识别（这一设计首次展示实力的任务）现场会说的话。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="4" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="10" width="12" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="8" y="6" width="1" height="4" fill="#1E2F5C"/><rect x="11" y="6" width="1" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>RBM 1 学习 — 从原始数据中学习基本纹理</h3><p>用可见层（像素）和一层隐藏层构成 RBM，不用答案，学习连接权重，使“这些数据出现的概率变高”。学习时使用一种快速近似方法，称为对比散度（CD）。</p>
+      <p class="say">“一个隐藏神经元学会了对‘左上角的短笔画’有反应，另一个对‘下方的圆形笔画’有反应。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="4" height="4" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="6" y="7" width="4" height="2" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#e6dcf5" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>变换 — 把反应作为新数据</h3><p>固定 RBM 1，把原始数据输入后，收集隐藏层的反应（亮起的概率）。它就成为下一层的“新数据”。</p>
+      <p class="say">“784 个像素的图像，变成了 500 个‘笔画反应’的数字组。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="2" y="11" width="12" height="3" fill="#cfe0f7" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>RBM 2 学习 — 学习上一层的纹理</h3><p>用变换后的数据，以同样方式学习第二个 RBM。这次学的不是“笔画”，而是“笔画的组合”。</p>
+      <p class="say">“出现了对‘圆形笔画 + 竖线’组合有反应的神经元。它在 6 和 9 上常常亮起。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="11" width="10" height="3" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="3" width="6" height="3" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="7" y="1" width="2" height="1" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>④</span>重复 — 直到需要的深度</h3><p>重复 ② 和 ③ 堆叠各层。每层都分别学习，并且贪心地（greedy）只为那一层尽力学习。</p>
+      <p class="say">“已经堆叠到第三层了。到这里为止，一次答案表都没用过。”</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="7" width="10" height="7" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="5" y="2" width="6" height="4" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="7" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>微调 — 接上分类器并调整</h3><p>在最顶部接上分类器（01 图纸中的 softmax 输出），此时才第一次使用答案表，通过反向传播逐步调整整体的权重。预先学好的权重成为很好的起点。</p>
+      <p class="say">“即使带答案的图片很少，因为起点很好，也很快就能答对了。”</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>为什么采用这种设计 · 公式由同事代为提问</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>让我们回到 2000 年代初。若从随机权重开始，直接训练很深的神经网络，信号会在层间逐渐消失，学习很难进行。在 03 图纸中见过的梯度消失，也在层的方向上发生了。那么，怎样才能深度堆叠呢？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>为什么采用这种设计</h3>
+      <ol>
+        <li><b>问题情境</b> · 深层神经网络看起来更好，但当时的方法一深就无法学习。带答案的数据也很少。</li>
+        <li><b>前面方法的局限</b> · 从随机权重开始一次性训练整体，连最下层都几乎接收不到修正的信号。</li>
+        <li><b>解法</b> · 不是一次性训练整体，而是先把两层的 RBM 逐个不用答案预先学习，形成良好的起点，之后再对整体进行微调（Hinton 等，2006）。</li>
+      </ol>
+      <p class="easy"><b>通俗地说</b> · 一下子盖起高塔会倒，所以先一层层固定，再往上叠的建造方法。</p>
+      <p class="calm">这张图更适合用来理解“为什么深度学习重新活跃起来”，而不是“现在仍在用的技术”。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>小明</b>“P(h=1 | v) 该怎么读？中间有竖线！”</p></div>
+      <p class="school">用中学数学来看 · 条件概率 P(A | B) + 01 图纸中的 sigmoid</p>
+      <div class="formula">P(hⱼ = 1 | v) = σ( Σᵢ wᵢⱼ vᵢ + cⱼ )</div>
+      <table class="pieces"><tr><th>部分</th><th>读法 · 含义</th></tr>
+        <tr><td>P(hⱼ=1 | v)</td><td>“在给定 v 的条件下，第 j 个隐藏神经元亮起的概率”。竖线读作“在……的条件下”</td></tr>
+        <tr><td>wᵢⱼ</td><td>第 i 个可见神经元与第 j 个隐藏神经元之间连接的强度</td></tr>
+        <tr><td>cⱼ</td><td>第 j 个隐藏神经元的偏置（容易亮起的程度）</td></tr>
+        <tr><td>σ</td><td>sigmoid。把总和转换为 0~1 的概率</td></tr>
+      </table>
+      <div class="calc"><b class="t">用数字试一次（3 个可见神经元，1 个隐藏神经元）</b>
+        <ol><li>可见层 v = (1, 0, 1)。连接 w = (0.8, −0.4, 0.6)，偏置 c = −0.5</li>
+          <li>总和 = 0.8×1 + (−0.4)×0 + 0.6×1 − 0.5 = <b>0.9</b></li>
+          <li>亮起的概率 = σ(0.9) = 1 ÷ (1 + e<sup>−0.9</sup>) ≈ <b>0.711</b></li>
+          <li>v = (0, 1, 0) 时总和 = −0.4 − 0.5 = −0.9 → 概率 ≈ <b>0.289</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>小明</b>“两端亮的图案有 71%，只有中间亮的图案只有 29%！这个神经元就是‘两端图案探测器’呢。”</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>通俗地说</b>学外语时，先只学发音（声音的纹理），再学单词（声音的组合），然后学句子（单词的组合），最后用考试题（答案表）来打磨，这个顺序很相似。</div>
+    <div><b>现场应用</b>2006~2012 年前后，在手写和语音识别研究中取得了重大成果。如今有了 ReLU、更好的权重初始化、归一化层，以及大量数据和 GPU，无需这种预训练也能直接训练深层模型，所以新项目中几乎不再使用。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>实验 — RBM 纹理探测器与逐层堆叠顺序</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>打开或关闭可见神经元，两个隐藏神经元亮起的概率会如何变化？每个隐藏神经元在寻找什么样的纹理？</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="56" height="56"><p><b>算盘宝</b>预先学习纯属浪费时间！堆叠 100 层，然后从头一次性用答案表跑完，搞定！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="果蝇" width="56" height="56"><p><b>果蝇</b>一次性 100 层？2006 年可做不到啊。用下面的“一步一步”按钮，跟着顺序看看。答案表是在第几步才第一次出现的。</p></div>
+    <div class="line me"><img src="assets/img/chars/sia_e07.webp" alt="西娅" width="56" height="56"><p><b>西娅</b>这三个方块是可见神经元。点击可以打开或关闭，我来为您整理隐藏神经元的概率。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">rbm_probe.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label>可见神经元 v（点击开/关）</label>
+        <div id="vis7" style="display:flex;gap:8px"></div>
+        <p style="font-size:14px;color:var(--mute)">隐藏神经元 h₁：w = (0.8, −0.4, 0.6)，c = −0.5<br>隐藏神经元 h₂：w = (−0.6, 1.2, −0.6)，c = −0.3</p>
+        <label>堆叠顺序</label>
+        <button class="btn" id="step7" type="button">一步一步 ▶</button><button class="btn ghost" id="rst7" type="button">从头开始</button>
+        <div class="readout" id="stepout7" aria-live="polite" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <svg id="plot7" viewBox="0 0 520 240" role="img" aria-label="两个隐藏神经元亮起概率的柱状图"></svg>
+        <div class="readout" id="out7" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>西娅的汇报</b> · 当 v = (1, 0, 1) 时，h₁ 亮起的概率为 0.711，h₂ 为 0.182。把 v 换成 (0, 1, 0) 后，h₁ 变为 0.289，h₂ 变为 0.711，互换了。在层堆叠顺序中，五个步骤里是<b>在 ⑤ 微调时第一次</b>使用答案表。</p>
+    <p><b>博士的解读</b> · h₁ 像是“两端花纹”，h₂ 像是“中间花纹”的探测器。在没有标准答案的情况下，仅靠数据把这些探测器训练出来，就是预训练。助手说的没错，现在很多情况下可以从头一次性训练，但那是此后十多年间出现的各种技术带来的。当时，这个顺序是能够训练深层网络的关键。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI 判断角 — 这个答案可以相信吗？</h2>
+  <div class="judge">
+    <h3>AI 助手是这样回答的</h3>
+    <div class="ai-out">问：2026年要启动一个新的图像分类项目，用什么模型开始？
+答：推荐 DBN。DBN 凭借无监督预训练，可以保证在任何图像分类问题上都有最高性能，是最新技术。</div>
+    <p>哪里有问题？</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="DBN도 이미지 분류에 쓸 수는 있어요. 문제는 다른 데 있어요.">DBN 根本无法处理图像</button>
+      <button data-k="b" data-why="DBN 사전학습은 정답표 없이(비지도) 하는 게 맞아요.">DBN 的预训练必须要有标准答案表</button>
+      <button data-k="c">DBN 是 2006 年的设计，算不上“最新”，“任何问题都保证最高性能”也没有依据。如今图像分类通常从 CNN 或视觉 Transformer（使用预训练模型）开始</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. '최신', '보장' 같은 말은 날짜와 근거를 확인해야 해요. AI의 지식이 오래된 자료에 기대고 있을 수도 있어요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>本设计的局限 → 下一张图纸</h2>
+  <div class="limit"><b>局限 1 · 训练繁琐且缓慢</b> —— 需要逐层单独训练，RBM 的训练依赖近似（CD），需要调节的东西很多。<br>
+    <b>局限 2 · 现在有更简单的路径</b> —— 得益于 ReLU、权重初始化、归一化层和大数据，无需预训练就能直接训练深层模型，因此几乎不再使用。<br>
+    <b>局限 3 · 生成逼真图像能力较弱</b> —— 虽是生成模型，但在绘制清晰照片方面有局限。突破这一点的是 <a href="08_gan.html">08 GAN</a>。</div>
+  <div class="recap"><b>小结</b> · DBN 是从底层开始，无需标准答案，将 RBM 逐层训练并堆叠起来，最后用标准答案表对整体进行微调的设计。如今已不常用，但它留下了“先预先学习，之后再微调”的思路。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>随堂小测</h2>
+  <div class="quiz"><p class="qq">Q1. DBN 中标准答案（标签）首次被使用是在哪个阶段？</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="RBM 1은 정답 없이 데이터만으로 학습해요.">① RBM 1 学习</button><button data-k="b" data-why="RBM 2도 정답 없이 배워요.">③ RBM 2 学习</button><button data-k="c">⑤ 微调</button></div>
+    <p class="feedback" data-ok="맞아요. 그 전까지는 모두 비지도 사전학습이에요."></p></div>
+  <div class="quiz"><p class="qq">Q2. v = (1, 0, 1)，w = (0.8, −0.4, 0.6)，c = −0.5 时，隐藏神经元被激活的概率约为？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0.9는 시그모이드에 넣기 전의 합이에요.">0.9</button><button data-k="b">0.711</button><button data-k="c" data-why="0.289는 합이 −0.9일 때예요.">0.289</button></div>
+    <p class="feedback" data-ok="맞아요. σ(0.9) ≈ 0.711."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>审核备忘 — 与参考资料不一致之处</h2>
+  <div class="memo">参考信息图中 DBN 章节的 <b>“DBN 与其他模型”表</b>列错位了，还有 <span class="redpen">“Supervised modelen”“pɑd”</span>等乱码，CNN 行写着“良好的压缩·重构”，RNN/LSTM 行写着“擅长空间数据·图像、视频”，混入了其他行的内容。<b>本页将原始资料中的这个表替换为下表。</b>
+    <table class="diff" style="margin-top:12px">
+      <tr><th>模型</th><th>类型</th><th>学习</th><th>擅长的事</th></tr>
+      <tr><td>DBN</td><td>生成模型</td><td>无监督预训练 → 监督微调</td><td>逐层特征学习（如今只有历史意义）</td></tr>
+      <tr><td>自编码器</td><td>表示学习（基础型不视为生成模型，VAE 才是生成模型）</td><td>无监督</td><td>压缩·重构、降维、异常检测</td></tr>
+      <tr><td>CNN</td><td>判别模型</td><td>监督</td><td>空间数据（图像·视频）</td></tr>
+      <tr><td>RNN / LSTM</td><td>判别模型（主要）</td><td>监督</td><td>序列数据（文本·时间序列）</td></tr>
+    </table>
+    <p style="margin:10px 0 0">原始资料将自编码器的类型写为“生成（Generative）”，但基础自编码器并不是生成新数据的装置，所以本页改为“表示学习”。详情见 <a href="10_review.html#errata">10 审阅图纸的意见书</a>。</p></div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, v=[1,0,1], W=[[0.8,-0.4,0.6],[-0.6,1.2,-0.6]], C=[-0.5,-0.3], st=0;
+  var STEPS=['① 训练 RBM 1：可见层 ↔ 隐藏层 1。不使用标准答案表','② 变换：将隐藏层 1 的反应作为新数据。不使用标准答案表','③ 训练 RBM 2：隐藏层 1 ↔ 隐藏层 2。不使用标准答案表','④ 重复：直到隐藏层 2 ↔ 隐藏层 3。不使用标准答案表','⑤ 微调：接上分类器，<b>首次使用标准答案表</b>对整体进行调整'];
+  var box=$('#vis7');
+  v.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.className='cellbtn';b.style.cssText='width:56px;height:56px;border:2px solid #1E2F5C;border-radius:6px;cursor:pointer;font:14px Galmuri11,monospace';b.setAttribute('aria-label','可见神经元 v'+(i+1));b.addEventListener('click',function(){v[i]=1-v[i];draw()});box.appendChild(b)});
+  function draw(){
+    BP.$$('button',box).forEach(function(b,i){b.style.background=v[i]?'#6E5BA8':'#fff';b.style.color=v[i]?'#fff':'#1E2F5C';b.textContent='v'+(i+1)+'='+v[i]});
+    var z=W.map(function(w,j){return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]+C[j]}), p=z.map(BP.sig);
+    var s=$('#plot7');while(s.firstChild)s.removeChild(s.firstChild);
+    ['h₁（两端花纹？）','h₂（中间花纹？）'].forEach(function(n,j){var y=40+j*90;
+      s.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':14,fill:'#1E2F5C'},n));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      s.appendChild(BP.svg('rect',{x:150,y:y,width:320*p[j],height:36,fill:'#6E5BA8'}));
+      s.appendChild(BP.svg('text',{x:476,y:y+24,'font-size':14,fill:'#1E2F5C'},BP.fmt(p[j],3)));
+      s.appendChild(BP.svg('text',{x:150,y:y+54,'font-size':12,fill:'#6b6b7a'},'和 '+BP.fmt(z[j],2)+' → σ'));});
+    $('#out7').innerHTML='v = ('+v.join(', ')+') · <b>h₁ 激活概率 '+BP.fmt(p[0],3)+'</b> · <b>h₂ 激活概率 '+BP.fmt(p[1],3)+'</b>';
+  }
+  function steps(){
+    BP.$$('#steps7 g').forEach(function(g){var k=+g.getAttribute('data-s'),r=g.querySelector('rect');r.setAttribute('fill',k<=st?(k===5?'#fff4f5':'#f5f2fb'):'#fff');r.setAttribute('stroke-width',k===st?4:2)});
+    $('#stepout7').innerHTML=st?STEPS[st-1]:'按下按钮，结构图下方的步骤会逐一点亮。';
+    $('#step7').disabled=st>=5;
+  }
+  $('#step7').addEventListener('click',function(){if(st<5)st++;steps()});
+  $('#rst7').addEventListener('click',function(){st=0;steps()});
+  draw();steps();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>展开其他图纸</h2>
+  <div class="pnav"><a href="06_autoencoder.html"><small>← 上一张图纸 DL-06</small>AE · 自编码器</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="08_gan.html"><small>下一张图纸 DL-08 →</small>GAN · 生成对抗网络</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "07_dbn", "nodes": [{"id": "lab:method/dbn", "type": "Method", "label": {"ko": "심층 신뢰 신경망", "en": "Deep belief network", "zh": "深度信念网络"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.", "zh": "将 RBM 从底层开始以无监督预训练方式逐层堆叠，再用标准答案表进行微调的生成模型。"}, "page": "07_dbn"}, {"id": "lab:method/rbm", "type": "Method", "label": {"ko": "제한 볼츠만 머신", "en": "Restricted Boltzmann machine", "zh": "受限玻尔兹曼机"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.", "zh": "仅由可见层和隐藏层两层相连的概率模型。同一层内的神经元之间不相连。"}, "page": "07_dbn"}, {"id": "lab:concept/pretraining", "type": "Concept", "label": {"ko": "층별 사전학습", "en": "Greedy layer-wise pretraining", "zh": "逐层预训练"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.", "zh": "从底层开始逐层单独训练，以形成良好起点的方法。"}, "page": "07_dbn"}, {"id": "lab:concept/cd", "type": "Method", "label": {"ko": "대조 발산", "en": "Contrastive divergence", "zh": "对比散度"}, "anchor": "#spec", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "RBM을 빠르게 학습시키는 근사 방법.", "zh": "快速训练 RBM 的近似方法。"}, "page": "07_dbn"}], "edges": [{"s": "lab:method/dbn", "p": "lab:broader", "o": "lab:topic/unsupervised-learning", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:method/rbm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/dbn", "p": "lab:uses", "o": "lab:concept/pretraining", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rbm", "p": "lab:uses", "o": "lab:concept/cd", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/pretraining", "p": "lab:relatedTo", "o": "lab:topic/transfer-learning", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-07 심층 신뢰 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/dbn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hinton2006nc"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/dbn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"심층 신뢰 신경망","@language":"ko"},{"@value":"Deep belief network","@language":"en"}],"skos:definition":[{"@value":"RBM을 한 층씩 비지도 사전학습으로 쌓고, 정답표로 미세조정하는 생성 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/unsupervised-learning"}],"skos:broader":[{"@id":"lab:topic/unsupervised-learning"}],"lab:uses":[{"@id":"lab:method/rbm"},{"@id":"lab:concept/pretraining"}]},{"@id":"lab:method/rbm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"제한 볼츠만 머신","@language":"ko"},{"@value":"Restricted Boltzmann machine","@language":"en"}],"skos:definition":[{"@value":"보이는 층과 숨은 층 두 층만 서로 이어진 확률 모델. 같은 층끼리는 잇지 않는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#math","lab:uses":[{"@id":"lab:concept/cd"}]},{"@id":"lab:concept/pretraining","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"층별 사전학습","@language":"ko"},{"@value":"Greedy layer-wise pretraining","@language":"en"}],"skos:definition":[{"@value":"아래층부터 하나씩 따로 학습해 좋은 출발점을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"07_dbn","lab:anchor":"#spec","lab:relatedTo":[{"@id":"lab:topic/transfer-learning"}],"skos:related":[{"@id":"lab:topic/transfer-learning"}]},{"@id":"lab:concept/cd","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"대조 발산","@language":"ko"},{"@value":"Contrastive divergence","@language":"en"}],"skos:definition":[{"@value":"RBM을 빠르게 학습시키는 근사 방법.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"07_dbn","lab:anchor":"#spec"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hinton2006nc","type":"article-journal","title":"A fast learning algorithm for deep belief nets","author":[{"family":"Hinton","given":"Geoffrey E."},{"family":"Osindero","given":"Simon"},{"family":"Teh","given":"Yee-Whye"}],"container-title":"Neural Computation","volume":"18","issue":"7","page":"1527-1554","issued":{"date-parts":[[2006]]},"DOI":"10.1162/neco.2006.18.7.1527","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-07 深度信念网络设计图", "number": "07", "series": "深度学习设计图纸实验室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dbn"], "basedOn": ["hinton2006nc", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/07_dbn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "安尚宣（2026）。DL-07 深度信念网络设计图纸。深度学习设计图纸研究室 01 v1.0。", "title_ko": "DL-07 심층 신뢰 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-07 심층 신뢰 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["zh"], "translationOf": "07_dbn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新创作，并修正了错误之处（<a href="10_review.html#errata">审核意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

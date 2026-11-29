@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практикум — Приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01</title>
+<meta name="description" content="Практикум: получите заявку с места, выберите один из девяти чертежей и подгоните условия.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Практикум — Приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01">
+<meta property="og:description" content="Практикум: получите заявку с места, выберите один из девяти чертежей и подгоните условия.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_00.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/blueprint.ru.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Практикум — Приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01">
+<meta name="dc.title" content="Практикум — Приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория чертежей глубокого обучения 01 — 9 чертежей Хару, Моа и Сии + проверка">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-review">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<nav class="topnav" aria-label="Список чертежей"><div class="wrap"><a class="home" href="../index.html">Лаборатория чертежей DL</a><a href="../01_fnn.html">01 FNN</a><a href="../02_cnn.html">02 CNN</a><a href="../03_rnn.html">03 RNN</a><a href="../04_lstm.html">04 LSTM</a><a href="../05_gru.html">05 GRU</a><a href="../06_autoencoder.html">06 AE</a><a href="../07_dbn.html">07 DBN</a><a href="../08_gan.html">08 GAN</a><a href="../09_transformer.html">09 Transformer</a><a href="../10_review.html">10 Проверка</a><a href="../practice/index.html" class="here" aria-current="page">Практикум</a></div></nav>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · PRACTICE</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>doc@lab</b>:~$ open request_desk.sim</p>
+      <div class="hero">
+        <div class="who"><img src="../assets/img/chars/doc_e08.webp" alt="Доктор ведёт" width="192" height="192"></div>
+        <div>
+          <h1>REQUEST<br>DESK</h1>
+          <div class="sub">Последний лист · Практикум — Приёмная заявок на проектирование</div>
+          <p class="by">Четыре заявки с мест. Выберите один из девяти чертежей, отправьте, и четыре проверяющих сразу дадут оценку.</p>
+          <span class="motto pix">Оценка делается по данным.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section id="how"><div class="wrap">
+  <h2><span class="no">01</span>Как пользоваться практикумом</h2>
+  <div class="three">
+    <div><b>① Выберите заявку</b>Выберите место во вкладках сверху. Если добавить к адресу #photo, #call, #vibe или #rare, заявка откроется сразу.</div>
+    <div><b>② Измените условия и выберите чертёж</b>Зелёная панель — условия места, синие кнопки — ваш выбор. Столбчатая диаграмма показывает пригодность каждого чертежа.</div>
+    <div><b>③ Три задания</b>Найти подходящий чертёж · осмотреть ловушку · проверить, сохраняется ли вывод при изменении условий. Отметка пройдено включится после действий.</div>
+  </div>
+  <p class="calm">Оценки пригодности — <b>учебные примерные значения</b>, составленные по содержанию девяти чертежей. Это не измеренная производительность реальных моделей; в реальном проекте сравнивайте их на одинаковых данных.</p>
+</div></section>
+
+<section id="desk"><div class="wrap">
+  <h2><span class="no">02</span>Приёмная заявок</h2>
+  <div id="tabs" role="tablist" aria-label="Заявка" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+  <div class="say-row neutral"><img src="../assets/img/chars/doc_e07.webp" alt="" width="64" height="64"><div class="bubble"><b class="nm">Заявка</b><span id="brief"></span></div></div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t" id="labname">request.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <div style="background:#f2fbf5;border:2px solid #cfe9d8;border-radius:8px;padding:10px 12px">
+          <label for="cond" id="condlab" style="margin-top:0">Условия</label><input type="range" id="cond" min="0" max="1" step="0.01" value="0.5">
+          <div id="condval" class="pix" style="color:#2e8b57;font-size:14px"></div>
+        </div>
+        <label style="margin-top:14px">Ваше решение · выбор чертежа</label>
+        <div id="picks" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"></div>
+      </div>
+      <div>
+        <div id="card" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px"></div>
+        <svg id="bars" viewBox="0 0 560 230" role="img" aria-label="Столбцы пригодности по чертежам"></svg>
+        <svg id="lines" viewBox="0 0 560 200" role="img" aria-label="Кривые пригодности верхних чертежей при изменении условий" style="margin-top:8px"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="talk" id="voices" style="margin-top:18px"></div>
+  <h3>Задания</h3>
+  <div id="missions" class="steps"></div>
+  <p id="back" style="font-size:15px;margin-top:14px"></p>
+</div></section>
+
+<section id="wrapup"><div class="wrap">
+  <h2><span class="no">03</span>Что вместе спрашивают ваши четыре заявки</h2>
+  <div class="recap">На всех четырёх местах «самый большой и новый чертёж» не всегда побеждал. При малом количестве фото выигрывала CNN, при коротких текстах — GRU, без эталонных ответов — автоэнкодер. И при изменении условий (фото становится очень много, эталонов накопилось много, видов стало много) первое место тоже менялось. Выбор чертежа — это сужение в порядке <b>форма данных → цель → объём данных, наличие эталонов, ресурсы</b>, а затем сравнение двух-трёх кандидатов на одинаковых данных.</div>
+  <div class="limit"><b>Ограничения практикума</b> — оценка пригодности — учебное примерное значение, перенесённое из описаний девяти чертежей в правила, а условия можно менять только по одному. Реальная производительность сильно зависит от качества данных, размера модели и настроек обучения. Не используйте это как основание для управленческих или инвестиционных решений.</div>
+</div></section>
+</main>
+
+<script>
+(function(){
+  var $=BP.$, M=['FNN','CNN','RNN','LSTM','GRU','AE','DBN','GAN','Transformer'];
+  var FILE={FNN:'01_fnn',CNN:'02_cnn',RNN:'03_rnn',LSTM:'04_lstm',GRU:'05_gru',AE:'06_autoencoder',DBN:'07_dbn',GAN:'08_gan',Transformer:'09_transformer'};
+  var KO={FNN:'01 FNN',CNN:'02 CNN',RNN:'03 RNN',LSTM:'04 LSTM',GRU:'05 GRU',AE:'06 Автоэнкодер',DBN:'07 DBN',GAN:'08 GAN',Transformer:'09 Трансформер'};
+  /* 적합도 = base + slope × 조건(0~1) · 교육용 예시 값 */
+  var T={
+    photo:{tab:'Оценка фото батарей',brief:'«Посмотрите на фото поверхности батарейных элементов и отделите царапины и сколы. Есть фото с отметками нормы и брака.» — отдел качества завода батарей',
+      cond:'Фото с ответами',fmt:function(s){return Math.round(500*Math.pow(1000,s)).toLocaleString('ko-KR')+'шт.'},s0:0.53,
+      base:{FNN:38,CNN:84,RNN:15,LSTM:15,GRU:15,AE:30,DBN:28,GAN:10,Transformer:52},slope:{FNN:6,CNN:6,RNN:0,LSTM:0,GRU:0,AE:4,DBN:0,GAN:0,Transformer:41},
+      need:'Нужны отметки',m2:{t:'Осмотреть ловушку — когда фото очень мало',d:'Уменьшите количество фото до минимума (левый край) и убедитесь, что пригодность 09 Трансформера падает ниже 60 баллов.',ok:function(s,sc){return s<=0.03&&sc.Transformer<60}},
+      m3:{t:'Сохраняется ли вывод — когда фото очень много',d:'Увеличьте количество фото до максимума (правый край), выберите чертёж на первом месте и отправьте. Изменилось ли первое место?',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Если фото десятки тысяч, другое дело, но с текущим объёмом большой трансформер с нуля? Сомнительно.'},
+    call:{tab:'Классификация фраз колл-центра',brief:'«Читайте записи обращений клиентов и автоматически разделяйте их по типу (возврат, обмен, доставка, жалоба). Записи с метками достаточно.» — служба поддержки интернет-магазина',
+      cond:'Средняя длина записи обращения',fmt:function(s){return Math.round(10*Math.pow(200,s)).toLocaleString('ko-KR')+'слов'},s0:0.6,
+      base:{FNN:40,CNN:48,RNN:72,LSTM:78,GRU:80,AE:20,DBN:18,GAN:5,Transformer:70},slope:{FNN:-15,CNN:-12,RNN:-55,LSTM:-35,GRU:-36,AE:0,DBN:0,GAN:0,Transformer:25},
+      need:'Нужны отметки',m2:{t:'Осмотреть ловушку — очень короткие фразы',d:'Уменьшите среднюю длину до минимума (левый край) и убедитесь, что 05 GRU опережает 09 Трансформер.',ok:function(s,sc){return s<=0.03&&sc.GRU>sc.Transformer}},
+      m3:{t:'Сохраняется ли вывод — очень длинные обращения',d:'Увеличьте среднюю длину до максимума (правый край), выберите чертёж на первом месте и отправьте.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Обязательно ли брать большую модель для вопросов из одного-двух предложений? Для коротких сравните с лёгкой моделью последовательностей.'},
+    vibe:{tab:'Обнаружение аномалий вибрации оборудования',brief:'«Хочу заранее узнавать признаки поломки по датчику вибрации прокатного стана. Записи нормальной работы есть за год, а записей поломок почти нет.» — отдел оборудования металлургического завода',
+      cond:'Записи поломок с ответами',fmt:function(s){return Math.round(2000*s*s).toLocaleString('ko-KR')+'шт.'},s0:0.07,
+      base:{FNN:30,CNN:30,RNN:35,LSTM:40,GRU:40,AE:85,DBN:45,GAN:35,Transformer:35},slope:{FNN:30,CNN:30,RNN:35,LSTM:50,GRU:49,AE:-15,DBN:0,GAN:0,Transformer:45},
+      need:'Почти нет эталонов',m2:{t:'Осмотреть ловушку — когда поломок 0',d:'Уменьшите число записей поломок до 0 (левый край) и убедитесь, что пригодность 04 LSTM меньше половины пригодности автоэнкодера.',ok:function(s,sc){return s<=0.03&&sc.LSTM<sc.AE/2}},
+      m3:{t:'Сохраняется ли вывод — когда записей поломок накопилось',d:'Увеличьте число записей поломок до максимума (правый край), выберите чертёж на первом месте и отправьте.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Как учить модель по эталонам, если поломок всего десять? Она просто запомнит эти десять.'},
+    rare:{tab:'Увеличение редких фото брака',brief:'«Фото редкого брака всего 120. Хочу создать реалистичные фото брака, чтобы обучить модель классификации.» — отдел контроля завода дисплеев',
+      cond:'Видов брака',fmt:function(s){return Math.round(1+9*s)+'видов'},s0:0.1,
+      base:{FNN:10,CNN:25,RNN:5,LSTM:5,GRU:5,AE:58,DBN:40,GAN:85,Transformer:35},slope:{FNN:0,CNN:0,RNN:0,LSTM:0,GRU:0,AE:8,DBN:0,GAN:-27,Transformer:5},
+      need:'Отметки не нужны',m2:{t:'Осмотреть ловушку — классификация вместо генерации?',d:'Выберите 02 CNN и отправьте. Классификация хорошо работает, но это не конструкция для создания новых фото, поэтому пригодность низкая.',ok:function(s,sc,pick){return pick==='CNN'}},
+      m3:{t:'Сохраняется ли вывод — когда видов брака много',d:'Увеличьте число видов брака до максимума (правый край), выберите чертёж на первом месте и отправьте. Вспомните риск коллапса мод.',ok:function(s,sc,pick,best){return s>=0.97&&pick===best}},
+      fly:'Забыли коллапс мод, когда одна группа повторяется? При многих видах считайте результаты по видам.'}
+  };
+  var KEYS=['photo','call','vibe','rare'], cur='photo', st={};
+  KEYS.forEach(function(k){st[k]={s:T[k].s0,pick:null,touched:false,done:[false,false,false]}});
+  function scores(k,s){var t=T[k],o={};M.forEach(function(m){o[m]=Math.max(0,Math.min(100,t.base[m]+t.slope[m]*s))});return o}
+  function bestOf(sc){return M.reduce(function(a,b){return sc[b]>sc[a]?b:a},M[0])}
+  var tabs=$('#tabs');
+  KEYS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.setAttribute('role','tab');b.textContent=T[k].tab;b.dataset.k=k;b.addEventListener('click',function(){go(k)});tabs.appendChild(b)});
+  var picks=$('#picks');
+  M.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.style.cssText='margin:0;padding:6px 4px;font-size:13px';b.textContent=KO[m];b.dataset.m=m;b.addEventListener('click',function(){st[cur].pick=m;st[cur].touched=true;render()});picks.appendChild(b)});
+  $('#cond').addEventListener('input',function(){st[cur].s=+this.value;st[cur].touched=true;render()});
+  function go(k){cur=k;$('#cond').value=st[k].s;try{history.replaceState(null,'','#'+k)}catch(e){}render()}
+  function line(who,img,txt,me){return '<div class="line'+(me?' me':'')+'"><img src="../assets/img/chars/'+img+'.webp" alt="'+who+'" width="56" height="56"><p><b>'+who+'</b>'+txt+'</p></div>'}
+  function render(){
+    var t=T[cur],S=st[cur],s=S.s,sc=scores(cur,s),best=bestOf(sc),pick=S.pick;
+    BP.$$('button',tabs).forEach(function(b){var on=b.dataset.k===cur;b.classList.toggle('ghost',!on);b.setAttribute('aria-selected',on)});
+    BP.$$('button',picks).forEach(function(b){b.classList.toggle('ghost',b.dataset.m!==pick)});
+    $('#brief').textContent=t.brief;$('#labname').textContent=cur+'_request.sim';
+    $('#condlab').textContent='Условия места · '+t.cond;$('#condval').textContent=t.fmt(s);
+    var ps=pick?sc[pick]:null, rank=pick?M.slice().sort(function(a,b){return sc[b]-sc[a]}).indexOf(pick)+1:null;
+    function tile(l,v,good){return '<div style="border:2px solid '+(good==null?'#ecebf2':good?'#2e8b57':'#d9443a')+';border-radius:8px;padding:8px;text-align:center;background:'+(good==null?'#faf9fc':good?'#f2fbf5':'#fff5f4')+'"><div style="font-size:12px;color:#6b6b7a">'+l+'</div><div class="pix" style="font-size:18px;color:#1E2F5C">'+v+'</div></div>'}
+    $('#card').innerHTML=tile('Ваш чертёж',pick?KO[pick].split(' ')[1]:'—',null)+tile('Пригодность',pick?Math.round(ps)+'баллов':'—',pick?ps>=75:null)+tile('Место',pick?rank+' / 9':'—',pick?rank===1:null)+tile('Эталон',t.need,null);
+    var g=$('#bars');while(g.firstChild)g.removeChild(g.firstChild);
+    M.forEach(function(m,i){var x=12+i*61,h=170*sc[m]/100;
+      g.appendChild(BP.svg('rect',{x:x,y:190-h,width:44,height:h,fill:m===pick?'#d9443a':(m===best?'#2e8b57':'#c3cfe2'),stroke:m===best?'#1E2F5C':'none','stroke-width':2}));
+      g.appendChild(BP.svg('text',{x:x+22,y:186-h,'font-size':12,'text-anchor':'middle',fill:'#1E2F5C'},Math.round(sc[m])+''));
+      g.appendChild(BP.svg('text',{x:x+22,y:208,'font-size':11,'text-anchor':'middle',fill:'#1E2F5C'},m==='Transformer'?'Trans.':m));});
+    g.appendChild(BP.svg('text',{x:12,y:226,'font-size':11,fill:'#6b6b7a'},'Зелёный = первое место при текущих условиях · Красный = ваш выбор · баллы — учебные примерные'));
+    var L=$('#lines');while(L.firstChild)L.removeChild(L.firstChild);
+    var top=M.slice().sort(function(a,b){return Math.max(t.base[b],t.base[b]+t.slope[b])-Math.max(t.base[a],t.base[a]+t.slope[a])}).slice(0,3);
+    var X=function(v){return 40+v*500},Y=function(v){return 170-v*1.5};
+    L.appendChild(BP.svg('line',{x1:40,y1:170,x2:540,y2:170,stroke:'#1E2F5C'}));
+    var cols=['#2e8b57','#D9707E','#6E5BA8'];
+    top.forEach(function(m,i){var d='';for(var k=0;k<=20;k++){var v=k/20;d+=(k?'L':'M')+X(v)+' '+Y(scores(cur,v)[m])}L.appendChild(BP.svg('path',{d:d,fill:'none',stroke:cols[i],'stroke-width':3}));L.appendChild(BP.svg('text',{x:44+i*150,y:16,'font-size':12,fill:cols[i]},'━ '+KO[m]))});
+    L.appendChild(BP.svg('line',{x1:X(s),y1:24,x2:X(s),y2:170,stroke:'#1E2F5C','stroke-dasharray':'4 3'}));
+    L.appendChild(BP.svg('text',{x:40,y:190,'font-size':11,fill:'#6b6b7a'},t.cond+' мало'));L.appendChild(BP.svg('text',{x:470,y:190,'font-size':11,fill:'#6b6b7a'},'много'));
+    var v='';
+    v+=line('Доктор','doc_e'+(pick?(pick===best?'10':'09'):'07'),pick?(pick===best?'Одобряю. При текущих условиях лучше всего подходит '+KO[pick]+'. Всё же сравните второго кандидата на одинаковых данных.':'Отклоняю. '+KO[pick]+'은(는) 지금 조건에서 '+rank+'место. Давайте сначала пересмотрим форму данных и наличие эталонов.'):'Прочитайте заявку, выберите чертёж и отправьте. Можно также менять условия.');
+    v+=line('Хару','asst_e07','При текущих условиях ('+t.fmt(s)+') первое место у '+KO[best]+' '+Math.round(sc[best])+'баллов'+(pick?', ваш выбранный чертёж — '+Math.round(ps)+'баллов.':'.'),true);
+    v+=line('Дрозофила','fly_e09',t.fly);
+    v+=line('АбаБот','robo_e16',pick==='Transformer'?'Опять самый большой трансформер! '+(pick===best?'В этот раз угадали!':'…Постойте, это не первое место. Условия важны!'):'Трансформер всегда самый большой! Давайте переключим! (сейчас '+Math.round(sc.Transformer)+'点)');
+    $('#voices').innerHTML=v;
+    var ms=[{t:'Найдите чертёж, подходящий больше всего',d:'Оставьте условия как есть или меняйте их, выберите первый чертёж при текущих условиях и отправьте.',ok:function(){return pick===best}},t.m2,t.m3];
+    var html='';ms.forEach(function(m,i){if(S.touched&&!S.done[i]&&m.ok(s,sc,pick,best))S.done[i]=true;var d=S.done[i];
+      html+='<div class="step" style="grid-template-columns:56px 1fr;border-color:'+(d?'#2e8b57':'#ecebf2')+';background:'+(d?'#f2fbf5':'#fff')+'"><div class="pix" style="font-size:26px;color:'+(d?'#2e8b57':'#c3cfe2')+'">'+(d?'✔':(i+1))+'</div><div><h3 style="font-size:16px">'+m.t+(d?' · пройдено':'')+'</h3><p style="font-size:15px;margin:0">'+m.d+'</p></div></div>'});
+    $('#missions').innerHTML=html;
+    $('#back').innerHTML='Вернуться к разделу: '+top.map(function(m){return '<a href="../'+FILE[m]+'.html">'+KO[m]+'</a>'}).join(' · ')+' · <a href="../10_review.html#choose">Как выбирает проверяющий</a>';
+  }
+  var h=(location.hash||'').slice(1);go(T[h]?h:'photo');
+})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть связи с соседними, и переходите к тексту по кнопке «Открыть объяснение».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice__index", "nodes": [{"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "practice__index", "anchor": "#how", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/cnn-junior", "type": "Method", "label": {"ko": "CNN (후배, 6-4)", "en": "CNN (junior, 6-4)", "ru": "CNN (младшая коллега, 6-4)"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.", "ru": "Свёрточная нейронная сеть, где маленький фильтр смотрит на соседние клетки. Младшая коллега 6-4, которая на той же контрольной набрала 97.6% по печатям."}}, {"id": "lab:concept/deep-learning", "type": "Concept", "label": {"ko": "딥러닝", "en": "Deep learning", "ru": "Глубокое обучение"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.", "ru": "Метод, в котором нейронная сеть из многих слоёв сама находит признаки в данных. Одна из ветвей машинного обучения."}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "practice__index", "anchor": "#wrapup", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.", "ru": "Более простая младшая родственница LSTM с той же целью. В этом выпуске упоминается только по имени."}}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ru": "Обучение"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "ru": "свёртка · разделение весов"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "ru": "многослойный перцептрон"}, "page": "practice__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "practice__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#how", "confidence": "medium"}, {"s": "lab:method/cnn-junior", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:concept/deep-learning", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#wrapup", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#wrapup", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수","schema:about":[{"@id":"lab:concept/training-development"},{"@id":"lab:method/cnn-junior"},{"@id":"lab:concept/deep-learning"},{"@id":"lab:method/gru"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"practice__index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/cnn-junior","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"CNN (후배, 6-4)","@language":"ko"},{"@value":"CNN (junior, 6-4)","@language":"en"}],"skos:definition":[{"@value":"작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/deep-learning","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"딥러닝","@language":"ko"},{"@value":"Deep learning","@language":"en"}],"skos:definition":[{"@value":"층을 여러 겹 쌓은 신경망으로 데이터에서 단서를 스스로 찾아 배우는 방법. 머신러닝의 한 갈래.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#wrapup","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"practice__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Практикум — Приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01", "number": "01", "series": "Лаборатория чертежей глубокого обучения 01 — 9 чертежей Хару, Моа и Сии + проверка", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/training-development", "lab:method/cnn-junior", "lab:concept/deep-learning", "lab:method/gru"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансон (2026). Практический сборник — приёмная заявок на проектирование | Лаборатория чертежей глубокого обучения 01. Лаборатория чертежей глубокого обучения 01 — 9 чертежей Хару, Моа и Сии + проверка, v1.1.", "title_ko": "실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01", "series_ko": "딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수", "suggestedCitation_ko": "안상선 (2026). 실전 연습장 — 설계 의뢰 접수처 | 딥러닝 설계도면 연구실 01. 딥러닝 설계도면 연구실 01 — 하루·모아·시아가 그린 딥러닝 설계도면 9장 + 감수, v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Автор · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · генеральный директор M-Robo</p>
+    <p>Персонажи: ассистент Хару · стажёрка Моа · стажёрка Сия · Исследователь-дрозофила · АбаБот · Доктор — пак пиксель-арт персонажей <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. Схемы нарисованы заново в этом репозитории.</p>
+    <p>Справочный материал: инфографика «9 Deep Learning Algorithms Every Engineer Should Know» из 10 слайдов (автор не указан). Использовано только содержание; рисунки и текст созданы заново, ошибки исправлены (<a href="../10_review.html#errata">отчёт проверки</a>).</p>
+    <p>Репозиторий: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

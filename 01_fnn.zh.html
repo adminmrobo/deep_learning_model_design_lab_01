@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_fnn.html", "en": "01_fnn.en.html", "zh": "01_fnn.zh.html", "ja": "01_fnn.ja.html", "uz": "01_fnn.uz.html", "ru": "01_fnn.ru.html", "vi": "01_fnn.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-01 FNN——前馈神经网络设计图纸 | 深度学习设计图纸实验室 01</title>
+<meta name="description" content="信号只能从输入向输出单向流动，是所有神经网络的基础部件。只需理解加权和与激活函数两样东西即可读懂。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-01 FNN——前馈神经网络设计图纸 | 深度学习设计图纸实验室 01">
+<meta property="og:description" content="信号只能从输入向输出单向流动，是所有神经网络的基础部件。只需理解加权和与激活函数两样东西即可读懂。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-01 前馈神经网络设计图纸">
+<meta name="dc.title" content="DL-01 前馈神经网络设计图纸">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图纸实验室 01">
+<meta name="dc.source" content="doi:10.1038/323533a0">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="01_fnn.html"><link rel="alternate" hreflang="en" href="01_fnn.en.html"><link rel="alternate" hreflang="zh-CN" href="01_fnn.zh.html"><link rel="alternate" hreflang="ja" href="01_fnn.ja.html"><link rel="alternate" hreflang="uz" href="01_fnn.uz.html"><link rel="alternate" hreflang="ru" href="01_fnn.ru.html"><link rel="alternate" hreflang="vi" href="01_fnn.vi.html"><link rel="alternate" hreflang="x-default" href="01_fnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="index.html">DL 设计图纸实验室</a><a href="01_fnn.html" class="here" aria-current="page">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 审核</a><a href="practice/index.html">实战练习场</a></div></nav>
+<header class="cover" id="cover" data-img="cover_01"><picture><img src="assets/img/covers/cover_01.webp" width="1600" height="900" alt="助手小夏在绘图桌上展开一张从左到右连线的神经网络设计图，博士、果蝇研究员、算盘宝围观的像素风插图" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深度学习设计图纸实验室 01 · DL-01</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-01_FNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-01_FNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="助手小夏像素风肖像，竖起食指讲解的样子" width="192" height="192"></div>
+        <div>
+          <h1>FNN</h1>
+          <div class="sub">只向前流动的基础设计图</div>
+          <p class="by">DL-01 · 前馈神经网络（Feedforward Neural Network）· 助手小夏绘制</p>
+          <span class="motto pix">部件只有两个——相加，然后弯折。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="图纸标题栏">
+        <tr><th>图纸编号</th><td>DL-01</td><th>系列</th><td>基础结构系列（小夏负责）</td></tr>
+        <tr><th>绘制</th><td>助手 Haru</td><th>审校</th><td>果蝇研究员 · 算盘宝（<a href="10_review.html">10 审核图纸</a>）</td></tr>
+        <tr><th>模型</th><td>FNN · 前馈神经网络</td><th>日期 · 版本</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初次来访的你——三句话看懂这张图</h2>
+  <p class="lead">这是助手小夏亲自绘制、递给你的第一张深度学习设计图纸。它在九张中最简单，其余八张都借用这张图的部件。</p>
+  <div class="three">
+    <div><b>是什么</b>接收几个数字，相乘再相加，然后轻轻弯折，再把结果传给下一层，如此反复的装置。</div>
+    <div><b>为什么重要</b>这是信号只向前流动的最基本形式，CNN、RNN、Transformer 内部也都装着这个装置作为部件。</div>
+    <div><b>在工作中</b>用于根据客户信息判断是否流失，或根据房屋条件预测价格等表格数据工作。</div>
+  </div>
+  <p class="nocode">不懂代码或公式也没关系。公式会由同事在旁边一块一块替你解答。</p>
+  <details><summary>本图出现的英文缩写注解</summary>
+    <dl class="abbr">
+      <dt>FNN</dt><dd>Feedforward Neural Network，前馈神经网络。信号只向前流动。</dd>
+      <dt>ReLU</dt><dd>Rectified Linear Unit，将负数截为 0、正数保持不变的函数。</dd>
+      <dt>MLP</dt><dd>Multi-Layer Perceptron，多层感知机。层数较多的 FNN 的另一种叫法。</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>传递图纸的人们</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="助手 Haru" width="84" height="84"><b>助手小夏</b>本图作者<br><span class="tag">设计 · 数字汇报</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="实习生 Moa" width="84" height="84"><b>实习生茉雅</b>替你追问公式<br><span class="tag">提问负责人</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>现场提问与解读<br><span class="tag">教学 · 判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="果蝇研究员" width="84" height="84"><b>果蝇研究员</b>怀疑庞大复杂的东西<br><span class="tag">审核</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="84" height="84"><b>算盘宝</b>喜欢大数字<br><span class="tag">审核</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">小夏</b>大家好，我是小夏。第一张我选了最简单的图纸。部件只有两个：<b>相加</b>和<b>弯折</b>。只要这两个熟悉了，后面八张图纸就会轻松很多。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>整体结构图 — SHEET 1</h2>
+  <p class="lead">箭头只从左到右。图中没有一根回指的线，这正是本图名字的由来。</p>
+  <div class="dwg scroll-x"><span class="stamp">绘制 · 小夏</span>
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="d1t">
+      <title id="d1t">FNN 整体结构：三个输入层、两个隐藏层（每层四个）、两个输出层，从左到右单向连接的示意图</title>
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <g stroke="#1E2F5C" stroke-width="1" opacity=".35">
+        <!-- 입력→은닉1 -->
+        <path d="M150 120 L330 90 M150 120 L330 170 M150 120 L330 250 M150 120 L330 330 M150 210 L330 90 M150 210 L330 170 M150 210 L330 250 M150 210 L330 330 M150 300 L330 90 M150 300 L330 170 M150 300 L330 250 M150 300 L330 330"/>
+        <path d="M370 90 L530 90 M370 90 L530 170 M370 90 L530 250 M370 90 L530 330 M370 170 L530 90 M370 170 L530 170 M370 170 L530 250 M370 170 L530 330 M370 250 L530 90 M370 250 L530 170 M370 250 L530 250 M370 250 L530 330 M370 330 L530 90 M370 330 L530 170 M370 330 L530 250 M370 330 L530 330"/>
+        <path d="M570 90 L730 160 M570 90 L730 260 M570 170 L730 160 M570 170 L730 260 M570 250 L730 160 M570 250 L730 260 M570 330 L730 160 M570 330 L730 260"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="3">
+        <g fill="#cfe8c9"><rect x="112" y="102" width="36" height="36" rx="4"/><rect x="112" y="192" width="36" height="36" rx="4"/><rect x="112" y="282" width="36" height="36" rx="4"/></g>
+        <g fill="#f8e3a3"><rect x="332" y="72" width="36" height="36" rx="4"/><rect x="332" y="152" width="36" height="36" rx="4"/><rect x="332" y="232" width="36" height="36" rx="4"/><rect x="332" y="312" width="36" height="36" rx="4"/>
+          <rect x="532" y="72" width="36" height="36" rx="4"/><rect x="532" y="152" width="36" height="36" rx="4"/><rect x="532" y="232" width="36" height="36" rx="4"/><rect x="532" y="312" width="36" height="36" rx="4"/></g>
+        <g fill="#f6c6cf"><rect x="732" y="142" width="36" height="36" rx="4"/><rect x="732" y="242" width="36" height="36" rx="4"/></g>
+      </g>
+      <g fill="#1E2F5C" font-size="15">
+        <text x="70" y="126">x₁</text><text x="70" y="216">x₂</text><text x="70" y="306">x₃</text>
+        <path d="M768 160 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/><path d="M768 260 H835" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="842" y="165">ŷ₁</text><text x="842" y="265">ŷ₂</text>
+        <text x="96" y="52">输入层</text><text x="312" y="52">隐藏层 1</text><text x="512" y="52">隐藏层 2</text><text x="716" y="110">输出层</text>
+      </g>
+      <!-- 치수선 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M130 380 H750"/><path d="M130 372 V388 M750 372 V388"/></g>
+      <text x="300" y="404" fill="#2f5fa8" font-size="14">信号方向：左 → 右（无回指线）</text>
+      <!-- 번호 표시 -->
+      <g font-size="14" fill="#fff"><circle cx="130" cy="78" r="13" fill="#D9707E"/><text x="125" y="83">1</text>
+        <circle cx="250" cy="70" r="13" fill="#D9707E"/><text x="245" y="75">2</text>
+        <circle cx="395" cy="60" r="13" fill="#D9707E"/><text x="390" y="65">3</text>
+        <circle cx="790" cy="120" r="13" fill="#D9707E"/><text x="785" y="125">4</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">编号 ①~④ 与下方部件说明的顺序一致。每一个圆角方框都是一个神经元（负责计算的小盒子）。</p>
+  <div class="review30"><b>30 秒复习 · 一次函数</b>还记得学校里学过的 y = ax + b 吗？a 是斜率，b 是上下平移的值。一个神经元所做的计算，正是把它扩展为多个输入的形式。</div>
+  <p><b>本图的位置</b> · 本图（FNN）→ 想看图像请去 <a href="02_cnn.html">02 CNN</a>，想记住顺序请去 <a href="03_rnn.html">03 RNN</a>。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部件说明 — 信号流过一次时发生的事</h2>
+  <p class="lead">按图纸编号顺序，信号经过一次的路径。灰色线是小夏在现场会说的话。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="6" width="12" height="1" fill="#1E2F5C"/><rect x="2" y="9" width="12" height="1" fill="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>输入 — 放入表格的一行</h3><p>把一位客户的年龄、使用时长、投诉次数等，用几个数字表示，放入表格的一行。这些数字的每一个都叫做<b>特征（feature）</b>。</p>
+      <p class="say">"单位相差太大（年龄 40，营收 4,000 万）时，我会先把它们调整到相近的大小。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#D9707E"/><rect x="2" y="7" width="12" height="2" fill="#D9707E"/></svg></div>
+      <div><h3><span>②</span>加权和 — 乘以重要性后相加</h3><p>每个输入乘以重要性（<b>权重 w</b>）后全部相加，再加上平移基准的值（<b>偏置 b</b>）。结果称为 z。</p>
+      <p class="say">"投诉次数的权重给得大，投诉多的客户 z 就会更大。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="12" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="10" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="7" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="3" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>激活 — 轻轻弯折</h3><p>把 z 放入激活函数中弯折。如果不弯折，层叠得再多也等同于一条直线。隐藏层通常使用 ReLU（负数为 0，正数保持不变）。</p>
+      <p class="say">"有了弯折的部件，才能学会'投诉 3 次前没事，第 4 次起危险'这样的折线规则。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>输出 — 给出预测值 ŷ</h3><p>最后一层给出答案。像"是否解约？"这种需要概率时，使用把结果压到 0~1 之间的 sigmoid；像价格这种需要任意数值的情况，则保持原样的线性输出。</p>
+      <p class="say">"ŷ（y 帽）表示'模型猜测的 y'，戴个帽子以便与正确答案 y 区分。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="2" height="12" fill="#1E2F5C"/><rect x="2" y="12" width="12" height="2" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="2" fill="#2e8b57"/><rect x="7" y="7" width="2" height="2" fill="#2e8b57"/><rect x="10" y="9" width="2" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑤</span>学习 — 错多少就修正多少权重</h3><p>测量预测 ŷ 与正确答案 y 的差距（<b>损失</b>），并朝着损失减小的方向一点点修正权重。修正方向由反向传播决定，修正步长由梯度下降决定。</p>
+      <p class="say">"不会一次修正很大，而是修正几千次、每次一点点。"</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>为什么采用这种设计 · 公式由同事代为提问</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>假设公司有一张客户表，想提前知道"下个月会解约的客户"。条件太多，人工逐条写规则很难。这时，这张图纸就是首选设计。</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>为什么采用这种设计</h3>
+      <ol>
+        <li><b>问题情境</b> · 多个输入相互交织才能决定答案，而规则无法由人全部写出。</li>
+        <li><b>之前方法的局限</b> · 一条直线（线性回归、逻辑回归）无法描述"超过某条线就危险"这类折线或弯曲的规则。</li>
+        <li><b>解决思路</b> · 把加权和与弯折层层叠加，就能把多条折线拼接起来，近似大多数形状。</li>
+      </ol>
+      <p class="easy"><b>简单说</b> · 一把尺只能画直线，但把几根短尺折起来连在一起，就能描出曲线。</p>
+      <p class="calm">在这里停一下也没关系。"叠加层数就能把折线连起来"——记住这一句话就足够了。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>茉雅</b> · "z = Σwx + b……那个尖尖的 E 之类是什么？请先告诉我怎么读！"</p></div>
+      <p class="school">用学校数学来看 · 把一次函数 y = ax + b 扩展为多个输入（第 5 章对照表：神经网络 = 复合函数）</p>
+      <div class="formula">z = w₁x₁ + w₂x₂ + b &nbsp;&nbsp;→&nbsp;&nbsp; ŷ = f(z)</div>
+      <table class="pieces"><tr><th>部分</th><th>读法 · 含义</th></tr>
+        <tr><td>Σ</td><td>"西格玛"。表示全部相加的符号。这里是 w₁x₁ + w₂x₂ 的简写</td></tr>
+        <tr><td>wᵢ</td><td>"double-u i"。第 i 个输入的重要性（权重），由学习决定</td></tr>
+        <tr><td>b</td><td>"b"。偏置。使图像上下平移的值</td></tr>
+        <tr><td>f(z)</td><td>"f of z"。把 z 代入激活函数后的值</td></tr>
+      </table>
+      <div class="calc"><b class="t">用数字算一遍</b>
+        <ol><li>输入 x₁ = 1，x₂ = 2，权重 w₁ = 0.6，w₂ = 0.2，偏置 b = −0.5</li>
+          <li>加权和 z = 0.6×1 + 0.2×2 − 0.5 = 0.6 + 0.4 − 0.5 = <b>0.5</b></li>
+          <li>若为 ReLU，f(0.5) = <b>0.5</b>（正数保持不变）</li>
+          <li>若为 sigmoid，f(0.5) = 1 ÷ (1 + e<sup>−0.5</sup>) ≈ <b>0.622</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>茉雅</b> · "相乘、相加，再放进一个函数里就完成了。在下面的组装台上我亲自试试！"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>用日常来比喻</b>就像入职申请的评分。把履历、证书、面试分数各自乘以权重后相加（加权和），再用"是否达到合格线"筛选一次（激活）。评审阶段越多，层数就越多。</div>
+    <div><b>在现场</b>用于电信公司的解约预测、信用卡公司的异常交易评分、房价预测等<b>表格数据</b>。但如果只有表格数据，树模型往往更合适，因此可以两者对比。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>实验 — 单个神经元组装台</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>如果去掉激活函数，结果会有什么变化？先看看结果是否合理吧。</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="56" height="56"><p><b>算盘宝</b>不需要什么函数！把权重调大，再调大！只要数字变大，就什么都能对上！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="果蝇" width="56" height="56"><p><b>果蝇</b>越大越好？我表示怀疑。在下面选"线性"，无论把 z 调得多大，看看输出是否会弯折。</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>小夏</b>数值由我来读给大家听。移动滑块，计算会一行一行地变化。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">neuron_bench.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="x1">输入 x₁ <span class="val" data-for="x1" data-d="1"></span></label><input type="range" id="x1" min="-3" max="3" step="0.1" value="1">
+        <label for="x2">输入 x₂ <span class="val" data-for="x2" data-d="1"></span></label><input type="range" id="x2" min="-3" max="3" step="0.1" value="2">
+        <label for="w1">权重 w₁ <span class="val" data-for="w1" data-d="1"></span></label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.6">
+        <label for="w2">权重 w₂ <span class="val" data-for="w2" data-d="1"></span></label><input type="range" id="w2" min="-2" max="2" step="0.1" value="0.2">
+        <label for="bb">偏置 b <span class="val" data-for="bb" data-d="1"></span></label><input type="range" id="bb" min="-3" max="3" step="0.1" value="-0.5">
+        <label>激活函数</label>
+        <div id="acts"><button class="btn" data-a="relu">ReLU</button><button class="btn ghost" data-a="sig">sigmoid</button><button class="btn ghost" data-a="tanh">tanh</button><button class="btn ghost" data-a="lin">线性</button></div>
+        <button class="btn ghost" id="reset1" type="button">恢复初始值</button>
+      </div>
+      <div>
+        <svg id="plot1" viewBox="0 0 520 300" role="img" aria-label="激活函数图像及当前 z 的位置"></svg>
+        <div class="readout" id="out1" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>小夏的汇报</b> · 初始值（x₁=1, x₂=2, w₁=0.6, w₂=0.2, b=−0.5）下 z = 0.5，ReLU 输出 0.5，sigmoid 输出 0.622，与上面的手算一致。</p>
+    <p><b>博士的解读</b> · sigmoid 的 0.622 可以读作"解约概率约为 62%"。而选择"线性"时，图像是一条直线，z 越大输出也无限增大，会得到概率超过 1 的奇怪答案。因此需要输出概率时，最后一层要用 sigmoid。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI 判断角 — 这个答案可以相信吗？</h2>
+  <div class="judge">
+    <h3>AI 助手是这样回答的</h3>
+    <div class="ai-out">问：能把隐藏层的激活函数全部换成"线性（原样通过）"吗？
+答：可以。层叠了 10 层，因此足以学习足够复杂的模式。计算还会变快。</div>
+    <p>哪里有问题？请选一个。</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="계산이 빨라지는 건 맞아요. 문제는 그다음 문장입니다.">"计算会变快"这句话是错的</button>
+      <button data-k="b">直线计算即使叠多次，最终也等同于一条直线，层叠的效果会消失</button>
+      <button data-k="c" data-why="층 수는 문제의 핵심이 아니에요. 100층이어도 선형만 겹치면 한 층과 같아요.">把 10 层改为 100 层就能解决</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 직선을 직선에 넣으면 또 직선이에요. 실험대에서 '선형'을 고르면 그래프가 곧게 펴지는 걸 확인할 수 있어요. 이렇게 확인 질문(가정이 맞나?)을 던지는 습관이 AI 결과를 읽는 힘입니다."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>本设计的局限 → 下一张图纸</h2>
+  <div class="limit"><b>局限 1 · 没有记忆</b> — 每个输入都是单独看待的。像"昨天销售额 → 今天销售额"这种顺序很重要的数据，需要 <a href="03_rnn.html">03 RNN</a> 图纸。<br>
+    <b>局限 2 · 不知道位置</b> — 把照片展平成一行数字输入时，"相邻像素彼此相连"的信息就丢失了。因此出现了 <a href="02_cnn.html">02 CNN</a> 图纸。<br>
+    <b>局限 3 · 部件很快变多</b> — 所有神经元彼此全部相连，输入一大，权重就会急剧增加。</div>
+  <div class="recap"><b>总结</b> · FNN 在每一层重复 ① 相乘后相加 ② 弯折，信号只向前流动。学习就是修正权重，以减小预测与正确答案之间的差距。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>随堂小测</h2>
+  <div class="quiz"><p class="qq">Q1. 在 FNN 中信号如何流动？</p>
+    <div class="choices" data-answer="a"><button data-k="a">输入层 → 隐藏层 → 输出层，只向一个方向</button><button data-k="b" data-why="되돌아가는 선이 있는 것은 03 RNN 도면이에요.">从输出再回到输入循环流动</button><button data-k="c" data-why="층 순서대로 차례차례 갑니다.">所有层以随机顺序计算</button></div>
+    <p class="feedback" data-ok="맞아요. 되돌아가는 선이 없어서 '피드포워드'예요."></p></div>
+  <div class="quiz"><p class="qq">Q2. 想输出"该客户解约的概率"时，输出层适合使用哪种激活函数？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="ReLU는 0부터 끝없이 커질 수 있어서 확률(0~1)로 읽기 어려워요.">ReLU</button><button data-k="b">sigmoid</button><button data-k="c" data-why="선형은 1을 넘는 값도 그대로 내보내요.">线性</button></div>
+    <p class="feedback" data-ok="맞아요. 시그모이드는 어떤 z든 0과 1 사이로 눌러 줘요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>审核备忘 — 与参考资料不一致之处</h2>
+  <div class="memo">参考信息图的摘要卡片将 FNN 描述为"所有深度学习模型的基本模块"。<b>本页将这一说法改为"许多深度学习模型中作为部件内嵌"。</b>CNN、Transformer 内部确实含有全连接层，但 RBM 等也存在不是这种形式的部件。详情见 <a href="10_review.html#errata">10 审核图纸的意见书</a>。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, act='relu';
+  var F={relu:function(z){return Math.max(0,z)},sig:BP.sig,tanh:BP.tanh,lin:function(z){return z}};
+  var NM={relu:'ReLU',sig:'sigmoid',tanh:'tanh',lin:'线性'};
+  var ids=['x1','x2','w1','w2','bb'], init={x1:1,x2:2,w1:0.6,w2:0.2,bb:-0.5};
+  function v(i){return +document.getElementById(i).value}
+  function draw(){
+    var z=v('w1')*v('x1')+v('w2')*v('x2')+v('bb'), y=F[act](z), s=$('#plot1');
+    while(s.firstChild)s.removeChild(s.firstChild);
+    var X=function(t){return 260+t*40}, Y=function(t){return 150-t*40};
+    for(var g=-6;g<=6;g++){s.appendChild(BP.svg('line',{x1:X(g),y1:10,x2:X(g),y2:290,stroke:'#e6eef9'}))}
+    for(g=-3;g<=3;g++){s.appendChild(BP.svg('line',{x1:20,y1:Y(g),x2:500,y2:Y(g),stroke:'#e6eef9'}))}
+    s.appendChild(BP.svg('line',{x1:20,y1:150,x2:500,y2:150,stroke:'#1E2F5C','stroke-width':1.5}));
+    s.appendChild(BP.svg('line',{x1:260,y1:10,x2:260,y2:290,stroke:'#1E2F5C','stroke-width':1.5}));
+    var d='',pen=false;for(var t=-6;t<=6.001;t+=0.05){var yy=F[act](t);if(Math.abs(yy)>3.5){pen=false;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(yy).toFixed(1);pen=true}
+    s.appendChild(BP.svg('path',{d:d,fill:'none',stroke:'#D9707E','stroke-width':3}));
+    var zc=Math.max(-6,Math.min(6,z)), yc=Math.max(-3.5,Math.min(3.5,y));
+    s.appendChild(BP.svg('line',{x1:X(zc),y1:150,x2:X(zc),y2:Y(yc),stroke:'#2f5fa8','stroke-dasharray':'4 3'}));
+    s.appendChild(BP.svg('circle',{cx:X(zc),cy:Y(yc),r:7,fill:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:28,y:28,'font-size':15,fill:'#1E2F5C'},NM[act]+' · f(z)'));
+    s.appendChild(BP.svg('text',{x:470,y:170,'font-size':14,fill:'#6b6b7a'},'z'));
+    $('#out1').innerHTML='<b>① 加权和</b> z = '+BP.fmt(v('w1'),1)+'×'+BP.fmt(v('x1'),1)+' + '+BP.fmt(v('w2'),1)+'×'+BP.fmt(v('x2'),1)+' + ('+BP.fmt(v('bb'),1)+') = <b>'+BP.fmt(z,2)+'</b><br>'+
+      '<b>② 激活</b> '+NM[act]+'('+BP.fmt(z,2)+') = <b>'+BP.fmt(y,3)+'</b>'+
+      (act==='sig'?' → 按概率读取约为 '+Math.round(y*100)+'%':'')+(act==='lin'&&Math.abs(y)>1?' → 超过了 1，无法按概率读取':'');
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',draw)});
+  BP.$$('#acts button').forEach(function(b){b.type='button';b.addEventListener('click',function(){act=b.getAttribute('data-a');BP.$$('#acts button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#reset1').addEventListener('click',function(){ids.forEach(function(i){var e=document.getElementById(i);e.value=init[i];e.dispatchEvent(new Event('input'))});});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>展开其他图纸</h2>
+  <div class="pnav"><a href="index.html"><small>← 返回首页</small>INDEX · 图纸目录</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="02_cnn.html"><small>下一张图纸 DL-02 →</small>CNN · 卷积神经网络</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "01_fnn", "nodes": [{"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "zh": "前馈神经网络"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.", "zh": "信号只能从输入向输出单向流动、没有循环的神经网络。"}, "page": "01_fnn"}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중합", "en": "Weighted sum", "zh": "加权和"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.", "zh": "将每个输入乘以重要性（权重）后相加，再加上偏置的值 z = Σwx + b。"}, "page": "01_fnn"}, {"id": "lab:concept/activation", "type": "Concept", "label": {"ko": "활성화 함수", "en": "Activation function", "zh": "激活函数"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.", "zh": "将加权和弯折以引入非线性的函数。如 ReLU、sigmoid、tanh 等。"}, "page": "01_fnn"}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "Loss", "zh": "损失"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.", "zh": "预测与正确答案之间差距的平均值。学习即朝着减小该值的方向修正权重。"}, "page": "01_fnn"}, {"id": "lab:limit/fnn-no-memory", "type": "Limitation", "label": {"ko": "앞의 입력을 기억하지 못함", "en": "No memory of previous inputs", "zh": "不记得之前的输入"}, "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.", "zh": "每个输入都单独看待。对于有顺序的数据，需要 RNN 系列。"}, "page": "01_fnn"}, {"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "zh": "卷积神经网络"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "필터로 공간 무늬를 찾는 신경망.", "zh": "用滤波器寻找空间图案的神经网络。"}}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "01_fnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "zh": "03 图纸。"}}], "edges": [{"s": "lab:method/fnn", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/weighted-sum", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:uses", "o": "lab:concept/activation", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/activation", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:hasLimitation", "o": "lab:limit/fnn-no-memory", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-01 피드포워드 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/fnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/rumelhart1986"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"입력에서 출력으로 한 방향으로만 신호가 흐르는 신경망. 순환이 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}],"lab:uses":[{"@id":"lab:concept/weighted-sum"},{"@id":"lab:concept/activation"}],"lab:hasLimitation":[{"@id":"lab:limit/fnn-no-memory"}],"lab:prerequisiteOf":[{"@id":"lab:method/cnn"},{"@id":"lab:method/rnn"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중합","@language":"ko"},{"@value":"Weighted sum","@language":"en"}],"skos:definition":[{"@value":"입력마다 중요도(가중치)를 곱해 더하고 편향을 더한 값 z = Σwx + b.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math"},{"@id":"lab:concept/activation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"skos:definition":[{"@value":"가중합을 구부려 비선형성을 더하는 함수. ReLU, 시그모이드, tanh 등.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"Loss","@language":"en"}],"skos:definition":[{"@value":"예측과 정답의 차이를 평균한 값. 학습은 이 값을 줄이는 방향으로 가중치를 고친다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:limit/fnn-no-memory","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"앞의 입력을 기억하지 못함","@language":"ko"},{"@value":"No memory of previous inputs","@language":"en"}],"skos:definition":[{"@value":"입력 하나를 따로 본다. 순서가 있는 데이터에는 RNN 계열이 필요해진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"필터로 공간 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"01_fnn","lab:anchor":"#limit"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"rumelhart1986","type":"article-journal","title":"Learning representations by back-propagating errors","author":[{"family":"Rumelhart","given":"David E."},{"family":"Hinton","given":"Geoffrey E."},{"family":"Williams","given":"Ronald J."}],"container-title":"Nature","volume":"323","page":"533-536","issued":{"date-parts":[[1986]]},"DOI":"10.1038/323533a0","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-01 前馈神经网络设计图纸", "number": "01", "series": "深度学习设计图纸实验室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/fnn"], "basedOn": ["rumelhart1986", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/01_fnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "安相善（2026）。DL-01 前馈神经网络设计图纸。深度学习设计图纸实验室 01 v1.0。", "title_ko": "DL-01 피드포워드 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-01 피드포워드 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["zh"], "translationOf": "01_fnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新创作，并修正了错误之处（<a href="10_review.html#errata">审核意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

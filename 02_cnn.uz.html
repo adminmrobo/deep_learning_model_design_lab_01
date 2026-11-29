@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "02_cnn.html", "en": "02_cnn.en.html", "zh": "02_cnn.zh.html", "ja": "02_cnn.ja.html", "uz": "02_cnn.uz.html", "ru": "02_cnn.ru.html", "vi": "02_cnn.vi.html"}, "cur": "uz", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-02 CNN — Konvolyutsion neyron tarmoq chizmasi | Chuqur o'rganish chizmalar laboratoriyasi 01</title>
+<meta name="description" content="Kichik filtrni rasm ustida siljitib, bir xil naqshni istalgan joyda topadi. Rasm tekshiruvining asosiy loyihasi.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-02 CNN — Konvolyutsion neyron tarmoq chizmasi | Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta property="og:description" content="Kichik filtrni rasm ustida siljitib, bir xil naqshni istalgan joyda topadi. Rasm tekshiruvining asosiy loyihasi.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.uz.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-02 Konvolyutsion neyron tarmoq loyiha chizmasi">
+<meta name="dc.title" content="DL-02 Konvolyutsion neyron tarmoq loyiha chizmasi">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chuqur o'rganish chizmalar laboratoriyasi 01">
+<meta name="dc.source" content="doi:10.1109/5.726791">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="02_cnn.html"><link rel="alternate" hreflang="en" href="02_cnn.en.html"><link rel="alternate" hreflang="zh-CN" href="02_cnn.zh.html"><link rel="alternate" hreflang="ja" href="02_cnn.ja.html"><link rel="alternate" hreflang="uz" href="02_cnn.uz.html"><link rel="alternate" hreflang="ru" href="02_cnn.ru.html"><link rel="alternate" hreflang="vi" href="02_cnn.vi.html"><link rel="alternate" hreflang="x-default" href="02_cnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Asosiy matnga o'tish</a>
+<nav class="topnav" aria-label="Chizmalar ro'yxati"><div class="wrap"><a class="home" href="index.html">DL chizmalar laboratoriyasi</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html" class="here" aria-current="page">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 Ko'rib chiqish</a><a href="practice/index.html">Amaliyot maydoni</a></div></nav>
+<header class="cover" id="cover" data-img="cover_02"><picture><img src="assets/img/covers/cover_02.webp" width="1600" height="900" alt="Haru yorug'lik stolida batareya xujayrasining piksel rasmi ustida kichik yorqin oynani siljitadi; Doktor, pashsha tadqiqotchisi va AbaBot kuzatib turishibdi. Piksel-art sahna." fetchpriority="high" decoding="async"></picture><span class="cover-chip">Chuqur o'rganish chizmalar laboratoriyasi 01 · DL-02</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-02_CNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-02_CNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Yordamchi Haru piksel-art portreti, ko'rsatkich barmoq bilan tushuntiryapti" width="192" height="192"></div>
+        <div>
+          <h1>CNN</h1>
+          <div class="sub">Kichik lupa bilan rasmni ko'zdan kechiradigan chizma</div>
+          <p class="by">DL-02 · Konvolyutsion neyron tarmoq (Convolutional Neural Network) · Yordamchi Haru tomonidan tuzilgan</p>
+          <span class="motto pix">Bitta lupa — hamma joyda bir xil.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Chizma sarlavha jadvali">
+        <tr><th>Chizma raqami</th><td>DL-02</td><th>Oila</th><td>Asosiy tuzilma oilasi (Haru mas'ul)</td></tr>
+        <tr><th>Tuzuvchi</th><td>Yordamchi Haru</td><th>Tekshiruv</th><td>Meva pashshasi tadqiqotchisi · AbaBot (<a href="10_review.html">10 Ko'rib chiqish chizmasi</a>)</td></tr>
+        <tr><th>Model</th><td>CNN · Konvolyutsion neyron tarmoq</td><th>Sana · nashr</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>Birinchi marta kelganlar uchun — bu chizmani 3 qatorda</h2>
+  <p class="lead">Haruning ikkinchi chizmasi. 01 FNN chizmasining bo'laklari (ko'paytirib qo'shish, egish) shu-shu holda ishlatiladi, faqat rasmga qarash usuli o'zgardi.</p>
+  <div class="three">
+    <div><b>Nima qiladi</b> — 3×3 kichik sonlar to'plamini (filtr) rasm ustida siljitib, chekka va burchak kabi naqshlar qayerda ekanini topadi.</div>
+    <div><b>Nega muhim</b> — bir filtr butun rasm uchun qayta ishlatiladi, shuning uchun bo'laklar kam bo'ladi va naqsh qayerda bo'lmasin bir xil topiladi.</div>
+    <div><b>Ishda qayerda</b> — zavodda nuqsonli detal rasmlarini baholash, rentgen tahlilini yordamlashtirish, do'kon tokchasi rasmlarini tekshirish kabi <b>rasm va video</b> ishlarida ishlatiladi.</div>
+  </div>
+  <p class="nocode">Kod yoki formulani bilish shart emas. Quyidagi tajriba stolida piksellarni bossangiz, hisob darhol ko'rinadi.</p>
+  <details><summary>Bu chizmada uchraydigan ingliz qisqartmalari izohi</summary>
+    <dl class="abbr">
+      <dt>CNN</dt><dd>Convolutional Neural Network — konvolyutsion neyron tarmoq. Filtrni siljitib ko'paytirib qo'shish (konvolyutsiya) hisobini ishlatadi</dd>
+      <dt>Kernel</dt><dd>Yadro (kernel). Filtrning boshqa nomi — 3×3 kabi kichik sonlar to'plami</dd>
+      <dt>Pooling</dt><dd>Pooling. Kichik hududda bitta vakil qiymatni qoldirib, o'lchamni kichraytirish</dd>
+      <dt>FC</dt><dd>Fully Connected — to'liq ulangan qatlam. 01 FNN chizmasidagi qatlam bilan bir xil</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>Chizmani yetkazuvchi shaxslar</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Yordamchi Haru" width="84" height="84"><b>Yordamchi Haru</b> bu chizma muallifi<br><span class="tag">Loyiha · raqamlarni e'lon qiladi</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Stajyor Moa" width="84" height="84"><b>Stajyor Moa</b> formulani o'rniga so'raydi<br><span class="tag">Savollar uchun mas'ul</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doktor" width="84" height="84"><b>Doktor</b> amaliy savollar va izoh<br><span class="tag">Ta'lim · xulosa</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Meva pashshasi tadqiqotchisi" width="84" height="84"><b>Meva pashshasi tadqiqotchisi</b> katta va murakkab narsaga shubha bilan qaraydi<br><span class="tag">Tekshiruv</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> katta raqamlarni yaxshi ko'radi<br><span class="tag">Tekshiruv</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>01-chizmada rasmni bitta qatorga yoyib bersak, "yonma-yon piksellar bog'liq" degan ma'lumot yo'qolishini aytgan edim. Bu chizma o'sha ma'lumotni saqlaydigan loyiha. Kattalashtiruvchi lupani rasmning har bir burchagiga bir xil qilib qo'yib chiqayotganingizni tasavvur qiling.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Umumiy tuzilma — 2-VARAQ</h2>
+  <p class="lead">Rasm o'ngga qarab kichrayadi (eni va bo'yi), qatlamlar (xususiyat xaritalari soni) esa ko'payadi. Oxirida 01-chizmadagi to'liq ulangan qatlam javobni beradi.</p>
+  <div class="dwg scroll-x"><span class="stamp">Muallif · Haru</span>
+    <svg viewBox="0 0 960 400" role="img" aria-labelledby="d2t">
+      <title id="d2t">CNN umumiy tuzilmasi: kirish rasmi → konvolyutsiya → ReLU → pooling → chuqurroq xususiyat xaritalari → to'liq ulangan qatlam → normal/nuqsonli chiqish</title>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 사진 (픽셀 격자) -->
+      <g stroke="#1E2F5C" stroke-width="1"><rect x="40" y="110" width="150" height="150" fill="#fff" stroke-width="3"/>
+        <g fill="#c9d6ea"><rect x="40" y="110" width="75" height="150"/></g>
+        <path d="M65 110V260M90 110V260M115 110V260M140 110V260M165 110V260M40 135H190M40 160H190M40 185H190M40 210H190M40 235H190" opacity=".5"/></g>
+      <rect x="40" y="110" width="75" height="75" fill="none" stroke="#D9707E" stroke-width="4"/>
+      <text x="40" y="96" font-size="15" fill="#1E2F5C">① Kirish rasmi</text>
+      <!-- 합성곱 겹 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#dbe7fb"><rect x="262" y="126" width="110" height="110"/><rect x="252" y="136" width="110" height="110"/><rect x="242" y="146" width="110" height="110"/></g>
+      <path d="M115 185 L242 146" stroke="#D9707E" stroke-dasharray="5 4" stroke-width="2"/>
+      <text x="238" y="112" font-size="15" fill="#1E2F5C">② Konvolyutsiya</text>
+      <!-- ReLU -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#e6dcf5"><rect x="434" y="136" width="100" height="100"/><rect x="424" y="146" width="100" height="100"/></g>
+      <text x="420" y="122" font-size="15" fill="#1E2F5C">③ ReLU</text>
+      <!-- 풀링 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#d8efd9"><rect x="586" y="156" width="70" height="70"/><rect x="576" y="166" width="70" height="70"/></g>
+      <text x="566" y="142" font-size="15" fill="#1E2F5C">④ Pooling</text>
+      <!-- 깊은 특징 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fbecc0"><rect x="716" y="166" width="46" height="46"/><rect x="710" y="172" width="46" height="46"/><rect x="704" y="178" width="46" height="46"/><rect x="698" y="184" width="46" height="46"/></g>
+      <text x="686" y="152" font-size="15" fill="#1E2F5C">⑤ Chuqur xususiyat</text>
+      <!-- FC -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#f6c6cf"><rect x="820" y="140" width="26" height="26"/><rect x="820" y="178" width="26" height="26"/><rect x="820" y="216" width="26" height="26"/></g>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M846 175 H880" marker-end="url(#ar2)"/><path d="M846 210 H880" marker-end="url(#ar2)"/></g>
+      <text x="886" y="180" font-size="15" fill="#2e8b57">Normal</text><text x="886" y="215" font-size="15" fill="#d9443a">Nuqsonli</text>
+      <text x="800" y="126" font-size="15" fill="#1E2F5C">⑥ To'liq ulangan</text>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M196 190 H232" marker-end="url(#ar2)"/><path d="M368 190 H414" marker-end="url(#ar2)"/><path d="M540 196 H566" marker-end="url(#ar2)"/><path d="M660 202 H690" marker-end="url(#ar2)"/><path d="M768 200 H812" marker-end="url(#ar2)"/></g>
+      <!-- 치수 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M40 300 H190 M40 292 V308 M190 292 V308"/><path d="M576 300 H646 M576 292 V308 M646 292 V308"/></g>
+      <g fill="#2f5fa8" font-size="13"><text x="70" y="326">Eni va bo'yi katta</text><text x="560" y="326">Eni va bo'yi kichik</text><text x="250" y="356">Qatlamlar soni (xususiyat xaritalari) o'ngga qarab ortadi →</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">Pushti kvadrat (① dagi 3×3 hudud) — filtr bir marta ko'radigan maydon. Bu kvadrat rasm ustida har safar bir piksel siljib, ②dagi nuqtalarni to'ldiradi.</p>
+  <div class="review30"><b>30 soniyali takror · ko'paytirib qo'shish</b> 01-chizmadagi og'irlikli yig'indi z = w₁x₁ + w₂x₂ + b ni eslaysizmi? Filtr ham xuddi shunday. Farqi shuki, kirish — rasmning 3×3 hududidagi 9 piksel, og'irliklar — filtrdagi 9 ta son.</div>
+  <p><b>Chizmadagi o'rni</b> · <a href="01_fnn.html">01 FNN</a> (ko'paytirib qo'shish va egish) → bu chizma (CNN, joylashuvni saqlab siljitish) → rasmni kichraytirib qaytadan tiklaydigan <a href="06_autoencoder.html">06 avtoenkoder</a>, rasm yaratadigan <a href="08_gan.html">08 GAN</a>da yana uchraydi.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Bo'laklar tavsifi — bitta rasm qanday o'tadi</h2>
+  <p class="lead">Chizmadagi ①~⑥ raqamlari tartibida. Kulrang chiziqlar — Haru zavodda nuqson aniqlashda aytadigan gaplar.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#1E2F5C"/><rect x="2" y="2" width="6" height="12" fill="#c9d6ea"/><rect x="2" y="2" width="6" height="6" fill="none" stroke="#D9707E"/></svg></div>
+      <div><h3><span>①</span>Kirish rasmi — raqamlar to'ri shaklida</h3><p>Rasm har bir piksel uchun yorqinlik raqamlari yozilgan to'r. 01-chizmadagidek bitta qatorga yoymaymiz, eni va bo'yi shaklini saqlab kiritamiz. Rangli rasm uch qatlam: qizil, yashil, ko'k.</p>
+      <p class="say">"Detal rasmlarini bir xil o'lchamda kesib beraman. O'lchami turlicha bo'lsa chizma mos kelmaydi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/><rect x="9" y="3" width="1" height="10" fill="#1E2F5C"/><rect x="3" y="6" width="10" height="1" fill="#1E2F5C"/><rect x="3" y="9" width="10" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>Konvolyutsiya — filtrni siljitib ko'paytirib qo'shamiz</h3><p>3×3 filtrni rasmning chap yuqori burchagiga qo'yamiz, ustma-ust tushgan 9 ta sonni bir-biriga ko'paytirib qo'shamiz. Bir piksel surib yana hisoblaymiz... Shunday to'ldirilgan jadval <b>xususiyat xaritasi</b>. Qiymat katta bo'lsa "bu yerda o'sha naqsh bor" degani.</p>
+      <p class="say">"Chizish (tirnash) ingichka chiziq bo'ladi, chiziqni yaxshi topadigan filtr kuchli javob beradi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="11" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="9" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="6" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="2" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>ReLU — manfiyni 0 qilamiz</h3><p>01-chizmadagi egish bo'lagi aynan shu. "Teskari naqsh"ni bildiruvchi manfiy qiymatlarni 0 qilib o'chiramiz, topilgan naqshlar qoladi.</p>
+      <p class="say">"Yorqindan qorong'iga o'tgan chegara manfiy qiymat beradi. Uni boshqa filtr hisoblaydi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="8" height="8" fill="#d8efd9" stroke="#1E2F5C"/><rect x="5" y="4" width="1" height="8" fill="#1E2F5C"/><rect x="1" y="8" width="8" height="1" fill="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#2e8b57"/></svg></div>
+      <div><h3><span>④</span>Pooling — vakil qiymatni qoldirib kichraytiramiz</h3><p>2×2 hududda eng katta qiymatni qoldirsak (max pooling), eni va bo'yi ikki barobar kichrayadi. Hisob kamayadi, naqsh bir oz siljisa ham natija kamroq o'zgaradi.</p>
+      <p class="say">"1, 3, 2, 4가 있으면 4만 남겨요. '이 구역 어딘가에 무늬가 있었다'만 기억하는 거죠."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/><rect x="3" y="4" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/><rect x="1" y="6" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>Qatlamlarni qo'yish — chiziq → shakl → qism → buyum</h3><p>②–④ ni bir necha bor takrorlaymiz. Oldingi qatlamlar chiziq va burchaklarni, keyingilari ularni birlashtirib shakl va qismlarni topadi. Qaysi naqshni izlashni odam emas, o'rganish belgilaydi.</p>
+      <p class="say">"Birinchi qatlam filtri odamga ham 'chiziq topish' bo'lib ko'rinadi, chuqur qatlamni tushuntirish esa qiyinlashadi."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="4" height="3" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="2" y="9" width="4" height="3" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="10" y="4" width="4" height="2" fill="#2e8b57"/><rect x="10" y="9" width="4" height="2" fill="#d9443a"/><rect x="6" y="4" width="4" height="1" fill="#1E2F5C"/><rect x="6" y="10" width="4" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑥</span>To'liq ulangan + chiqish — 01-chizma bilan yakunlanadi</h3><p>Oxirgi xususiyat xaritasini bitta qatorga yoyib, 01 FNN chizmasining qatlamlariga beramiz va normal/nuqsonli kabi javobning ehtimolini chiqaramiz.</p>
+      <p class="say">"'Nuqsonli 0.93' chiqsa, odam yana bir marta ko'rishi uchun alohida qutiga yuboraman."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Nega bu loyiha tanlanadi · formulani hamkasb so'raydi</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doktor</b>Zavodda kuniga 20 000 ta detal rasmi olinadi, deylik. Tirnash rasmning chap yuqorisida ham, o'ng pastida ham bo'lishi mumkin. Har bir joy uchun alohida o'rgatiladigan tizim bo'lsa nima bo'ladi?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Nega bu loyiha tanlanadi</h3>
+      <ol>
+        <li><b>Muammo</b> · Bir xil naqsh (tirnash) rasmning istalgan joyida bo'lishi mumkin.</li>
+        <li><b>Oldingi usulning chegarasi</b> · 01 FNN har bir pikselga alohida og'irlik beradi, shuning uchun chap yuqoridagi va o'ng pastdagi tirnashni ikki xil narsa deb o'rganadi. 6×6 rasmni 4×4 chiqishga hammasini ulasak, og'irliklar 36×16 = 576 ta bo'ladi.</li>
+        <li><b>Yechim</b> · 3×3 filtr bitta (9 ta vazn) barcha joylarda qayta ishlatiladi (<b>vaznlarni ulashish</b>). Qayerda bo‘lmasin, bir xil filtr bir xil naqshni topadi.</li>
+      </ol>
+      <p class="easy"><b>Oddiyroq aytganda</b> · Har bir joy uchun alohida nazoratchi qo‘yish o‘rniga, bitta katta oynali nazoratchi butun qator bo‘ylab yuradi.</p>
+      <p class="calm">Avvaliga "filtr harakatlanadi" degan tasavvur qiyin tuyulishi mumkin. Quyidagi tajriba stendida piksellarni bir necha marta bosib ko‘ring — tez o‘rganasiz.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "−1, 0, 1 qatorlari bor jadvalni ko‘paytirasizmi? Jadvallar qanday ko‘paytiriladi?"</p></div>
+      <p class="school">Maktab matematikasi bilan · Bir xil o‘rindagi sonlarni ko‘paytirib, hammasini qo‘shish (chiziqli ifoda a₁x₁ + … + a₉x₉)</p>
+      <div class="formula">Chiqish = Σ (filtr soni × ustma-ust tushgan piksel soni) &nbsp;(9 ta)</div>
+      <table class="pieces"><tr><th>Bo'lak</th><th>O'qilishi · ma'nosi</th></tr>
+        <tr><td>Filtr [−1 0 1]</td><td>Chapdagisini ayiramiz, o‘rtadagisini e’tiborsiz qoldiramiz, o‘ngdagisini qo‘shamiz → "o‘ng tomon yorqinroqmi?"ni o‘lchovchi o‘lchagich</td></tr>
+        <tr><td>Ustma-ust tushgan piksellar</td><td>Filtr ostidagi rasmning 3×3 sonlari</td></tr>
+        <tr><td>Σ</td><td>"Sigma". 9 ta ko‘paytmani hammasini qo‘shamiz</td></tr>
+      </table>
+      <div class="calc"><b class="t">Raqamda bir marta ko'raylik</b>
+        <ol><li>Filtrning uchala qatori ham [−1, 0, 1], rasm sohasining uchala qatori ham [0, 0, 1] (chapda qorong‘i, o‘ngda yorqin)</li>
+          <li>Bir qator: (−1×0) + (0×0) + (1×1) = 1 → uchta qator bo‘lsa 1 + 1 + 1 = <b>3</b> (chegara topildi!)</li>
+          <li>Agar rasm [1, 1, 1] bo‘lsa: −1 + 0 + 1 = 0 → uchta qator yig‘indisi <b>0</b> (chegara yo‘q)</li>
+          <li>Pooling: 2×2 soha 1, 3, 2, 4 → maksimal qiymat <b>4</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Bir xil o‘rindagi sonlarni ko‘paytirib qo‘shamiz! Chegara bo‘lsa 3, bo‘lmasa 0. Endi tushundim."</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>Kundalik hayotda</b> yashirin rasmni topish o‘yiniga o‘xshaydi. Boshingizda "soyabon shakli"ni tutib, rasmning hamma burchagiga qo‘yib ko‘rasiz. Soyabon qayerda yashirinmasin, boshingizdagi shakl bitta bo‘lib qoladi.</div>
+    <div><b>Amaliyotda</b> yarimo‘tkazgich va batareya tashqi ko‘rinishini tekshirish, tibbiy tasvirni o‘qishga yordam, do‘kon tovarlarini tekshirish, avtomobil raqamini o‘qishda ishlatiladi. Rasm kam bo‘lsa, allaqachon ko‘p o‘rgatilgan CNN olinadi va faqat oxirgi qatlamlari qayta o‘rgatiladi (ko‘chirma o‘rganish).</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Tajriba — filtrni siljitib ko‘rish stendi</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doktor" width="56" height="56"><p><b>Doktor</b> Rasmdagi chegara bir piksel surilsa, xususiyat xaritasi qanday o‘zgaradi?</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b> Naqsh joyi o‘zgarsa, bu butunlay yangi rasm! Hammasini qayta o‘rganish kerak! 100 ta filtr qo‘shing!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Pashsha" width="56" height="56"><p><b>Meva pashshasi</b> 100 tami? Shubhali. "O‘ngga 1 piksel" tugmasini bosib ko‘ring. Xususiyat xaritasi ham birga surilmayaptimi?</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b> Chap rasmdagi pikselni bossangiz yonadi va o‘chadi. Natijani men raqam bilan o‘qib beraman.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">filter_slide.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label>Kirish rasmi 6×6 (bosib yoqish-o‘chirish)</label>
+        <div id="img2" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:240px"></div>
+        <label>Filtrni tanlang</label>
+        <div id="flt"><button class="btn" data-f="v">Vertikal chegara</button><button class="btn ghost" data-f="h">Gorizontal chegara</button><button class="btn ghost" data-f="b">O‘rtacha (xiralash)</button></div>
+        <button class="btn ghost" id="shift2" type="button">O‘ngga 1 piksel</button><button class="btn ghost" id="reset2" type="button">Asl rasm</button>
+      </div>
+      <div>
+        <svg id="maps2" viewBox="0 0 560 270" role="img" aria-label="Filtr, xususiyat xaritasi (ReLU dan keyin), pooling natijasi"></svg>
+        <div class="readout" id="out2" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Haru hisoboti</b> · Asl rasmda (chapdagi uchta qator o‘chiq, o‘ngdagi uchta qator yoniq) vertikal chegara filtrini qo‘ysangiz, xususiyat xaritasining har bir qatori [0, 3, 3, 0] bo‘ladi, pooling qilsangiz 2×2 hammasi 3 bo‘ladi. "O‘ngga 1 piksel"ni bossangiz, 3 chiqadigan joy ham birga bir piksel o‘ng tomonga o‘tadi.</p>
+    <p><b>Doktorning sharhi</b> · Naqsh siljisa, xususiyat xaritasi ham birga siljiydi, xolos — qayta o‘rganish shart emas. AbaBot aytganidek, 100 ta filtr qo‘shishga sabab yo‘q. Gorizontal chegara filtrini tanlasangiz, hammasi 0 bo‘lishini ham tekshiring. Bu har bir filtr o‘zi qidiradigan naqsh belgilanganini bildiradi.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI xulosa burchagi — bu javobga ishonsa bo'ladimi?</h2>
+  <div class="judge">
+    <h3>AI yordamchi shunday javob berdi</h3>
+    <div class="ai-out">S. Bizning CNN to‘g‘ri turgan detal rasmlari bilan o‘rgatilgan. Zavoddagi kamera detalni 90 gradusga burilgan holda suratga olsa ham bo‘laveradimi?
+J. Bo‘ladi. CNN naqsh qayerda bo‘lmasin topish xususiyatiga ega, shuning uchun rasmni burgan yoki ag‘darganda ham xuddi shunday taniydi.</div>
+    <p>Qayerda xato bor?</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="CNN이 위치가 바뀐 무늬를 잘 찾는 건 맞아요. 문제는 '위치'와 '회전'을 같은 것으로 본 부분입니다.">CNN joyi o‘zgargan naqshni topa olmaydi</button>
+      <button data-k="b" data-why="흑백 여부는 이 질문과 상관이 없어요.">Faqat rangli rasm bo‘lsa, burganda ham taniydi</button>
+      <button data-k="c">Filtrni "yonga siljitish" va "burish" bir xil emas. Vertikal chegara filtri 90 gradusga burilgan chegaraga (gorizontal) javob bermaydi, shuning uchun burilgan rasmlar ham o‘rgatish to‘plamiga kiritilishi kerak</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대에서 '가로 경계'를 고르면 같은 그림에 0이 나오죠. 돌린 사진을 학습 자료에 섞는 일(데이터 증강)을 하거나 실제 현장 사진으로 시험해 봐야 해요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Bu loyihaning chegarasi → keyingi chizma</h2>
+  <div class="limit"><b>Cheklov 1 · Uzoqdagi bog‘liqlik</b> — Filtr faqat yaqin piksellarni ko‘radi. Rasm chetlaridagi bog‘liqlikni ko‘rish uchun qatlamlarni juda chuqur qilish kerak. Bu cheklovni boshqa usulda hal qilgani <a href="09_transformer.html">09 Transformer</a> (rasm uchun vision transformer)dir.<br>
+    <b>Cheklov 2 · Aylanish va o‘lcham o‘zgarishi</b> — Yonga siljigan naqshni yaxshi topadi, lekin burilgan yoki o‘lchami o‘zgargan naqshni alohida o‘rgatish kerak.<br>
+    <b>Cheklov 3 · Tartibni bilmaydi</b> — Gap yoki savdo kabi tartibi muhim ma’lumotlarni <a href="03_rnn.html">03 RNN</a> oilasidagi chizma hal qiladi.</div>
+  <div class="recap"><b>Xulosa</b> · CNN kichik filtrni butun rasm bo‘ylab qayta ishlatib (vaznlarni ulashish) naqshni topadi, ReLU va pooling orqali har bir qatlamda kattaroq shaklni topadi. Oxirida 01 chizmadagi to‘liq bog‘langan qatlam javob beradi.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Tekshiruv savollari</h2>
+  <div class="quiz"><p class="qq">S1. Bitta filtrni rasmning hamma joyiga qayta ishlatishni nima deb ataydi?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="풀링은 대표값만 남겨 크기를 줄이는 일이에요.">Pooling</button><button data-k="b">Vaznlarni ulashish</button><button data-k="c" data-why="완전연결은 모든 입력을 모든 출력에 따로 잇는 방식이라 반대예요.">To‘liq bog‘langan</button></div>
+    <p class="feedback" data-ok="맞아요. 그래서 부품 수가 576개가 아니라 9개면 돼요."></p></div>
+  <div class="quiz"><p class="qq">S2. 2×2 soha qiymatlari 1, 3, 2, 4 bo‘lsa, maksimal pooling natijasi qancha?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="평균 풀링이라면 2.5예요. 최댓값 풀링은 가장 큰 값을 남겨요.">2.5</button><button data-k="b" data-why="1은 가장 작은 값이에요.">1</button><button data-k="c">4</button></div>
+    <p class="feedback" data-ok="맞아요. 가장 큰 값 하나만 남깁니다."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Ko'rib chiqish eslatmasi — manba bilan farq qiladigan joylar</h2>
+  <div class="memo">Ma’lumot infografikasining CNN bobida tuzatadigan qiymat topilmadi. Lekin bu sahifada <b>soddalashtirib ko‘rsatilgan joy</b> bor: haqiqiy chuqur o‘rganish vositalari matematika darsligidagi "konvolyutsiya"dan farqli o‘laroq filtrni ag‘darmasdan to‘g‘ridan-to‘g‘ri qo‘yib ko‘paytiradi (kross-korrelyatsiya). Bu sahifadagi hisob ham shunday. Natijaning ma’nosi bir xil, faqat nom odatdagicha "konvolyutsiya" deb ataladi. Chiqishdagi misol ham asl ma’lumotdagi mushuk·it·mashina o‘rniga zavod sharoitiga mos ravishda me’yoriy·nuqsonli qilib o‘zgartirildi.</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, N=6, img=[], f='v';
+  var FL={v:[[-1,0,1],[-1,0,1],[-1,0,1]],h:[[-1,-1,-1],[0,0,0],[1,1,1]],b:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]]};
+  var FN={v:'Vertikal chegara',h:'Gorizontal chegara',b:'O‘rtacha (xiralash)'};
+  function init(){img=[];for(var r=0;r<N;r++){img.push([]);for(var c=0;c<N;c++)img[r].push(c>=3?1:0)}}
+  var box=$('#img2'), cells=[];
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){(function(r,c){var b=document.createElement('button');b.type='button';b.className='cellbtn';b.style.cssText='aspect-ratio:1;border:1px solid #1E2F5C;border-radius:2px;cursor:pointer;padding:0';b.setAttribute('aria-label',(r+1)+'qator '+(c+1)+'ustun piksel');b.addEventListener('click',function(){img[r][c]=1-img[r][c];draw()});box.appendChild(b);cells.push(b)})(r,c)}
+  function conv(){var K=FL[f],m=[];for(var i=0;i<4;i++){m.push([]);for(var j=0;j<4;j++){var s=0;for(var a=0;a<3;a++)for(var b=0;b<3;b++)s+=K[a][b]*img[i+a][j+b];m[i].push(Math.max(0,s))}}return m}
+  function grid(s,x0,y0,cs,M,mx,lab,col){
+    s.appendChild(BP.svg('text',{x:x0,y:y0-10,'font-size':14,fill:'#1E2F5C'},lab));
+    for(var i=0;i<M.length;i++)for(var j=0;j<M[i].length;j++){var v=M[i][j],t=mx?Math.min(1,Math.abs(v)/mx):0;
+      s.appendChild(BP.svg('rect',{x:x0+j*cs,y:y0+i*cs,width:cs-2,height:cs-2,fill:col(t,v),stroke:'#1E2F5C','stroke-width':1}));
+      s.appendChild(BP.svg('text',{x:x0+j*cs+cs/2-1,y:y0+i*cs+cs/2+5,'font-size':13,'text-anchor':'middle',fill:t>.55?'#fff':'#1E2F5C'},(Math.round(v*100)/100).toString()))}
+  }
+  function draw(){
+    cells.forEach(function(b,k){var v=img[Math.floor(k/N)][k%N];b.style.background=v?'#1E2F5C':'#fff'});
+    var m=conv(), p=[[0,0],[0,0]];for(var i=0;i<2;i++)for(var j=0;j<2;j++)p[i][j]=Math.max(m[2*i][2*j],m[2*i][2*j+1],m[2*i+1][2*j],m[2*i+1][2*j+1]);
+    var s=$('#maps2');while(s.firstChild)s.removeChild(s.firstChild);
+    var K=FL[f];
+    grid(s,10,40,40,K.map(function(r){return r.map(function(v){return f==='b'?0.11:v})}),1,'Filtr 3×3',function(t,v){return v>0?'#f6c6cf':v<0?'#c9d6ea':'#fff'});
+    grid(s,160,40,46,m,3,'Xususiyat xaritasi 4×4 (ReLU dan keyin)',function(t){return 'rgba(217,112,126,'+(0.08+t*0.9)+')'});
+    grid(s,380,86,60,p,3,'Maksimal pooling 2×2',function(t){return 'rgba(46,139,87,'+(0.08+t*0.85)+')'});
+    var tot=0;m.forEach(function(r){r.forEach(function(v){if(v>0)tot++})});
+    $('#out2').innerHTML='<b>'+FN[f]+'</b> filtr · xususiyat xaritasida 0 dan katta joylar <b>'+tot+'</b> ta / 16 ta<br>birinchi qator = ['+m[0].map(function(v){return Math.round(v*100)/100}).join(', ')+'] · pooling natijasi = ['+p[0].concat(p[1]).map(function(v){return Math.round(v*100)/100}).join(', ')+']';
+  }
+  BP.$$('#flt button').forEach(function(b){b.type='button';b.addEventListener('click',function(){f=b.getAttribute('data-f');BP.$$('#flt button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#shift2').addEventListener('click',function(){img=img.map(function(r){return [0].concat(r.slice(0,N-1))});draw()});
+  $('#reset2').addEventListener('click',function(){init();draw()});
+  init();draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Boshqa chizmalarni ochish</h2>
+  <div class="pnav"><a href="01_fnn.html"><small>← oldingi chizma DL-01</small>FNN · oldinga uzatiladigan neyron tarmoq</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="03_rnn.html"><small>keyingi chizma DL-03 →</small>RNN · rekurrent neyron tarmoq</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tushuntirishga o'tish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "02_cnn", "nodes": [{"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "uz": "Konvolyutsion neyron tarmoq"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작은 필터를 그림 위로 밀어 가며 같은 무늬를 찾는 신경망.", "uz": "Kichik filtrni rasm ustida siljitib, bir xil naqshni topadigan neyron tarmoq."}, "page": "02_cnn"}, {"id": "lab:concept/filter", "type": "Concept", "label": {"ko": "필터(커널)", "en": "Filter (kernel)", "uz": "Filtr (yadro)"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3×3 같은 작은 숫자 판. 그림 위를 밀며 곱해 더한다.", "uz": "3×3 kabi kichik raqamli to‘r. Rasm ustida siljib ko‘paytirib qo‘shiladi."}, "page": "02_cnn"}, {"id": "lab:concept/feature-map", "type": "Concept", "label": {"ko": "특징 지도", "en": "Feature map", "uz": "Xususiyat xaritasi"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필터가 무늬를 얼마나 강하게 찾았는지 위치별로 적은 표.", "uz": "Filtr naqshni har bir joyda qanchalik kuchli topganini yozgan jadval."}, "page": "02_cnn"}, {"id": "lab:concept/pooling", "type": "Concept", "label": {"ko": "풀링", "en": "Pooling", "uz": "Pooling"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작은 구역의 대표값(최댓값·평균)만 남겨 크기를 줄인다.", "uz": "Kichik sohaning vakil qiymatini (maksimal yoki o‘rtacha) qoldirib, o‘lchamni kichraytiradi."}, "page": "02_cnn"}, {"id": "lab:concept/weight-sharing", "type": "Concept", "label": {"ko": "가중치 공유", "en": "Parameter sharing", "uz": "Vaznlarni ulashish"}, "anchor": "#why", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "같은 필터를 모든 위치에 다시 써서 부품 수를 줄인다.", "uz": "Bir xil filtrni hamma joyda qayta ishlatib, detallar sonini kamaytiradi."}, "page": "02_cnn"}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "uz": "Feedforward neyron tarmoq"}, "page": "02_cnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "uz": "01 chizma."}}], "edges": [{"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/filter", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/pooling", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/pooling", "p": "lab:broader", "o": "lab:topic/pooling", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/filter", "p": "lab:relatedTo", "o": "lab:concept/feature-map", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/weight-sharing", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-02 합성곱 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/cnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/lecun1998"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"작은 필터를 그림 위로 밀어 가며 같은 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}],"lab:uses":[{"@id":"lab:concept/filter"},{"@id":"lab:concept/pooling"},{"@id":"lab:concept/weight-sharing"}]},{"@id":"lab:concept/filter","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"필터(커널)","@language":"ko"},{"@value":"Filter (kernel)","@language":"en"}],"skos:definition":[{"@value":"3×3 같은 작은 숫자 판. 그림 위를 밀며 곱해 더한다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#math","lab:relatedTo":[{"@id":"lab:concept/feature-map"}],"skos:related":[{"@id":"lab:concept/feature-map"}]},{"@id":"lab:concept/feature-map","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징 지도","@language":"ko"},{"@value":"Feature map","@language":"en"}],"skos:definition":[{"@value":"필터가 무늬를 얼마나 강하게 찾았는지 위치별로 적은 표.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#lab"},{"@id":"lab:concept/pooling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"풀링","@language":"ko"},{"@value":"Pooling","@language":"en"}],"skos:definition":[{"@value":"작은 구역의 대표값(최댓값·평균)만 남겨 크기를 줄인다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/pooling"}],"skos:broader":[{"@id":"lab:topic/pooling"}]},{"@id":"lab:concept/weight-sharing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치 공유","@language":"ko"},{"@value":"Parameter sharing","@language":"en"}],"skos:definition":[{"@value":"같은 필터를 모든 위치에 다시 써서 부품 수를 줄인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#why"},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"02_cnn","lab:anchor":"#limit","lab:prerequisiteOf":[{"@id":"lab:method/cnn"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"lecun1998","type":"article-journal","title":"Gradient-based learning applied to document recognition","author":[{"family":"LeCun","given":"Yann"},{"family":"Bottou","given":"Léon"},{"family":"Bengio","given":"Yoshua"},{"family":"Haffner","given":"Patrick"}],"container-title":"Proceedings of the IEEE","volume":"86","issue":"11","page":"2278-2324","issued":{"date-parts":[[1998]]},"DOI":"10.1109/5.726791","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-02 Konvolyutsion neyron tarmoq loyiha chizmasi", "number": "02", "series": "Chuqur o'rganish chizmalar laboratoriyasi 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/cnn"], "basedOn": ["lecun1998", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/02_cnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-02 Konvolyutsion neyron tarmoq loyiha chizmasi. Chuqur o‘rganish loyiha chizmalari laboratoriyasi 01 v1.0.", "title_ko": "DL-02 합성곱 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-02 합성곱 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["uz"], "translationOf": "02_cnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo kompaniyasi rahbari</p>
+    <p>Personajlar: yordamchi Haru · stajyor Moa · stajyor Sia · Meva pashshasi tadqiqotchisi · AbaBot · Doktor — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> piksel-art personajlar to'plami. Chizma rasmlari shu omborda yangidan chizilgan.</p>
+    <p>Manba: «9 Deep Learning Algorithms Every Engineer Should Know» infografikasi, 10 varaq (muallif ko'rsatilmagan). Faqat mazmunidan foydalanildi; rasm va matn yangidan yaratildi, xatolar tuzatildi (<a href="10_review.html#errata">ko'rib chiqish xati</a>).</p>
+    <p>Ombor: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

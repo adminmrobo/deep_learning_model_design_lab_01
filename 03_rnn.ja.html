@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "03_rnn.html", "en": "03_rnn.en.html", "zh": "03_rnn.zh.html", "ja": "03_rnn.ja.html", "uz": "03_rnn.uz.html", "ru": "03_rnn.ru.html", "vi": "03_rnn.vi.html"}, "cur": "ja", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-03 RNN — 再帰型神経網 設計図 | 深層学習設計図研究室 01</title>
+<meta name="description" content="一度に1つずつ読み、前に読んだ内容をメモ（隠れ状態）として次へ渡す。順番のあるデータの基本設計。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-03 RNN — 再帰型神経網 設計図 | 深層学習設計図研究室 01">
+<meta property="og:description" content="一度に1つずつ読み、前に読んだ内容をメモ（隠れ状態）として次へ渡す。順番のあるデータの基本設計。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_03.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ja.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-03 再帰型神経網 設計図">
+<meta name="dc.title" content="DL-03 再帰型神経網 設計図">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ディープラーニング設計図研究室 01">
+<meta name="dc.source" content="doi:10.1207/s15516709cog1402_1">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="03_rnn.html"><link rel="alternate" hreflang="en" href="03_rnn.en.html"><link rel="alternate" hreflang="zh-CN" href="03_rnn.zh.html"><link rel="alternate" hreflang="ja" href="03_rnn.ja.html"><link rel="alternate" hreflang="uz" href="03_rnn.uz.html"><link rel="alternate" hreflang="ru" href="03_rnn.ru.html"><link rel="alternate" hreflang="vi" href="03_rnn.vi.html"><link rel="alternate" hreflang="x-default" href="03_rnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">本文へスキップ</a>
+<nav class="topnav" aria-label="図面目録"><div class="wrap"><a class="home" href="index.html">DL設計図研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html" class="here" aria-current="page">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 レビュー</a><a href="practice/index.html">実践ドリル</a></div></nav>
+<header class="cover" id="cover" data-img="cover_03"><picture><img src="assets/img/covers/cover_03.webp" width="1600" height="900" alt="モアが一列に並んだ同じ緑の箱4つの間で、小さな手帳を次の箱へ渡している。博士、ショウジョウバエ研究員、アバボットが見守るドット絵" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深層学習設計図研究室 01 · DL-03</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-03_RNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-03_RNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="インターンのモアのドット絵の肖像。人差し指を立てて説明しているところ" width="192" height="192"></div>
+        <div>
+          <h1>RNN</h1>
+          <div class="sub">メモを持って次の順番へ渡す設計図</div>
+          <p class="by">DL-03 · 再帰型神経網（Recurrent Neural Network） · インターンのモア作成</p>
+          <span class="motto pix">読んだものはメモに集めて、次へ。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="図面の表題欄">
+        <tr><th>図面番号</th><td>DL-03</td><th>系列</th><td>順序・記憶系（モア担当）</td></tr>
+        <tr><th>作成</th><td>インターンのモア</td><th>監修</th><td>ショウジョウバエ研究員・アバボット (<a href="10_review.html">10 監修図面</a>)</td></tr>
+        <tr><th>モデル</th><td>RNN · 再帰型神経網</td><th>日付・版</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初めての方へ — この図面を3行で</h2>
+  <p class="lead">インターンのモアが描いた最初の設計図です。記録を「ためる」のが好きなモアが、順序・記憶系の3枚（03 RNN・04 LSTM・05 GRU）を担当しました。</p>
+  <div class="three">
+    <div><b>何をするものか</b>文章や売上のように順番のあるデータを一度に1つずつ読み、読んだ内容をメモ（隠れ状態）に書き込んで、次の順番へ渡します。</div>
+    <div><b>なぜ大事か</b>01 FNNは入力を1つずつ別々に見るので、「前に何があったか」がわかりませんでした。RNNはそのメモ1つで、前後の文脈をつなげます。</div>
+    <div><b>仕事では</b>センサーの時系列データの異常検知、来週の販売量の予測、短い文の感情分類のように、<b>順番に意味がある</b>仕事に使います。</div>
+  </div>
+  <p class="nocode">コードや数式を知らなくても大丈夫です。メモがどう渡され、どう薄れていくかを見るだけでOKです。</p>
+  <details><summary>この図面に出てくる英語の略語の解説</summary>
+    <dl class="abbr">
+      <dt>RNN</dt><dd>Recurrent Neural Network, 再帰型神経網。同じ仕組みを順番ごとに繰り返し使うという意味</dd>
+      <dt>hₜ</dt><dd>「エイチ・ティ」。t番目の順番の隠れ状態（メモ）</dd>
+      <dt>tanh</dt><dd>「タンジェント・エイチ」。値を−1と1の間に押し込む関数</dd>
+      <dt>BPTT</dt><dd>Backpropagation Through Time。順番をさかのぼりながら重みを直す学習</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>図面を伝える人たち</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="インターンのモア" width="84" height="84"><b>インターンのモア</b>この設計図の作成者<br><span class="tag">設計 · 数字の発表</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="助手ハル" width="84" height="84"><b>助手のハル</b>数式を代わりに聞く係<br><span class="tag">質問担当</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>現場の質問と解釈<br><span class="tag">教育・判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ研究員" width="84" height="84"><b>ショウジョウバエ研究員</b>大きくて複雑なものを疑う<br><span class="tag">監修</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="84" height="84"><b>アバボット</b>大きな数字が好き<br><span class="tag">監修</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">モア</b>こんにちは、モアです。私は毎日、鉢植えに水をあげた日を手帳に書いています。今日水をあげるかどうかは、今日の土を見てもわからなくて、ここ数日の記録を一緒に見ないといけないんです。RNNは、まさにその手帳を持ち歩く仕組みなんですよ。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>全体の構造図 — SHEET 3</h2>
+  <p class="lead">左は折りたたんだ図、右は順番どおりに広げた図です。広げて見ると、同じ仕組み（緑の四角）が順番ごとに繰り返され、メモが右へ渡されていきます。</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">作成 · モア</span>
+    <svg viewBox="0 0 940 380" role="img" aria-labelledby="d3t">
+      <title id="d3t">RNNの構造：折りたたんだ図では、隠れ状態hが自分自身へ戻るループがあります。広げた図では、x₁からx₄まで入力が入るたびに、h₁からh₄が順につながり、それぞれ出力yを出します。</title>
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 접은 그림 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="60" y="150" width="70" height="56" rx="6" fill="#cfe8c9"/><circle cx="95" cy="290" r="24" fill="#cfe0f7"/><circle cx="95" cy="66" r="24" fill="#f6c6cf"/></g>
+      <g fill="#1E2F5C" font-size="17"><text x="86" y="184">h</text><text x="86" y="296">x</text><text x="86" y="72">y</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M95 266 V210" marker-end="url(#ar3)"/><path d="M95 150 V94" marker-end="url(#ar3)"/><path d="M130 168 C 175 150, 175 210, 133 196" marker-end="url(#ar3)"/></g>
+      <text x="150" y="150" font-size="13" fill="#B47B32">メモが自分へ</text><text x="150" y="166" font-size="13" fill="#B47B32">戻ってくる</text>
+      <text x="40" y="350" font-size="14" fill="#2f5fa8">折りたたんだ図</text>
+      <path d="M220 228 H262" stroke="#2f5fa8" stroke-width="3" marker-end="url(#ar3)"/><text x="214" y="252" font-size="13" fill="#2f5fa8">広げると</text>
+      <!-- 펼친 그림 -->
+      <g id="cells">
+        <g stroke="#1E2F5C" stroke-width="2.5"><rect x="300" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="460" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="620" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/><rect x="780" y="150" width="80" height="56" rx="6" fill="#cfe8c9"/></g>
+        <g stroke="#1E2F5C" stroke-width="2.5" fill="#cfe0f7"><circle cx="340" cy="290" r="24"/><circle cx="500" cy="290" r="24"/><circle cx="660" cy="290" r="24"/><circle cx="820" cy="290" r="24"/></g>
+        <g stroke="#1E2F5C" stroke-width="2.5" fill="#f6c6cf"><circle cx="340" cy="66" r="24"/><circle cx="500" cy="66" r="24"/><circle cx="660" cy="66" r="24"/><circle cx="820" cy="66" r="24"/></g>
+        <g fill="#1E2F5C" font-size="16"><text x="326" y="184">h₁</text><text x="486" y="184">h₂</text><text x="646" y="184">h₃</text><text x="806" y="184">h₄</text>
+          <text x="328" y="296">x₁</text><text x="488" y="296">x₂</text><text x="648" y="296">x₃</text><text x="808" y="296">x₄</text>
+          <text x="328" y="72">y₁</text><text x="488" y="72">y₂</text><text x="648" y="72">y₃</text><text x="808" y="72">y₄</text></g>
+        <g stroke="#1E2F5C" stroke-width="2" fill="none"><path d="M340 266V210" marker-end="url(#ar3)"/><path d="M340 150V94" marker-end="url(#ar3)"/><path d="M500 266V210" marker-end="url(#ar3)"/><path d="M500 150V94" marker-end="url(#ar3)"/><path d="M660 266V210" marker-end="url(#ar3)"/><path d="M660 150V94" marker-end="url(#ar3)"/><path d="M820 266V210" marker-end="url(#ar3)"/><path d="M820 150V94" marker-end="url(#ar3)"/></g>
+        <g stroke="#B47B32" stroke-width="3" fill="none"><path d="M380 178H456" marker-end="url(#ar3)"/><path d="M540 178H616" marker-end="url(#ar3)"/><path d="M700 178H776" marker-end="url(#ar3)"/></g>
+        <g fill="#B47B32" font-size="13"><text x="392" y="170">メモ</text><text x="552" y="170">メモ</text><text x="712" y="170">メモ</text></g>
+        <g fill="#fff" font-size="13"><circle cx="300" cy="140" r="12" fill="#B47B32"/><text x="296" y="145">1</text><circle cx="418" cy="200" r="12" fill="#B47B32"/><text x="414" y="205">2</text><circle cx="382" cy="102" r="12" fill="#B47B32"/><text x="378" y="107">3</text><circle cx="870" cy="140" r="12" fill="#B47B32"/><text x="866" y="145">4</text></g>
+      </g>
+      <text x="300" y="350" font-size="14" fill="#2f5fa8">広げた図 — 4つの緑の四角はすべて同じ重みを使う</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">番号①〜④は下の部品明細の順番です。緑の四角は4つに見えますが、実際は同じ仕組みが1つあるだけです。</p>
+  <div class="review30"><b>30秒おさらい · 漸化式</b> 数列で「次の項 = 前の項から計算する」式（例：aₙ₊₁ = 0.5·aₙ + 1）を習いましたね。RNNのメモも、「今のメモ = 前のメモと今の入力から計算する」漸化式です。</div>
+  <p><b>図での位置</b> · <a href="01_fnn.html">01 FNN</a>（記憶なし）→ この図（メモ1つで記憶）→ メモが薄れる問題を、扉で防いだ <a href="04_lstm.html">04 LSTM</a>、<a href="05_gru.html">05 GRU</a>。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部品明細 — 1つの順番を読むときに起きること</h2>
+  <p class="lead">図の番号①〜④の順番です。灰色の行は、モアがセンサーの現場で伝えるときの言葉です。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="9" width="3" height="5" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="6.5" y="6" width="3" height="8" fill="#cfe0f7" stroke="#1E2F5C"/><rect x="11" y="3" width="3" height="11" fill="#B47B32" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>今回の順番の入力 xₜ</h3><p>文なら単語1つ、センサーなら1分ごとの測定値1つを入れます。一度に1つずつ、順番を守って。</p>
+      <p class="say">「振動センサーの値を1分ごとに1つずつ入れますね。順番を入れ替えてはだめなんです。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="5" height="4" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="10" y="6" width="5" height="4" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="6" y="7" width="4" height="2" fill="#B47B32"/></svg></div>
+      <div><h3><span>②</span>メモを渡す — 前のメモ hₜ₋₁ + 今の入力</h3><p>前から渡されたメモと今回の入力を、それぞれ重みで掛けて足し、tanhで−1〜1の間に押し込んで、新しいメモ hₜ を作ります。01の図の「掛けて足して、曲げる」に、入力（前のメモ）が1つ加わった形です。</p>
+      <p class="say">「ここ10分間、振動が少しずつ大きくなっていたことが、メモに残っているんです。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="5" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="7" y="7" width="2" height="4" fill="#1E2F5C"/><rect x="4" y="11" width="8" height="3" fill="#cfe8c9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>出力 yₜ — 必要なときだけ</h3><p>メモを見て、今回の順番の答えを出します。毎回出す場合（次の値の予測）もあれば、最後に1回だけ出す場合（文全体の感情）もあります。</p>
+      <p class="say">「文の感情は、最後の単語まで読んでから、一度だけ『肯定・否定』を出しますね。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="7" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="12" y="4" width="3" height="3" fill="#cfe8c9" stroke="#1E2F5C"/><rect x="2" y="10" width="13" height="2" fill="#B47B32"/></svg></div>
+      <div><h3><span>④</span>重みの共有 — すべての順番で同じ仕組み</h3><p>最初の順序と百番目の順序で同じ重みを使います。だから長さ5の文も500の文も同じ仕組みで読めます。学習は順序をさかのぼって重みを直します（BPTT）。</p>
+      <p class="say">「月曜用の仕組みと、火曜用の仕組みが別々にあるわけじゃなく、1つを毎日使い回すんです。」</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>なぜこの設計を使うのか · 数式は仲間が代わりに質問します</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>「配送は速かったのに、梱包がひどいです」と「梱包はひどいのに、配送は速かったです」は、同じ単語でできていても、お客さんの気持ちは違います。単語の順番を見ない仕組みなら、この2つを区別できるでしょうか？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>なぜこの設計を使うのか</h3>
+      <ol>
+        <li><b>問題の状況</b> · 順番が変わると意味が変わり、データの長さもそのたびに違います。</li>
+        <li><b>前の方法の限界</b> · 01 FNNは入力の大きさが決まっていて、記憶もありません。単語をすべて足して入れると、順番が消えてしまいます。</li>
+        <li><b>解決策</b> · 一度に1つずつ読み、それまでの内容を1つのメモに詰め込んで次の順番へ渡します。仕組みは1つを繰り返し使うので、長さに関係なく読めます。</li>
+      </ol>
+      <p class="easy"><b>かんたんにいうと</b> · 本を1ページずつめくりながら、「ここまでのあらすじ」のメモを1行ずつ書き直していくのと同じです。</p>
+      <p class="calm">「メモ」という言葉を覚えるだけで、この設計図の半分は読めたようなものです。数式は、そのメモを書き直すルールにすぎません。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>ハル</b>「hの横にt−1がついています！ これは『前のもの』という意味ですか？ 計算の順番も教えてください。」</p></div>
+      <p class="school">学校の数学でいうと · 漸化式（次の項を前の項から計算する）＋ 01の図の一次式</p>
+      <div class="formula">hₜ = tanh( wₕ · hₜ₋₁ + wₓ · xₜ + b )</div>
+      <table class="pieces"><tr><th>部品</th><th>読み方・意味</th></tr>
+        <tr><td>hₜ₋₁</td><td>「エイチ・ティ・マイナス・イチ」。1つ前の順番のメモ</td></tr>
+        <tr><td>wₕ</td><td>前のメモをどれだけ引き継ぐかを決める重み</td></tr>
+        <tr><td>wₓ · xₜ</td><td>今回の入力に重みを掛けたもの</td></tr>
+        <tr><td>tanh</td><td>足し合わせたものを−1と1の間に押し込み、メモが際限なく大きくならないようにする</td></tr>
+      </table>
+      <div class="calc"><b class="t">数字で一度やってみる（wₕ = 0.5、wₓ = 1、b = 0）</b>
+        <ol><li>最初の順番だけ入力は1、その後はすべて0。最初のメモ h₀ = 0</li>
+          <li>h₁ = tanh(0.5×0 + 1×1) = tanh(1) ≈ <b>0.762</b></li>
+          <li>h₂ = tanh(0.5×0.762 + 0) = tanh(0.381) ≈ <b>0.363</b></li>
+          <li>h₃ = tanh(0.5×0.363) ≈ <b>0.180</b>, h₄ ≈ <b>0.090</b> … h₁₀ ≈ <b>0.0014</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>ハル</b>「順番ごとにメモがほぼ半分ずつ減っています！ 10番目では、最初の入力はほとんど残っていませんね。」</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>日常でいえば</b>伝言ゲームと同じです。1人ずつ聞いた話を次の人へ伝えていくと、列が長くなるほど最初の人の言葉は薄れていきます。その薄れが、この設計図の最大の宿題なんです。</div>
+    <div><b>現場では</b>設備の振動・温度の時系列の異常検知、短い期間の販売量の予測、短い文の分類に使います。ただし最近は、長い順番には 04 LSTM・05 GRU や 09 トランスフォーマーを先に試すことが多く、基本のRNNは比較の基準として置いておくことが多いです。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>実験 — メモのかすれを測る台</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>最初の順番に入った信号は、10番目の順番にどれくらい残っているでしょうか？ そして学習で直すための信号（勾配）は？</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="56" height="56"><p><b>주판봇</b>메모가 있으니 100번째에도 그대로 남습니다! 메모는 지워지지 않으니까요!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ" width="56" height="56"><p><b>ショウジョウバエ</b>そのまま？ あやしいね。棒グラフを見て。順番ごとにどれだけ減っているか。wₕを1に近づけたら、どうなるかも。</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="モア" width="56" height="56"><p><b>モア</b>茶色の棒はメモの値、赤い棒は最初の入力に対する勾配（直すための信号）です。私が数字で読み上げますね。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">memo_fade.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="wh">前のメモの重み wₕ <span class="val" data-for="wh" data-d="2"></span></label><input type="range" id="wh" min="0" max="1.5" step="0.05" value="0.5">
+        <label for="x1v">最初の順番の入力 x₁ <span class="val" data-for="x1v" data-d="1"></span></label><input type="range" id="x1v" min="0" max="3" step="0.1" value="1">
+        <label for="len3">順番の長さ <span class="val" data-for="len3" data-d="0"></span></label><input type="range" id="len3" min="4" max="20" step="1" value="10">
+        <button class="btn ghost" id="reset3" type="button">初期値に戻す</button>
+      </div>
+      <div>
+        <svg id="plot3" viewBox="0 0 540 280" role="img" aria-label="順番ごとのメモの値と、最初の入力に対する勾配の棒グラフ"></svg>
+        <div class="readout" id="out3" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>モアの報告</b> · 最初の値（wₕ = 0.5、x₁ = 1）では、メモは 0.762 → 0.363 → 0.180 → 0.090 と、順番ごとにほぼ半分ずつ減り、10番目では 0.0014 になります。最初の入力に対する勾配も、0.420 から10番目の 0.0007 まで減っていきます。</p>
+    <p><b>博士の解釈</b> · メモの値が小さくなるより、勾配が小さくなるほうが大きな問題です。勾配は「最初の入力側の重みをどれだけ直すべきか」を教える信号ですが、0に近いと、学習が遠い過去を覚えられなくなります。これが<b>勾配消失</b>です。wₕを1に近づけても、tanhの曲がりのせいで結局小さくなっていきます。順番ごとに掛けられる値が1より小さいと消えてしまい、1より大きいと逆に爆発することもあります。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI判断コーナー — この答え、信じてもいい？</h2>
+  <div class="judge">
+    <h3>AIアシスタントはこう答えました</h3>
+    <div class="ai-out">Q. 基本のRNNで、1か月分（約4万分）の設備センサーを1分ごとに読み、初日の朝の衝撃が今日の故障と関係があるかを学習させたいと考えています。大丈夫でしょうか？
+A. はい、問題ありません。RNNは隠れ状態に過去の情報をすべて詰め込むので、順番がどれだけ長くても初日の情報をそのまま覚えていると考えられます。</div>
+    <p>どこがおかしいでしょうか？</p>
+    <div class="choices" data-answer="b">
+      <button data-k="a" data-why="1분 단위 자체가 문제는 아니에요. 문제는 그 길이를 기본 RNN이 기억할 수 있느냐예요.">1分ごとではなく、1秒ごとに読まないといけない</button>
+      <button data-k="b">メモは順番ごとに掛けられて薄れ、勾配も消えてしまいます。4万番目より前の情報は、基本のRNNでは学びにくいです。時間の単位をまとめて減らすか、LSTM・GRU・トランスフォーマーを検討する必要があります。</button>
+      <button data-k="c" data-why="tanh는 메모를 −1~1에 눌러 줄 뿐, 흐려짐을 막지는 못해요.">tanhがメモを守ってくれるので、問題ない</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대에서 길이 20만 돼도 첫 입력의 기울기가 거의 0이었죠. '그대로 기억한다'는 말에는 늘 '몇 순서까지?'를 되물어 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>この設計の限界 → 次の図面へ</h2>
+  <div class="limit"><b>限界1 · 遠い過去を忘れる（勾配消失）</b> — 順番ごとに掛け算を繰り返すので、遠い過去の影響は0に近づいていきます。逆に大きくなると勾配爆発が起きます。メモが薄れないように扉（ゲート）をつけたのが <a href="04_lstm.html">04 LSTM</a> です。<br>
+    <b>限界2 · 順番に進むので遅い</b> — 前の順番をすべて計算しないと次を計算できないので、長いデータを同時に計算しにくいです。この限界は <a href="09_transformer.html">09 トランスフォーマー</a> が解決しました。</div>
+  <div class="recap"><b>まとめ</b> · RNNは同じ仕組みを順番ごとに繰り返し使い、前のメモと今回の入力から新しいメモを作って渡します。メモのおかげで文脈をつなげられますが、長くなると遠い過去が薄れていきます。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>理解度クイズ</h2>
+  <div class="quiz"><p class="qq">Q1. RNNが01 FNNと最も違う部品は？</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="tanh 같은 활성화 함수는 FNN에도 있어요.">活性化関数</button><button data-k="b" data-why="가중치는 FNN에도 있어요.">重み</button><button data-k="c">前の順番から渡されたメモ（隠れ状態）</button></div>
+    <p class="feedback" data-ok="맞아요. 메모가 다음 순서로 넘어가는 길이 RNN의 이름(순환)이에요."></p></div>
+  <div class="quiz"><p class="qq">Q2. wₕ = 0.5 のとき、最初の入力の名残は順番ごとにほぼ半分ずつ減りました。この現象が学習で引き起こす問題は？</p>
+    <div class="choices" data-answer="a"><button data-k="a">遠い過去の入力に対する勾配が0に近づき、その部分を学べなくなる</button><button data-k="b" data-why="메모가 줄어든다고 계산이 빨라지지는 않아요.">計算が速くなりすぎる</button><button data-k="c" data-why="반대예요. 줄어드는 쪽은 '소실', 커지는 쪽이 '폭발'이에요.">勾配が爆発する</button></div>
+    <p class="feedback" data-ok="맞아요. 이것이 기울기 소실이고, 04 LSTM이 나온 이유예요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>監修メモ — 参考資料と異なる箇所</h2>
+  <div class="memo">参考のインフォグラフィックのRNNの章「感情分析の例」の図では、隠れ状態の番号が <span class="redpen">h₁, h₂, h₂, h₃, h₅</span>、4番目の入力が <span class="redpen">xₜ</span> と書かれていました。<b>元資料のこの番号を、このページでは h₁, h₂, h₃, h₄, h₅ と x₁〜x₅ に直しています。</b> 同じ仕組みを5回使うとしても、メモは順番ごとに違う値になるからです。詳しくは <a href="10_review.html#errata">10 レビュー設計図の意見書</a> にあります。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$;
+  function draw(){
+    var wh=+$('#wh').value, x1=+$('#x1v').value, L=+$('#len3').value, h=0, H=[], G=[], g=1;
+    for(var t=0;t<L;t++){var x=t===0?x1:0;h=BP.tanh(wh*h+x);H.push(h);g=(t===0)?(1-h*h):g*wh*(1-h*h);G.push(g)}
+    var s=$('#plot3');while(s.firstChild)s.removeChild(s.firstChild);
+    var bw=480/L, base=230;
+    s.appendChild(BP.svg('line',{x1:40,y1:base,x2:530,y2:base,stroke:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:40,y:20,'font-size':13,fill:'#B47B32'},'■ メモ hₜ'));
+    s.appendChild(BP.svg('text',{x:130,y:20,'font-size':13,fill:'#d9443a'},'■ 最初の入力に対する勾配'));
+    for(t=0;t<L;t++){var x0=44+t*bw;
+      s.appendChild(BP.svg('rect',{x:x0,y:base-190*Math.abs(H[t]),width:bw*0.42,height:190*Math.abs(H[t]),fill:'#B47B32'}));
+      s.appendChild(BP.svg('rect',{x:x0+bw*0.45,y:base-190*Math.min(1,Math.abs(G[t])),width:bw*0.42,height:190*Math.min(1,Math.abs(G[t])),fill:'#d9443a'}));
+      if(L<=12||t%2===0)s.appendChild(BP.svg('text',{x:x0+bw*0.2,y:base+18,'font-size':12,fill:'#1E2F5C'},(t+1)+''));}
+    s.appendChild(BP.svg('text',{x:470,y:base+36,'font-size':12,fill:'#6b6b7a'},'順番 t'));
+    $('#out3').innerHTML='<b>メモ</b> h₁ = '+BP.fmt(H[0],3)+', h₂ = '+BP.fmt(H[1],3)+', h₃ = '+BP.fmt(H[2],3)+' … h<sub>'+L+'</sub> = <b>'+BP.fmt(H[L-1],4)+'</b><br><b>最初の入力に対する勾配</b> 1番目 '+BP.fmt(G[0],3)+' → '+L+'番目 <b>'+BP.fmt(G[L-1],4)+'</b>'+(Math.abs(G[L-1])<0.01?' · 0に近い: 遠い過去は学びにくい':'');
+  }
+  ['wh','x1v','len3'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+  $('#reset3').addEventListener('click',function(){$('#wh').value=0.5;$('#x1v').value=1;$('#len3').value=10;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))})});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>他の図面を開く</h2>
+  <div class="pnav"><a href="02_cnn.html"><small>← 前の設計図 DL-02</small>CNN · 畳み込み神経網</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="04_lstm.html"><small>次の設計図 DL-04 →</small>LSTM · 長短期記憶ネットワーク</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、手法、生物学的対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を確認し、「説明を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの結合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "03_rnn", "nodes": [{"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순서대로 하나씩 읽으며 은닉 상태를 다음 시점으로 넘기는 신경망.", "ja": "順番に1つずつ読み、隠れ状態を次の時点へ渡していく神経網。"}, "page": "03_rnn"}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "은닉 상태", "en": "Hidden state", "ja": "隠れ状態"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "지금까지 읽은 내용을 요약한 숫자 묶음(메모). h_t로 쓴다.", "ja": "ここまで読んだ内容をまとめた数の組（メモ）。h_t と書く。"}, "page": "03_rnn"}, {"id": "lab:concept/shared-weights-time", "type": "Concept", "label": {"ko": "시점 간 가중치 공유", "en": "Weights shared across time", "ja": "時点をまたぐ重みの共有"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "모든 시점에 같은 가중치를 쓴다. 길이가 달라도 같은 부품으로 읽는다.", "ja": "すべての時点で同じ重みを使う。長さが違っても同じ部品で読める。"}, "page": "03_rnn"}, {"id": "lab:limit/vanishing-gradient", "type": "Limitation", "label": {"ko": "기울기 소실", "en": "Vanishing gradient", "ja": "勾配消失"}, "anchor": "#lab", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.", "ja": "遠い過去の影響が掛け算を重ねるうちに0に近づき、学習できなくなる問題。"}, "page": "03_rnn"}, {"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "page": "03_rnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "문 세 개로 긴 기억을 지키는 RNN.", "ja": "扉3つで長い記憶を守るRNN。"}}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "ja": "フィードフォワードニューラルネットワーク"}, "page": "03_rnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "ja": "01の設計図。"}}], "edges": [{"s": "lab:method/rnn", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:uses", "o": "lab:concept/hidden-state", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:uses", "o": "lab:concept/shared-weights-time", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/rnn", "p": "lab:hasLimitation", "o": "lab:limit/vanishing-gradient", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:limit/vanishing-gradient", "p": "lab:addressedBy", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-03 순환 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/rnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/elman1990"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"순서대로 하나씩 읽으며 은닉 상태를 다음 시점으로 넘기는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}],"lab:uses":[{"@id":"lab:concept/hidden-state"},{"@id":"lab:concept/shared-weights-time"}],"lab:hasLimitation":[{"@id":"lab:limit/vanishing-gradient"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"은닉 상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 내용을 요약한 숫자 묶음(메모). h_t로 쓴다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#math"},{"@id":"lab:concept/shared-weights-time","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시점 간 가중치 공유","@language":"ko"},{"@value":"Weights shared across time","@language":"en"}],"skos:definition":[{"@value":"모든 시점에 같은 가중치를 쓴다. 길이가 달라도 같은 부품으로 읽는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#spec"},{"@id":"lab:limit/vanishing-gradient","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"기울기 소실","@language":"ko"},{"@value":"Vanishing gradient","@language":"en"}],"skos:definition":[{"@value":"먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"03_rnn","lab:anchor":"#lab","lab:addressedBy":[{"@id":"lab:method/lstm"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"문 세 개로 긴 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"03_rnn","lab:anchor":"#limit"},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"03_rnn","lab:anchor":"#limit","lab:prerequisiteOf":[{"@id":"lab:method/rnn"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"elman1990","type":"article-journal","title":"Finding structure in time","author":[{"family":"Elman","given":"Jeffrey L."}],"container-title":"Cognitive Science","volume":"14","issue":"2","page":"179-211","issued":{"date-parts":[[1990]]},"DOI":"10.1207/s15516709cog1402_1","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-03 再帰型神経網 設計図", "number": "03", "series": "ディープラーニング設計図研究室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/rnn"], "basedOn": ["elman1990", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/03_rnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "アン・サンソン (2026). DL-03 再帰型神経網 設計図. 深層学習設計図研究室 01 v1.0.", "title_ko": "DL-03 순환 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-03 순환 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ja"], "translationOf": "03_rnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>執筆 · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>キャラクター：助手ハル · インターンのモア · インターンのシア · ショウジョウバエ研究員 · アバボット · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> ピクセルアートキャラクターパック。図面の絵はこのリポジトリで新たに描きました。</p>
+    <p>参考資料：「9 Deep Learning Algorithms Every Engineer Should Know」インフォグラフィック10枚（作成者の表記なし）。内容のみ参考にし、絵と文は新たに作り、誤りは直しました（<a href="10_review.html#errata">監修意見書</a>）。</p>
+    <p>リポジトリ：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

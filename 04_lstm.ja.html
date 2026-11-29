@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_lstm.html", "en": "04_lstm.en.html", "zh": "04_lstm.zh.html", "ja": "04_lstm.ja.html", "uz": "04_lstm.uz.html", "ru": "04_lstm.ru.html", "vi": "04_lstm.vi.html"}, "cur": "ja", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-04 LSTM — 長短期記憶ネットワーク 設計図 | 深層学習設計図研究室 01</title>
+<meta name="description" content="忘れるもの・書き込むもの・見せるものを、3つの扉（ゲート）が決める。長い記憶はコンベアのように流れていく。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-04 LSTM — 長短期記憶ネットワーク 設計図 | 深層学習設計図研究室 01">
+<meta property="og:description" content="忘れるもの・書き込むもの・見せるものを、3つの扉（ゲート）が決める。長い記憶はコンベアのように流れていく。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_04.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ja.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-04 長短期記憶ニューラルネットワーク設計図面">
+<meta name="dc.title" content="DL-04 長短期記憶ニューラルネットワーク設計図面">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ディープラーニング設計図研究室 01">
+<meta name="dc.source" content="doi:10.1162/neco.1997.9.8.1735">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="04_lstm.html"><link rel="alternate" hreflang="en" href="04_lstm.en.html"><link rel="alternate" hreflang="zh-CN" href="04_lstm.zh.html"><link rel="alternate" hreflang="ja" href="04_lstm.ja.html"><link rel="alternate" hreflang="uz" href="04_lstm.uz.html"><link rel="alternate" hreflang="ru" href="04_lstm.ru.html"><link rel="alternate" hreflang="vi" href="04_lstm.vi.html"><link rel="alternate" hreflang="x-default" href="04_lstm.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-moa">
+<a class="skip" href="#main">本文へスキップ</a>
+<nav class="topnav" aria-label="図面目録"><div class="wrap"><a class="home" href="index.html">DL設計図研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html" class="here" aria-current="page">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 レビュー</a><a href="practice/index.html">実践ドリル</a></div></nav>
+<header class="cover" id="cover" data-img="cover_04"><picture><img src="assets/img/covers/cover_04.webp" width="1600" height="900" alt="モアが小さな記憶の箱を乗せて流れる真鍮のコンベアのそばで、小さな扉3つのレバーを調整している。博士、ショウジョウバエ研究員、アバボットが見守るドット絵" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深層学習設計図研究室 01 · DL-04</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-04_LSTM.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>moa@lab</b>:~$ open DL-04_LSTM.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/moa_e07.webp" alt="インターンのモアのドット絵の肖像。人差し指を立てて説明しているところ" width="192" height="192"></div>
+        <div>
+          <h1>LSTM</h1>
+          <div class="sub">扉3つで記憶を守る設計図</div>
+          <p class="by">DL-04 · 長短期記憶ネットワーク（Long Short-Term Memory） · インターンのモア作成</p>
+          <span class="motto pix">捨てるか、書くか、見せるか — 扉が決める。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="図面の表題欄">
+        <tr><th>図面番号</th><td>DL-04</td><th>系列</th><td>順序・記憶系（モア担当）</td></tr>
+        <tr><th>作成</th><td>インターンのモア</td><th>監修</th><td>ショウジョウバエ研究員・アバボット (<a href="10_review.html">10 監修図面</a>)</td></tr>
+        <tr><th>モデル</th><td>LSTM · 長短期記憶ネットワーク</td><th>日付・版</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初めての方へ — この図面を3行で</h2>
+  <p class="lead">モアの2枚目の設計図です。03 RNNの図で、メモが順番ごとに薄れていった問題を、扉（ゲート）3つと記憶のコンベアで防いだ設計です。</p>
+  <div class="three">
+    <div><b>何をするものか</b>長い記憶（セル状態）をコンベアのように流していき、扉3つが「何を忘れるか・何を書くか・何を見せるか」を0〜1の値で決めます。</div>
+    <div><b>なぜ大事か</b>記憶が掛け算を重ねるのではなく、足し算でつながるので、遠い過去の情報と勾配がずっと長く生き残ります。</div>
+    <div><b>仕事では</b>長いセンサー記録の故障予測、需要予測、音声認識、トランスフォーマー以前の翻訳器など、<b>長い順番</b>を扱う仕事に広く使われ、今でも使われています。</div>
+  </div>
+  <p class="nocode">コードや数式を知らなくても大丈夫です。扉がどれくらい開いたり閉じたりするか（0〜1）を追うだけでOKです。</p>
+  <details><summary>この図面に出てくる英語の略語の解説</summary>
+    <dl class="abbr">
+      <dt>LSTM</dt><dd>Long Short-Term Memory, 長短期記憶。「短い記憶を長く守る」という意味</dd>
+      <dt>Cₜ</dt><dd>Cell state, セル状態。長い記憶が流れるコンベア</dd>
+      <dt>σ</dt><dd>「シグマ（小文字）」。シグモイド関数。値を0〜1に押し込み、扉が開いた度合いとして使う</dd>
+      <dt>⊙</dt><dd>同じ位置どうしを掛ける（要素ごとの積）</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>図面を伝える人たち</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/moa_e13.webp" alt="インターンのモア" width="84" height="84"><b>インターンのモア</b>この設計図の作成者<br><span class="tag">設計 · 数字の発表</span></div>
+    <div><img src="assets/img/chars/asst_e09.webp" alt="助手ハル" width="84" height="84"><b>助手のハル</b>数式を代わりに聞く係<br><span class="tag">質問担当</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>現場の質問と解釈<br><span class="tag">教育・判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ研究員" width="84" height="84"><b>ショウジョウバエ研究員</b>大きくて複雑なものを疑う<br><span class="tag">監修</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="84" height="84"><b>アバボット</b>大きな数字が好き<br><span class="tag">監修</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/moa_e12.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">モア</b>03の図の手帳は、毎回1行ずつ書き直していたので、昔の記録がすぐ消えてしまいました。そこで今回は、手帳の横に<b>保管箱</b>を1つ置いてみました。保管箱には扉が3つ付いていて、捨てるもの・入れるもの・見せるものを別々に決められるんです。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>全体の構造図 — SHEET 4</h2>
+  <p class="lead">いちばん上を横切る太い線が、長い記憶のコンベア（セル状態）です。下の4つの箱が、扉3つと新しい内容の候補です。</p>
+  <div class="dwg scroll-x"><span class="stamp" style="color:#B47B32;border-color:#B47B32">作成 · モア</span>
+    <svg viewBox="0 0 900 420" role="img" aria-labelledby="d4t">
+      <title id="d4t">LSTMのセル構造：上のセル状態の線で、忘却ゲートと掛け算され、入力ゲートと候補値の積が足される。下では前の隠れ状態と今回の入力が4つの箱（忘却・入力・候補・出力）に入り、出力ゲートとtanhを通って新しい隠れ状態が出ていく</title>
+      <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <rect x="150" y="50" width="600" height="300" rx="16" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <!-- 셀 상태 -->
+      <path d="M40 90 H850" stroke="#B47B32" stroke-width="6" marker-end="url(#ar4)"/>
+      <text x="30" y="72" font-size="15" fill="#B47B32">Cₜ₋₁</text><text x="835" y="72" font-size="15" fill="#B47B32">Cₜ</text>
+      <text x="360" y="40" font-size="14" fill="#B47B32">長い記憶のコンベア（セル状態）</text>
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fff"><circle cx="270" cy="90" r="18"/><circle cx="470" cy="90" r="18"/><circle cx="470" cy="190" r="16"/><circle cx="660" cy="250" r="16"/></g>
+      <g font-size="18" fill="#1E2F5C"><text x="263" y="96">×</text><text x="463" y="96">+</text><text x="464" y="196">×</text><text x="654" y="256">×</text></g>
+      <!-- 상자 -->
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="230" y="270" width="80" height="50" rx="6" fill="#fbecc0"/><rect x="360" y="270" width="80" height="50" rx="6" fill="#dbe7fb"/><rect x="480" y="270" width="80" height="50" rx="6" fill="#e6dcf5"/><rect x="600" y="300" width="80" height="44" rx="6" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="270" y="292">① 忘却</text><text x="270" y="311">σ → fₜ</text><text x="400" y="292">② 入力</text><text x="400" y="311">σ → iₜ</text><text x="520" y="292">③ 候補</text><text x="520" y="311">tanh → C̃ₜ</text><text x="640" y="320">④ 出力</text><text x="640" y="337">σ → oₜ</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="none">
+        <path d="M270 270 V110" marker-end="url(#ar4)"/>
+        <path d="M400 270 V210 H452" marker-end="url(#ar4)"/><path d="M520 270 V210 H488" marker-end="url(#ar4)"/><path d="M470 174 V110" marker-end="url(#ar4)"/>
+        <path d="M640 300 V268" marker-end="url(#ar4)"/>
+        <path d="M600 90 V150" marker-end="url(#ar4)"/>
+        <path d="M676 250 H860" marker-end="url(#ar4)"/>
+      </g>
+      <g stroke="#1E2F5C" stroke-width="2.5"><rect x="575" y="152" width="50" height="30" rx="14" fill="#f6c6cf"/></g><text x="584" y="172" font-size="13" fill="#1E2F5C">tanh</text>
+      <path d="M600 182 V230 H644" fill="none" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar4)"/>
+      <!-- 입력 -->
+      <path d="M40 380 H700" stroke="#1E2F5C" stroke-width="2.5"/>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M270 380 V324M400 380 V324M520 380 V324M640 380 V348"/></g>
+      <text x="20" y="372" font-size="14" fill="#1E2F5C">hₜ₋₁ , xₜ</text><text x="20" y="402" font-size="12" fill="#6b6b7a">前のメモと今回の入力が、4つの箱にすべて入る</text>
+      <text x="770" y="240" font-size="15" fill="#1E2F5C">hₜ</text><text x="770" y="275" font-size="12" fill="#6b6b7a">新しいメモ（出力）</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">コンベアの上には、掛け算（×）1つと足し算（+）1つしかありません。この単純さこそが、長い記憶を守る秘訣です。</p>
+  <div class="review30"><b>30秒復習・シグモイド</b> 01の図面で見たシグモイドは、どんな数字も0と1の間に押し込めましたね。LSTMはこの値を「扉が開いた度合い」として使います。0ならぴったり閉じ、1なら全開です。</div>
+  <p><b>図面の位置</b> · <a href="03_rnn.html">03 RNN</a>（メモが薄れる）→ この図面（3つの扉＋コンベア）→ 扉を2つに減らした <a href="05_gru.html">05 GRU</a>。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部品明細 — 扉3つと候補1つ</h2>
+  <p class="lead">図面の番号①〜④の順です。4つの箱はすべて前のメモ hₜ₋₁ と今回の入力 xₜ を受け取ります。灰色の線はモアが設備保全記録の現場で渡す言葉です。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="4" y="7" width="8" height="2" fill="#d9443a"/></svg></div>
+      <div><h3><span>①</span>忘却ゲート fₜ — 何を捨てるか</h3><p>保管庫の古い記憶に0〜1の値を掛けます。<b>1に近いと残す、0に近いと消す</b>です。名前は「忘却」ですが、実際には「どれだけ残すか」を決める値です。</p>
+      <p class="say">「部品を交換したので、古い部品の摩耗記録はもう消しますね（fₜ → 0）。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="7" y="5" width="2" height="6" fill="#2e8b57"/><rect x="5" y="7" width="6" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>②</span>入力ゲート iₜ — どれだけ書くか</h3><p>新しい内容の候補を保管庫にどれだけ入れるかを0〜1で決めます。0なら無視、1ならそのまま書きます。</p>
+      <p class="say">「いつもの振動は書かず、急に跳ねた値だけ書きますね。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#e6dcf5" stroke="#1E2F5C"/><rect x="4" y="6" width="8" height="1" fill="#1E2F5C"/><rect x="4" y="9" width="6" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>候補 C̃ₜ — 書く新しい内容</h3><p>今回の入力と前のメモから「書く価値のある新しい内容」を −1〜1 の値（tanh）で作ります。書くかどうかは ② 入力ゲートが決めます。</p>
+      <p class="say">「『午前10時に振動急増』という候補メモを作っておきますね。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fbecc0" stroke="#1E2F5C"/><rect x="9" y="3" width="5" height="10" fill="#fff" stroke="#1E2F5C"/><rect x="11" y="7" width="1" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>出力ゲート oₜ — 何を取り出して見せるか</h3><p>保管庫の長い記憶のうち、今のメモ（hₜ）として取り出す分だけを0〜1で開きます。保管庫にあっても今必要なければ隠しておきます。</p>
+      <p class="say">「故障予測の時点でなければ、その記録は保管だけにして取り出しませんね。」</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>なぜこの設計を使うのか · 数式は仲間が代わりに質問します</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>設備が3か月前に大きくぶつかってから、じわじわ悪くなったとしましょう。毎日記録が溜まると、その衝撃は数十〜数百ステップ前の出来事になります。03 図面のメモでは数ステップで、ほぼ消えてしまいましたね。どうすれば守れるでしょうか？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>なぜこの設計を使うのか</h3>
+      <ol>
+        <li><b>問題の状況</b> · 遠い過去の出来事が今の結果を決めるデータが多いです。</li>
+        <li><b>前の方法の限界</b> · 03 RNN はステップごとにメモ全体を tanh に入れて掛け算を重ねるため、遠い過去の信号と勾配が急速に0へ向かいます。</li>
+        <li><b>解決策</b> · 長い記憶を別に置き、その道には「残す割合の掛け算＋新しい内容の足し算」だけを通します。残す割合 fₜ を1に近くすると、記憶はほぼそのまま流れます。</li>
+      </ol>
+      <p class="easy"><b>かんたんに言うと</b> · 毎日上書きする黒板の代わりに、捨てるものだけ選んで捨て、新しいものを付け足す保管庫を置いたのです。</p>
+      <p class="calm">扉が3つあるので混乱しやすいです。「捨てる・書く・見せる」の3つの動詞だけ覚えれば十分です。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/asst_e04.webp" alt="" width="56" height="56"><p><b>ハル</b> · 「C の上の波線（~）は何ですか？ それから丸の中の点つき掛け算は？」</p></div>
+      <p class="school">学校の数学でいうと · 割合の掛け算＋足し算（例：残高 = 残す割合 × 前の残高 + 新しい入金）</p>
+      <div class="formula">Cₜ = fₜ ⊙ Cₜ₋₁ + iₜ ⊙ C̃ₜ &nbsp;&nbsp;·&nbsp;&nbsp; hₜ = oₜ ⊙ tanh(Cₜ)</div>
+      <table class="pieces"><tr><th>部品</th><th>読み方・意味</th></tr>
+        <tr><td>C̃ₜ</td><td>「シー・チルダ」。波線は「候補」の印。書くかもしれない新しい内容</td></tr>
+        <tr><td>⊙</td><td>同じ位置どうしの掛け算。数が1つなら普通の掛け算と同じ</td></tr>
+        <tr><td>fₜ ⊙ Cₜ₋₁</td><td>古い記憶のうち残す分</td></tr>
+        <tr><td>iₜ ⊙ C̃ₜ</td><td>新しい内容のうち書く分</td></tr>
+      </table>
+      <div class="calc"><b class="t">数字で一度やってみる</b>
+        <ol><li>古い記憶 Cₜ₋₁ = 0.8、忘却ゲート fₜ = 0.9、入力ゲート iₜ = 0.5、候補 C̃ₜ = 0.6</li>
+          <li>Cₜ = 0.9×0.8 + 0.5×0.6 = 0.72 + 0.30 = <b>1.02</b></li>
+          <li>出力ゲート oₜ = 0.5 なら hₜ = 0.5 × tanh(1.02) ≈ 0.5 × 0.770 = <b>0.385</b></li>
+          <li>長い記憶だけを追うと：最初のステップに 0.9 を書き、fₜ = 0.95 にすると、10番目のステップで 0.9 × 0.95⁹ ≈ <b>0.567</b>（03 RNN は同じ位置で 0.0014）</li></ol></div>
+      <div class="after"><img src="assets/img/chars/asst_e16.webp" alt="" width="48" height="48"><p><b>ハル</b> · 「掛けて残して、掛けて足す！ 10番目でも 0.567 も残っていますね。」</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>日常でいえば</b>通帳の残高と同じです。毎月、残高の一部だけ使い（忘却ゲート）、給料の一部だけ入れ（入力ゲート）、人には必要な分だけ見せます（出力ゲート）。残高は毎月上書きされず、つながっていきます。</div>
+    <div><b>現場では</b>設備の残存寿命予測、電力・物流の需要予測、音声認識、金融の時系列分析に使われてきました。データが非常に多く長さもとても長い場合は、09 Transformer と比べてみるのがよいです。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>実験 — 記憶コンベアの比較台</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>박사</b>첫 순서에 적은 기억이 열두 번째 순서까지 얼마나 남는지, 03 RNN과 나란히 비교해 봅시다.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="56" height="56"><p><b>アバボット</b>忘却ゲートは数字が大きいほどよく忘れるんです！ 1に上げればきれいさっぱり忘れます！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ" width="56" height="56"><p><b>ショウジョウバエ</b>名前だけで判断したんじゃないの？ 怪しいね。fₜ を1に上げて、茶色の棒がどうなるか見て。</p></div>
+    <div class="line me"><img src="assets/img/chars/moa_e07.webp" alt="モア" width="56" height="56"><p><b>モア</b>茶色は LSTM の長い記憶、灰色は 03 RNN のメモ（wₕ = 0.5）です。数字は私が読み上げますね。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">memory_conveyor.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="f4">忘却ゲート fₜ（残す割合） <span class="val" data-for="f4" data-d="2"></span></label><input type="range" id="f4" min="0" max="1" step="0.01" value="0.95">
+        <label for="c4">最初のステップに書いた内容 i₁·C̃₁ <span class="val" data-for="c4" data-d="2"></span></label><input type="range" id="c4" min="0" max="1" step="0.05" value="0.9">
+        <label for="o4">出力ゲート oₜ <span class="val" data-for="o4" data-d="2"></span></label><input type="range" id="o4" min="0" max="1" step="0.05" value="1">
+        <label><input type="checkbox" id="kick4"> 7番目のステップで「部品交換」— そのステップだけ fₜ = 0</label>
+        <button class="btn ghost" id="reset4" type="button">初期値に戻す</button>
+      </div>
+      <div>
+        <svg id="plot4" viewBox="0 0 540 280" role="img" aria-label="LSTM 長い記憶と RNN メモのステップ別比較棒グラフ"></svg>
+        <div class="readout" id="out4" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>모아의 보고</b> · 처음 값(fₜ = 0.95, 첫 내용 0.9)에서 긴 기억은 0.900 → 0.855 → 0.812 … 열 번째 0.567, 열두 번째 0.512로 천천히 줄어요. 같은 자리의 03 RNN 메모는 0.0014(열 번째)예요. fₜ를 1로 올리면 기억은 <b>하나도 줄지 않아요</b>.</p>
+    <p><b>博士の解釈</b> · アバボットの言葉とは逆に、忘却ゲートの値1は「全部残す」です。名前に惑わされず、式（fₜ × 古い記憶）を見ればすぐ分かります。「部品交換」をオンにすると、そのステップで記憶が0になりますが、これが扉があることで得られる利点です。必要なときはきれいに消すこともできます。実際の学習では、これらの扉の値を人が決めるのではなく、データから学びます。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI判断コーナー — この答え、信じてもいい？</h2>
+  <div class="judge">
+    <h3>AIアシスタントはこう答えました</h3>
+    <div class="ai-out">Q. 学習済みの LSTM の忘却ゲートの値を見ると、ほとんどが 0.98 付近でした。どういう意味ですか？
+A. 忘却ゲートの値が大きいということは、モデルが古い情報をほとんど忘れているという意味です。長い記憶はほぼ使われていないので、単純な RNN に替えることをおすすめします。</div>
+    <p>どこがおかしいでしょうか？</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="0.98은 0~1 범위 안이라 이상한 값이 아니에요.">0.98は出ない値である</button>
+      <button data-k="b" data-why="게이트 값을 직접 볼 수는 있어요. 문제는 해석 방향이에요.">ゲートの値は見えない</button>
+      <button data-k="c">解釈が逆です。忘却ゲートは「残す割合」なので、0.98は古い記憶を98%残すという意味で、むしろ長い記憶をよく使っているサインです</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 이름(망각)과 실제 계산(곱해서 남기기)이 반대로 느껴지는 대표적인 함정이에요. AI의 해석은 식에 숫자를 직접 넣어 확인해 보세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>この設計の限界 → 次の図面へ</h2>
+  <div class="limit"><b>限界 1 · 部品が多い</b> — 扉3つと候補1つ、4つの箱にそれぞれ重みがあるため、03 RNN より部品が約4倍です。学習が遅く、データもたくさん必要です。扉を2つに減らしたのが <a href="05_gru.html">05 GRU</a> です。<br>
+    <b>限界 2 · 依然として順番に計算</b> — ステップを1つずつ計算しなければならず、長いデータの同時計算が難しいです（<a href="09_transformer.html">09 Transformer</a> が解いた問題）。<br>
+    <b>限界 3 · 消失を「なくす」わけではない</b> — fₜ が1より小さいと、非常に遠い過去は依然として減ります。大きく緩和するだけです。</div>
+  <div class="recap"><b>まとめ</b> · LSTM は長い記憶コンベア（セル状態）を置き、忘却・入力・出力の3つの扉が0〜1の値で「捨てる・書く・見せる」を決めます。記憶は掛け算1回と足し算1回だけでつながるので、長く生き残ります。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>理解度クイズ</h2>
+  <div class="quiz"><p class="qq">Q1. 忘却ゲート fₜ = 1 なら古い記憶は？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="0이 되는 건 fₜ = 0일 때예요.">全部消える</button><button data-k="b">そのまま残る</button><button data-k="c" data-why="곱하기 1이니 반이 되지 않아요.">半分残る</button></div>
+    <p class="feedback" data-ok="맞아요. 1 × 옛 기억 = 옛 기억 그대로."></p></div>
+  <div class="quiz"><p class="qq">Q2. Cₜ₋₁ = 0.8、fₜ = 0.9、iₜ = 0.5、C̃ₜ = 0.6 のとき Cₜ は？</p>
+    <div class="choices" data-answer="a"><button data-k="a">1.02</button><button data-k="b" data-why="0.72만 계산하고 새 내용(0.5×0.6)을 더하지 않았어요.">0.72</button><button data-k="c" data-why="곱하기 대신 모두 더하면 이 값이 나와요.">2.8</button></div>
+    <p class="feedback" data-ok="맞아요. 0.9×0.8 + 0.5×0.6 = 1.02."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>監修メモ — 参考資料と異なる箇所</h2>
+  <div class="memo">参考インフォグラフィックの LSTM の項は「標準 RNN の勾配消失問題を<span class="redpen">克服する（overcomes）</span>」と書いています。<b>原資料のこの表現を、このページでは「大きく緩和する」に変えます。</b>忘却ゲートが1より小さいと、非常に遠い過去の信号は依然として減るためです。その他の構造図やゲートの説明は原資料と同じです。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, L=12;
+  function draw(){
+    var f=+$('#f4').value, c0=+$('#c4').value, o=+$('#o4').value, kick=$('#kick4').checked, C=[], H=[], R=[], c=0, h=0;
+    for(var t=0;t<L;t++){var ft=(kick&&t===6)?0:f; c=(t===0)?c0:ft*c; C.push(c); H.push(o*BP.tanh(c)); h=BP.tanh(0.5*h+(t===0?1:0)); R.push(h)}
+    var s=$('#plot4');while(s.firstChild)s.removeChild(s.firstChild);
+    var bw=480/L, base=230;
+    s.appendChild(BP.svg('line',{x1:40,y1:base,x2:530,y2:base,stroke:'#1E2F5C'}));
+    s.appendChild(BP.svg('text',{x:40,y:20,'font-size':13,fill:'#B47B32'},'■ LSTM 長い記憶 Cₜ'));
+    s.appendChild(BP.svg('text',{x:200,y:20,'font-size':13,fill:'#999'},'■ 03 RNN メモ (wₕ=0.5)'));
+    for(t=0;t<L;t++){var x0=44+t*bw;
+      s.appendChild(BP.svg('rect',{x:x0,y:base-190*C[t],width:bw*0.42,height:190*C[t],fill:'#B47B32'}));
+      s.appendChild(BP.svg('rect',{x:x0+bw*0.45,y:base-190*R[t],width:bw*0.42,height:190*R[t],fill:'#bbb'}));
+      s.appendChild(BP.svg('text',{x:x0+bw*0.25,y:base+18,'font-size':12,fill:'#1E2F5C'},(t+1)+''));}
+    if(kick)s.appendChild(BP.svg('text',{x:44+6*bw-6,y:base-8,'font-size':12,fill:'#d9443a'},'交換'));
+    $('#out4').innerHTML='<b>LSTM 長い記憶</b> 1番目 '+BP.fmt(C[0],3)+' → 10番目 <b>'+BP.fmt(C[9],3)+'</b> → 12번째 '+BP.fmt(C[11],3)+
+      '<br><b>取り出したメモ hₜ</b> 10番目 '+BP.fmt(H[9],3)+' (出力ゲート '+BP.fmt(o,2)+')'+
+      '<br><b>03 RNN メモ</b> 10番目 '+BP.fmt(R[9],4)+(f>=0.999&&!kick?'<br>fₜ = 1: 記憶がまったく減りません。「忘却ゲート1 = 全部残す」':'');
+  }
+  ['f4','c4','o4','kick4'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset4').addEventListener('click',function(){$('#f4').value=0.95;$('#c4').value=0.9;$('#o4').value=1;$('#kick4').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>他の図面を開く</h2>
+  <div class="pnav"><a href="03_rnn.html"><small>← 前の図面 DL-03</small>RNN · 再帰型ニューラルネットワーク</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="05_gru.html"><small>次の図面 DL-05 →</small>GRU · ゲート付き再帰ユニット</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、手法、生物学的対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を確認し、「説明を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの結合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "04_lstm", "nodes": [{"id": "lab:method/lstm", "type": "Method", "label": {"ko": "LSTM", "en": "Long short-term memory"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.", "ja": "セル状態と扉3つ（忘却・入力・出力）で長い記憶を守る RNN の変形。"}, "page": "04_lstm"}, {"id": "lab:concept/cell-state", "type": "Concept", "label": {"ko": "셀 상태", "en": "Cell state", "ja": "セル状態"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.", "ja": "時点に沿って流れる長い記憶。掛け算（忘却）と足し算（新しい内容）でだけ変わる。"}, "page": "04_lstm"}, {"id": "lab:concept/gate", "type": "Concept", "label": {"ko": "게이트", "en": "Gate", "ja": "ゲート"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.", "ja": "0〜1の値（シグモイド）で情報をどれだけ通すかを決める扉。"}, "page": "04_lstm"}, {"id": "lab:concept/forget-gate", "type": "Concept", "label": {"ko": "망각 게이트", "en": "Forget gate", "ja": "忘却ゲート"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.", "ja": "古い記憶をどれだけ残すかを決める扉。1に近いと維持。"}, "page": "04_lstm"}, {"id": "lab:method/rnn", "type": "Method", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "03 도면.", "ja": "03 図面。"}}, {"id": "lab:limit/vanishing-gradient", "type": "Limitation", "label": {"ko": "기울기 소실", "en": "Vanishing gradient", "ja": "勾配消失"}, "page": "04_lstm", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.", "ja": "遠い過去の影響が掛け算を重ねるうちに0に近づき、学習できなくなる問題。"}}], "edges": [{"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:specialCaseOf", "o": "lab:method/rnn", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/cell-state", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/lstm", "p": "lab:uses", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/forget-gate", "p": "lab:broader", "o": "lab:concept/gate", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:limit/vanishing-gradient", "p": "lab:addressedBy", "o": "lab:method/lstm", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-04 장단기 기억 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/lstm"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/hochreiter1997"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/lstm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"Long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 문 세 개(망각·입력·출력)로 긴 기억을 지키는 RNN 변형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"},{"@id":"lab:method/rnn"}],"lab:specialCaseOf":[{"@id":"lab:method/rnn"}],"lab:uses":[{"@id":"lab:concept/cell-state"},{"@id":"lab:concept/gate"}]},{"@id":"lab:concept/cell-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀 상태","@language":"ko"},{"@value":"Cell state","@language":"en"}],"skos:definition":[{"@value":"시점을 따라 흐르는 긴 기억. 곱하기(망각)와 더하기(새 내용)로만 바뀐다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#math"},{"@id":"lab:concept/gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"게이트","@language":"ko"},{"@value":"Gate","@language":"en"}],"skos:definition":[{"@value":"0~1 사이 값(시그모이드)으로 정보를 얼마나 통과시킬지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec"},{"@id":"lab:concept/forget-gate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"망각 게이트","@language":"ko"},{"@value":"Forget gate","@language":"en"}],"skos:definition":[{"@value":"옛 기억을 얼마나 남길지 정하는 문. 1에 가까우면 유지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"04_lstm","lab:anchor":"#spec","lab:broader":[{"@id":"lab:concept/gate"}],"skos:broader":[{"@id":"lab:concept/gate"}]},{"@id":"lab:method/rnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"skos:definition":[{"@value":"03 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit"},{"@id":"lab:limit/vanishing-gradient","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"기울기 소실","@language":"ko"},{"@value":"Vanishing gradient","@language":"en"}],"skos:definition":[{"@value":"먼 과거의 영향이 곱셈을 거듭하며 0에 가까워져 학습이 안 되는 문제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"04_lstm","lab:anchor":"#limit","lab:addressedBy":[{"@id":"lab:method/lstm"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"hochreiter1997","type":"article-journal","title":"Long short-term memory","author":[{"family":"Hochreiter","given":"Sepp"},{"family":"Schmidhuber","given":"Jürgen"}],"container-title":"Neural Computation","volume":"9","issue":"8","page":"1735-1780","issued":{"date-parts":[[1997]]},"DOI":"10.1162/neco.1997.9.8.1735","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-04 長短期記憶ニューラルネットワーク設計図面", "number": "04", "series": "ディープラーニング設計図研究室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/lstm"], "basedOn": ["hochreiter1997", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/04_lstm.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "アン・サンソン（2026）. DL-04 長短期記憶ニューラルネットワーク設計図面. ディープラーニング設計図面研究室 01 v1.0.", "title_ko": "DL-04 장단기 기억 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-04 장단기 기억 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ja"], "translationOf": "04_lstm.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>執筆 · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>キャラクター：助手ハル · インターンのモア · インターンのシア · ショウジョウバエ研究員 · アバボット · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> ピクセルアートキャラクターパック。図面の絵はこのリポジトリで新たに描きました。</p>
+    <p>参考資料：「9 Deep Learning Algorithms Every Engineer Should Know」インフォグラフィック10枚（作成者の表記なし）。内容のみ参考にし、絵と文は新たに作り、誤りは直しました（<a href="10_review.html#errata">監修意見書</a>）。</p>
+    <p>リポジトリ：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "09_transformer.html", "en": "09_transformer.en.html", "zh": "09_transformer.zh.html", "ja": "09_transformer.ja.html", "uz": "09_transformer.uz.html", "ru": "09_transformer.ru.html", "vi": "09_transformer.vi.html"}, "cur": "en", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-09 Transformer — Transformer design sheet | Deep Learning Design Sheet Lab 01</title>
+<meta name="description" content="Instead of reading in order, it computes at once how much every word should attend to every other word (attention). The basic design of today's AI.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-09 Transformer — Transformer design sheet | Deep Learning Design Sheet Lab 01">
+<meta property="og:description" content="Instead of reading in order, it computes at once how much every word should attend to every other word (attention). The basic design of today's AI.">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_09.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.en.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-09 Transformer design sheet">
+<meta name="dc.title" content="DL-09 Transformer design sheet">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Deep Learning Design Drawing Lab 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="09_transformer.html"><link rel="alternate" hreflang="en" href="09_transformer.en.html"><link rel="alternate" hreflang="zh-CN" href="09_transformer.zh.html"><link rel="alternate" hreflang="ja" href="09_transformer.ja.html"><link rel="alternate" hreflang="uz" href="09_transformer.uz.html"><link rel="alternate" hreflang="ru" href="09_transformer.ru.html"><link rel="alternate" hreflang="vi" href="09_transformer.vi.html"><link rel="alternate" hreflang="x-default" href="09_transformer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" aria-label="Drawing list"><div class="wrap"><a class="home" href="index.html">DL Design Sheet Lab</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html" class="here" aria-current="page">09 Transformer</a><a href="10_review.html">10 Review</a><a href="practice/index.html">Practice Room</a></div></nav>
+<header class="cover" id="cover" data-img="cover_09"><picture><img src="assets/img/covers/cover_09.webp" width="1600" height="900" alt="Pixel art of Haru at a cork board where blank cards are linked by colored threads of different thickness, pointing at one card, with the Doctor, the Fruit Fly Researcher, and AbaBot looking on together" fetchpriority="high" decoding="async"></picture><span class="cover-chip">Deep Learning Design Sheet Lab 01 · DL-09</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-09_Transformer.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-09_Transformer.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="Pixel-art portrait of assistant Haru, index finger raised as if explaining" width="192" height="192"></div>
+        <div>
+          <h1>TRANSFORMER</h1>
+          <div class="sub">A design sheet where every word sees every other word at once</div>
+          <p class="by">DL-09 · Transformer · Drawn by assistant Haru</p>
+          <span class="motto pix">Who to look at, and how much, is decided by scores.</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="Title block">
+        <tr><th>Drawing number</th><td>DL-09</td><th>Series</th><td>Basic structure series (Haru's area)</td></tr>
+        <tr><th>Drawn by</th><td>Assistant Haru</td><th>Reviewed by</th><td>Fruit Fly Researcher · AbaBot (<a href="10_review.html">10 review drawing</a>)</td></tr>
+        <tr><th>Model</th><td>Transformer</td><th>Date · edition</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>For first-time readers — this drawing in three lines</h2>
+  <p class="lead">This is Haru's third and final sheet. Moa's order-and-memory sheets (03–05) read one word at a time, but this sheet lays out the whole sentence at once and looks at it all together.</p>
+  <div class="three">
+    <div><b>What</b> Every word in the sentence assigns a score for "how much to attend" to every other word, and mixes information in those proportions (self-attention).</div>
+    <div><b>Why it matters</b> It sees relationships between distant words all at once, and computes all words simultaneously, so training is fast. It is the basic design of today's large language models (such as GPT).</div>
+    <div><b>On the job</b> Used in nearly every text task: translation, summarization, document question answering, customer inquiry classification, and coding assistance.</div>
+  </div>
+  <p class="nocode">You don't need code or equations. Just follow three moves: score → proportion → mix.</p>
+  <details><summary>Glossary of English abbreviations in this drawing</summary>
+    <dl class="abbr">
+      <dt>Q · K · V</dt><dd>Query · Key · Value. A picture of looking up a key with a question in a library and retrieving the content</dd>
+      <dt>Softmax</dt><dd>Softmax. A function that turns several scores into proportions that sum to 1</dd>
+      <dt>FFN</dt><dd>Feed-Forward Network. The layer from the 01 FNN sheet, applied once to each word separately</dd>
+      <dt>Add &amp; Norm</dt><dd>Parts that add the original values through a shortcut (residual connection) and align the scale (layer normalization)</dd>
+      <dt>GPT · BERT</dt><dd>Representative language models built with transformers. GPT uses only the decoder; BERT uses only the encoder</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>The people who pass this drawing along</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="Assistant Haru" width="84" height="84"><b>Assistant Haru</b> author of this drawing<br><span class="tag">Design · presents numbers</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="Intern Moa" width="84" height="84"><b>Intern Moa</b> asks for the formulas<br><span class="tag">Questions</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="Doctor" width="84" height="84"><b>Doctor</b> field questions and interpretation<br><span class="tag">Teaching · verdicts</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly Researcher" width="84" height="84"><b>Fruit Fly Researcher</b> suspicious of anything big and complicated<br><span class="tag">Review</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="84" height="84"><b>AbaBot</b> loves big numbers<br><span class="tag">Review</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Haru</b>My last sheet is the design used most these days. It looks complex with many boxes, but only one part is actually new: <b>"decide who to look at, and how much, by scores"</b>. The rest are parts you saw on sheet 01.</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>Overall structure — SHEET 9</h2>
+  <p class="lead">The left tower (encoder) reads the input sentence, and the right tower (decoder) writes the answer one word at a time. Both towers stack the same layer N times.</p>
+  <div class="dwg scroll-x"><span class="stamp">Drawn · Haru</span>
+    <svg viewBox="0 0 900 520" role="img" aria-labelledby="d9t">
+      <title id="d9t">Overall transformer structure: input tokens plus position information pass through the encoder (self-attention, FFN) N times, then the decoder (masked self-attention, cross-attention, FFN) N times, and softmax gives the next-word probabilities.</title>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#d8efd9"><rect x="80" y="460" width="60" height="30"/><rect x="146" y="460" width="60" height="30"/><rect x="212" y="460" width="60" height="30"/><rect x="278" y="460" width="60" height="30"/></g>
+      <g font-size="14" fill="#1E2F5C"><text x="98" y="481">x₁</text><text x="164" y="481">x₂</text><text x="230" y="481">x₃</text><text x="296" y="481">…</text><text x="12" y="470">① Input</text><text x="12" y="486">tokens</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="#fff"><circle cx="210" cy="424" r="16"/></g><text x="203" y="430" font-size="18" fill="#1E2F5C">+</text>
+      <text x="236" y="430" font-size="13" fill="#2f5fa8">② Add position information</text>
+      <path d="M210 458 V442" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 인코더 -->
+      <rect x="100" y="150" width="220" height="250" rx="10" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <text x="112" y="140" font-size="15" fill="#2e8b57">Encoder × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="120" y="330" width="180" height="50" fill="#f6c6cf"/><rect x="120" y="290" width="180" height="28" fill="#fbecc0"/><rect x="120" y="220" width="180" height="50" fill="#dbe7fb"/><rect x="120" y="180" width="180" height="28" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="210" y="352">③ Self-attention</text><text x="210" y="370" font-size="12">(multi-head)</text><text x="210" y="309">Add &amp; normalize</text><text x="210" y="250">④ FFN</text><text x="210" y="199">Add &amp; normalize</text></g>
+      <path d="M210 408 V384" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 디코더 -->
+      <rect x="520" y="100" width="240" height="320" rx="10" fill="#fff4f5" stroke="#D9707E" stroke-width="3"/>
+      <text x="532" y="90" font-size="15" fill="#D9707E">Decoder × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="540" y="350" width="200" height="48" fill="#f6c6cf"/><rect x="540" y="314" width="200" height="26" fill="#fbecc0"/><rect x="540" y="250" width="200" height="48" fill="#e6dcf5"/><rect x="540" y="214" width="200" height="26" fill="#fbecc0"/><rect x="540" y="160" width="200" height="40" fill="#dbe7fb"/><rect x="540" y="124" width="200" height="26" fill="#fbecc0"/></g>
+      <g font-size="13" fill="#1E2F5C" text-anchor="middle"><text x="640" y="371">⑤ Masked self-attention</text><text x="640" y="388" font-size="11">(can't see later words)</text><text x="640" y="332">Add &amp; normalize</text><text x="640" y="272">⑥ Cross-attention</text><text x="640" y="289" font-size="11">(refers to encoder output)</text><text x="640" y="232">Add &amp; normalize</text><text x="640" y="185">FFN</text><text x="640" y="142">Add &amp; normalize</text></g>
+      <path d="M320 260 H500 V274 H536" fill="none" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ar9)"/>
+      <text x="360" y="252" font-size="13" fill="#2e8b57">Passes on what was read</text>
+      <!-- 디코더 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#f6c6cf"><rect x="540" y="450" width="56" height="30"/><rect x="600" y="450" width="56" height="30"/><rect x="660" y="450" width="56" height="30"/></g>
+      <g font-size="13" fill="#1E2F5C"><text x="552" y="470">&lt;s&gt;</text><text x="616" y="470">y₁</text><text x="676" y="470">y₂</text><text x="726" y="470">…</text><text x="560" y="506">words already written</text></g>
+      <path d="M640 448 V402" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 출력 -->
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="580" y="40" width="120" height="30" fill="#fff"/></g>
+      <text x="598" y="60" font-size="14" fill="#1E2F5C">⑦ Softmax</text>
+      <path d="M640 98 V74" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <path d="M700 55 H780" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <text x="788" y="52" font-size="13" fill="#1E2F5C">next word</text><text x="788" y="68" font-size="13" fill="#1E2F5C">probability</text>
+      <!-- 지름길 표시 -->
+      <path d="M110 384 C 96 360, 96 320, 116 304" fill="none" stroke="#2f5fa8" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="22" y="330" font-size="12" fill="#2f5fa8">shortcut</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">The dashed "shortcut" is the path that adds the value from before attention straight through (residual connection). It keeps training from collapsing even when layers are stacked deep. GPT-style models now use only the right tower (decoder) and drop ⑥ cross-attention.</p>
+  <div class="review30"><b>30-second recap · Ratios</b> With scores 2, 1, 1, "make them sum to 1" gives 0.5, 0.25, 0.25. Softmax does the same job, but first raises e (about 2.718) to the power of each score, so large scores grow even larger, and then takes the ratios.</div>
+  <p><b>Where this sits on the sheet</b> · <a href="03_rnn.html">03 RNN</a> and <a href="04_lstm.html">04 LSTM</a> (read in order, taking notes) → this sheet (look at everything at once and mix by scores). The parts reuse the layers from <a href="01_fnn.html">01 FNN</a> as they are.</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>Parts list — the path one sentence takes</h2>
+  <p class="lead">Numbered ① to ⑦ in the order on the sheet. The gray line is what Haru says to the customer-inquiry summary team on site.</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>Tokens → number vectors</h3><p>The sentence is cut into word pieces (tokens), and each piece becomes a vector of numbers (embedding). Pieces with similar meanings end up with similar vectors.</p>
+      <p class="say">"'delivery' and 'courier' have vectors that sit close together."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#2f5fa8"/><rect x="2" y="7" width="12" height="2" fill="#2f5fa8"/></svg></div>
+      <div><h3><span>②</span>Add position information</h3><p>Looking at everything at once loses "which word number this is". So a different vector is added at each position to stamp the order in.</p>
+      <p class="say">"Without this, 'refund after reorder' and 'reorder after refund' look the same."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="4" fill="#6E5BA8"/><rect x="6" y="2" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="2" width="4" height="4" fill="#efeaf8"/><rect x="2" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="6" y="6" width="4" height="4" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="2" y="10" width="4" height="4" fill="#efeaf8"/><rect x="6" y="10" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="10" width="4" height="4" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>③</span>Self-attention — scores → ratios → mixing</h3><p>Each word gets three vectors: a query (Q), a label (K), and content (V). Multiply your query by each other word's label to get <b>scores</b>, turn them into <b>ratios</b> with softmax, then <b>mix</b> the contents by those ratios to build a new vector. Running this several times in parallel (several heads) is multi-head attention.</p>
+      <p class="say">"In 'fixed it', 'it' gives a high score to 'conveyor' from earlier."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="7" width="6" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>FFN — think once per word</h3><p>The mixed result passes through the layer from 01 FNN separately for each word. If attention is "who to talk to", the FFN is "organize what you heard by yourself".</p>
+      <p class="say">"The same FFN is used at every word position."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fff4f5" stroke="#D9707E"/><rect x="9" y="3" width="5" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>Masked self-attention — no peeking ahead</h3><p>When writing an answer, later words not yet written are hidden (a mask). That way it never sees the correct answer ahead of time during the test.</p>
+      <p class="say">"When writing the third word, only the first and second words are visible."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="5" height="6" fill="#eef8ef" stroke="#2e8b57"/><rect x="10" y="5" width="5" height="6" fill="#fff4f5" stroke="#D9707E"/><rect x="6" y="7" width="4" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑥</span>Cross-attention — writing while consulting the source</h3><p>The decoder's query (Q) searches the encoder's labels (K) and contents (V) for the source text and mixes them. It is the part that decides which source words to look at while translating.</p>
+      <p class="say">"When writing 'refund', it looks hard at 'want my money back' in the source."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="2" height="4" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="10" fill="#D9707E"/><rect x="8" y="8" width="2" height="6" fill="#1E2F5C"/><rect x="11" y="11" width="2" height="3" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑦</span>Softmax — next-word probabilities</h3><p>Finally, every word in the vocabulary gets a score, which is turned into probabilities to pick the next word. The chosen word is appended to the input and the loop repeats.</p>
+      <p class="say">"'refund' 0.61, 'exchange' 0.22… pick the highest, or pick with a little randomness."</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>Why this design — a colleague explains the formulas</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">Doctor</b>Say a customer inquiry has five paragraphs, and "that product" in the last paragraph refers to the model name in the first. With a device that passes notes one word at a time, how much of the note is still left by then?</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>Why this design</h3>
+      <ol>
+        <li><b>The problem</b> · In long text, the relation between words far apart decides the meaning.</li>
+        <li><b>Limits of the previous method</b> · <a href="03_rnn.html">RNN</a> and <a href="04_lstm.html">LSTM</a> read one word at a time, so ① the influence of distant words fades as it passes through the note many times, and ② you must read the earlier words before computing the next, which makes parallel computation hard.</li>
+        <li><b>The fix</b> · Compute the scores for every pair of words at once. The first and last words connect directly, and one matrix multiplication computes everything in parallel.</li>
+      </ol>
+      <p class="easy"><b>Put simply</b> · Instead of a game of telephone (RNN), everyone meets in one room and looks straight at whoever they need to hear.</p>
+      <p class="calm">Q, K, and V all appear together, which can feel unfamiliar. At first, remembering the three words "scores → ratios → mixing" is enough.</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>Moa</b> · "Q times K transposed, divided by root d… that's five symbols in one line. Please read them one at a time!"</p></div>
+      <p class="school">In school-math terms · Dot product of two vectors (multiply same positions and add) + exponential + ratio</p>
+      <div class="formula">Attention = softmax( Q·Kᵀ ÷ √d<sub>k</sub> ) × V</div>
+      <table class="pieces"><tr><th>Piece</th><th>How to read it</th></tr>
+        <tr><td>Q·Kᵀ</td><td>"Q K transpose." Scores made by multiplying your query and each word's label position by position and adding. The more similar the direction, the bigger.</td></tr>
+        <tr><td>√d<sub>k</sub></td><td>"Root d k." The square root of the number of label values. Dividing keeps scores from getting so big that one word takes everything.</td></tr>
+        <tr><td>softmax</td><td>Turn the scores into ratios that sum to 1</td></tr>
+        <tr><td>× V</td><td>Mix each word's content by those ratios</td></tr>
+      </table>
+      <div class="calc"><b class="t">Try it with numbers (three words, two-number vectors)</b>
+        <ol><li>Query q = (1, 0). Labels k₁ = (1, 0), k₂ = (0, 1), k₃ = (1, 1). d<sub>k</sub> = 2</li>
+          <li>Scores = q·k ÷ √2 → 1÷1.414 = <b>0.707</b>, 0÷1.414 = <b>0</b>, 1÷1.414 = <b>0.707</b></li>
+          <li>e<sup>0.707</sup> ≈ 2.028, e<sup>0</sup> = 1 → sum 2.028 + 1 + 2.028 = 5.056</li>
+          <li>Ratios = 2.028÷5.056 ≈ <b>0.401</b>, 1÷5.056 ≈ <b>0.198</b>, <b>0.401</b> (sum 1.000)</li>
+          <li>Content V = taken as equal to the labels, mixed result = 0.401×(1,0) + 0.198×(0,1) + 0.401×(1,1) ≈ <b>(0.802, 0.599)</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>Moa</b> · "Words 1 and 3, whose direction matches the query, get 40% each, and word 2 gets 20%. Scores → ratios → mixing, got it!"</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>In everyday terms</b>When you tidy meeting notes and hit a "that", it's like scanning the whole discussion and highlighting heavily the things "that" could point to, and lightly the unrelated ones. How heavy the highlight is — that's the ratio.</div>
+    <div><b>On the shop floor</b>Used for summarizing and sorting customer inquiries, answering after searching internal documents, translation, meeting notes, and code assistance. Cut an image into pieces and feed them in (vision Transformer) for photo judgment; add sound and it works for speech recognition too.</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>Lab — attention score board</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="Doctor" width="56" height="56"><p><b>Doctor</b>What happens to the ratios if you don't divide the scores by √d? Let's check whether the numbers look reasonable.</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="AbaBot" width="56" height="56"><p><b>AbaBot</b>Dividing is a loss! Scores are better the bigger they are! Maximize the query vector, maximize!</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="Fruit Fly" width="56" height="56"><p><b>Fruit Fly</b>Maximize? Suspicious. Try making the query bigger. Don't the ratios just collapse onto one word?</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b>The bar length is the ratio. I'll also check for you that the three bars always add to 1.</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">attention_board.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="q1">First number of query q <span class="val" data-for="q1" data-d="1"></span></label><input type="range" id="q1" min="-4" max="4" step="0.1" value="1">
+        <label for="q2">Second number of query q <span class="val" data-for="q2" data-d="1"></span></label><input type="range" id="q2" min="-4" max="4" step="0.1" value="0">
+        <label><input type="checkbox" id="sc9" checked> Divide by √d<sub>k</sub> (= √2)</label>
+        <label><input type="checkbox" id="mk9"> Masking: from the 2nd word's position the query can't see the 3rd</label>
+        <button class="btn ghost" id="reset9" type="button">Reset to initial values</button>
+        <p style="font-size:14px;color:var(--mute);margin-top:10px">Labels: ① temperature (1, 0) · ② line (0, 1) · ③ overheating (1, 1)</p>
+      </div>
+      <div>
+        <svg id="plot9" viewBox="0 0 520 250" role="img" aria-label="Attention ratio bars for the three words"></svg>
+        <div class="readout" id="out9" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Haru's report</b> · At the original query q = (1, 0), the ratios are 0.401 · 0.198 · 0.401, matching the hand calculation. If q is raised to (4, 0) and division is turned off, the scores become 4, 0, 4 and the ratios change to 0.495 · 0.009 · 0.495. Word ② drops to nearly 0.</p>
+    <p><b>Doctor's reading</b> · As the scores grow, softmax tilts toward the largest one. When it tilts, almost no information from the other words gets mixed in, and the gradient signal used to learn gets small too. That is why we divide by √d to keep the score size in check. Also try turning the mask on and see ③'s ratio become exactly 0. It's the device that stops the answer side from peeking at what comes after.</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI judgment corner — can we trust this answer?</h2>
+  <div class="judge">
+    <h3>The AI assistant answered like this</h3>
+    <div class="ai-out">Q. In a Transformer, what changes if you remove position information (positional encoding)?
+A. Hardly anything. Self-attention looks at all words at once, so it can naturally tell order. It still distinguishes "the dog bit the man" from "the man bit the dog".</div>
+    <p>What's wrong here?</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">Seeing everything at once means it does not "know" order. Without position information, swapping word positions gives the same scores, so the two sentences are hard to tell apart.</button>
+      <button data-k="b" data-why="단어가 많고 적음은 이 문제와 상관이 없어요. 단어 세 개짜리 문장에서도 순서를 잃어요.">It only distinguishes order when there are few words.</button>
+      <button data-k="c" data-why="FFN은 단어마다 따로 계산하므로 순서 정보를 만들어 주지 못해요.">The FFN tells the order, so position information is not needed.</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 점수는 '어떤 단어끼리'만 보고 '몇 번째인지'는 보지 않아요. 그래서 ② 위치 정보를 더하는 부품이 꼭 필요해요. AI가 '자연스럽게'라고 말할 때는 근거가 무엇인지 되묻는 습관을 들이세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>Limits of this design → to the review sheet</h2>
+  <div class="limit"><b>Limit 1 · Computation grows with the square of length</b> — With n words there are n×n scores. Double the text and the score computation becomes four times as large. Very long documents are split or handled with variants that cut the computation.<br>
+    <b>Limit 2 · Needs lots of data and compute</b> — Training from scratch on small data can even do worse than a small model. Usually you take a large pretrained model and fine-tune it.<br>
+    <b>Limit 3 · Plausible but wrong answers</b> — Since it chains next-word probabilities, it writes sentences that sound natural even when they are not true. Results need checking against the source.</div>
+  <div class="recap"><b>Summary</b> · A Transformer is a design where words with position information added look at each other through self-attention (scores → ratios → mixing), each one is tidied by an FFN, and these layers are stacked N times. The review that gathers the nine sheets into one continues on <a href="10_review.html">10 Review sheet</a>.</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>Check quiz</h2>
+  <div class="quiz"><p class="qq">Q1. Which order lists the three actions of self-attention correctly?</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="섞는 것은 비율을 구한 다음이에요.">Mixing → scores → ratios</button><button data-k="b">Scores → ratios → mixing</button><button data-k="c" data-why="점수가 있어야 비율을 낼 수 있어요.">Ratios → scores → mixing</button></div>
+    <p class="feedback" data-ok="맞아요. Q·K로 점수, 소프트맥스로 비율, V를 섞기."></p></div>
+  <div class="quiz"><p class="qq">Q2. Why hide (mask) later words in the decoder that writes answers?</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="가리면 계산은 거의 줄지 않아요. 목적은 다른 데 있어요.">To reduce computation</button><button data-k="b" data-why="위치 정보는 ② 부품이 맡아요.">To tell the order</button><button data-k="c">So it cannot peek at correct words not yet written</button></div>
+    <p class="feedback" data-ok="맞아요. 학습 때 정답을 훔쳐보면 실제로 쓸 때는 못 쓰는 모델이 돼요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>Editor's note — where this differs from the reference material</h2>
+  <div class="memo">I found no values to fix in the Transformer section of the reference infographic. One part was supplemented. The source's structure diagram follows the encoder-decoder form of the 2017 original paper. <b>On this page we added: 'Modern GPT-style models use only the decoder and drop cross-attention.'</b> This was to match the source's list of variants (BERT = encoder only, GPT = decoder only).</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, K=[[1,0],[0,1],[1,1]], NM=['① temperature','② line','③ overheating'];
+  function draw(){
+    var q=[+$('#q1').value,+$('#q2').value], sc=$('#sc9').checked, mk=$('#mk9').checked;
+    var s=K.map(function(k){return (q[0]*k[0]+q[1]*k[1])/(sc?Math.SQRT2:1)});
+    var e=s.map(function(v,i){return (mk&&i===2)?0:Math.exp(v)}), S=e.reduce(function(a,b){return a+b},0), w=e.map(function(v){return v/S});
+    var out=[0,0];w.forEach(function(a,i){out[0]+=a*K[i][0];out[1]+=a*K[i][1]});
+    var g=$('#plot9');while(g.firstChild)g.removeChild(g.firstChild);
+    w.forEach(function(a,i){var y=30+i*70;
+      g.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':15,fill:'#1E2F5C'},NM[i]));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:360,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:Math.max(0,360*a),height:36,fill:(mk&&i===2)?'#ccc':'#D9707E'}));
+      g.appendChild(BP.svg('text',{x:468,y:y+24,'font-size':15,fill:'#1E2F5C'},BP.fmt(a,3)));
+      g.appendChild(BP.svg('text',{x:104,y:y+52,'font-size':12,fill:'#6b6b7a'},'score '+BP.fmt(s[i],3)+((mk&&i===2)?' · masked':'')));
+    });
+    var sum=w.reduce(function(a,b){return a+b},0);
+    $('#out9').innerHTML='<b>Ratio</b> '+w.map(function(a){return BP.fmt(a,3)}).join(' · ')+' (sum '+BP.fmt(sum,3)+')<br><b>Mixed result</b> ('+BP.fmt(out[0],3)+', '+BP.fmt(out[1],3)+')'+
+      (Math.max.apply(null,w)>0.9?'<br>⚠ Over 90% went to one word. Almost no information from the other words gets mixed in.':'');
+  }
+  ['q1','q2','sc9','mk9'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset9').addEventListener('click',function(){$('#q1').value=1;$('#q2').value=0;$('#sc9').checked=true;$('#mk9').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>Open other drawings</h2>
+  <div class="pnav"><a href="08_gan.html"><small>← previous sheet DL-08</small>GAN · Generative Adversarial Network</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="10_review.html"><small>next sheet DL-10 →</small>Review · Overall sheet review</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers in one place the concepts, methods, biological correspondences, claims, and open questions on this page. Search, click an item to see its neighbours, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Downloads the knowledge index with its sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "09_transformer", "nodes": [{"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.", "en": "A structure that processes sequence data with attention alone, without recurrence or convolution."}, "page": "09_transformer"}, {"id": "lab:concept/self-attention", "type": "Concept", "label": {"ko": "셀프 어텐션", "en": "Self-attention"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.", "en": "A computation that scores how much each token in a sentence should attend to every other token, and mixes accordingly."}, "page": "09_transformer"}, {"id": "lab:concept/qkv", "type": "Concept", "label": {"ko": "쿼리·키·밸류", "en": "Query, key, value"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).", "en": "The question being asked (Q), each token's label (K), and the actual content (V)."}, "page": "09_transformer"}, {"id": "lab:concept/positional-encoding", "type": "Concept", "label": {"ko": "위치 인코딩", "en": "Positional encoding"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.", "en": "A device that adds numeric position information back in, since looking at everything at once loses order."}, "page": "09_transformer"}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점수들을 합이 1인 비율로 바꾸는 함수.", "en": "A function that turns a set of scores into ratios that sum to 1."}, "page": "09_transformer"}], "edges": [{"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/qkv", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/softmax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/positional-encoding", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/positional-encoding", "p": "lab:broader", "o": "lab:topic/positional-encoding", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-09 트랜스포머 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/transformer"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/vaswani2017"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}],"lab:uses":[{"@id":"lab:concept/self-attention"},{"@id":"lab:concept/positional-encoding"}]},{"@id":"lab:concept/self-attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"skos:definition":[{"@value":"한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}],"lab:uses":[{"@id":"lab:concept/qkv"},{"@id":"lab:concept/softmax"}]},{"@id":"lab:concept/qkv","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쿼리·키·밸류","@language":"ko"},{"@value":"Query, key, value","@language":"en"}],"skos:definition":[{"@value":"찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"},{"@id":"lab:concept/positional-encoding","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위치 인코딩","@language":"ko"},{"@value":"Positional encoding","@language":"en"}],"skos:definition":[{"@value":"한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/positional-encoding"}],"skos:broader":[{"@id":"lab:topic/positional-encoding"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수들을 합이 1인 비율로 바꾸는 함수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"vaswani2017","type":"paper-conference","title":"Attention is all you need","author":[{"family":"Vaswani","given":"Ashish"},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 30","issued":{"date-parts":[[2017]]},"URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-09 Transformer design sheet", "number": "09", "series": "Deep Learning Design Drawing Lab 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/transformer"], "basedOn": ["vaswani2017", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/09_transformer.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "Ahn Sangsun (2026). DL-09 Transformer design sheet. Deep Learning Design Sheet Lab 01 v1.0.", "title_ko": "DL-09 트랜스포머 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-09 트랜스포머 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["en"], "translationOf": "09_transformer.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p>
+    <p>Characters: assistant Haru · Intern Moa · Intern Sia · Fruit Fly Researcher · AbaBot · Doctor — pixel-art character pack <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>. The drawings were newly made in this repository.</p>
+    <p>Reference: "9 Deep Learning Algorithms Every Engineer Should Know", a 10-panel infographic (no author credited). Only its content was used; the illustrations and sentences are newly made, and errors were corrected (<a href="10_review.html#errata">review opinion note</a>).</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

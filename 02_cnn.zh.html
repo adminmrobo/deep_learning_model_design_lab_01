@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "02_cnn.html", "en": "02_cnn.en.html", "zh": "02_cnn.zh.html", "ja": "02_cnn.ja.html", "uz": "02_cnn.uz.html", "ru": "02_cnn.ru.html", "vi": "02_cnn.vi.html"}, "cur": "zh", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-02 CNN——卷积神经网络设计图纸 | 深度学习设计图纸实验室 01</title>
+<meta name="description" content="将一个小滤波器在图像上滑动，在任何位置寻找相同图案。图像判定的基础设计。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-02 CNN——卷积神经网络设计图纸 | 深度学习设计图纸实验室 01">
+<meta property="og:description" content="将一个小滤波器在图像上滑动，在任何位置寻找相同图案。图像判定的基础设计。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.zh.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-02 卷积神经网络设计图纸">
+<meta name="dc.title" content="DL-02 卷积神经网络设计图纸">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="深度学习设计图纸实验室 01">
+<meta name="dc.source" content="doi:10.1109/5.726791">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="02_cnn.html"><link rel="alternate" hreflang="en" href="02_cnn.en.html"><link rel="alternate" hreflang="zh-CN" href="02_cnn.zh.html"><link rel="alternate" hreflang="ja" href="02_cnn.ja.html"><link rel="alternate" hreflang="uz" href="02_cnn.uz.html"><link rel="alternate" hreflang="ru" href="02_cnn.ru.html"><link rel="alternate" hreflang="vi" href="02_cnn.vi.html"><link rel="alternate" hreflang="x-default" href="02_cnn.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">跳到正文</a>
+<nav class="topnav" aria-label="图纸目录"><div class="wrap"><a class="home" href="index.html">DL 设计图纸实验室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html" class="here" aria-current="page">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html">09 Transformer</a><a href="10_review.html">10 审核</a><a href="practice/index.html">实战练习场</a></div></nav>
+<header class="cover" id="cover" data-img="cover_02"><picture><img src="assets/img/covers/cover_02.webp" width="1600" height="900" alt="助手小夏在灯箱桌上的电池电芯像素照片上推动一个发光的小方框，博士、果蝇研究员、算盘宝在一旁注视的像素风插图" fetchpriority="high" decoding="async"></picture><span class="cover-chip">深度学习设计图纸实验室 01 · DL-02</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-02_CNN.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-02_CNN.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="助手小夏像素风肖像，竖起食指讲解的样子" width="192" height="192"></div>
+        <div>
+          <h1>CNN</h1>
+          <div class="sub">用小放大镜扫过图像的设计图</div>
+          <p class="by">DL-02 · 卷积神经网络（Convolutional Neural Network）· 助手小夏绘制</p>
+          <span class="motto pix">一个放大镜，处处照同样的方式。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="图纸标题栏">
+        <tr><th>图纸编号</th><td>DL-02</td><th>系列</th><td>基础结构系列（小夏负责）</td></tr>
+        <tr><th>绘制</th><td>助手 Haru</td><th>审校</th><td>果蝇研究员 · 算盘宝（<a href="10_review.html">10 审核图纸</a>）</td></tr>
+        <tr><th>模型</th><td>CNN · 卷积神经网络</td><th>日期 · 版本</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初次来访的你——三句话看懂这张图</h2>
+  <p class="lead">这是小夏的第二张图纸。沿用 01 FNN 图纸的部件（相乘后相加、弯折），只是改变了观看图像的方式。</p>
+  <div class="three">
+    <div><b>是什么</b>将 3×3 大小的小数字板（滤波器）在图像上移动，找出边缘、角落等图案位于何处。</div>
+    <div><b>为什么重要</b>同一个滤波器在整张图上重复使用，因此部件数很少，无论图案位于何处都能以相同方式找到。</div>
+    <div><b>在工作中</b>用于工厂的不良照片判定、X 光读片辅助、卖场陈列照片检查等<b>照片与影像</b>工作。</div>
+  </div>
+  <p class="nocode">不懂代码或公式也没关系。在下面的实验台上点击像素，即可直接看到计算过程。</p>
+  <details><summary>本图出现的英文缩写注解</summary>
+    <dl class="abbr">
+      <dt>CNN</dt><dd>Convolutional Neural Network，卷积神经网络。使用滤波器滑动、相乘后相加（卷积）的计算。</dd>
+      <dt>Kernel</dt><dd>卷积核。滤波器的另一种叫法。即 3×3 等小型数字板。</dd>
+      <dt>Pooling</dt><dd>池化。在小区域内只保留一个代表值以缩小尺寸。</dd>
+      <dt>FC</dt><dd>Fully Connected，全连接层。即 01 FNN 图纸中的层。</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>传递图纸的人们</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="助手 Haru" width="84" height="84"><b>助手小夏</b>本图作者<br><span class="tag">设计 · 数字汇报</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="实习生 Moa" width="84" height="84"><b>实习生茉雅</b>替你追问公式<br><span class="tag">提问负责人</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>现场提问与解读<br><span class="tag">教学 · 判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="果蝇研究员" width="84" height="84"><b>果蝇研究员</b>怀疑庞大复杂的东西<br><span class="tag">审核</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="84" height="84"><b>算盘宝</b>喜欢大数字<br><span class="tag">审核</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e16.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">小夏</b>在 01 图纸中提到，把照片展平成一行数字输入时，"相邻像素相连"的信息会丢失。这次的图纸就是为了保留它而设计的。把一个放大镜处处照着同样的方式去看，就很容易理解了。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>整体结构图 — SHEET 2</h2>
+  <p class="lead">图像随向右推进而宽高变小，而通道数（特征图数量）变多。最后接上 01 图纸的全连接层，给出答案。</p>
+  <div class="dwg scroll-x"><span class="stamp">绘制 · 小夏</span>
+    <svg viewBox="0 0 960 400" role="img" aria-labelledby="d2t">
+      <title id="d2t">CNN 整体结构：输入照片 → 卷积 → ReLU → 池化 → 更深的特征图 → 全连接层 → 正常·不良输出</title>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 사진 (픽셀 격자) -->
+      <g stroke="#1E2F5C" stroke-width="1"><rect x="40" y="110" width="150" height="150" fill="#fff" stroke-width="3"/>
+        <g fill="#c9d6ea"><rect x="40" y="110" width="75" height="150"/></g>
+        <path d="M65 110V260M90 110V260M115 110V260M140 110V260M165 110V260M40 135H190M40 160H190M40 185H190M40 210H190M40 235H190" opacity=".5"/></g>
+      <rect x="40" y="110" width="75" height="75" fill="none" stroke="#D9707E" stroke-width="4"/>
+      <text x="40" y="96" font-size="15" fill="#1E2F5C">① 输入照片</text>
+      <!-- 합성곱 겹 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#dbe7fb"><rect x="262" y="126" width="110" height="110"/><rect x="252" y="136" width="110" height="110"/><rect x="242" y="146" width="110" height="110"/></g>
+      <path d="M115 185 L242 146" stroke="#D9707E" stroke-dasharray="5 4" stroke-width="2"/>
+      <text x="238" y="112" font-size="15" fill="#1E2F5C">② 卷积</text>
+      <!-- ReLU -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#e6dcf5"><rect x="434" y="136" width="100" height="100"/><rect x="424" y="146" width="100" height="100"/></g>
+      <text x="420" y="122" font-size="15" fill="#1E2F5C">③ ReLU</text>
+      <!-- 풀링 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#d8efd9"><rect x="586" y="156" width="70" height="70"/><rect x="576" y="166" width="70" height="70"/></g>
+      <text x="566" y="142" font-size="15" fill="#1E2F5C">④ 池化</text>
+      <!-- 깊은 특징 -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#fbecc0"><rect x="716" y="166" width="46" height="46"/><rect x="710" y="172" width="46" height="46"/><rect x="704" y="178" width="46" height="46"/><rect x="698" y="184" width="46" height="46"/></g>
+      <text x="686" y="152" font-size="15" fill="#1E2F5C">⑤ 深层特征</text>
+      <!-- FC -->
+      <g stroke="#1E2F5C" stroke-width="2.5" fill="#f6c6cf"><rect x="820" y="140" width="26" height="26"/><rect x="820" y="178" width="26" height="26"/><rect x="820" y="216" width="26" height="26"/></g>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M846 175 H880" marker-end="url(#ar2)"/><path d="M846 210 H880" marker-end="url(#ar2)"/></g>
+      <text x="886" y="180" font-size="15" fill="#2e8b57">正常</text><text x="886" y="215" font-size="15" fill="#d9443a">不良</text>
+      <text x="800" y="126" font-size="15" fill="#1E2F5C">⑥ 全连接</text>
+      <g stroke="#1E2F5C" stroke-width="2"><path d="M196 190 H232" marker-end="url(#ar2)"/><path d="M368 190 H414" marker-end="url(#ar2)"/><path d="M540 196 H566" marker-end="url(#ar2)"/><path d="M660 202 H690" marker-end="url(#ar2)"/><path d="M768 200 H812" marker-end="url(#ar2)"/></g>
+      <!-- 치수 -->
+      <g stroke="#2f5fa8" stroke-width="1.5" fill="none"><path d="M40 300 H190 M40 292 V308 M190 292 V308"/><path d="M576 300 H646 M576 292 V308 M646 292 V308"/></g>
+      <g fill="#2f5fa8" font-size="13"><text x="70" y="326">宽高大</text><text x="560" y="326">宽高变小</text><text x="250" y="356">通道数（特征图数量）随向右推进而增加 →</text></g>
+    </svg>
+  </div>
+  <p class="dwg-cap">粉色方框（①中的 3×3 区域）是滤波器一次能看到的范围。这个方框在图像上每次移动一个像素，逐点填满 ②。</p>
+  <div class="review30"><b>30 秒复习 · 相乘后相加</b>还记得 01 图纸的加权和 z = w₁x₁ + w₂x₂ + b 吗？滤波器也一样。只是输入变成了"图像中 3×3 区域的 9 个像素"，权重变成了"滤波器的 9 个数字"。</div>
+  <p><b>本图的位置</b> · <a href="01_fnn.html">01 FNN</a>（相乘后相加再弯折）→ 本图（CNN，保留位置地扫描）→ 将图像缩小再还原的 <a href="06_autoencoder.html">06 自编码器</a>，以及生成图像的 <a href="08_gan.html">08 GAN</a> 中会再次遇到。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部件说明 — 一张照片经过的路径</h2>
+  <p class="lead">按图纸编号 ①~⑥ 的顺序。灰色线是小夏在工厂不良判定现场会说的话。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#1E2F5C"/><rect x="2" y="2" width="6" height="12" fill="#c9d6ea"/><rect x="2" y="2" width="6" height="6" fill="none" stroke="#D9707E"/></svg></div>
+      <div><h3><span>①</span>输入照片 — 保持数字网格原样</h3><p>照片是每个像素都写有亮度数字的网格。不像 01 图纸那样展成一行，而是保留宽高的形状直接输入。彩色照片则为红、绿、蓝三层。</p>
+      <p class="say">"零件照片我会统一裁剪成相同大小再输入。大小不同的话，图纸就对不上了。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="10" height="10" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="6" y="3" width="1" height="10" fill="#1E2F5C"/><rect x="9" y="3" width="1" height="10" fill="#1E2F5C"/><rect x="3" y="6" width="10" height="1" fill="#1E2F5C"/><rect x="3" y="9" width="10" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>②</span>卷积 — 滑动滤波器，相乘后相加</h3><p>将 3×3 滤波器放在图像左上角，把重叠的 9 个数字两两相乘后相加。再移动一个像素，继续计算……这样填满的表格就是<b>特征图</b>。数值越大，表示"这里有该图案"。</p>
+      <p class="say">"划痕是细线，所以擅长找线条的滤波器会强烈响应。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="11" width="7" height="2" fill="#1E2F5C"/><rect x="8" y="9" width="2" height="2" fill="#1E2F5C"/><rect x="10" y="6" width="2" height="3" fill="#1E2F5C"/><rect x="12" y="2" width="2" height="4" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>③</span>ReLU — 负数变为 0</h3><p>与 01 图纸的弯折部件完全相同。将表示"反向图案"的负数清为 0，只保留找到的图案。</p>
+      <p class="say">"从亮变暗的边界会产生负数，那是由另一个滤波器负责的。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="8" height="8" fill="#d8efd9" stroke="#1E2F5C"/><rect x="5" y="4" width="1" height="8" fill="#1E2F5C"/><rect x="1" y="8" width="8" height="1" fill="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#2e8b57"/></svg></div>
+      <div><h3><span>④</span>池化 — 只保留代表值并缩小</h3><p>在 2×2 区域中只保留最大的一个值（最大池化），则宽高各减半。计算量减少，而且即使图案稍微左右移动，结果也不易晃动。</p>
+      <p class="say">"1, 3, 2, 4가 있으면 4만 남겨요. '이 구역 어딘가에 무늬가 있었다'만 기억하는 거죠."</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/><rect x="3" y="4" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/><rect x="1" y="6" width="8" height="8" fill="#fbecc0" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>堆叠层 — 线条 → 形状 → 部件 → 物体</h3><p>重复 ②~④ 多次。靠前的层找线条和边角，靠后的层找由它们组合而成的形状和部件。用什么样的图案去找，不是人来决定，而是通过学习确定。</p>
+      <p class="say">"最前面的层滤波器人看了也像在'找线条'，但越深的层就越难解释了。"</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="4" height="3" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="2" y="9" width="4" height="3" fill="#f6c6cf" stroke="#1E2F5C"/><rect x="10" y="4" width="4" height="2" fill="#2e8b57"/><rect x="10" y="9" width="4" height="2" fill="#d9443a"/><rect x="6" y="4" width="4" height="1" fill="#1E2F5C"/><rect x="6" y="10" width="4" height="1" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑥</span>全连接 + 输出 — 由 01 图纸收尾</h3><p>将最后的特征图展成一行，放入 01 FNN 图纸的层中，输出正常、不良等答案的概率。</p>
+      <p class="say">"'不良 0.93'的话，我会把它送到需要人工再看一次的框里。"</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>为什么采用这种设计 · 公式由同事代为提问</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>假设工厂生产线每天拍下 2 万张零件照片。划痕可能出现在照片的左上角，也可能出现在右下角。如果每个位置都单独学习，会怎样呢？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>为什么采用这种设计</h3>
+      <ol>
+        <li><b>问题情境</b> · 同一图案（划痕）可能出现在照片的任何位置。</li>
+        <li><b>之前方法的局限</b> · 01 FNN 为每个像素分别设置权重，因此左上角的划痕和右下角的划痕必须分别学习。把 6×6 图像全部连到 4×4 输出上，权重就有 36×16 = 576 个。</li>
+        <li><b>解法</b> · 同一个 3×3 滤波器（9 个权重）在每个位置重复使用（<b>权重共享</b>）。无论边缘在哪里，同一个滤波器都能找到同样的纹路。</li>
+      </ol>
+      <p class="easy"><b>简单来说</b> · 不是在每个位置都设一个监工，而是只派一位拿着放大镜的监工，沿着整条生产线来回走动检查。</p>
+      <p class="calm">刚开始可能很难想象“滤波器在移动”。在下面的实验台上多点几次像素，很快就会熟悉了。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>茉雅</b> · “三行 −1、0、1 的表格要怎么相乘？表和表之间怎么乘呢？”</p></div>
+      <p class="school">用学校数学来看 · 同一位置的数相乘后全部相加（一次式 a₁x₁ + … + a₉x₉）</p>
+      <div class="formula">输出 = Σ（滤波器数字 × 重叠的像素数字） &nbsp;（9 项）</div>
+      <table class="pieces"><tr><th>部分</th><th>读法 · 含义</th></tr>
+        <tr><td>滤波器 [−1 0 1]</td><td>左边减去，中间忽略，右边加上 → 用来测量“右边是否更亮”的判断板</td></tr>
+        <tr><td>重叠的像素</td><td>滤波器下方图片的 3×3 数字</td></tr>
+        <tr><td>Σ</td><td>“西格玛”。把 9 个乘积全部加起来</td></tr>
+      </table>
+      <div class="calc"><b class="t">用数字算一遍</b>
+        <ol><li>滤波器三行都是 [−1, 0, 1]，图像区域三行都是 [0, 0, 1]（左边暗、右边亮）</li>
+          <li>一行：(−1×0) + (0×0) + (1×1) = 1 → 三行就是 1 + 1 + 1 = <b>3</b>（发现边缘！）</li>
+          <li>如果图像选的是 [1, 1, 1]：−1 + 0 + 1 = 0 → 三行合计 <b>0</b>（没有边缘）</li>
+          <li>池化：2×2 区域 1、3、2、4 → 最大值 <b>4</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>茉雅</b> · “同一位置的数相乘再相加！有边缘就是 3，没有就是 0。现在明白了。”</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>用日常来比喻</b>就像找隐藏图案。脑子里先记住一个“雨伞形状”，然后在画面的每个角落对照，看哪里符合。无论雨伞藏在哪里，脑中的形状都只有一个。</div>
+    <div><b>在现场</b>用于半导体、电池外观检测，医疗影像判读辅助，卖场陈列状态检查，车牌识别。如果照片不多，常会拿已经训练好的 CNN 来，只重新训练最后几层（迁移学习）。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>实验 — 推动滤波器的试验台</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>图中的边缘向右移动一个像素，特征图会怎样变化呢？</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="算盘宝" width="56" height="56"><p><b>算盘宝</b>位置一变就是全新的图！必须重新全部学习！再加 100 个滤波器！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="果蝇" width="56" height="56"><p><b>果蝇</b>100 个？我怀疑。按一下“向右移动 1 像素”按钮看看。特征图不也跟着一起动了吗。</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="Haru" width="56" height="56"><p><b>Haru</b>点击左边图像的像素就会亮起或熄灭。结果我会用数字为您读出来。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">filter_slide.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label>输入图像 6×6（点击开关）</label>
+        <div id="img2" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:240px"></div>
+        <label>选择滤波器</label>
+        <div id="flt"><button class="btn" data-f="v">垂直边缘 | 水平边缘 | 平均（模糊）</button><button class="btn ghost" data-f="h">水平边缘 | 平均（模糊）</button><button class="btn ghost" data-f="b">垂直边缘 | 水平边缘</button></div>
+        <button class="btn ghost" id="shift2" type="button">向右移动 1 像素</button><button class="btn ghost" id="reset2" type="button">原始图像</button>
+      </div>
+      <div>
+        <svg id="maps2" viewBox="0 0 560 270" role="img" aria-label="滤波器、特征图（ReLU 之后）、池化结果"></svg>
+        <div class="readout" id="out2" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>Haru 的报告</b> · 用原始图（左侧三行熄灭，右侧三行点亮）对上垂直边缘滤波器时，特征图每一行都是 [0, 3, 3, 0]，池化后 2×2 全部为 3。按下“向右移动 1 像素”，输出为 3 的位置也会一起向右移动一个像素。</p>
+    <p><b>博士的解读</b> · 纹路移动时，特征图只是跟着移动，并不需要重新学习。就像算盘宝说的，没有理由把滤波器增加到 100 个。请也试着选水平边缘滤波器，看看结果全部变为 0。这说明每个滤波器都有其固定要寻找的纹路。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI 判断角 — 这个答案可以相信吗？</h2>
+  <div class="judge">
+    <h3>AI 助手是这样回答的</h3>
+    <div class="ai-out">Q. 我们的 CNN 只用端正摆放的零件照片学习过。现场相机拍摄时如果旋转了 90 度，可以吗？
+A. 可以。CNN 具有无论纹路位于何处都能找到它的特性，因此即使旋转或翻转照片，也能同样识别。</div>
+    <p>哪里有问题？</p>
+    <div class="choices" data-answer="c">
+      <button data-k="a" data-why="CNN이 위치가 바뀐 무늬를 잘 찾는 건 맞아요. 문제는 '위치'와 '회전'을 같은 것으로 본 부분입니다.">CNN 无法找到位置改变的纹路</button>
+      <button data-k="b" data-why="흑백 여부는 이 질문과 상관이 없어요.">只有彩色照片才能在旋转后识别</button>
+      <button data-k="c">“平移滤波器”与“旋转滤波器”是不同的。垂直边缘滤波器对旋转 90 度后的边缘（水平）不会反应，所以旋转后的照片也必须放入学习数据中。</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 실험대에서 '가로 경계'를 고르면 같은 그림에 0이 나오죠. 돌린 사진을 학습 자료에 섞는 일(데이터 증강)을 하거나 실제 현장 사진으로 시험해 봐야 해요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>本设计的局限 → 下一张图纸</h2>
+  <div class="limit"><b>限制 1 · 相距较远的关系</b> — 滤波器只看相邻的像素。要看到照片两端的关系，就必须把层叠得非常深。解决这个限制的另一种方式是 <a href="09_transformer.html">09 Transformer</a>（图中的视觉 Transformer）。<br>
+    <b>限制 2 · 旋转与大小变化</b> — 平移后的纹路能很好地找到，但旋转或改变大小的纹路需要另外学习。<br>
+    <b>限制 3 · 不知道顺序</b> — 句子或销售额等有顺序的数据由 <a href="03_rnn.html">03 RNN</a> 系列图纸负责。</div>
+  <div class="recap"><b>总结</b> · CNN 将小滤波器反复用于整张图（权重共享）来寻找纹路，经过 ReLU 与池化，逐层找出更大的形状。最后由 01 图纸的全连接层给出答案。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>随堂小测</h2>
+  <div class="quiz"><p class="qq">Q1. 把一个滤波器在图像的所有位置重复使用，这叫什么？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="풀링은 대표값만 남겨 크기를 줄이는 일이에요.">池化</button><button data-k="b">权重共享</button><button data-k="c" data-why="완전연결은 모든 입력을 모든 출력에 따로 잇는 방식이라 반대예요.">全连接</button></div>
+    <p class="feedback" data-ok="맞아요. 그래서 부품 수가 576개가 아니라 9개면 돼요."></p></div>
+  <div class="quiz"><p class="qq">Q2. 2×2 区域的值为 1、3、2、4 时，最大值池化的结果是？</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="평균 풀링이라면 2.5예요. 최댓값 풀링은 가장 큰 값을 남겨요.">2.5</button><button data-k="b" data-why="1은 가장 작은 값이에요.">1</button><button data-k="c">4</button></div>
+    <p class="feedback" data-ok="맞아요. 가장 큰 값 하나만 남깁니다."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>审核备忘 — 与参考资料不一致之处</h2>
+  <div class="memo">在参考信息图的 CNN 章节中没有找到需要修正的数值。不过本页有一处<b>简化的地方</b>：实际深度学习工具与数学教科书中的“卷积”不同，不会翻转滤波器，而是直接覆盖相乘（互相关）。本页的计算也是这种方式。结果的含义相同，只是名称习惯上仍称为“卷积”。另外，示例输出也将原始数据中的猫·狗·汽车换成了适合工厂现场的正常·不良。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, N=6, img=[], f='v';
+  var FL={v:[[-1,0,1],[-1,0,1],[-1,0,1]],h:[[-1,-1,-1],[0,0,0],[1,1,1]],b:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]]};
+  var FN={v:'垂直边缘 | 水平边缘 | 平均（模糊）',h:'水平边缘 | 平均（模糊）',b:'垂直边缘 | 水平边缘'};
+  function init(){img=[];for(var r=0;r<N;r++){img.push([]);for(var c=0;c<N;c++)img[r].push(c>=3?1:0)}}
+  var box=$('#img2'), cells=[];
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){(function(r,c){var b=document.createElement('button');b.type='button';b.className='cellbtn';b.style.cssText='aspect-ratio:1;border:1px solid #1E2F5C;border-radius:2px;cursor:pointer;padding:0';b.setAttribute('aria-label',(r+1)+'行 '+(c+1)+'列 像素');b.addEventListener('click',function(){img[r][c]=1-img[r][c];draw()});box.appendChild(b);cells.push(b)})(r,c)}
+  function conv(){var K=FL[f],m=[];for(var i=0;i<4;i++){m.push([]);for(var j=0;j<4;j++){var s=0;for(var a=0;a<3;a++)for(var b=0;b<3;b++)s+=K[a][b]*img[i+a][j+b];m[i].push(Math.max(0,s))}}return m}
+  function grid(s,x0,y0,cs,M,mx,lab,col){
+    s.appendChild(BP.svg('text',{x:x0,y:y0-10,'font-size':14,fill:'#1E2F5C'},lab));
+    for(var i=0;i<M.length;i++)for(var j=0;j<M[i].length;j++){var v=M[i][j],t=mx?Math.min(1,Math.abs(v)/mx):0;
+      s.appendChild(BP.svg('rect',{x:x0+j*cs,y:y0+i*cs,width:cs-2,height:cs-2,fill:col(t,v),stroke:'#1E2F5C','stroke-width':1}));
+      s.appendChild(BP.svg('text',{x:x0+j*cs+cs/2-1,y:y0+i*cs+cs/2+5,'font-size':13,'text-anchor':'middle',fill:t>.55?'#fff':'#1E2F5C'},(Math.round(v*100)/100).toString()))}
+  }
+  function draw(){
+    cells.forEach(function(b,k){var v=img[Math.floor(k/N)][k%N];b.style.background=v?'#1E2F5C':'#fff'});
+    var m=conv(), p=[[0,0],[0,0]];for(var i=0;i<2;i++)for(var j=0;j<2;j++)p[i][j]=Math.max(m[2*i][2*j],m[2*i][2*j+1],m[2*i+1][2*j],m[2*i+1][2*j+1]);
+    var s=$('#maps2');while(s.firstChild)s.removeChild(s.firstChild);
+    var K=FL[f];
+    grid(s,10,40,40,K.map(function(r){return r.map(function(v){return f==='b'?0.11:v})}),1,'滤波器 3×3',function(t,v){return v>0?'#f6c6cf':v<0?'#c9d6ea':'#fff'});
+    grid(s,160,40,46,m,3,'特征图 4×4（ReLU 之后）',function(t){return 'rgba(217,112,126,'+(0.08+t*0.9)+')'});
+    grid(s,380,86,60,p,3,'最大值池化 2×2',function(t){return 'rgba(46,139,87,'+(0.08+t*0.85)+')'});
+    var tot=0;m.forEach(function(r){r.forEach(function(v){if(v>0)tot++})});
+    $('#out2').innerHTML='<b>'+FN[f]+'</b> 滤波器 · 特征图中大于 0 的位置 <b>'+tot+'</b>个 / 16 个<br>第一行 = ['+m[0].map(function(v){return Math.round(v*100)/100}).join(', ')+'] · 池化结果 = ['+p[0].concat(p[1]).map(function(v){return Math.round(v*100)/100}).join(', ')+']';
+  }
+  BP.$$('#flt button').forEach(function(b){b.type='button';b.addEventListener('click',function(){f=b.getAttribute('data-f');BP.$$('#flt button').forEach(function(x){x.classList.toggle('ghost',x!==b)});draw()})});
+  $('#shift2').addEventListener('click',function(){img=img.map(function(r){return [0].concat(r.slice(0,N-1))});draw()});
+  $('#reset2').addEventListener('click',function(){init();draw()});
+  init();draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>展开其他图纸</h2>
+  <div class="pnav"><a href="01_fnn.html"><small>← 上一张图纸 DL-01</small>FNN · 前馈神经网络</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="03_rnn.html"><small>下一张图纸 DL-03 →</small>RNN · 循环神经网络</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与待解问题汇总于一处。可搜索，点击条目查看相邻关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "02_cnn", "nodes": [{"id": "lab:method/cnn", "type": "Method", "label": {"ko": "합성곱 신경망", "en": "Convolutional neural network", "zh": "卷积神经网络"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작은 필터를 그림 위로 밀어 가며 같은 무늬를 찾는 신경망.", "zh": "把小滤波器在图像上滑动，寻找相同纹路的神经网络。"}, "page": "02_cnn"}, {"id": "lab:concept/filter", "type": "Concept", "label": {"ko": "필터(커널)", "en": "Filter (kernel)", "zh": "滤波器（卷积核）"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3×3 같은 작은 숫자 판. 그림 위를 밀며 곱해 더한다.", "zh": "像 3×3 这样的小数字板。在图像上滑动，相乘后相加。"}, "page": "02_cnn"}, {"id": "lab:concept/feature-map", "type": "Concept", "label": {"ko": "특징 지도", "en": "Feature map", "zh": "特征图"}, "anchor": "#lab", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필터가 무늬를 얼마나 강하게 찾았는지 위치별로 적은 표.", "zh": "按位置记录滤波器找到纹路的强度的表格。"}, "page": "02_cnn"}, {"id": "lab:concept/pooling", "type": "Concept", "label": {"ko": "풀링", "en": "Pooling", "zh": "池化"}, "anchor": "#spec", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작은 구역의 대표값(최댓값·평균)만 남겨 크기를 줄인다.", "zh": "只保留小区域的代表值（最大值·平均值），减小尺寸。"}, "page": "02_cnn"}, {"id": "lab:concept/weight-sharing", "type": "Concept", "label": {"ko": "가중치 공유", "en": "Parameter sharing", "zh": "权重共享"}, "anchor": "#why", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "같은 필터를 모든 위치에 다시 써서 부품 수를 줄인다.", "zh": "在所有位置重复使用同一个滤波器，从而减少零件数量。"}, "page": "02_cnn"}, {"id": "lab:method/fnn", "type": "Method", "label": {"ko": "피드포워드 신경망", "en": "Feedforward neural network", "zh": "前馈神经网络"}, "page": "02_cnn", "anchor": "#limit", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "01 도면.", "zh": "01 图纸。"}}], "edges": [{"s": "lab:method/cnn", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/filter", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/pooling", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/pooling", "p": "lab:broader", "o": "lab:topic/pooling", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/filter", "p": "lab:relatedTo", "o": "lab:concept/feature-map", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/cnn", "p": "lab:uses", "o": "lab:concept/weight-sharing", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/fnn", "p": "lab:prerequisiteOf", "o": "lab:method/cnn", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-02 합성곱 신경망 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/cnn"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/lecun1998"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/cnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱 신경망","@language":"ko"},{"@value":"Convolutional neural network","@language":"en"}],"skos:definition":[{"@value":"작은 필터를 그림 위로 밀어 가며 같은 무늬를 찾는 신경망.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}],"lab:uses":[{"@id":"lab:concept/filter"},{"@id":"lab:concept/pooling"},{"@id":"lab:concept/weight-sharing"}]},{"@id":"lab:concept/filter","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"필터(커널)","@language":"ko"},{"@value":"Filter (kernel)","@language":"en"}],"skos:definition":[{"@value":"3×3 같은 작은 숫자 판. 그림 위를 밀며 곱해 더한다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#math","lab:relatedTo":[{"@id":"lab:concept/feature-map"}],"skos:related":[{"@id":"lab:concept/feature-map"}]},{"@id":"lab:concept/feature-map","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특징 지도","@language":"ko"},{"@value":"Feature map","@language":"en"}],"skos:definition":[{"@value":"필터가 무늬를 얼마나 강하게 찾았는지 위치별로 적은 표.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#lab"},{"@id":"lab:concept/pooling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"풀링","@language":"ko"},{"@value":"Pooling","@language":"en"}],"skos:definition":[{"@value":"작은 구역의 대표값(최댓값·평균)만 남겨 크기를 줄인다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/pooling"}],"skos:broader":[{"@id":"lab:topic/pooling"}]},{"@id":"lab:concept/weight-sharing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중치 공유","@language":"ko"},{"@value":"Parameter sharing","@language":"en"}],"skos:definition":[{"@value":"같은 필터를 모든 위치에 다시 써서 부품 수를 줄인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"02_cnn","lab:anchor":"#why"},{"@id":"lab:method/fnn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"피드포워드 신경망","@language":"ko"},{"@value":"Feedforward neural network","@language":"en"}],"skos:definition":[{"@value":"01 도면.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"02_cnn","lab:anchor":"#limit","lab:prerequisiteOf":[{"@id":"lab:method/cnn"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"lecun1998","type":"article-journal","title":"Gradient-based learning applied to document recognition","author":[{"family":"LeCun","given":"Yann"},{"family":"Bottou","given":"Léon"},{"family":"Bengio","given":"Yoshua"},{"family":"Haffner","given":"Patrick"}],"container-title":"Proceedings of the IEEE","volume":"86","issue":"11","page":"2278-2324","issued":{"date-parts":[[1998]]},"DOI":"10.1109/5.726791","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"DOI":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-02 卷积神经网络设计图纸", "number": "02", "series": "深度学习设计图纸实验室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/cnn"], "basedOn": ["lecun1998", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/02_cnn.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "安相善 (2026). DL-02 卷积神经网络设计图纸. 深度学习设计图纸研究室 01 v1.0.", "title_ko": "DL-02 합성곱 신경망 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-02 합성곱 신경망 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["zh"], "translationOf": "02_cnn.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>）· M-Robo 公司 CEO</p>
+    <p>角色：助手小夏 · 实习生茉雅 · 实习生西娅 · 果蝇研究员 · 算盘宝 · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> 像素风角色包。图纸插图在该仓库中重新绘制。</p>
+    <p>参考资料：《9 Deep Learning Algorithms Every Engineer Should Know》信息图 10 张（未标注作者）。仅参考其内容，图画与文字为重新创作，并修正了错误之处（<a href="10_review.html#errata">审核意见书</a>）。</p>
+    <p>仓库：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

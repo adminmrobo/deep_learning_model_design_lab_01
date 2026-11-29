@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "09_transformer.html", "en": "09_transformer.en.html", "zh": "09_transformer.zh.html", "ja": "09_transformer.ja.html", "uz": "09_transformer.uz.html", "ru": "09_transformer.ru.html", "vi": "09_transformer.vi.html"}, "cur": "ja", "auto": true, "key": "deep_learning_model_desi_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DL-09 Transformer — トランスフォーマー設計図面 | ディープラーニング設計図面研究室 01</title>
+<meta name="description" content="順番に読むのではなく、すべての単語がお互いにどれだけ注目するか（アテンション）を一度に計算する。今のAIの基本設計。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DL-09 Transformer — トランスフォーマー設計図面 | ディープラーニング設計図面研究室 01">
+<meta property="og:description" content="順番に読むのではなく、すべての単語がお互いにどれだけ注目するか（アテンション）を一度に計算する。今のAIの基本設計。">
+<meta property="og:image" content="https://adminmrobo.github.io/deep_learning_model_design_lab_01/assets/img/covers/og_09.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/chars/asst_e13.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/blueprint.ja.js"></script>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="DL-09 トランスフォーマー設計図面">
+<meta name="dc.title" content="DL-09 トランスフォーマー設計図面">
+<meta name="dc.date" content="2026-11-26">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ディープラーニング設計図研究室 01">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="09_transformer.html"><link rel="alternate" hreflang="en" href="09_transformer.en.html"><link rel="alternate" hreflang="zh-CN" href="09_transformer.zh.html"><link rel="alternate" hreflang="ja" href="09_transformer.ja.html"><link rel="alternate" hreflang="uz" href="09_transformer.uz.html"><link rel="alternate" hreflang="ru" href="09_transformer.ru.html"><link rel="alternate" hreflang="vi" href="09_transformer.vi.html"><link rel="alternate" hreflang="x-default" href="09_transformer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body class="by-haru">
+<a class="skip" href="#main">本文へスキップ</a>
+<nav class="topnav" aria-label="図面目録"><div class="wrap"><a class="home" href="index.html">DL設計図面研究室</a><a href="01_fnn.html">01 FNN</a><a href="02_cnn.html">02 CNN</a><a href="03_rnn.html">03 RNN</a><a href="04_lstm.html">04 LSTM</a><a href="05_gru.html">05 GRU</a><a href="06_autoencoder.html">06 AE</a><a href="07_dbn.html">07 DBN</a><a href="08_gan.html">08 GAN</a><a href="09_transformer.html" class="here" aria-current="page">09 Transformer</a><a href="10_review.html">10 監修</a><a href="practice/index.html">実践演習場</a></div></nav>
+<header class="cover" id="cover" data-img="cover_09"><picture><img src="assets/img/covers/cover_09.webp" width="1600" height="900" alt="ハルが空のカードを、太さの違う色の糸でつないだコルクボードの前で一枚指し示し、博士、ショウジョウバエ研究員、アバボットが一緒に見るピクセルアート" fetchpriority="high" decoding="async"></picture><span class="cover-chip">ディープラーニング設計図面研究室 01 · DL-09</span></header>
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">blueprint · DL-09_Transformer.dwg</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ open DL-09_Transformer.blueprint</p>
+      <div class="hero">
+        <div class="who"><img src="assets/img/chars/asst_e07.webp" alt="助手ハルのピクセルアート肖像、人差し指を立てて説明する様子" width="192" height="192"></div>
+        <div>
+          <h1>TRANSFORMER</h1>
+          <div class="sub">すべての単語が互いを一度に見る設計図</div>
+          <p class="by">DL-09 · トランスフォーマー（Transformer） · 助手ハル作成</p>
+          <span class="motto pix">誰をどれだけ見るかを、点数で決める。</span>
+        </div>
+      </div>
+      <table class="titleblock" aria-label="図面の表題欄">
+        <tr><th>図面番号</th><td>DL-09</td><th>系列</th><td>基本構造系列 (ハル担当)</td></tr>
+        <tr><th>作成</th><td>助手ハル</td><th>監修</th><td>ショウジョウバエ研究員・アバボット (<a href="10_review.html">10 監修図面</a>)</td></tr>
+        <tr><th>モデル</th><td>Transformer · トランスフォーマー</td><th>日付・版</th><td>2026-11-26 · v1.0</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section id="three"><div class="wrap">
+  <h2><span class="no">01</span>初めての方へ — この図面を3行で</h2>
+  <p class="lead">ハルの三枚目であり最後の図面です。モアの順序・記憶の図面（03〜05）が一単語ずつ順に読んでいたのに対し、この図面は文全体を一度に広げて見ます。</p>
+  <div class="three">
+    <div><b>何を</b>文の中のすべての単語が、互いにどれだけ注目するかの点数をつけ、その割合どおりに情報を混ぜます（セルフアテンション）。</div>
+    <div><b>なぜ重要か</b>離れた単語どうしの関係も一度に見られ、すべての単語を同時に計算するので学習が速いです。今の大規模言語モデル（GPTなど）の基本設計です。</div>
+    <div><b>仕事では</b>翻訳、要約、文書への質疑応答、問い合わせの分類、コード作成の補助など、文章を扱うほぼすべての仕事に使います。</div>
+  </div>
+  <p class="nocode">コードや数式を知らなくても大丈夫です。点数 → 割合 → 混ぜる、の三つの動きをたどれば十分です。</p>
+  <details><summary>この図面に出てくる英語の略語の解説</summary>
+    <dl class="abbr">
+      <dt>Q · K · V</dt><dd>Query（質問）· Key（見出し）· Value（中身）。図書館で質問で見出しを探し、中身を取り出す図</dd>
+      <dt>Softmax</dt><dd>ソフトマックス。点数をいくつか、合計が1の割合に変える関数</dd>
+      <dt>FFN</dt><dd>Feed-Forward Network。01 FNN図面の層。単語ごとに別々に一度通る</dd>
+      <dt>Add &amp; Norm</dt><dd>近道として元の値を足し（残差結合）、大きさをそろえる（層正規化）部品</dd>
+      <dt>GPT · BERT</dt><dd>トランスフォーマーで作られた代表的な言語モデル。GPTはデコーダだけ、BERTはエンコーダだけを使う</dd>
+    </dl>
+  </details>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <h2><span class="no">02</span>図面を伝える人たち</h2>
+  <div class="cast">
+    <div class="me"><img src="assets/img/chars/asst_e13.webp" alt="助手ハル" width="84" height="84"><b>助手ハル</b>この図面の作成者<br><span class="tag">設計・数字の発表</span></div>
+    <div><img src="assets/img/chars/moa_e09.webp" alt="インターンのモア" width="84" height="84"><b>インターンのモア</b>数式を代わりに質問<br><span class="tag">質問担当</span></div>
+    <div><img src="assets/img/chars/doc_e07.webp" alt="博士" width="84" height="84"><b>博士</b>現場の質問と解釈<br><span class="tag">教育・判定</span></div>
+    <div><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ研究員" width="84" height="84"><b>ショウジョウバエ研究員</b>大きくて複雑なものを疑う<br><span class="tag">監修</span></div>
+    <div><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="84" height="84"><b>アバボット</b>大きな数字が好き<br><span class="tag">監修</span></div>
+  </div>
+  <div class="say-row"><img src="assets/img/chars/asst_e01.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">ハル</b>私の最後の図面は、今いちばんよく使われている設計です。見た目は箱が多くて複雑ですが、新しい部品は実は一つだけです。<b>「誰をどれだけ見るかを点数で決める」</b>。残りは01図面で見た部品たちです。</div></div>
+</div></section>
+
+<section id="dwg"><div class="wrap">
+  <h2><span class="no">03</span>全体構造図 — SHEET 9</h2>
+  <p class="lead">左の塔（エンコーダ）が入力文を読み、右の塔（デコーダ）が答えを一単語ずつ書きます。二つの塔とも同じ層をN回積んだものです。</p>
+  <div class="dwg scroll-x"><span class="stamp">作成 · ハル</span>
+    <svg viewBox="0 0 900 520" role="img" aria-labelledby="d9t">
+      <title id="d9t">トランスフォーマー全体の構造: 入力トークンと位置情報を足し、エンコーダ（セルフアテンション、FFN）をN回通し、デコーダ（マスク付きセルフアテンション、クロスアテンション、FFN）をN回通してから、ソフトマックスで次の単語の確率を出す</title>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2F5C"/></marker></defs>
+      <!-- 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#d8efd9"><rect x="80" y="460" width="60" height="30"/><rect x="146" y="460" width="60" height="30"/><rect x="212" y="460" width="60" height="30"/><rect x="278" y="460" width="60" height="30"/></g>
+      <g font-size="14" fill="#1E2F5C"><text x="98" y="481">x₁</text><text x="164" y="481">x₂</text><text x="230" y="481">x₃</text><text x="296" y="481">…</text><text x="12" y="470">① 入力</text><text x="12" y="486">トークン</text></g>
+      <g stroke="#1E2F5C" stroke-width="2" fill="#fff"><circle cx="210" cy="424" r="16"/></g><text x="203" y="430" font-size="18" fill="#1E2F5C">+</text>
+      <text x="236" y="430" font-size="13" fill="#2f5fa8">② 位置情報を足す</text>
+      <path d="M210 458 V442" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 인코더 -->
+      <rect x="100" y="150" width="220" height="250" rx="10" fill="#eef8ef" stroke="#2e8b57" stroke-width="3"/>
+      <text x="112" y="140" font-size="15" fill="#2e8b57">エンコーダ × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="120" y="330" width="180" height="50" fill="#f6c6cf"/><rect x="120" y="290" width="180" height="28" fill="#fbecc0"/><rect x="120" y="220" width="180" height="50" fill="#dbe7fb"/><rect x="120" y="180" width="180" height="28" fill="#fbecc0"/></g>
+      <g font-size="14" fill="#1E2F5C" text-anchor="middle"><text x="210" y="352">③ セルフアテンション</text><text x="210" y="370" font-size="12">（複数の頭）</text><text x="210" y="309">足して &amp; 正規化</text><text x="210" y="250">④ FFN</text><text x="210" y="199">足して &amp; 正規化</text></g>
+      <path d="M210 408 V384" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 디코더 -->
+      <rect x="520" y="100" width="240" height="320" rx="10" fill="#fff4f5" stroke="#D9707E" stroke-width="3"/>
+      <text x="532" y="90" font-size="15" fill="#D9707E">デコーダ × N</text>
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="540" y="350" width="200" height="48" fill="#f6c6cf"/><rect x="540" y="314" width="200" height="26" fill="#fbecc0"/><rect x="540" y="250" width="200" height="48" fill="#e6dcf5"/><rect x="540" y="214" width="200" height="26" fill="#fbecc0"/><rect x="540" y="160" width="200" height="40" fill="#dbe7fb"/><rect x="540" y="124" width="200" height="26" fill="#fbecc0"/></g>
+      <g font-size="13" fill="#1E2F5C" text-anchor="middle"><text x="640" y="371">⑤ マスク付きセルフアテンション</text><text x="640" y="388" font-size="11">（後ろの単語は見えない）</text><text x="640" y="332">足して &amp; 正規化</text><text x="640" y="272">⑥ クロスアテンション</text><text x="640" y="289" font-size="11">（エンコーダの結果を参照）</text><text x="640" y="232">足して &amp; 正規化</text><text x="640" y="185">FFN</text><text x="640" y="142">足して &amp; 正規化</text></g>
+      <path d="M320 260 H500 V274 H536" fill="none" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ar9)"/>
+      <text x="360" y="252" font-size="13" fill="#2e8b57">読んだ内容を渡す</text>
+      <!-- 디코더 입력 -->
+      <g stroke="#1E2F5C" stroke-width="2" fill="#f6c6cf"><rect x="540" y="450" width="56" height="30"/><rect x="600" y="450" width="56" height="30"/><rect x="660" y="450" width="56" height="30"/></g>
+      <g font-size="13" fill="#1E2F5C"><text x="552" y="470">&lt;s&gt;</text><text x="616" y="470">y₁</text><text x="676" y="470">y₂</text><text x="726" y="470">…</text><text x="560" y="506">すでに書いた単語</text></g>
+      <path d="M640 448 V402" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <!-- 출력 -->
+      <g stroke="#1E2F5C" stroke-width="2"><rect x="580" y="40" width="120" height="30" fill="#fff"/></g>
+      <text x="598" y="60" font-size="14" fill="#1E2F5C">⑦ ソフトマックス</text>
+      <path d="M640 98 V74" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <path d="M700 55 H780" stroke="#1E2F5C" stroke-width="2" marker-end="url(#ar9)"/>
+      <text x="788" y="52" font-size="13" fill="#1E2F5C">次の単語</text><text x="788" y="68" font-size="13" fill="#1E2F5C">確率</text>
+      <!-- 지름길 표시 -->
+      <path d="M110 384 C 96 360, 96 320, 116 304" fill="none" stroke="#2f5fa8" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="22" y="330" font-size="12" fill="#2f5fa8">近道</text>
+    </svg>
+  </div>
+  <p class="dwg-cap">点線の「近道」は、アテンションを通る前の値をそのまま足し合わせる道（残差結合）です。層を深く積んでも学習が崩れないようにします。今のGPT系は右の塔（デコーダ）だけを使い、⑥クロスアテンションも取り除いています。</p>
+  <div class="review30"><b>30秒の復習・割合</b> スコア 2、1、1 があるとき「合計が1になるように」変えると 0.5、0.25、0.25 になります。ソフトマックスも同じことをしますが、スコアに e（約2.718）のべき乗をかけて大きい値をさらに大きくしてから割合を出します。</div>
+  <p><b>図面の位置</b> · <a href="03_rnn.html">03 RNN</a>・<a href="04_lstm.html">04 LSTM</a>（順番に読んでメモ）→ この図面（まとめて見て、スコアで混ぜる）。部品は <a href="01_fnn.html">01 FNN</a> の層をそのまま使います。</p>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2><span class="no">04</span>部品の仕様 — 一文が通る道</h2>
+  <p class="lead">図面の番号①〜⑦の順番です。灰色の線は、ハルが顧客問い合わせの要約の現場で渡す言葉です。</p>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="6" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/><rect x="11" y="6" width="4" height="4" fill="#d8efd9" stroke="#1E2F5C"/></svg></div>
+      <div><h3><span>①</span>トークン → 数字の束</h3><p>文を単語のかけら（トークン）に切り、かけらごとに数字の束（埋め込み）に変えます。意味が近いかけらは近い数字の束になります。</p>
+      <p class="say">「『配送』と『宅配』は数字の束が近いです。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12" fill="#2f5fa8"/><rect x="2" y="7" width="12" height="2" fill="#2f5fa8"/></svg></div>
+      <div><h3><span>②</span>位置情報を足す</h3><p>まとめて見ると「何番目の単語か」が分からなくなります。そこで位置ごとに別の数字の束を足し、順番を刻んでおきます。</p>
+      <p class="say">「これを外すと『返品のあとに再注文』と『再注文のあとに返品』が同じに見えます。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="4" fill="#6E5BA8"/><rect x="6" y="2" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="2" width="4" height="4" fill="#efeaf8"/><rect x="2" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="6" y="6" width="4" height="4" fill="#6E5BA8"/><rect x="10" y="6" width="4" height="4" fill="#c9bfe6"/><rect x="2" y="10" width="4" height="4" fill="#efeaf8"/><rect x="6" y="10" width="4" height="4" fill="#c9bfe6"/><rect x="10" y="10" width="4" height="4" fill="#6E5BA8"/></svg></div>
+      <div><h3><span>③</span>セルフアテンション — スコア → 割合 → 混ぜる</h3><p>単語ごとに質問（Q）・札（K）・中身（V）の3つの束を作ります。自分の質問と他の単語の札をかけて<b>スコア</b>を出し、ソフトマックスで<b>割合</b>にして、その割合どおりに中身を<b>混ぜて</b>新しい数字の束を作ります。この計算を何組か同時に回すのがマルチヘッドアテンションです。</p>
+      <p class="say">「『それを直した』の『それ』は、前の『コンベヤー』に高いスコアを与えます。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="12" height="8" fill="#dbe7fb" stroke="#1E2F5C"/><rect x="5" y="7" width="6" height="2" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>④</span>FFN — 単語ごとに一度考える</h3><p>混ざった結果を、単語ごとに別々に 01 FNN の層に通します。アテンションが「誰と話すか」なら、FFN は「聞いたことを一人で整理する」です。</p>
+      <p class="say">「同じ FFN をすべての単語の位置に同じように使います。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#fff4f5" stroke="#D9707E"/><rect x="9" y="3" width="5" height="10" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑤</span>マスクつきセルフアテンション — 後ろは見ない</h3><p>答えを書くとき、まだ書いていない後ろの単語は見えないように隠します（マスク）。そうしないと、テストで答えを先に覗いてしまうからです。</p>
+      <p class="say">「3番目の単語を書くときは、1番目と2番目の単語だけ見られます。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="5" width="5" height="6" fill="#eef8ef" stroke="#2e8b57"/><rect x="10" y="5" width="5" height="6" fill="#fff4f5" stroke="#D9707E"/><rect x="6" y="7" width="4" height="2" fill="#2e8b57"/></svg></div>
+      <div><h3><span>⑥</span>クロスアテンション — 原文を見ながら書く</h3><p>デコーダーの質問（Q）で、エンコーダーが読んだ原文の札（K）・中身（V）を探して混ぜます。翻訳するとき原文のどの単語を見て書くかを決める部品です。</p>
+      <p class="say">「要約の『返金』を書くとき、原文の『お金を返してほしい』を大きく見ます。」</p></div></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="2" height="4" fill="#1E2F5C"/><rect x="5" y="4" width="2" height="10" fill="#D9707E"/><rect x="8" y="8" width="2" height="6" fill="#1E2F5C"/><rect x="11" y="11" width="2" height="3" fill="#1E2F5C"/></svg></div>
+      <div><h3><span>⑦</span>ソフトマックス — 次の単語の確率</h3><p>最後に辞書のすべての単語にスコアをつけ、確率に変えて次の単語を選びます。選んだ単語を入力の末尾に付け足して、くり返します。</p>
+      <p class="say">「『返金』0.61、『交換』0.22…。いちばん高いものを選ぶか、少し混ぜて選びます。」</p></div></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2><span class="no">05</span>なぜこの設計を使うのか · 数式は仲間が代わりに質問します</h2>
+  <div class="say-row neutral"><img src="assets/img/chars/doc_e07.webp" alt="" width="64" height="64">
+    <div class="bubble"><b class="nm">博士</b>顧客問い合わせが五段落あり、最後の段落の「その製品」が最初の段落の型番を指すとします。一単語ずつメモを渡していく仕組みなら、その間にメモはどれだけ残っているでしょうか？</div></div>
+  <div class="pair">
+    <div class="why" id="whybox">
+      <h3>なぜこの設計を使うのか</h3>
+      <ol>
+        <li><b>問題の状況</b> · 長い文章で、遠く離れた単語どうしの関係が意味を決めます。</li>
+        <li><b>前の方法の限界</b> · <a href="03_rnn.html">RNN</a>・<a href="04_lstm.html">LSTM</a> は単語を順番に一つずつ読むので、① 遠い単語の影響がメモを何度も通るうちに薄れ、② 前の単語をすべて読まないと次を計算できず、同時に計算しにくいです。</li>
+        <li><b>解決策</b> · すべての単語の組のスコアを一度に計算します。最初の単語と最後の単語も直接つながり、行列の掛け算一回で同時に計算できます。</li>
+      </ol>
+      <p class="easy"><b>簡単にいうと</b> · 耳打ちリレー（RNN）ではなく、全員が一つの会議室に集まり、必要な人をすぐ見て聞く方式です。</p>
+      <p class="calm">Q・K・V が一度に出てくるので、最初は戸惑うかもしれません。最初は「スコア → 割合 → 混ぜる」の三語だけ覚えれば十分です。</p>
+    </div>
+    <div class="mathq" id="math">
+      <div class="q"><img src="assets/img/chars/moa_e04.webp" alt="" width="56" height="56"><p><b>モア</b> · 「Q かける Kの転置 割る ルート d……記号が一行に五つもあります。一つずつ読んでください！」</p></div>
+      <p class="school">学校の数学でいうと · 二つのベクトルの内積（同じ位置どうしを掛けて足す）＋指数関数＋割合</p>
+      <div class="formula">アテンション = softmax( Q·Kᵀ ÷ √d<sub>k</sub> ) × V</div>
+      <table class="pieces"><tr><th>部品</th><th>読み方・意味</th></tr>
+        <tr><td>Q·Kᵀ</td><td>「キュー・ケー転置」。自分の質問と各単語の札を、同じ位置どうしで掛けて足したスコア。向きが似ているほど大きい</td></tr>
+        <tr><td>√d<sub>k</sub></td><td>「ルート・ディー・ケー」。札の数字の個数の平方根。スコアが大きくなりすぎて一つの単語に偏るのを防ぐために割る</td></tr>
+        <tr><td>softmax</td><td>スコアを合計が1になる割合に変える</td></tr>
+        <tr><td>× V</td><td>その割合どおりに各単語の中身を混ぜる</td></tr>
+      </table>
+      <div class="calc"><b class="t">数字で一度やってみる（単語三つ、数字2つの束）</b>
+        <ol><li>質問 q = (1, 0)。札 k₁ = (1, 0)、k₂ = (0, 1)、k₃ = (1, 1)。d<sub>k</sub> = 2</li>
+          <li>スコア = q·k ÷ √2 → 1÷1.414 = <b>0.707</b>、0÷1.414 = <b>0</b>、1÷1.414 = <b>0.707</b></li>
+          <li>e<sup>0.707</sup> ≈ 2.028、e<sup>0</sup> = 1 → 合計 2.028 + 1 + 2.028 = 5.056</li>
+          <li>割合 = 2.028÷5.056 ≈ <b>0.401</b>、1÷5.056 ≈ <b>0.198</b>、<b>0.401</b>（合計 1.000）</li>
+          <li>中身 V = 札と同じとすると、混ぜた結果 = 0.401×(1,0) + 0.198×(0,1) + 0.401×(1,1) ≈ <b>(0.802, 0.599)</b></li></ol></div>
+      <div class="after"><img src="assets/img/chars/moa_e16.webp" alt="" width="48" height="48"><p><b>モア</b> · 「質問と向きが同じ1番・3番が40%ずつ、違う2番は20%。スコア → 割合 → 混ぜる、合ってますね！」</p></div>
+    </div>
+  </div>
+  <div class="daily" style="margin-top:22px">
+    <div><b>日常でいえば</b>議事録をまとめるとき、「それは」という言葉が出てきたら、会議全体を見直して「それ」が指しそうな言葉に濃く、関係ない言葉に薄く蛍光ペンを引くようなものです。蛍光ペンの濃さが割合です。</div>
+    <div><b>現場では</b>顧客問い合わせの要約・分類、社内文書の検索のあと答えを書くこと、翻訳、議事録の整理、コードの補助に使います。画像を切って入れれば（ビジョントランスフォーマー）写真の判定にも、音を入れれば音声認識にも使えます。</div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2><span class="no">06</span>実験 — アテンションのスコア板</h2>
+  <div class="talk">
+    <div class="line"><img src="assets/img/chars/doc_e09.webp" alt="博士" width="56" height="56"><p><b>博士</b>スコアを √d で割らないと、割合はどう変わるでしょうか？ 数字がもっともらしいか確かめてみましょう。</p></div>
+    <div class="line"><img src="assets/img/chars/robo_e16.webp" alt="アバボット" width="56" height="56"><p><b>アバボット</b>割ると損です！ スコアは大きいほどいいんです！ 質問ベクトルを最大に、最大に！</p></div>
+    <div class="line"><img src="assets/img/chars/fly_e09.webp" alt="ショウジョウバエ" width="56" height="56"><p><b>ショウジョウバエ</b>最大に？ あやしいな。質問の大きさを上げてみて。割合が一つの単語に集まってしまわないか。</p></div>
+    <div class="line me"><img src="assets/img/chars/asst_e07.webp" alt="ハル" width="56" height="56"><p><b>ハル</b>棒の長さが割合です。三本を足すといつも 1 になるかも、私が確かめてお見せしますね。</p></div>
+  </div>
+  <div class="lab">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t">attention_board.sim</span></div>
+    <div class="lab-body">
+      <div class="ctrl">
+        <label for="q1">質問 q の一つ目の数字 <span class="val" data-for="q1" data-d="1"></span></label><input type="range" id="q1" min="-4" max="4" step="0.1" value="1">
+        <label for="q2">質問 q の二つ目の数字 <span class="val" data-for="q2" data-d="1"></span></label><input type="range" id="q2" min="-4" max="4" step="0.1" value="0">
+        <label><input type="checkbox" id="sc9" checked> √d<sub>k</sub>（=√2）で割る</label>
+        <label><input type="checkbox" id="mk9"> 隠す（マスク）：2番目の単語の位置から質問、3番は見えない</label>
+        <button class="btn ghost" id="reset9" type="button">初期値に戻す</button>
+        <p style="font-size:14px;color:var(--mute);margin-top:10px">札： ① 温度 (1, 0) · ② ライン (0, 1) · ③ 過熱 (1, 1)</p>
+      </div>
+      <div>
+        <svg id="plot9" viewBox="0 0 520 250" role="img" aria-label="三つの単語へのアテンション割合の棒グラフ"></svg>
+        <div class="readout" id="out9" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sol">
+    <p><b>ハルの報告</b> · 最初の値 q = (1, 0) では割合は 0.401 · 0.198 · 0.401 で、手計算と同じです。q を (4, 0) に上げてわり算を切ると、スコアは 4、0、4 になり、割合は 0.495 · 0.009 · 0.495 に変わります。②番の単語がほぼ0になります。</p>
+    <p><b>博士の解釈</b> · スコアが大きくなるほど、ソフトマックスは最も大きいスコアの方に寄ります。寄ると、他の単語の情報がほとんど混ざらず、学習で直すための信号（勾配）も小さくなります。だから √d で割ってスコアの大きさをそろえます。マスクをオンにすると、③番の割合がちょうど 0 になることも確かめてください。答えを書く側が後ろをのぞけないようにする仕組みです。</p>
+  </div>
+</div></section>
+
+<section id="judge-sec"><div class="wrap">
+  <h2><span class="no">07</span>AI判断コーナー — この答え、信じてもいい？</h2>
+  <div class="judge">
+    <h3>AIアシスタントはこう答えました</h3>
+    <div class="ai-out">Q. トランスフォーマーで位置情報（位置エンコーディング）を外すと何が変わりますか？
+A. ほとんど変わりません。セルフアテンションはすべての単語を一度に見るので、順番も自然に分かります。「犬が人をかんだ」と「人が犬をかんだ」も区別できます。</div>
+    <p>どこがおかしいでしょうか？</p>
+    <div class="choices" data-answer="a">
+      <button data-k="a">一度に見るということは、順番を『分からない』という意味である。位置情報がないと単語の位置を入れ替えてもスコアが同じになり、二つの文を区別しにくい</button>
+      <button data-k="b" data-why="단어가 많고 적음은 이 문제와 상관이 없어요. 단어 세 개짜리 문장에서도 순서를 잃어요.">単語の数が少ないときだけ順番を区別する</button>
+      <button data-k="c" data-why="FFN은 단어마다 따로 계산하므로 순서 정보를 만들어 주지 못해요.">FFN が順番を教えてくれるので、位置情報は必要ない</button>
+    </div>
+    <p class="feedback" data-ok="맞아요. 점수는 '어떤 단어끼리'만 보고 '몇 번째인지'는 보지 않아요. 그래서 ② 위치 정보를 더하는 부품이 꼭 필요해요. AI가 '자연스럽게'라고 말할 때는 근거가 무엇인지 되묻는 습관을 들이세요."></p>
+  </div>
+</div></section>
+
+<section id="limit"><div class="wrap">
+  <h2><span class="no">08</span>この設計の限界 → 監修の図面へ</h2>
+  <div class="limit"><b>限界1 · 長さの二乗ぶんだけ計算する</b> — 単語が n 個あると、スコアは n×n 個になります。文章が2倍長くなると、スコアの計算は4倍になります。とても長い文書は分けて入れるか、計算を減らす変種を使います。<br>
+    <b>限界2 · データと計算がたくさん要る</b> — 小さなデータだけで最初から学習すると、かえって小さなモデルより劣ることがあります。ふつうは大きく事前学習されたモデルを持ってきて調整（ファインチューニング）して使います。<br>
+    <b>限界3 · もっともらしい誤答</b> — 次の単語の確率をつなげて書く仕組みなので、事実でない文も自然に書きます。結果を原文と照らし合わせる確認が必要です。</div>
+  <div class="recap"><b>まとめ</b> · トランスフォーマーは、位置情報を足した単語どうしがセルフアテンション（スコア → 割合 → 混ぜる）で互いを見て、FFN で各自を整理する層を N 回積み重ねた設計です。九つの図面を一枚にまとめた監修は <a href="10_review.html">10 監修の図面</a> に続きます。</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2><span class="no">09</span>理解度クイズ</h2>
+  <div class="quiz"><p class="qq">Q1. セルフアテンションの三つの動作を順番どおりに選ぶと？</p>
+    <div class="choices" data-answer="b"><button data-k="a" data-why="섞는 것은 비율을 구한 다음이에요.">混ぜる → スコア → 割合</button><button data-k="b">スコア → 割合 → 混ぜる</button><button data-k="c" data-why="점수가 있어야 비율을 낼 수 있어요.">割合 → スコア → 混ぜる</button></div>
+    <p class="feedback" data-ok="맞아요. Q·K로 점수, 소프트맥스로 비율, V를 섞기."></p></div>
+  <div class="quiz"><p class="qq">Q2. 答えを書くデコーダーで、後ろの単語を隠す（マスク）理由は？</p>
+    <div class="choices" data-answer="c"><button data-k="a" data-why="가리면 계산은 거의 줄지 않아요. 목적은 다른 데 있어요.">計算を減らすため</button><button data-k="b" data-why="위치 정보는 ② 부품이 맡아요.">順番を教えるため</button><button data-k="c">まだ書いていない正解の単語を先に見せないため</button></div>
+    <p class="feedback" data-ok="맞아요. 학습 때 정답을 훔쳐보면 실제로 쓸 때는 못 쓰는 모델이 돼요."></p></div>
+</div></section>
+
+<section id="memo"><div class="wrap">
+  <h2><span class="no">10</span>監修メモ — 参考資料と異なる箇所</h2>
+  <div class="memo">参考インフォグラフィックのトランスフォーマーの章で直すべき値は見つかりませんでした。補ったところが一つあります。元資料の構造図は2017年の元論文のエンコーダー・デコーダーの形です。<b>このページでは「最近の GPT 系はデコーダーだけを使い、クロスアテンションを省く」を付け加えました。</b> 元資料の派生一覧（BERT = エンコーダーだけ、GPT = デコーダーだけ）と合わせるためです。</div>
+</div></section>
+
+<script>
+(function(){
+  var $=BP.$, K=[[1,0],[0,1],[1,1]], NM=['① 温度','② ライン','③ 過熱'];
+  function draw(){
+    var q=[+$('#q1').value,+$('#q2').value], sc=$('#sc9').checked, mk=$('#mk9').checked;
+    var s=K.map(function(k){return (q[0]*k[0]+q[1]*k[1])/(sc?Math.SQRT2:1)});
+    var e=s.map(function(v,i){return (mk&&i===2)?0:Math.exp(v)}), S=e.reduce(function(a,b){return a+b},0), w=e.map(function(v){return v/S});
+    var out=[0,0];w.forEach(function(a,i){out[0]+=a*K[i][0];out[1]+=a*K[i][1]});
+    var g=$('#plot9');while(g.firstChild)g.removeChild(g.firstChild);
+    w.forEach(function(a,i){var y=30+i*70;
+      g.appendChild(BP.svg('text',{x:6,y:y+24,'font-size':15,fill:'#1E2F5C'},NM[i]));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:360,height:36,fill:'#f6f8fc',stroke:'#d3e1f4'}));
+      g.appendChild(BP.svg('rect',{x:100,y:y,width:Math.max(0,360*a),height:36,fill:(mk&&i===2)?'#ccc':'#D9707E'}));
+      g.appendChild(BP.svg('text',{x:468,y:y+24,'font-size':15,fill:'#1E2F5C'},BP.fmt(a,3)));
+      g.appendChild(BP.svg('text',{x:104,y:y+52,'font-size':12,fill:'#6b6b7a'},'スコア '+BP.fmt(s[i],3)+((mk&&i===2)?' · 隠す':'')));
+    });
+    var sum=w.reduce(function(a,b){return a+b},0);
+    $('#out9').innerHTML='<b>割合</b> '+w.map(function(a){return BP.fmt(a,3)}).join(' · ')+' (合計 '+BP.fmt(sum,3)+')<br><b>混ぜた結果</b> ('+BP.fmt(out[0],3)+', '+BP.fmt(out[1],3)+')'+
+      (Math.max.apply(null,w)>0.9?'<br>⚠ 一つの単語に90%を超えて偏っています。他の単語の情報がほとんど混ざりません。':'');
+  }
+  ['q1','q2','sc9','mk9'].forEach(function(i){$('#'+i).addEventListener('input',draw);$('#'+i).addEventListener('change',draw)});
+  $('#reset9').addEventListener('click',function(){$('#q1').value=1;$('#q2').value=0;$('#sc9').checked=true;$('#mk9').checked=false;BP.$$('input[type=range]').forEach(function(x){x.dispatchEvent(new Event('input'))});draw()});
+  draw();
+})();
+</script>
+
+</main>
+<section id="next"><div class="wrap">
+  <h2><span class="no">▣</span>他の図面を開く</h2>
+  <div class="pnav"><a href="08_gan.html"><small>← 前の図面 DL-08</small>GAN · 敵対的生成ネットワーク</a><a class="ix" href="index.html">INDEX</a><a class="nx" href="10_review.html"><small>次の図面 DL-10 →</small>監修 · 総合図面の監修</a></div>
+</div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、手法、生物学的対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣接関係を確認し、「説明を見る」で本文に戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの結合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "09_transformer", "nodes": [{"id": "lab:method/transformer", "type": "Method", "label": {"ko": "트랜스포머", "en": "Transformer", "ja": "Transformer"}, "anchor": "#dwg", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.", "ja": "再帰や畳み込みを使わず、アテンションだけで順番のあるデータを扱う構造。"}, "page": "09_transformer"}, {"id": "lab:concept/self-attention", "type": "Concept", "label": {"ko": "셀프 어텐션", "en": "Self-attention", "ja": "セルフアテンション"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.", "ja": "一つの文の中のすべてのトークンが、互いにどれだけ注目するかのスコアを付けて混ぜる計算。"}, "page": "09_transformer"}, {"id": "lab:concept/qkv", "type": "Concept", "label": {"ko": "쿼리·키·밸류", "en": "Query, key, value", "ja": "クエリ・キー・バリュー"}, "anchor": "#math", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).", "ja": "探す質問（Q）、各トークンの札（K）、実際の中身（V）。"}, "page": "09_transformer"}, {"id": "lab:concept/positional-encoding", "type": "Concept", "label": {"ko": "위치 인코딩", "en": "Positional encoding", "ja": "位置エンコーディング"}, "anchor": "#spec", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.", "ja": "一度に見ることで失われる順番の情報を、数字として足してやる仕組み。"}, "page": "09_transformer"}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "ja": "ソフトマックス"}, "anchor": "#math", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점수들을 합이 1인 비율로 바꾸는 함수.", "ja": "スコアの集まりを、合計が1になる割合に変える関数。"}, "page": "09_transformer"}], "edges": [{"s": "lab:method/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:broader", "o": "lab:topic/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/self-attention", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/qkv", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/self-attention", "p": "lab:uses", "o": "lab:concept/softmax", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:method/transformer", "p": "lab:uses", "o": "lab:concept/positional-encoding", "anchor": "#dwg", "confidence": "high"}, {"s": "lab:concept/positional-encoding", "p": "lab:broader", "o": "lab:topic/positional-encoding", "anchor": "#dwg", "confidence": "high"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"DL-09 트랜스포머 설계도면","schema:dateCreated":"2026-11-26","schema:version":"1.0","dct:isPartOf":"딥러닝 설계도면 연구실 01","schema:about":[{"@id":"lab:method/transformer"}],"schema:educationalLevel":"입문","dct:source":[{"@id":"lab:work/vaswani2017"},{"@id":"lab:work/ref-infographic"},{"@id":"lab:work/ref-infographic"}]},{"@id":"lab:method/transformer","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"순환·합성곱 없이 어텐션만으로 순서 데이터를 처리하는 구조.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#dwg","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}],"lab:uses":[{"@id":"lab:concept/self-attention"},{"@id":"lab:concept/positional-encoding"}]},{"@id":"lab:concept/self-attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"셀프 어텐션","@language":"ko"},{"@value":"Self-attention","@language":"en"}],"skos:definition":[{"@value":"한 문장 안의 모든 토큰이 서로에게 얼마나 주목할지 점수를 매겨 섞는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math","lab:broader":[{"@id":"lab:topic/self-attention"}],"skos:broader":[{"@id":"lab:topic/self-attention"}],"lab:uses":[{"@id":"lab:concept/qkv"},{"@id":"lab:concept/softmax"}]},{"@id":"lab:concept/qkv","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쿼리·키·밸류","@language":"ko"},{"@value":"Query, key, value","@language":"en"}],"skos:definition":[{"@value":"찾는 질문(Q), 각 토큰의 꼬리표(K), 실제 내용(V).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"},{"@id":"lab:concept/positional-encoding","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위치 인코딩","@language":"ko"},{"@value":"Positional encoding","@language":"en"}],"skos:definition":[{"@value":"한꺼번에 보느라 잃는 순서 정보를 숫자로 더해 주는 장치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#spec","lab:broader":[{"@id":"lab:topic/positional-encoding"}],"skos:broader":[{"@id":"lab:topic/positional-encoding"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수들을 합이 1인 비율로 바꾸는 함수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"09_transformer","lab:anchor":"#math"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"vaswani2017","type":"paper-conference","title":"Attention is all you need","author":[{"family":"Vaswani","given":"Ashish"},{"literal":"외"}],"container-title":"Advances in Neural Information Processing Systems 30","issued":{"date-parts":[[2017]]},"URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"title":true,"author":true,"issued":true,"container-title":true,"URL":true}}},{"id":"ref-infographic","type":"graphic","title":"9 Deep Learning Algorithms Every Engineer Should Know (인포그래픽 10장)","note":"작성자 표기 없음. 이 시리즈는 내용만 참고하고 그림은 새로 그렸다.","lab":{"verified":{"title":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "DL-09 トランスフォーマー設計図面", "number": "09", "series": "ディープラーニング設計図研究室 01", "date": "2026-11-26", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/transformer"], "basedOn": ["vaswani2017", "ref-infographic", "ref-infographic"], "educationalLevel": "입문", "license": "", "url": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/09_transformer.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/deep_learning_model_design_lab_01/index.html", "suggestedCitation": "アン・サンソン（2026）。DL-09 トランスフォーマーの設計図。ディープラーニング設計図研究室 01 v1.0。", "title_ko": "DL-09 트랜스포머 설계도면", "series_ko": "딥러닝 설계도면 연구실 01", "suggestedCitation_ko": "안상선 (2026). DL-09 트랜스포머 설계도면. 딥러닝 설계도면 연구실 01 v1.0.", "language": ["ja"], "translationOf": "09_transformer.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>執筆 · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 株式会社M-Robo 代表</p>
+    <p>キャラクター：助手ハル · インターンのモア · インターンのシア · ショウジョウバエ研究員 · アバボット · 博士 — <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> ピクセルアートキャラクターパック。図面の絵はこのリポジトリで新たに描きました。</p>
+    <p>参考資料：「9 Deep Learning Algorithms Every Engineer Should Know」インフォグラフィック10枚（作成者の表記なし）。内容のみ参考にし、絵と文は新たに作り、誤りは直しました（<a href="10_review.html#errata">監修意見書</a>）。</p>
+    <p>リポジトリ：<a href="https://github.com/adminmrobo/deep_learning_model_design_lab_01">adminmrobo/deep_learning_model_design_lab_01</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
